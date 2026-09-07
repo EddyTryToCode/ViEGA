@@ -1,0 +1,61 @@
+﻿case_type,sample_id,subject,ground_truth,prediction,raw_output,manual_diagnosis,notes
+correct,IQTest_0101_test_002_question_6_page_5_key_B_vqa.png,IQTest,B,B,{B},,
+correct,Math_0198_test_038_question_12_page_2_key_A_vqa.png,Math,A,A,"Dựa vào đồ thị, ta thấy:
+
+- Đồ thị có một đường tiệm cận đứng tại \( x = 1 \) (vì khi \( x \to 1 \), hàm số tiến đến vô cực).
+- Đồ thị có một đường tiệm cận ngang tại \( y = 1 \) (vì khi \( x \to \pm\infty \), hàm số tiến đến \( y = 1 \)).
+
+Do đó, phương trình đường tiệm cận đứng là \( x = 1 \), và phương trình đường tiệm cận ngang là \( y = 1 \).
+
+So sánh với các đáp án:
+
+- A. \( x = 1, y = 1 \) → Đúng.
+- B. \( x = -1, y = 1 \) → Sai (tiệm cận đứng không phải \( x = -1 \)).
+- C. \( x = 1, y = 2 \) → Sai (tiệm cận ngang không phải \( y = 2 \)).
+- D. \( x = 2, y = 1 \) → Sai (tiệm cận đứng không phải \( x = 2 \)).
+
+Vậy đáp án đúng là A.
+
+{A}",,
+correct,Geography_0249_test_062_question_30_page_34_key_C_vqa.png,Geography,C,C,{C},,
+failure,IQTest_0073_test_001_question_78_page_54_key_A_vqa.png,IQTest,A,B,{B},,
+failure,Math_0448_test_258_question_28_page_4_key_D_vqa.png,Math,D,A,"Ta cần tính biểu thức:  
+\[
+\ln(3a) - \ln(2a)
+\]
+
+Áp dụng tính chất của logarit:  
+\[
+\ln A - \ln B = \ln\left(\frac{A}{B}\right)
+\]
+
+Áp dụng vào biểu thức:  
+\[
+\ln(3a) - \ln(2a) = \ln\left(\frac{3a}{2a}\right)
+\]
+
+Rút gọn phân số:  
+\[
+\frac{3a}{2a} = \frac{3}{2} \quad \text{(vì } a > 0 \text{ nên } a \ne 0 \text{, có thể chia)}
+\]
+
+Vậy:  
+\[
+\ln\left(\frac{3}{2}\right)
+\]
+
+So sánh với các đáp án:  
+A. \(\ln a\)  
+B. \(\ln \frac{2}{3}\)  
+C. \(\ln(6a^2)\)  
+D. \(\ln \frac{3}{2}\)
+
+Đáp án đúng là D.
+
+{D}",,
+failure,Geography_0109_test_029_question_45_page_32_key_C_vqa.png,Geography,C,B,{B},,
+failure,Chemistry_0184_test_056_question_62_page_9_key_D_vqa.png,Chemistry,D,B,{B},,
+failure,DrivingTest_0211_test_002_question_405_page_79_key_2_vqa.png,DrivingTest,2,1,{1},,
+failure,Biology_0233_test_053_question_118_page_31_key_C_vqa.png,Biology,C,B,{B},,
+failure,Physics_0359_test_121_question_31_page_5_key_C_vqa.png,Physics,C,B,{B},,
+failure,IQTest_0160_test_003_question_16_page_16_key_D_vqa.png,IQTest,D,C,{C},,
