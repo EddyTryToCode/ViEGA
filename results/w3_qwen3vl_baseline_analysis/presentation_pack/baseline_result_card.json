@@ -1,0 +1,9 @@
+{
+  "benchmark": "VMMU / ViExam",
+  "model": "Qwen3-VL-8B-Instruct",
+  "samples": 2548,
+  "accuracy": 0.4321,
+  "valid_rate": 0.9949,
+  "avg_latency_ms": 9979.93,
+  "avg_completion_tokens": 248.6
+}

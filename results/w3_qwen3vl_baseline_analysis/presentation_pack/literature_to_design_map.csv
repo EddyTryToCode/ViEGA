@@ -1,0 +1,10 @@
+﻿0,1,2
+VMMU / ViExam,Vietnamese multimodal benchmark,Primary evaluation setting
+Qwen3-VL,Multimodal VLM + grounding/tool ecosystem,Primary research backbone
+Grounded Chain-of-Thought,Grounding + answer/evidence consistency,Grounding evaluation
+"See It, Say It, Sorted",Visual evidence seeking,Evidence-seeking reference
+ARM-Thinker,Tool use + verification,Agent/verification reference
+VISTA-Gym / VISTA-R1,Tool-integrated VLM reasoning,Tool interaction reference
+ChartR,Chart reasoning + perturbation/robustness,Chart-specific robustness
+ORCA,Document VQA + reliability/orchestration,Document reasoning reference
+MACT,Adaptive test-time computation,Efficiency / adaptive-use reference

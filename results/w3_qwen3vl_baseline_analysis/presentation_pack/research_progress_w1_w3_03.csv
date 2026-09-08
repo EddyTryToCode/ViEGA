@@ -1,0 +1,6 @@
+﻿Phase,Stage,What was done / next
+W1,Research framing,"Vietnamese multimodal reasoning, VMMU, research questions"
+W2,Literature + novelty mapping,"Grounding, evidence seeking, verification, tool-use literature"
+W3,Reproducible infrastructure,"Dataset audit, leakage controls, Qwen3-VL, evaluator"
+W3.03,Empirical baseline,"Full 2,548-sample direct multimodal baseline + diagnostics"
+Next,Core ViEGA experiments,Counterfactual → evidence seeking → grounding → verification → adaptive stopping

@@ -1,0 +1,32 @@
+# Baseline pilot evaluation configuration
+# Derived from the Qwen3-VL Technical Report for small instruct models
+
+model: Qwen/Qwen3-VL-8B-Instruct
+runner: Qwen3VLRunner
+prompt_language: vn
+
+inference:
+  temperature: 1.0
+  top_p: 1.0
+  top_k: 40
+  presence_penalty: 2.0
+  max_output_tokens: 32768
+
+leakage_control:
+  quarantined_fields:
+    - ID
+    - image_path
+    - ground_truth
+    - subject
+    - multiple_question
+  allowed_model_inputs:
+    - image
+    - vn_prompt
+
+pilot_protocol:
+  stages:
+    - 1 sample (smoke test)
+    - 3 runs (reproducibility check)
+    - 5 samples
+    - 20 samples
+    - 50 samples

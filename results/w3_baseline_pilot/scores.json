@@ -1,0 +1,16 @@
+{
+  "IQTest": {
+    "total": 50,
+    "extracted": 50,
+    "correct": 0,
+    "extraction_rate": 1.0,
+    "accuracy_rate": 0.0
+  },
+  "OVERALL": {
+    "total": 50,
+    "extracted": 50,
+    "correct": 0,
+    "extraction_rate": 1.0,
+    "accuracy_rate": 0.0
+  }
+}

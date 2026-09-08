@@ -1,0 +1,4 @@
+category,count,percentage
+Valid MCQ Answer,1944,0.7629513343799058
+Valid Parse but Unexpected Label,591,0.23194662480376765
+Unparseable / Empty,13,0.00510204081632653

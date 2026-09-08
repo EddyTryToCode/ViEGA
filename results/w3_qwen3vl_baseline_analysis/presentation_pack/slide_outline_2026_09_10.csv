@@ -1,0 +1,18 @@
+﻿Slide,Title,Core message,Evidence / source
+1,Title,Vietnamese Evidence-Grounded Multimodal Reasoning for Document and Chart Intelligence,"Master Plan Final pp.1, 4–6"
+2,Why Vietnamese Multimodal Reasoning?,"VMMU: 2,548 multimodal questions across 7 domains",ViExam / VMMU
+3,Problem,Direct multimodal VLMs can still fail despite receiving the full image,Master Plan Final
+4,Literature Boundary,"Evidence seeking, grounding, verification and multimodal tool use already exist","Grounded CoT; See It, Say It, Sorted; ARM-Thinker; VISTA-Gym; ChartR; ORCA; MACT"
+5,Research Gap,Adaptive evidence acquisition + minimum sufficient evidence + efficiency,Master Plan Final pp.3–6
+6,Research Questions,RQ1–RQ5 are the core; adaptation is secondary,Master Plan Final pp.5–7
+7,ViEGA Architecture,Task Analyzer → Evidence Seeking → Tools → Evidence Pool → Grounding → Verification → Re-seeking → Adaptive Stopping,Master Plan Final pp.10–19
+8,Research Progress,W1 framing → W2 literature/gap → W3 infrastructure → W3.03 baseline,Master Plan Final pp.44–46 + W3.03
+9,Dataset & Validity,"VMMU 2,548 samples; leakage controlled by clean model-input contract",Master Plan Final pp.7–9
+10,Full Baseline,"Qwen3-VL-8B-Instruct: 43.21% accuracy on N=2,548",W3.02 / W3.03 artifact
+11,Baseline in Context,Compare cautiously with published ViExam reference values,ViExam paper
+12,Baseline Diagnosis,"1,447 failures + domain heterogeneity + representative cases",W3.03
+13,Scientific Boundary,What is established now vs what requires future experiments,W3.03 + Master Plan Final
+14,Main Thesis Ladder,Direct → Structured → Static Tools → Evidence Agent → Grounding → Verification → ViEGA,Master Plan Final pp.22–24
+15,Evaluation,Accuracy + Grounding + Robustness + Efficiency,"Master Plan Final pp.23–25, 41–43"
+16,Roadmap After 10/09,Diagnosis → Counterfactual → Tools → Agent → Grounding → Verification → Adaptive Efficiency,Master Plan Final pp.46–51
+17,Closing,"Acquire the right evidence, verify it, and stop when further evidence is not worth the cost",ViEGA North Star

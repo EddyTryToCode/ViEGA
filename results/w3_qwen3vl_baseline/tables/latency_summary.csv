@@ -1,0 +1,2 @@
+avg_latency_ms,avg_prompt_tokens,avg_completion_tokens,throughput_tokens_per_sec,throughput_samples_per_sec
+9979.93,2308.1,248.6,24.91,0.1

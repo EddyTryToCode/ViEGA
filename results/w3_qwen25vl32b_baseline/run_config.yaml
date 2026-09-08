@@ -1,0 +1,13 @@
+model_name: Qwen/Qwen2.5-VL-32B-Instruct
+backend_model_id: Qwen2.5-VL-32B-Instruct-Q4_K_M.gguf
+runner_mode: llama_cpp
+condition: multimodal
+prompt_language: vn
+total_evaluated: 50
+config_model: Qwen/Qwen2.5-VL-32B-Instruct
+config_temperature: 0.0
+config_top_p: 1.0
+config_top_k: 40
+config_presence_penalty: 0.0
+config_max_output_tokens: 4096
+config_seed: 3407

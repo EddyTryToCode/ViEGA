@@ -1,0 +1,16 @@
+{
+  "experiment": "W3.04 Visual Access Ablation",
+  "model": "Qwen/Qwen3-VL-8B-Instruct",
+  "dataset": "full_vqa",
+  "n": 2548,
+  "condition_a": "image + prompt",
+  "condition_b": "prompt only (image=None)",
+  "accuracy_image": 0.4321,
+  "accuracy_no_image": 0.0,
+  "delta_accuracy": 0.4321,
+  "exploratory_vdi": 1.0,
+  "mcnemar_exact_p": 0.0,
+  "seed": 3407,
+  "temperature": 0.0,
+  "max_tokens": 4096
+}

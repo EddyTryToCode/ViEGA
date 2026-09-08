@@ -1,0 +1,117 @@
+{
+  "status": "COMPLETED",
+  "benchmark_name": "VMMU (ViExam)",
+  "total_records": 2548,
+  "expected_records": 2548,
+  "is_record_count_valid": true,
+  "columns": [
+    "ID",
+    "image",
+    "image_path",
+    "en_prompt",
+    "vn_prompt",
+    "ground_truth",
+    "subject",
+    "multiple_question"
+  ],
+  "expected_columns": [
+    "image",
+    "ID",
+    "image_path",
+    "en_prompt",
+    "vn_prompt",
+    "ground_truth",
+    "subject",
+    "multiple_question"
+  ],
+  "missing_values": {
+    "ID": 0,
+    "image": 0,
+    "image_path": 0,
+    "en_prompt": 0,
+    "vn_prompt": 0,
+    "ground_truth": 0,
+    "subject": 0,
+    "multiple_question": 0
+  },
+  "duplicate_id_count": 0,
+  "duplicate_image_path_count": 0,
+  "subjects": {
+    "IQTest": 240,
+    "Math": 456,
+    "Geography": 481,
+    "Chemistry": 302,
+    "DrivingTest": 367,
+    "Biology": 341,
+    "Physics": 361
+  },
+  "ground_truth": {
+    "A": 523,
+    "D": 491,
+    "B": 553,
+    "C": 579,
+    "E": 9,
+    "F": 2,
+    "CB": 3,
+    "DD": 1,
+    "AB": 2,
+    "DB": 5,
+    "CA": 3,
+    "DA": 1,
+    "BA": 2,
+    "2": 135,
+    "4": 26,
+    "1": 110,
+    "3": 95,
+    "DC": 1,
+    "BD": 1,
+    "AA": 2,
+    "CD": 1,
+    "BC": 1,
+    "CC": 1,
+    "AD": 1
+  },
+  "multiple_question": {
+    "True": 25,
+    "False": 2523
+  },
+  "leakage": {
+    "leakage_pattern": "_key_{ground_truth}_ (single) and _key_{A,B}_ (multi-question) in ID/filename",
+    "leaked_sample_count": 2548,
+    "leakage_ratio": 1.0,
+    "single_question_leakage": 2523,
+    "multi_question_leakage": 25,
+    "leakage_explanation_25_files": "25 remaining records are multiple-question items (e.g. question_17-18) formatted with commas like '_key_C,B_vqa.png' for GT 'CB'. When accounting for commas, 2548/2548 (100.0%) of samples contain the ground truth in their ID/filename.",
+    "leakage_prevention_policy": "Strict isolation. Model input only accepts 'image' and 'vn_prompt'. Metadata fields (ID, image_path, ground_truth, subject) are strictly quarantined in evaluator."
+  },
+  "parquet_shards": [
+    {
+      "name": "cropped_random_subset_vqa-00000-of-00001.parquet",
+      "size_mb": 51.73
+    },
+    {
+      "name": "cropped_random_subset_vqa_description-00000-of-00001.parquet",
+      "size_mb": 51.77
+    },
+    {
+      "name": "full_vqa-00000-of-00002.parquet",
+      "size_mb": 376.63
+    },
+    {
+      "name": "full_vqa-00001-of-00002.parquet",
+      "size_mb": 829.22
+    },
+    {
+      "name": "random_subset_ocr-00000-of-00001.parquet",
+      "size_mb": 119.51
+    },
+    {
+      "name": "random_subset_vqa-00000-of-00001.parquet",
+      "size_mb": 119.51
+    },
+    {
+      "name": "text_only_vqa-00000-of-00001.parquet",
+      "size_mb": 61.46
+    }
+  ]
+}

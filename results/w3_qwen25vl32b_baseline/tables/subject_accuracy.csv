@@ -1,0 +1,2 @@
+subject,N,correct,accuracy,ci_95_str,valid_rate,avg_latency_ms,avg_completion_tokens
+IQTest,50,19,0.38,"[25.9%, 51.8%]",1.0,53023.98,575.5

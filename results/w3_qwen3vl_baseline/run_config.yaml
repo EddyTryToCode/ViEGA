@@ -1,0 +1,12 @@
+model_name: Qwen/Qwen3-VL-8B-Instruct
+backend_model_id: None
+runner_mode: llama_cpp
+condition: multimodal
+prompt_language: vn
+total_evaluated: 2548
+config_temperature: 0.0
+config_top_p: 1.0
+config_top_k: 40
+config_presence_penalty: 0.0
+config_max_output_tokens: 4096
+config_seed: 3407

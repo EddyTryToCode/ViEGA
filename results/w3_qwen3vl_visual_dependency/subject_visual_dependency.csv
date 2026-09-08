@@ -1,0 +1,2 @@
+subject,N,accuracy_multimodal,ci_95_str_multimodal,accuracy_textonly,ci_95_str_textonly,delta_accuracy,vdi
+IQTest,50,0.28,"[17.5%, 41.7%]",0.0,"[0.0%, 7.1%]",0.28,1.0
