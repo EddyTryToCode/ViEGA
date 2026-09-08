@@ -3,7 +3,7 @@ backend_model_id: Qwen2.5-VL-32B-Instruct-Q4_K_M.gguf
 runner_mode: llama_cpp
 condition: multimodal
 prompt_language: vn
-total_evaluated: 50
+total_evaluated: 506
 config_model: Qwen/Qwen2.5-VL-32B-Instruct
 config_temperature: 0.0
 config_top_p: 1.0

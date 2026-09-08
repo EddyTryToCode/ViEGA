@@ -28,3 +28,14 @@
 {"timestamp": "2026-09-08T06:56:59.585538", "sample_id": "Math_0258_test_047_question_39_page_4_key_C_vqa.png", "error": "HTTP Error 400: Bad Request"}
 {"timestamp": "2026-09-08T07:01:09.263821", "sample_id": "Math_0252_test_046_question_31_page_4_key_B_vqa.png", "error": "HTTP Error 400: Bad Request"}
 {"timestamp": "2026-09-08T07:01:09.435597", "sample_id": "Math_0385_test_078_question_7_page_1_key_A_vqa.png", "error": "HTTP Error 400: Bad Request"}
+{"timestamp": "2026-09-08T11:53:46.377932", "sample_id": "Math_0448_test_258_question_28_page_4_key_D_vqa.png", "error": "HTTP Error 400: Bad Request"}
+{"timestamp": "2026-09-08T11:53:46.642681", "sample_id": "Math_0128_test_022_question_43_page_6_key_A_vqa.png", "error": "HTTP Error 400: Bad Request"}
+{"timestamp": "2026-09-08T11:53:46.850278", "sample_id": "Math_0031_test_006_question_18_page_2_key_B_vqa.png", "error": "HTTP Error 400: Bad Request"}
+{"timestamp": "2026-09-08T11:53:47.049393", "sample_id": "Math_0045_test_008_question_9_page_1_key_D_vqa.png", "error": "HTTP Error 400: Bad Request"}
+{"timestamp": "2026-09-08T11:53:47.228382", "sample_id": "Math_0341_test_066_question_39_page_4_key_C_vqa.png", "error": "HTTP Error 400: Bad Request"}
+{"timestamp": "2026-09-08T11:53:47.432000", "sample_id": "Math_0049_test_008_question_31_page_4_key_A_vqa.png", "error": "HTTP Error 400: Bad Request"}
+{"timestamp": "2026-09-08T11:53:47.621126", "sample_id": "Math_0294_test_055_question_7_page_1_key_D_vqa.png", "error": "HTTP Error 400: Bad Request"}
+{"timestamp": "2026-09-08T11:53:47.835136", "sample_id": "Math_0260_test_047_question_45_page_5_key_B_vqa.png", "error": "HTTP Error 400: Bad Request"}
+{"timestamp": "2026-09-08T11:53:48.043960", "sample_id": "Math_0241_test_045_question_27_page_4_key_C_vqa.png", "error": "HTTP Error 400: Bad Request"}
+{"timestamp": "2026-09-08T11:53:48.240578", "sample_id": "Math_0217_test_041_question_29_page_3_key_A_vqa.png", "error": "HTTP Error 400: Bad Request"}
+{"timestamp": "2026-09-08T11:53:48.415273", "sample_id": "Math_0444_test_258_question_9_page_2_key_B_vqa.png", "error": "HTTP Error 400: Bad Request"}

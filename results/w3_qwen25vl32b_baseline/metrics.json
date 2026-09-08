@@ -1,82 +1,92 @@
 {
   "overall": {
-    "total_samples": 50,
-    "correct_count": 19,
-    "accuracy": 0.38,
-    "ci_95_lower": 0.2586,
-    "ci_95_upper": 0.5185,
-    "ci_95_str": "[25.9%, 51.8%]",
-    "valid_count": 50,
-    "valid_rate": 1.0,
-    "invalid_count": 0,
-    "invalid_rate": 0.0,
-    "avg_latency_ms": 53023.98,
-    "avg_prompt_tokens": 1172.9,
-    "avg_completion_tokens": 575.5,
-    "avg_total_tokens": 1748.4,
-    "throughput_tokens_per_sec": 10.85,
+    "total_samples": 506,
+    "correct_count": 152,
+    "accuracy": 0.3004,
+    "ci_95_lower": 0.2621,
+    "ci_95_upper": 0.3417,
+    "ci_95_str": "[26.2%, 34.2%]",
+    "valid_count": 476,
+    "valid_rate": 0.9407,
+    "invalid_count": 30,
+    "invalid_rate": 0.0593,
+    "avg_latency_ms": 64073.08,
+    "avg_prompt_tokens": 1910.5,
+    "avg_completion_tokens": 671.7,
+    "avg_total_tokens": 2582.3,
+    "throughput_tokens_per_sec": 10.48,
     "throughput_samples_per_sec": 0.02
   },
   "subject_breakdown": [
     {
       "subject": "IQTest",
-      "N": 50,
-      "correct": 19,
-      "accuracy": 0.38,
-      "ci_95_str": "[25.9%, 51.8%]",
-      "valid_rate": 1.0,
-      "avg_latency_ms": 53023.98,
-      "avg_completion_tokens": 575.5
+      "N": 240,
+      "correct": 79,
+      "accuracy": 0.3292,
+      "ci_95_str": "[27.3%, 39.1%]",
+      "valid_rate": 0.9958,
+      "avg_latency_ms": 58790.28,
+      "avg_completion_tokens": 641.8
+    },
+    {
+      "subject": "Math",
+      "N": 266,
+      "correct": 73,
+      "accuracy": 0.2744,
+      "ci_95_str": "[22.4%, 33.1%]",
+      "valid_rate": 0.891,
+      "avg_latency_ms": 68839.51,
+      "avg_completion_tokens": 698.8
     }
   ],
   "answer_distribution": [
     {
       "choice": "A",
-      "ground_truth_count": 9,
-      "ground_truth_pct": 18.0,
-      "prediction_count": 10,
-      "prediction_pct": 20.0,
-      "delta_pct": 2.0
+      "ground_truth_count": 134,
+      "ground_truth_pct": 26.48,
+      "prediction_count": 88,
+      "prediction_pct": 17.39,
+      "delta_pct": -9.09
     },
     {
       "choice": "B",
-      "ground_truth_count": 17,
-      "ground_truth_pct": 34.0,
-      "prediction_count": 10,
-      "prediction_pct": 20.0,
-      "delta_pct": -14.0
+      "ground_truth_count": 134,
+      "ground_truth_pct": 26.48,
+      "prediction_count": 82,
+      "prediction_pct": 16.21,
+      "delta_pct": -10.28
     },
     {
       "choice": "C",
-      "ground_truth_count": 14,
-      "ground_truth_pct": 28.0,
-      "prediction_count": 13,
-      "prediction_pct": 26.0,
-      "delta_pct": -2.0
+      "ground_truth_count": 122,
+      "ground_truth_pct": 24.11,
+      "prediction_count": 74,
+      "prediction_pct": 14.62,
+      "delta_pct": -9.49
     },
     {
       "choice": "D",
-      "ground_truth_count": 8,
-      "ground_truth_pct": 16.0,
-      "prediction_count": 10,
-      "prediction_pct": 20.0,
-      "delta_pct": 4.0
+      "ground_truth_count": 105,
+      "ground_truth_pct": 20.75,
+      "prediction_count": 66,
+      "prediction_pct": 13.04,
+      "delta_pct": -7.71
     },
     {
       "choice": "Other",
-      "ground_truth_count": 2,
-      "ground_truth_pct": 4.0,
-      "prediction_count": 7,
-      "prediction_pct": 14.0,
-      "delta_pct": 10.0
+      "ground_truth_count": 11,
+      "ground_truth_pct": 2.17,
+      "prediction_count": 166,
+      "prediction_pct": 32.81,
+      "delta_pct": 30.63
     },
     {
       "choice": "Invalid",
       "ground_truth_count": 0,
       "ground_truth_pct": 0.0,
-      "prediction_count": 0,
-      "prediction_pct": 0.0,
-      "delta_pct": 0.0
+      "prediction_count": 30,
+      "prediction_pct": 5.93,
+      "delta_pct": 5.93
     }
   ],
   "checkpoints": [
@@ -115,9 +125,57 @@
       "avg_latency_ms": 53023.98,
       "avg_completion_tokens": 575.5,
       "throughput_tok_s": 10.85
+    },
+    {
+      "N": 100,
+      "accuracy": 0.39,
+      "accuracy_pct": "39.00%",
+      "ci_95": "[30.0%, 48.8%]",
+      "ci_lower": 0.3002,
+      "ci_upper": 0.488,
+      "valid_rate": "99.00%",
+      "avg_latency_ms": 58093.08,
+      "avg_completion_tokens": 633.4,
+      "throughput_tok_s": 10.9
+    },
+    {
+      "N": 300,
+      "accuracy": 0.3133,
+      "accuracy_pct": "31.33%",
+      "ci_95": "[26.4%, 36.8%]",
+      "ci_lower": 0.2635,
+      "ci_upper": 0.3679,
+      "valid_rate": "97.00%",
+      "avg_latency_ms": 60533.93,
+      "avg_completion_tokens": 647.4,
+      "throughput_tok_s": 10.7
+    },
+    {
+      "N": 500,
+      "accuracy": 0.3,
+      "accuracy_pct": "30.00%",
+      "ci_95": "[26.2%, 34.2%]",
+      "ci_lower": 0.2615,
+      "ci_upper": 0.3416,
+      "valid_rate": "94.20%",
+      "avg_latency_ms": 64108.49,
+      "avg_completion_tokens": 672.5,
+      "throughput_tok_s": 10.49
+    },
+    {
+      "N": 506,
+      "accuracy": 0.3004,
+      "accuracy_pct": "30.04%",
+      "ci_95": "[26.2%, 34.2%]",
+      "ci_lower": 0.2621,
+      "ci_upper": 0.3417,
+      "valid_rate": "94.07%",
+      "avg_latency_ms": 64073.08,
+      "avg_completion_tokens": 671.7,
+      "throughput_tok_s": 10.48
     }
   ],
   "condition": "multimodal",
-  "total_evaluated": 50,
-  "errors": 0
+  "total_evaluated": 506,
+  "errors": 11
 }
