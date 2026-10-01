@@ -69,25 +69,52 @@ for prev in glob.glob('/kaggle/input/**/thesis_runs', recursive=True):
         dst = os.path.join('results/thesis/runs', os.path.relpath(f, prev))
         os.makedirs(os.path.dirname(dst), exist_ok=True); shutil.copy(f, dst) if not os.path.exists(dst) else None
 print('records merged from previous runs:', added)"""),
-    md("## llama.cpp: bản dựng sẵn CUDA, nếu lỗi thì build từ source (sm_75 cho T4, ~20 phút)"),
-    code("""LL = pathlib.Path('/kaggle/working/llama'); LL.mkdir(exist_ok=True)
-server = None
+    md("## llama.cpp: chẩn đoán → bản dựng sẵn (cần GLIBC ≥ 2.38 + gói cudart) → nếu không được thì build từ source (~25–40 phút)"),
+    code(r"""LL = pathlib.Path('/kaggle/working/llama'); LL.mkdir(exist_ok=True)
+def sh(c):
+    r = subprocess.run(c, shell=True, capture_output=True, text=True); return (r.stdout + r.stderr).strip()
+print('glibc  :', sh('ldd --version | head -1'))
+print('driver :', sh('nvidia-smi --query-gpu=driver_version --format=csv,noheader | head -1'))
+print('nvcc   :', sh('which nvcc; nvcc --version | tail -1'))
+print('libcuda:', sh('ldconfig -p | grep libcuda.so | head -3'))
+
+def works(binary, libpath):
+    env = dict(os.environ, LD_LIBRARY_PATH=libpath + ':' + os.environ.get('LD_LIBRARY_PATH', ''))
+    r = subprocess.run([binary, '--list-devices'], capture_output=True, text=True, timeout=180, env=env)
+    out = r.stdout + r.stderr; print(out[-1500:])
+    return 'CUDA0' in out
+
+server, LIBPATH = None, ''
+# --- A: prebuilt release + cudart runtime libs (needs GLIBC >= 2.38) ---
 try:
     base = f'https://github.com/ggml-org/llama.cpp/releases/download/{LLAMA_TAG}'
-    for asset in (f'llama-{LLAMA_TAG}-bin-ubuntu-cuda-12.8-x64.tar.gz',):
+    for asset in (f'llama-{LLAMA_TAG}-bin-ubuntu-cuda-12.8-x64.tar.gz', f'cudart-llama-{LLAMA_TAG}-bin-ubuntu-cuda-12.8-x64.tar.gz'):
         subprocess.run(f'cd {LL} && wget -q {base}/{asset} -O a.tgz && tar xzf a.tgz && rm a.tgz', shell=True, check=True)
-    server = str(next(LL.rglob('llama-server')))
-    libdir = str(pathlib.Path(server).parent)
-    os.environ['LD_LIBRARY_PATH'] = libdir + ':' + os.environ.get('LD_LIBRARY_PATH', '')
-    r = subprocess.run([server, '--version'], capture_output=True, text=True, timeout=120)
-    print(r.stdout[-300:], r.stderr[-600:])
-    assert r.returncode == 0 and 'CUDA' in (r.stdout + r.stderr), 'prebuilt has no working CUDA backend'
+    cand = str(next(LL.rglob('llama-server')))
+    libs = sorted({str(p.parent) for pat in ('llama-server', 'libcudart.so.12', 'libcublas.so.12') for p in LL.rglob(pat)})
+    if works(cand, ':'.join(libs)):
+        server, LIBPATH = cand, ':'.join(libs)
+    else:
+        print('prebuilt: không thấy GPU (xem lỗi ở trên, thường là GLIBC_2.38)')
 except Exception as e:
-    print('prebuilt failed -> build from source:', e)
-    subprocess.run(f'''cd /kaggle/working && rm -rf llama.cpp && git clone -q --depth 1 --branch {LLAMA_TAG} https://github.com/ggml-org/llama.cpp &&
-        cd llama.cpp && cmake -B build -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=75 -DLLAMA_CURL=OFF -DCMAKE_BUILD_TYPE=Release > /dev/null &&
-        cmake --build build -j 4 --target llama-server > /dev/null''', shell=True, check=True)
-    server = '/kaggle/working/llama.cpp/build/bin/llama-server'
+    print('prebuilt error:', e)
+
+# --- B: build from source for sm_75, pointing CMake at the real libcuda ---
+if server is None:
+    libcuda = sh("ldconfig -p | grep -oE '/[^ ]*libcuda\.so\.1$' | head -1") or sh("find / -name 'libcuda.so.1' 2>/dev/null | head -1")
+    nvcc = sh('which nvcc') or '/usr/local/cuda/bin/nvcc'
+    print('build: libcuda =', libcuda, '| nvcc =', nvcc)
+    cmd = (f"cd /kaggle/working && rm -rf llama.cpp && git clone -q --depth 1 --branch {LLAMA_TAG} https://github.com/ggml-org/llama.cpp && cd llama.cpp && "
+           f"cmake -B build -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=75 -DLLAMA_CURL=OFF -DCMAKE_BUILD_TYPE=Release "
+           f"-DCMAKE_CUDA_COMPILER={nvcc} -DCUDA_cuda_driver_LIBRARY={libcuda} -DCMAKE_LIBRARY_PATH=/usr/local/cuda/lib64/stubs "
+           f"> /kaggle/working/cmake.log 2>&1 && cmake --build build -j 4 --target llama-server >> /kaggle/working/cmake.log 2>&1")
+    if subprocess.run(cmd, shell=True).returncode:
+        print(sh('tail -60 /kaggle/working/cmake.log'))
+        raise RuntimeError('build failed — gửi 60 dòng log ở trên cho Claude')
+    server, LIBPATH = '/kaggle/working/llama.cpp/build/bin/llama-server', '/kaggle/working/llama.cpp/build/bin'
+    assert works(server, LIBPATH), 'build xong nhưng không thấy GPU'
+
+os.environ['LD_LIBRARY_PATH'] = LIBPATH + ':' + os.environ.get('LD_LIBRARY_PATH', '')
 print('llama-server:', server)"""),
     code("""from huggingface_hub import hf_hub_download
 model_path = hf_hub_download(HF_REPO, MODEL_FILE, local_dir='/kaggle/working/models')
