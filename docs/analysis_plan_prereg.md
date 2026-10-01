@@ -80,3 +80,9 @@ Phân bố họ theo cờ BUDGET_EXHAUSTED · độ dài reasoning theo điều 
 | Ngày | Thay đổi | Lý do | Ảnh hưởng |
 |---|---|---|---|
 | | | | |
+
+## 8. Xử lý lỗi đáp án chuẩn (bổ sung 01/10, trước khi có dữ liệu E1/E2)
+- **Tập kiểm chứng GT:** toàn bộ 169 câu Qwen và Gemini cùng sai (41 đã audit ở v1 + 128 audit mới) + mọi ca được người gán v2 đánh dấu khác VALID.
+- **Phân tích chính** (H1, H2, H3) chạy trên ca lỗi **đã loại** các câu có GT kết luận là WRONG hoặc AMBIGUOUS. **Phân tích độ nhạy** chạy trên bộ gốc.
+- **Accuracy báo cáo song song** theo hai cách: GT gốc và GT đã kiểm chứng (loại câu WRONG/AMBIGUOUS).
+- Các ca thuộc họ KNOWLEDGE_OR_ITEM được đối chiếu với kết quả audit GT.

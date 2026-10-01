@@ -1,0 +1,62 @@
+{
+  "strata": {
+    "both_wrong": {
+      "audited": 41,
+      "questionable": 22,
+      "rate": 0.5366,
+      "ci": [
+        0.3742,
+        0.6934
+      ],
+      "population": 169,
+      "est_items": 90.7,
+      "est_items_ci": [
+        63.2,
+        117.2
+      ]
+    },
+    "qwen_wrong_gemini_correct": {
+      "audited": 127,
+      "questionable": 1,
+      "rate": 0.0079,
+      "ci": [
+        0.0002,
+        0.0431
+      ],
+      "population": 691,
+      "est_items": 5.4,
+      "est_items_ci": [
+        0.1,
+        29.8
+      ]
+    }
+  },
+  "screen_both_wrong_recall_on_gold": 0.957,
+  "screen_same_wrong_answer_items": 90,
+  "estimated_questionable_items": {
+    "point": 96.1,
+    "ci": [
+      63.4,
+      147.0
+    ],
+    "share_of_benchmark": 0.0377
+  },
+  "qwen_thinking_accuracy": {
+    "reported": 0.6625,
+    "excluding_questionable": 0.6885,
+    "excluding_questionable_ci": [
+      0.6794,
+      0.703
+    ],
+    "if_questionable_rescored": 0.6954
+  },
+  "gemini_flash_accuracy": {
+    "reported": 0.9117,
+    "excluding_questionable": 0.9474
+  },
+  "assumptions": [
+    "Rates come from the v1 gold audit (single annotator, stratified by domain, 24 failures/domain).",
+    "Qwen-correct items were not GT-audited; their error rate is set to 0, so totals are lower bounds.",
+    "'if_questionable_rescored' counts Qwen as correct where the annotator judged its answer right (CORRECT_CONTROL)."
+  ]
+}

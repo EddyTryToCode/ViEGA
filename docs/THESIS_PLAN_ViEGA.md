@@ -428,3 +428,31 @@ P3–P5 (F, fidelity, MMMU-Pro) nếu có compute · gán lại 30 ca (κ nội 
   - Ca dùng được: H — C1/C2 202, C3 203, C4 204 (trên 210); F — C1/C2 194, C3 195, C4 197 (trên 200).
   - Còn chờ: người xem 40 mẫu.
 - **Tổng chi Google: $1,41 / trần $4** (`results/thesis/spend_ledger.jsonl`).
+
+---
+## LỖI ĐÁP ÁN CHUẨN CỦA VMMU — ẢNH HƯỞNG LÊN CÁC CON SỐ (phân tích offline 01/10)
+Script: `scripts/benchmark_error_sensitivity.py` → `results/thesis/tables/benchmark_audit/`
+
+**Lỗi tập trung ở các câu mà Qwen VÀ Gemini cùng sai:**
+- 22/23 ca GT đáng ngờ trong bộ gold v1 thuộc nhóm này (recall 96%).
+- Trong nhóm cùng sai đã audit, 54% là GT đáng ngờ (22/41, CI 37–69%). Trong nhóm Qwen sai nhưng Gemini đúng: 0,8% (1/127).
+
+**Ước tính ≈ 96 câu (CI 63–147) có GT đáng ngờ ≈ 3,8% benchmark.** Đây là cận dưới, vì các câu Qwen trả lời đúng chưa được audit GT.
+
+| Chỉ số | Báo cáo | Loại câu GT đáng ngờ | Nếu chấm lại theo đáp án đúng |
+|---|---|---|---|
+| Qwen3-VL-8B-Thinking | 66,25% | **68,9%** (CI 67,9–70,3%) | 69,5% |
+| Gemini 3.8 Flash | 91,17% | **94,7%** | — |
+
+Hệ quả:
+- **~11% trong 860 "ca lỗi" có thể không phải lỗi của model.**
+- Mọi kết luận về ca lỗi (H1, H2) phải chạy trên **bộ đã kiểm chứng GT**, kèm phân tích độ nhạy trên bộ gốc.
+
+**Việc mới — kiểm chứng GT (ưu tiên cao, $0, ~3–4 giờ):**
+- Bảng `results/thesis/tables/benchmark_audit/audit_queue.csv` gồm **128 câu cùng sai chưa được audit**. Trong đó 68 câu Qwen và Gemini chọn cùng một đáp án sai, nên làm trước.
+- Mỗi câu điền `gt_verdict` (CORRECT / WRONG / AMBIGUOUS) và đáp án đúng nếu GT sai.
+- Cộng với 41 câu đã audit → **phủ toàn bộ 169 câu cùng sai**, tức tầng chứa ~96% lỗi GT.
+- Sản phẩm phụ: **"VMMU-verified"** + danh sách errata, có thể gửi tác giả VMMU — một đóng góp cụ thể cho cộng đồng.
+- Trùng với bộ gán nhãn v2: 15 câu (đánh giá validity một lần, dùng cho cả hai).
+
+**Hạn chế phải nêu trong thesis:** audit v1 do một người gán; các câu Qwen làm đúng chưa được audit (lỗi GT ở đó thường bị che vì model khớp với đáp án sai). Kiểm tra bổ sung nếu có thời gian: audit ngẫu nhiên 50 câu Qwen làm đúng.
