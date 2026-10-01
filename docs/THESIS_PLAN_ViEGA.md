@@ -456,3 +456,20 @@ Hệ quả:
 - Trùng với bộ gán nhãn v2: 15 câu (đánh giá validity một lần, dùng cho cả hai).
 
 **Hạn chế phải nêu trong thesis:** audit v1 do một người gán; các câu Qwen làm đúng chưa được audit (lỗi GT ở đó thường bị che vì model khớp với đáp án sai). Kiểm tra bổ sung nếu có thời gian: audit ngẫu nhiên 50 câu Qwen làm đúng.
+
+### Cập nhật 01/10 — Claude kiểm tra GT toàn bộ tầng "cùng sai"
+- Claude kiểm tra 128 câu chưa audit (`results/thesis/tables/benchmark_audit/gt_audit_both_wrong_claude.csv`):
+  - GT_WRONG 51 (34 HIGH, 17 MEDIUM) · ITEM_INVALID 12 · AMBIGUOUS 9 · GT_CORRECT 27 · UNSURE 29 (chủ yếu IQTest 15, DrivingTest 5).
+- Gộp với 41 câu đã audit ở v1: **≥ 94/169 câu cùng sai (55,6%) có GT/đề đáng ngờ** → khoảng **3,9% benchmark**.
+  - Qwen-Thinking: 66,25% → **68,9%** nếu loại các câu này (68,5% nếu chấm lại theo đáp án đúng).
+  - Gemini 3.8 Flash: 91,17% → **94,9%** (93,1% nếu chấm lại).
+- **Phát hiện chất lượng benchmark khác:**
+  - câu trùng lặp mang đáp án khác nhau (Biology: cặp 69/83; lưới thức ăn 13/74 có key mâu thuẫn);
+  - đáp án lộ ngay trong ảnh (câu 78 có ghi "(ý I.)");
+  - hai phương án giống hệt nhau (Math câu 51);
+  - đề bị cắt mất phương án (câu ghép 125);
+  - hình thiếu nhãn (câu 128).
+- **Giới hạn bắt buộc phải nêu:**
+  - đây là kiểm tra của một LLM, một lượt, và **không mù** với đáp án của các model;
+  - 29 câu UNSURE được tính là hợp lệ (cận dưới).
+- **Việc của người (~1 giờ):** xác nhận 34 câu GT_WRONG mức HIGH trong `human_verify_high_confidence.csv` (mỗi câu có sẵn lời giải để đối chiếu). Đây là điều kiện để báo cáo con số trên.

@@ -1,0 +1,341 @@
+﻿sample_id,domain,ground_truth,auditor_answer,qwen_answer,gemini_answer,rationale,human_agrees,human_note
+Biology_0254_test_059_question_96_page_3_key_B_vqa.png,Biology,"<bound method Series.gt of sample_id    Biology_0254_test_059_question_96_page_3_key_B...
+domain                                                 Biology
+gt                                                           B
+qwen                                                         A
+gemini                                                       A
+instruct                                                     B
+multi                                                    False
+w                                                         2481
+h                                                          425
+Name: 2, dtype: object>",A,A,A,"Chỉ cặp IV có 1 NST, các cặp khác 2 → thể một 2n−1. 2n−1−1 cần hai cặp cùng thiếu.",,
+Biology_0188_test_046_question_114_page_5_key_A_vqa.png,Biology,"<bound method Series.gt of sample_id    Biology_0188_test_046_question_114_page_5_key_...
+domain                                                 Biology
+gt                                                           A
+qwen                                                         D
+gemini                                                       D
+instruct                                                     D
+multi                                                    False
+w                                                         2550
+h                                                         1128
+Name: 4, dtype: object>",D,D,D,Kiểu dại (đồng thuận 3 chủng) = AUG AXA XAU XGA GGG GUG GUA AAX XXU UAG. I đúng (mạch gốc khớp); chủng 1 AXA→AXG vẫn Thr (II sai); chủng 2 Arg→Pro (III sai); chủng 3 G-X→A-T do G* (IV đúng) → 2 phát biểu = D.,,
+Biology_0255_test_059_question_99_page_3_key_A_vqa.png,Biology,"<bound method Series.gt of sample_id    Biology_0255_test_059_question_99_page_3_key_A...
+domain                                                 Biology
+gt                                                           A
+qwen                                                         B
+gemini                                                       B
+instruct                                                     B
+multi                                                    False
+w                                                         2481
+h                                                          704
+Name: 8, dtype: object>",B,B,B,"Đánh giá qua đời con: con gà A trung bình 166,7 trứng (rất dao động), con gà B trung bình 219,7 (ổn định) → chọn gà mái B.",,
+Biology_0167_test_039_question_112_page_4_key_A_vqa.png,Biology,"<bound method Series.gt of sample_id    Biology_0167_test_039_question_112_page_4_key_...
+domain                                                 Biology
+gt                                                           A
+qwen                                                         C
+gemini                                                       C
+instruct                                                     B
+multi                                                    False
+w                                                         2484
+h                                                         1431
+Name: 9, dtype: object>",C,C,C,"Dẹt A-B- có 4 KG, tròn (A-bb, aaB-) cũng 4 KG → I sai; II đúng (tương tác bổ sung); chỉ 3 phép lai khác kiểu hình cho 3 loại KH (AaBb×aabb, AaBb×Aabb, AaBb×aaBb) → III sai; tròn dị hợp × AaBb cho 3 dẹt:4 tròn:1 dài → IV sai → chỉ 1 phát biểu.",,
+Biology_0271_test_067_question_28_page_3_key_A_vqa.png,Biology,"<bound method Series.gt of sample_id    Biology_0271_test_067_question_28_page_3_key_A...
+domain                                                 Biology
+gt                                                           A
+qwen                                                         B
+gemini                                                       C
+instruct                                                     B
+multi                                                    False
+w                                                         2481
+h                                                         2240
+Name: 83, dtype: object>",C,B,C,Trùng nội dung câu 69 (key ở câu 69 = C = 2 phát biểu). Ở đây GT = A (3) → hai câu giống hệt nhau mang đáp án khác nhau; theo phân tích ở câu 69 đáp án đúng là 2 (C).,,
+Biology_0243_test_055_question_120_page_3_key_B_vqa.png,Biology,"<bound method Series.gt of sample_id    Biology_0243_test_055_question_120_page_3_key_...
+domain                                                 Biology
+gt                                                           B
+qwen                                                         C
+gemini                                                       D
+instruct                                                     A
+multi                                                    False
+w                                                         2484
+h                                                          465
+Name: 84, dtype: object>",D,C,D,"Bố mẹ (thế hệ I, cặp phải) đều bình thường sinh con trai và con gái bị bệnh → bệnh lặn; con gái bệnh có bố bình thường → không liên kết X → lặn NST thường (D). Trội (B) không thể xảy ra.",,
+Biology_0279_test_071_question_24_page_3_key_D_vqa.png,Biology,"<bound method Series.gt of sample_id    Biology_0279_test_071_question_24_page_3_key_D...
+domain                                                 Biology
+gt                                                           D
+qwen                                                         B
+gemini                                                       A
+instruct                                                     C
+multi                                                    False
+w                                                         2481
+h                                                         1225
+Name: 72, dtype: object>",A,B,A,"Giống phả hệ câu 5: trội NST thường. Xác định được KG 23 người (I đúng); 16 người bình thường đều aa (+ có thể 19–21 là AA) → ít nhất 16 đồng hợp (II đúng); người bệnh 1, 3, 7, 8, 11, 12, 22 là Aa (III sai); người bình thường aa không mang alen bệnh (IV đúng) → 3 (A).",,
+Chemistry_0035_test_009_question_76_page_4_key_B_vqa.png,Chemistry,"<bound method Series.gt of sample_id    Chemistry_0035_test_009_question_76_page_4_key...
+domain                                               Chemistry
+gt                                                           B
+qwen                                                         D
+gemini                                                       D
+instruct                                                     B
+multi                                                    False
+w                                                         2481
+h                                                          550
+Name: 25, dtype: object>",D,D,D,"X: kết tủa tan, thêm brom không đổi → AlCl₃; Y: kết tủa tan, thêm brom chuyển vàng (CrO₂⁻ → CrO₄²⁻) → CrCl₃; Z: kết tủa không tan → MgCl₂; T → KCl. Thứ tự AlCl₃, CrCl₃, MgCl₂, KCl = D.",,
+Chemistry_0268_test_096_question_32_page_3_key_B_vqa.png,Chemistry,"<bound method Series.gt of sample_id    Chemistry_0268_test_096_question_32_page_3_key...
+domain                                               Chemistry
+gt                                                           B
+qwen                                                         D
+gemini                                                       D
+instruct                                                     C
+multi                                                    False
+w                                                         2481
+h                                                         1281
+Name: 24, dtype: object>",D,D,D,"Fe₃O₄ 0,01, Cu 0,005 → X: Fe²⁺ 0,02, Fe³⁺ 0,01, Cu²⁺ 0,005, Cl⁻ 0,08; AgNO₃ 0,11 → Z: Ag⁺ 0,01, Fe³⁺ 0,03, Cu²⁺ 0,005. Đoạn 1: Ag + O₂ = 116 g/mol e × 0,01 = 1,16 ✓ → x = 0,01·96500/5 = 193 s. Tại 868,5 s n_e = 0,045: 1,16 + 0,03·8 + 0,005·40 = 1,60 → a = 1,60, x = 193 → D.",,
+Chemistry_0154_test_054_question_58_page_2_key_A_vqa.png,Chemistry,"<bound method Series.gt of sample_id    Chemistry_0154_test_054_question_58_page_2_key...
+domain                                               Chemistry
+gt                                                           A
+qwen                                                         D
+gemini                                                       D
+instruct                                                     C
+multi                                                    False
+w                                                         2550
+h                                                          862
+Name: 22, dtype: object>",D,D,D,Cùng thí nghiệm với câu 18: Y = CH₄ (phương án D ở câu này). GT A = C₂H₄ sai.,,
+Chemistry_0079_test_028_question_14_page_3_key_A_vqa.png,Chemistry,"<bound method Series.gt of sample_id    Chemistry_0079_test_028_question_14_page_3_key...
+domain                                               Chemistry
+gt                                                           A
+qwen                                                         B
+gemini                                                       B
+instruct                                                     A
+multi                                                    False
+w                                                         2276
+h                                                          712
+Name: 19, dtype: object>",B,B,B,"NH₄NO₃ bón lâu dài làm đất chua (NH₄⁺ thuỷ phân axit) → hợp với cây ưa chua: chè (4,5–5,5) và thanh long (4,0–6,0) → B. Cải thảo, hành tây cần đất gần trung tính.",,
+Chemistry_0031_test_008_question_63_page_2_key_A_vqa.png,Chemistry,"<bound method Series.gt of sample_id    Chemistry_0031_test_008_question_63_page_2_key...
+domain                                               Chemistry
+gt                                                           A
+qwen                                                         C
+gemini                                                       C
+instruct                                                     D
+multi                                                    False
+w                                                         2550
+h                                                          771
+Name: 18, dtype: object>",C,C,C,"CaC₂→C₂H₂ bị brom dư hấp thụ; Al₄C₃→CH₄ đi qua, thu bằng đẩy nước → Y = CH₄ (phương án C). GT A = C₂H₄ sai (không có C₂H₄ nào được tạo ra).",,
+Chemistry_0070_test_023_question_9_page_3_key_C_vqa.png,Chemistry,"<bound method Series.gt of sample_id    Chemistry_0070_test_023_question_9_page_3_key_...
+domain                                               Chemistry
+gt                                                           C
+qwen                                                         A
+gemini                                                       A
+instruct                                                     A
+multi                                                    False
+w                                                         2550
+h                                                          783
+Name: 16, dtype: object>",A,A,A,"E°(Y)−E°(X)=0,20; E°(Y)−E°(M)=0,60; E°(Z)−E°(M)=0,30 → đặt E°(M)=0: Z=0,30, X=0,40, Y=0,60. Tính khử tăng khi E° giảm: Y < X < Z < M → A.",,
+Chemistry_0064_test_022_question_9_page_2_key_A_vqa.png,Chemistry,"<bound method Series.gt of sample_id    Chemistry_0064_test_022_question_9_page_2_key_...
+domain                                               Chemistry
+gt                                                           A
+qwen                                                         D
+gemini                                                       D
+instruct                                                     B
+multi                                                    False
+w                                                          711
+h                                                          237
+Name: 15, dtype: object>",D,D,D,"Cần −0,13 < E° < +0,80: chỉ Cu²⁺ (+0,34). Fe²⁺ (−0,44) và Zn²⁺ (−0,76) yếu hơn Pb²⁺ → đáp án D.",,
+Chemistry_0236_test_078_question_39_page_4_key_C_vqa.png,Chemistry,"<bound method Series.gt of sample_id    Chemistry_0236_test_078_question_39_page_4_key...
+domain                                               Chemistry
+gt                                                           C
+qwen                                                         B
+gemini                                                       B
+instruct                                                     B
+multi                                                    False
+w                                                         2484
+h                                                          472
+Name: 23, dtype: object>",B,B,B,"Trong 2895 s (0,12 mol e): Cu thêm 0,03 → H₂ 0,03; anot 0,05 mol khí = Cl₂ 0,04 + O₂ 0,01. Tại t: a = b = n_e/2. Tại 2t: tổng khí = (a−0,03) + (a+0,04) + (0,5a−0,02) = 2,5a − 0,01 = 85a/36 → a = 0,072 → t = 0,072·96500/2 = 3474 s → B.",,
+Geography_0152_test_036_question_73_page_3_key_C_vqa.png,Geography,"<bound method Series.gt of sample_id    Geography_0152_test_036_question_73_page_3_key...
+domain                                               Geography
+gt                                                           C
+qwen                                                         D
+gemini                                                       B
+instruct                                                     D
+multi                                                    False
+w                                                         2484
+h                                                         1551
+Name: 101, dtype: object>",B,D,B,Biểu đồ cột ghép giá trị tuyệt đối (triệu tấn) của các vụ ở 2 năm → thể hiện quy mô sản lượng (B). Không thể hiện tốc độ tăng (C cần chỉ số %).,,
+Geography_0063_test_001_question_51_page_17_key_B_vqa.png,Geography,"<bound method Series.gt of sample_id    Geography_0063_test_001_question_51_page_17_ke...
+domain                                               Geography
+gt                                                           B
+qwen                                                         D
+gemini                                                       D
+instruct                                                     D
+multi                                                    False
+w                                                         2484
+h                                                          970
+Name: 37, dtype: object>",D,D,D,"Tỉ trọng XK: Cam-pu-chia 48,9%; Phi 40,5%; Ma-lai 52,7%; Mi-an-ma 53,2%. A, B, C đều đúng; D 'Ma-lai thấp hơn Cam-pu-chia' sai → câu hỏi tìm nhận xét sai → D.",,
+Geography_0228_test_057_question_47_page_1_key_C_vqa.png,Geography,"<bound method Series.gt of sample_id    Geography_0228_test_057_question_47_page_1_key...
+domain                                               Geography
+gt                                                           C
+qwen                                                         D
+gemini                                                       D
+instruct                                                     B
+multi                                                    False
+w                                                         2484
+h                                                          713
+Name: 36, dtype: object>",D,D,D,"Tỉ trọng xuất khẩu: Thái 52,5%; Ma-lai 52,8%; Phi 43,3%; Mi-an-ma 52,0%. 'D. Mi-an-ma thấp hơn Thái Lan' đúng; 'C. Thái Lan cao hơn Ma-lai' sai (ảnh in nhãn D trước C).",,
+Geography_0477_test_092_question_70_page_22_key_D_vqa.png,Geography,"<bound method Series.gt of sample_id    Geography_0477_test_092_question_70_page_22_ke...
+domain                                               Geography
+gt                                                           D
+qwen                                                         A
+gemini                                                       A
+instruct                                                     A
+multi                                                    False
+w                                                         2550
+h                                                         2007
+Name: 35, dtype: object>",A,A,A,"Biểu đồ miền đơn vị %, tổng 100% qua nhiều năm → sự thay đổi cơ cấu sản lượng (A), không phải tốc độ tăng trưởng (D).",,
+Geography_0317_test_078_question_62_page_2_key_A_vqa.png,Geography,"<bound method Series.gt of sample_id    Geography_0317_test_078_question_62_page_2_key...
+domain                                               Geography
+gt                                                           A
+qwen                                                         D
+gemini                                                       D
+instruct                                                     B
+multi                                                    False
+w                                                         2481
+h                                                         1412
+Name: 33, dtype: object>",D,D,D,"Cả hai giảm năm 2016 so với 2013 → A sai. Tăng trưởng 2019/2010: Ma-lai ×1,43; Xin-ga-po ×1,58 → Xin-ga-po tăng nhanh hơn (D).",,
+Geography_0064_test_001_question_51_page_22_key_C_vqa.png,Geography,"<bound method Series.gt of sample_id    Geography_0064_test_001_question_51_page_22_ke...
+domain                                               Geography
+gt                                                           C
+qwen                                                         D
+gemini                                                       D
+instruct                                                     B
+multi                                                    False
+w                                                         2484
+h                                                          723
+Name: 32, dtype: object>",D,D,D,"Cán cân: Ma-lai 21,7; Xin-ga-po 68,5; In-đô 12,1; VN 54,4. D: 54,4 − 21,7 = 32,7 (đúng chính xác). C: 68,5/54,4 = 1,26 (chỉ xấp xỉ) → đáp án D.",,
+Geography_0150_test_036_question_41_page_1_key_C_vqa.png,Geography,"<bound method Series.gt of sample_id    Geography_0150_test_036_question_41_page_1_key...
+domain                                               Geography
+gt                                                           C
+qwen                                                         B
+gemini                                                       B
+instruct                                                     A
+multi                                                    False
+w                                                         2484
+h                                                          917
+Name: 30, dtype: object>",B,B,B,"Tốc độ 2020/2015: Lào ×1,34; Thái Lan ×1,64; Việt Nam ×3,36; In-đô ×1,27 → B đúng (Thái Lan chậm hơn VN); C sai (In-đô 1,27 < Lào 1,34).",,
+IQTest_0169_test_003_question_25_page_25_key_A_vqa.png,IQTest,"<bound method Series.gt of sample_id    IQTest_0169_test_003_question_25_page_25_key_A...
+domain                                                  IQTest
+gt                                                           A
+qwen                                                         D
+gemini                                                       D
+instruct                                                     C
+multi                                                    False
+w                                                          648
+h                                                          600
+Name: 40, dtype: object>",D,D,D,"Các ô đối đỉnh: 5↔25, 7↔49 (bình phương) → 2↔? = 4 → D.",,
+IQTest_0204_test_004_question_29_page_25_key_D_vqa.png,IQTest,"<bound method Series.gt of sample_id    IQTest_0204_test_004_question_29_page_25_key_D...
+domain                                                  IQTest
+gt                                                           D
+qwen                                                         B
+gemini                                                       B
+instruct                                                     B
+multi                                                    False
+w                                                          470
+h                                                          531
+Name: 44, dtype: object>",B,B,B,"11d1 → d(d+3): 2→25, 3→36, 4→47, 6→69 ⇒ 5→58 (B). GT D = 64 không khớp quy luật.",,
+IQTest_0046_test_001_question_48_page_29_key_A_vqa.png,IQTest,"<bound method Series.gt of sample_id    IQTest_0046_test_001_question_48_page_29_key_A...
+domain                                                  IQTest
+gt                                                           A
+qwen                                                         B
+gemini                                                       B
+instruct                                                     C
+multi                                                    False
+w                                                         1242
+h                                                          319
+Name: 45, dtype: object>",B,B,B,"Mỗi hàng có tròn, thoi, vuông với số phần tư đen 1, 2, 3. Hàng 3 có vuông (3) và tròn (1) → thiếu hình thoi có 2 phần tư đen = B.",,
+Math_0168_test_028_question_30_page_4_key_D_vqa.png,Math,"<bound method Series.gt of sample_id    Math_0168_test_028_question_30_page_4_key_D_vq...
+domain                                                    Math
+gt                                                           D
+qwen                                                         A
+gemini                                                       A
+instruct                                                     A
+multi                                                    False
+w                                                         2481
+h                                                          711
+Name: 48, dtype: object>",A,A,A,f(x) = 3m − 5 có 3 nghiệm ⇔ −2 < 3m − 5 < 2 ⇔ 1 < m < 7/3 → chỉ m = 2 → 1 giá trị (A).,,
+Math_0080_test_014_question_33_page_4_key_C_vqa.png,Math,"<bound method Series.gt of sample_id    Math_0080_test_014_question_33_page_4_key_C_vq...
+domain                                                    Math
+gt                                                           C
+qwen                                                         D
+gemini                                                       D
+instruct                                                     D
+multi                                                    False
+w                                                         2481
+h                                                          559
+Name: 53, dtype: object>",D,D,D,"f(x) = m có 3 nghiệm ⇔ −1 < m < 3 ⇔ m ∈ {0, 1, 2} → 3 giá trị (D).",,
+Math_0165_test_028_question_10_page_2_key_A_vqa.png,Math,"<bound method Series.gt of sample_id    Math_0165_test_028_question_10_page_2_key_A_vq...
+domain                                                    Math
+gt                                                           A
+qwen                                                         D
+gemini                                                       D
+instruct                                                     D
+multi                                                    False
+w                                                         2481
+h                                                          564
+Name: 54, dtype: object>",D,D,D,Đồ thị quay xuống (a < 0) và cực tiểu tại x = 0 nằm dưới Ox (c < 0) → y = −x⁴ + 3x² − 1 (D). Phương án A có a > 0.,,
+Math_0166_test_028_question_11_page_2_key_D_vqa.png,Math,"<bound method Series.gt of sample_id    Math_0166_test_028_question_11_page_2_key_D_vq...
+domain                                                    Math
+gt                                                           D
+qwen                                                         B
+gemini                                                       B
+instruct                                                     B
+multi                                                    False
+w                                                         2481
+h                                                          598
+Name: 55, dtype: object>",B,B,B,"f(x) = 1/3: trên (−∞,0) giảm từ +∞ về −1 → 1 nghiệm; trên (0,1) tăng từ −∞ lên 2 → 1 nghiệm; trên (1,+∞) giảm từ 2 về −∞ → 1 nghiệm → 3 (B).",,
+Math_0167_test_028_question_17_page_3_key_B_vqa.png,Math,"<bound method Series.gt of sample_id    Math_0167_test_028_question_17_page_3_key_B_vq...
+domain                                                    Math
+gt                                                           B
+qwen                                                         C
+gemini                                                       D
+instruct                                                     C
+multi                                                    False
+w                                                         2481
+h                                                          783
+Name: 119, dtype: object>",D,C,D,y' < 0 trên (−∞;0) và (0;2) → nghịch biến trên (0;2) (D). (2;+∞) có y' > 0 nên đồng biến → B sai.,,
+Physics_0178_test_070_question_6_page_1_key_B_vqa.png,Physics,"<bound method Series.gt of sample_id    Physics_0178_test_070_question_6_page_1_key_B_...
+domain                                                 Physics
+gt                                                           B
+qwen                                                         D
+gemini                                                       D
+instruct                                                     D
+multi                                                    False
+w                                                         2481
+h                                                          624
+Name: 56, dtype: object>",D,D,D,Pin mặt trời (quang điện) không phải nguồn điện hoá học → D. Pin nhiên liệu là nguồn điện hoá học. (Ảnh 'ắc quy xe điện' thực ra là bộ sạc.),,
+Physics_0079_test_037_question_7_page_2_key_D_vqa.png,Physics,"<bound method Series.gt of sample_id    Physics_0079_test_037_question_7_page_2_key_D_...
+domain                                                 Physics
+gt                                                           D
+qwen                                                         A
+gemini                                                       A
+instruct                                                     B
+multi                                                    False
+w                                                         2550
+h                                                         1433
+Name: 58, dtype: object>",A,A,A,"Tại Z_C = 80, U_C = U = 120 (đường tiệm cận) → Z = 80, I = 1,5 A; P_R = I²R = 135 → R = 60 → R + r = 80; U_C = U ⇔ (R+r)² + Z_L² = 2Z_L·Z_C → Z_L = 80; U_Cmax = U·√((R+r)² + Z_L²)/(R+r) = 120√2 → A.",,
+Physics_0287_test_095_question_17_page_3_key_C_vqa.png,Physics,"<bound method Series.gt of sample_id    Physics_0287_test_095_question_17_page_3_key_C...
+domain                                                 Physics
+gt                                                           C
+qwen                                                         B
+gemini                                                       B
+instruct                                                     B
+multi                                                    False
+w                                                         2481
+h                                                          772
+Name: 63, dtype: object>",B,B,B,"B hướng vào trong, từ thông tăng → dòng cảm ứng tạo từ trường hướng ra → ngược chiều kim đồng hồ khi nhìn từ trước: M→Q→P→N (B). MNPQ là cùng chiều kim đồng hồ.",,
+Physics_0084_test_038_question_38_page_6_key_C_vqa.png,Physics,"<bound method Series.gt of sample_id    Physics_0084_test_038_question_38_page_6_key_C...
+domain                                                 Physics
+gt                                                           C
+qwen                                                         D
+gemini                                                       B
+instruct                                                     B
+multi                                                    False
+w                                                         2550
+h                                                         1976
+Name: 122, dtype: object>",A/D,D,B,"Z_L = 120, Z_C = 100, r = 30 → cos φ_d = 30/123,7 = 0,243. Tổng cos φ_d + cos φ ≤ 0,243 + 1 = 1,243 < 1,26 → GT C (1,26) không thể đạt. Đáp án đúng là 1,22 hoặc 1,19 tuỳ R₁ đọc từ lưới.",,

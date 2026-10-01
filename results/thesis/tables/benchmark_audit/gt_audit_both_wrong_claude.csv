@@ -1,0 +1,1281 @@
+﻿sample_id,domain,ground_truth,qwen_answer,gemini_answer,auditor,verdict,auditor_answer,confidence,rationale,qwen_matches_auditor,gemini_matches_auditor
+Biology_0040_test_010_question_37_page_6_key_D_vqa.png,Biology,"<bound method Series.gt of sample_id    Biology_0040_test_010_question_37_page_6_key_D...
+domain                                                 Biology
+gt                                                           D
+qwen                                                         A
+gemini                                                       A
+instruct                                                     D
+multi                                                    False
+w                                                         2482
+h                                                          888
+Name: 1, dtype: object>",A,A,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_CORRECT,D,HIGH,"Bệnh A lặn NST thường, B lặn trên X. Xác định được KG của 6,7,8,9,10,4,11 (I đúng); II = 1/2·1/4 = 12,5% (đúng); III = 17/24·25/32 = 425/768 ≠ 5/128 (sai); IV = 5/6·1/8 = 5/48 (đúng) → 3 phát biểu.",False,False
+Biology_0254_test_059_question_96_page_3_key_B_vqa.png,Biology,"<bound method Series.gt of sample_id    Biology_0254_test_059_question_96_page_3_key_B...
+domain                                                 Biology
+gt                                                           B
+qwen                                                         A
+gemini                                                       A
+instruct                                                     B
+multi                                                    False
+w                                                         2481
+h                                                          425
+Name: 2, dtype: object>",A,A,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,A,HIGH,"Chỉ cặp IV có 1 NST, các cặp khác 2 → thể một 2n−1. 2n−1−1 cần hai cặp cùng thiếu.",True,True
+Biology_0042_test_011_question_113_page_4_key_C_vqa.png,Biology,"<bound method Series.gt of sample_id    Biology_0042_test_011_question_113_page_4_key_...
+domain                                                 Biology
+gt                                                           C
+qwen                                                         B
+gemini                                                       B
+instruct                                                     B
+multi                                                    False
+w                                                         2550
+h                                                          849
+Name: 3, dtype: object>",B,B,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_CORRECT,C,MEDIUM,"B ưu thế (sinh khối, cạnh tranh cao); A loài chủ chốt thường là động vật ăn thịt đầu bảng (I đúng theo SGK); D ngẫu nhiên (IV đúng); C là loài thứ yếu, thay thế loài ưu thế chứ không thay A (III sai) → 3. Phụ thuộc quy ước SGK cho phát biểu I.",False,False
+Biology_0188_test_046_question_114_page_5_key_A_vqa.png,Biology,"<bound method Series.gt of sample_id    Biology_0188_test_046_question_114_page_5_key_...
+domain                                                 Biology
+gt                                                           A
+qwen                                                         D
+gemini                                                       D
+instruct                                                     D
+multi                                                    False
+w                                                         2550
+h                                                         1128
+Name: 4, dtype: object>",D,D,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,D,HIGH,Kiểu dại (đồng thuận 3 chủng) = AUG AXA XAU XGA GGG GUG GUA AAX XXU UAG. I đúng (mạch gốc khớp); chủng 1 AXA→AXG vẫn Thr (II sai); chủng 2 Arg→Pro (III sai); chủng 3 G-X→A-T do G* (IV đúng) → 2 phát biểu = D.,True,True
+Biology_0303_test_081_question_108_page_27_key_A_vqa.png,Biology,"<bound method Series.gt of sample_id    Biology_0303_test_081_question_108_page_27_key...
+domain                                                 Biology
+gt                                                           A
+qwen                                                         B
+gemini                                                       B
+instruct                                                     B
+multi                                                    False
+w                                                         2481
+h                                                         1472
+Name: 5, dtype: object>",B,B,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_CORRECT,A,HIGH,"11×12 đều bệnh sinh 18 bình thường → trội; bố 12 bệnh có con gái 18 bình thường → trội NST thường (B sai). Xác định được KG của 23/26 người (chỉ 19,20,21 chưa rõ; 22 là Aa vì toàn con bình thường) → A đúng.",False,False
+Biology_0080_test_018_question_106_page_3_key_A_vqa.png,Biology,"<bound method Series.gt of sample_id    Biology_0080_test_018_question_106_page_3_key_...
+domain                                                 Biology
+gt                                                           A
+qwen                                                         B
+gemini                                                       B
+instruct                                                     C
+multi                                                    False
+w                                                         2550
+h                                                          821
+Name: 6, dtype: object>",B,B,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",AMBIGUOUS,A,MEDIUM,"Tháp A đáy hẹp hơn bậc 2 (tháp đảo). Đáp án A đúng nếu là tháp sinh khối thuỷ vực (tảo nhỏ, chu kỳ ngắn), nhưng đề không nói loại tháp; nếu là tháp số lượng thì tháp đảo có thể gặp trên cạn → B cũng bảo vệ được.",False,False
+Biology_0105_test_024_question_16_page_6_key_D_vqa.png,Biology,"<bound method Series.gt of sample_id    Biology_0105_test_024_question_16_page_6_key_D...
+domain                                                 Biology
+gt                                                           D
+qwen                                                         A
+gemini                                                       A
+instruct                                                     D
+multi                                                    False
+w                                                          792
+h                                                          309
+Name: 7, dtype: object>",A,A,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,A,MEDIUM,"Sơ đồ là trao đổi chéo không cân giữa hai NST cùng trình tự ABCDEFGH → một chiếc mất FG, chiếc kia lặp FG: lặp/mất đoạn, KHÔNG phải chuyển đoạn tương hỗ → A sai. D đúng (lặp đoạn gen SNCA gây Parkinson di truyền). C chưa rõ căn cứ.",True,True
+Biology_0255_test_059_question_99_page_3_key_A_vqa.png,Biology,"<bound method Series.gt of sample_id    Biology_0255_test_059_question_99_page_3_key_A...
+domain                                                 Biology
+gt                                                           A
+qwen                                                         B
+gemini                                                       B
+instruct                                                     B
+multi                                                    False
+w                                                         2481
+h                                                          704
+Name: 8, dtype: object>",B,B,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,B,HIGH,"Đánh giá qua đời con: con gà A trung bình 166,7 trứng (rất dao động), con gà B trung bình 219,7 (ổn định) → chọn gà mái B.",True,True
+Biology_0167_test_039_question_112_page_4_key_A_vqa.png,Biology,"<bound method Series.gt of sample_id    Biology_0167_test_039_question_112_page_4_key_...
+domain                                                 Biology
+gt                                                           A
+qwen                                                         C
+gemini                                                       C
+instruct                                                     B
+multi                                                    False
+w                                                         2484
+h                                                         1431
+Name: 9, dtype: object>",C,C,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,C,HIGH,"Dẹt A-B- có 4 KG, tròn (A-bb, aaB-) cũng 4 KG → I sai; II đúng (tương tác bổ sung); chỉ 3 phép lai khác kiểu hình cho 3 loại KH (AaBb×aabb, AaBb×Aabb, AaBb×aaBb) → III sai; tròn dị hợp × AaBb cho 3 dẹt:4 tròn:1 dài → IV sai → chỉ 1 phát biểu.",True,True
+Biology_0168_test_039_question_113_page_4_key_C_vqa.png,Biology,"<bound method Series.gt of sample_id    Biology_0168_test_039_question_113_page_4_key_...
+domain                                                 Biology
+gt                                                           C
+qwen                                                         D
+gemini                                                       D
+instruct                                                     D
+multi                                                    False
+w                                                         2484
+h                                                         1038
+Name: 10, dtype: object>",D,D,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,D,MEDIUM,"F1=F2 cân bằng (p=0,8) → III đúng; F2→F3 p giảm mạnh 0,8→0,325 → có thể do yếu tố ngẫu nhiên (I đúng); F4 p = 0,275+0,05 = 0,325 ≠ 0,24 (II sai); F3→F4 p không đổi, dị hợp giảm; thành phần F4 khớp chính xác với tự thụ phấn ~93% (IV đúng) → 3 phát biểu.",True,True
+Biology_0085_test_018_question_118_page_6_key_C_vqa.png,Biology,"<bound method Series.gt of sample_id    Biology_0085_test_018_question_118_page_6_key_...
+domain                                                 Biology
+gt                                                           C
+qwen                                                         D
+gemini                                                       D
+instruct                                                     D
+multi                                                    False
+w                                                         2550
+h                                                          639
+Name: 11, dtype: object>",D,D,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",UNSURE,C?,LOW,"Phụ thuộc cách đọc hình: nếu mỗi hàng là 1 NST kép (2 crômatit chị em mang B/b và D/d) thì tế bào ở kì giữa II (n kép, I đúng), crômatit chị em khác alen → chắc chắn có hoán vị (III đúng), có thể tạo aBD 50% (IV đúng), II không xác định → 3. Không chắc cách vẽ; không kết luận GT sai.",False,False
+Biology_0061_test_014_question_111_page_3_key_C_vqa.png,Biology,"<bound method Series.gt of sample_id    Biology_0061_test_014_question_111_page_3_key_...
+domain                                                 Biology
+gt                                                           C
+qwen                                                         B
+gemini                                                       B
+instruct                                                     B
+multi                                                    False
+w                                                         2550
+h                                                         1626
+Name: 12, dtype: object>",B,B,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",UNSURE,?,LOW,"Theo cách mình đọc bảng: người 6 (bình thường) và người 10 (bị P) đều chỉ có alen P2 → bảng tự mâu thuẫn với mô hình 1 gen 2 alen. Có thể mình đọc sai vị trí ô, hoặc đề lỗi. Q lặn NST thường (11 là nam có cả Q1, Q2) → I sai. Cần người kiểm tra.",False,False
+Biology_0223_test_053_question_111_page_55_key_D_vqa.png,Biology,"<bound method Series.gt of sample_id    Biology_0223_test_053_question_111_page_55_key...
+domain                                                 Biology
+gt                                                           D
+qwen                                                         C
+gemini                                                       C
+instruct                                                     C
+multi                                                    False
+w                                                         2481
+h                                                          754
+Name: 13, dtype: object>",C,C,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_CORRECT,D,MEDIUM,Chuỗi dài nhất A→D→C→G→E→I→M có 7 mắt xích (I đúng); C bị E ăn → không phải cạnh tranh (II sai); A là SV sản xuất duy nhất (III đúng); IV đúng theo quy ước tháp sinh khối SGK; C tuyệt diệt thì D mất vật ăn thịt → tăng (V sai) → 3.,False,False
+Chemistry_0101_test_036_question_12_page_2_key_B_vqa.png,Chemistry,"<bound method Series.gt of sample_id    Chemistry_0101_test_036_question_12_page_2_key...
+domain                                               Chemistry
+gt                                                           B
+qwen                                                         D
+gemini                                                       D
+instruct                                                     D
+multi                                                    False
+w                                                         2481
+h                                                          960
+Name: 14, dtype: object>",D,D,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",ITEM_INVALID,-,MEDIUM,"Ảnh là tranh latte vẽ phân tử giống caffeine (vòng 5 cạnh ghép 6 cạnh, nhóm metyl), không phải đoạn polisaccarit; không phương án nào (maltose, cellulose, amylose, amylopectin) khớp với hình.",False,False
+Chemistry_0064_test_022_question_9_page_2_key_A_vqa.png,Chemistry,"<bound method Series.gt of sample_id    Chemistry_0064_test_022_question_9_page_2_key_...
+domain                                               Chemistry
+gt                                                           A
+qwen                                                         D
+gemini                                                       D
+instruct                                                     B
+multi                                                    False
+w                                                          711
+h                                                          237
+Name: 15, dtype: object>",D,D,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,D,HIGH,"Cần −0,13 < E° < +0,80: chỉ Cu²⁺ (+0,34). Fe²⁺ (−0,44) và Zn²⁺ (−0,76) yếu hơn Pb²⁺ → đáp án D.",True,True
+Chemistry_0070_test_023_question_9_page_3_key_C_vqa.png,Chemistry,"<bound method Series.gt of sample_id    Chemistry_0070_test_023_question_9_page_3_key_...
+domain                                               Chemistry
+gt                                                           C
+qwen                                                         A
+gemini                                                       A
+instruct                                                     A
+multi                                                    False
+w                                                         2550
+h                                                          783
+Name: 16, dtype: object>",A,A,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,A,HIGH,"E°(Y)−E°(X)=0,20; E°(Y)−E°(M)=0,60; E°(Z)−E°(M)=0,30 → đặt E°(M)=0: Z=0,30, X=0,40, Y=0,60. Tính khử tăng khi E° giảm: Y < X < Z < M → A.",True,True
+Chemistry_0081_test_029_question_16_page_4_key_C_vqa.png,Chemistry,"<bound method Series.gt of sample_id    Chemistry_0081_test_029_question_16_page_4_key...
+domain                                               Chemistry
+gt                                                           C
+qwen                                                         B
+gemini                                                       B
+instruct                                                     B
+multi                                                    False
+w                                                         1071
+h                                                          651
+Name: 17, dtype: object>",B,B,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,B,MEDIUM,"Theo công thức đề cho: pH 2 điện tích +2 → về cực âm (a đúng); pH 9 dạng (II) điện tích +1 → về cực âm (d đúng, b sai); pH 12 điện tích −1 → về cực dương (c đúng) → (a),(c),(d) = B. Key C coi pH 9 gần pI, nhưng công thức đề cho là +1.",True,True
+Chemistry_0031_test_008_question_63_page_2_key_A_vqa.png,Chemistry,"<bound method Series.gt of sample_id    Chemistry_0031_test_008_question_63_page_2_key...
+domain                                               Chemistry
+gt                                                           A
+qwen                                                         C
+gemini                                                       C
+instruct                                                     D
+multi                                                    False
+w                                                         2550
+h                                                          771
+Name: 18, dtype: object>",C,C,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,C,HIGH,"CaC₂→C₂H₂ bị brom dư hấp thụ; Al₄C₃→CH₄ đi qua, thu bằng đẩy nước → Y = CH₄ (phương án C). GT A = C₂H₄ sai (không có C₂H₄ nào được tạo ra).",True,True
+Chemistry_0079_test_028_question_14_page_3_key_A_vqa.png,Chemistry,"<bound method Series.gt of sample_id    Chemistry_0079_test_028_question_14_page_3_key...
+domain                                               Chemistry
+gt                                                           A
+qwen                                                         B
+gemini                                                       B
+instruct                                                     A
+multi                                                    False
+w                                                         2276
+h                                                          712
+Name: 19, dtype: object>",B,B,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,B,HIGH,"NH₄NO₃ bón lâu dài làm đất chua (NH₄⁺ thuỷ phân axit) → hợp với cây ưa chua: chè (4,5–5,5) và thanh long (4,0–6,0) → B. Cải thảo, hành tây cần đất gần trung tính.",True,True
+Chemistry_0032_test_008_question_75_page_4_key_C_vqa.png,Chemistry,"<bound method Series.gt of sample_id    Chemistry_0032_test_008_question_75_page_4_key...
+domain                                               Chemistry
+gt                                                           C
+qwen                                                         D
+gemini                                                       D
+instruct                                                     B
+multi                                                    False
+w                                                         2550
+h                                                          782
+Name: 20, dtype: object>",D,D,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,D,MEDIUM,"BaCO₃ = 29,55/197 = 0,15 mol → a = 3,36 L; Al(OH)₃ = 7,8 g = 0,1 mol → b = 5,6 L (tạo NaHCO₃); x = 3,36+5,6−1,68 = 7,28 L → 0,075 mol CO₂ hoà tan 0,075 mol BaCO₃ → m = 0,075·197 + 7,8 = 22,575 → D. Không cách tính nào hợp lý ra 27,5 (GT C).",True,True
+Chemistry_0130_test_047_question_11_page_2_key_A_vqa.png,Chemistry,"<bound method Series.gt of sample_id    Chemistry_0130_test_047_question_11_page_2_key...
+domain                                               Chemistry
+gt                                                           A
+qwen                                                         C
+gemini                                                       C
+instruct                                                     C
+multi                                                    False
+w                                                         2481
+h                                                         1317
+Name: 21, dtype: object>",C,C,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,C,MEDIUM,"Quy trình hợp lý: ngâm nước vôi (1) → đun, lọc nóng (2) → lấy dịch, thêm HCl kết tủa berberin clorua (4) → hoà tủa trong ethanol, than hoạt tính loại tạp (3) → lọc, làm khô (5) = C. Phương án A cho HCl vào trước khi chiết, không hợp lý.",True,True
+Chemistry_0154_test_054_question_58_page_2_key_A_vqa.png,Chemistry,"<bound method Series.gt of sample_id    Chemistry_0154_test_054_question_58_page_2_key...
+domain                                               Chemistry
+gt                                                           A
+qwen                                                         D
+gemini                                                       D
+instruct                                                     C
+multi                                                    False
+w                                                         2550
+h                                                          862
+Name: 22, dtype: object>",D,D,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,D,HIGH,Cùng thí nghiệm với câu 18: Y = CH₄ (phương án D ở câu này). GT A = C₂H₄ sai.,True,True
+Chemistry_0236_test_078_question_39_page_4_key_C_vqa.png,Chemistry,"<bound method Series.gt of sample_id    Chemistry_0236_test_078_question_39_page_4_key...
+domain                                               Chemistry
+gt                                                           C
+qwen                                                         B
+gemini                                                       B
+instruct                                                     B
+multi                                                    False
+w                                                         2484
+h                                                          472
+Name: 23, dtype: object>",B,B,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,B,HIGH,"Trong 2895 s (0,12 mol e): Cu thêm 0,03 → H₂ 0,03; anot 0,05 mol khí = Cl₂ 0,04 + O₂ 0,01. Tại t: a = b = n_e/2. Tại 2t: tổng khí = (a−0,03) + (a+0,04) + (0,5a−0,02) = 2,5a − 0,01 = 85a/36 → a = 0,072 → t = 0,072·96500/2 = 3474 s → B.",True,True
+Chemistry_0268_test_096_question_32_page_3_key_B_vqa.png,Chemistry,"<bound method Series.gt of sample_id    Chemistry_0268_test_096_question_32_page_3_key...
+domain                                               Chemistry
+gt                                                           B
+qwen                                                         D
+gemini                                                       D
+instruct                                                     C
+multi                                                    False
+w                                                         2481
+h                                                         1281
+Name: 24, dtype: object>",D,D,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,D,HIGH,"Fe₃O₄ 0,01, Cu 0,005 → X: Fe²⁺ 0,02, Fe³⁺ 0,01, Cu²⁺ 0,005, Cl⁻ 0,08; AgNO₃ 0,11 → Z: Ag⁺ 0,01, Fe³⁺ 0,03, Cu²⁺ 0,005. Đoạn 1: Ag + O₂ = 116 g/mol e × 0,01 = 1,16 ✓ → x = 0,01·96500/5 = 193 s. Tại 868,5 s n_e = 0,045: 1,16 + 0,03·8 + 0,005·40 = 1,60 → a = 1,60, x = 193 → D.",True,True
+Chemistry_0035_test_009_question_76_page_4_key_B_vqa.png,Chemistry,"<bound method Series.gt of sample_id    Chemistry_0035_test_009_question_76_page_4_key...
+domain                                               Chemistry
+gt                                                           B
+qwen                                                         D
+gemini                                                       D
+instruct                                                     B
+multi                                                    False
+w                                                         2481
+h                                                          550
+Name: 25, dtype: object>",D,D,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,D,HIGH,"X: kết tủa tan, thêm brom không đổi → AlCl₃; Y: kết tủa tan, thêm brom chuyển vàng (CrO₂⁻ → CrO₄²⁻) → CrCl₃; Z: kết tủa không tan → MgCl₂; T → KCl. Thứ tự AlCl₃, CrCl₃, MgCl₂, KCl = D.",True,True
+DrivingTest_0102_test_001_question_196_page_197_key_2_vqa.png,DrivingTest,"<bound method Series.gt of sample_id    DrivingTest_0102_test_001_question_196_page_19...
+domain                                             DrivingTest
+gt                                                           2
+qwen                                                         3
+gemini                                                       3
+instruct                                                     2
+multi                                                    False
+w                                                         3000
+h                                                         2115
+Name: 26, dtype: object>",3,3,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_CORRECT,2,MEDIUM,"Ngã tư không biển: xe con đến từ bên phải bạn → đi trước; bạn đi thẳng được ưu tiên hơn mô tô đối diện rẽ trái → xe con, xe của bạn, mô tô = 2.",False,False
+DrivingTest_0243_test_002_question_444_page_92_key_3_vqa.png,DrivingTest,"<bound method Series.gt of sample_id    DrivingTest_0243_test_002_question_444_page_92...
+domain                                             DrivingTest
+gt                                                           3
+qwen                                                         4
+gemini                                                       4
+instruct                                                     4
+multi                                                    False
+w                                                         2550
+h                                                         1333
+Name: 27, dtype: object>",4,4,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",UNSURE,?,LOW,"Theo QCVN 41 (biển hiệu lệnh hướng đi có rẽ trái thì cho phép quay đầu), cả 3 biển đều có hướng rẽ trái → không có phương án duy nhất phù hợp. Không chắc quy ước của bộ đề; chưa kết luận.",False,False
+DrivingTest_0365_test_002_question_593_page_147_key_3_vqa.png,DrivingTest,"<bound method Series.gt of sample_id    DrivingTest_0365_test_002_question_593_page_14...
+domain                                             DrivingTest
+gt                                                           3
+qwen                                                         2
+gemini                                                       2
+instruct                                                     2
+multi                                                    False
+w                                                         2550
+h                                                         1408
+Name: 28, dtype: object>",2,2,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_CORRECT,3,MEDIUM,"Bạn đi thẳng; xe tải đến từ bên trái bạn → bạn đi trước xe tải; xe đạp đối diện rẽ trái phải nhường xe đi thẳng và xe tải (đến từ bên phải nó) → xe của bạn, xe tải, xe đạp = 3.",False,False
+Geography_0240_test_060_question_72_page_3_key_A_vqa.png,Geography,"<bound method Series.gt of sample_id    Geography_0240_test_060_question_72_page_3_key...
+domain                                               Geography
+gt                                                           A
+qwen                                                         B
+gemini                                                       B
+instruct                                                     B
+multi                                                    False
+w                                                         2481
+h                                                         2146
+Name: 29, dtype: object>",B,B,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",AMBIGUOUS,A/B,MEDIUM,"Hai biểu đồ tròn (%) cho 2018 và 2020. Theo quy ước địa lí, biểu đồ tròn thể hiện 'cơ cấu' (A), còn 'sự thay đổi/chuyển dịch cơ cấu' (B) cũng thường được chấp nhận khi có 2 năm. Đáp án phụ thuộc quy ước.",False,False
+Geography_0150_test_036_question_41_page_1_key_C_vqa.png,Geography,"<bound method Series.gt of sample_id    Geography_0150_test_036_question_41_page_1_key...
+domain                                               Geography
+gt                                                           C
+qwen                                                         B
+gemini                                                       B
+instruct                                                     A
+multi                                                    False
+w                                                         2484
+h                                                          917
+Name: 30, dtype: object>",B,B,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,B,HIGH,"Tốc độ 2020/2015: Lào ×1,34; Thái Lan ×1,64; Việt Nam ×3,36; In-đô ×1,27 → B đúng (Thái Lan chậm hơn VN); C sai (In-đô 1,27 < Lào 1,34).",True,True
+Geography_0275_test_069_question_45_page_8_key_A_vqa.png,Geography,"<bound method Series.gt of sample_id    Geography_0275_test_069_question_45_page_8_key...
+domain                                               Geography
+gt                                                           A
+qwen                                                         C
+gemini                                                       C
+instruct                                                     A
+multi                                                    False
+w                                                         2481
+h                                                         1699
+Name: 31, dtype: object>",C,C,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",ITEM_INVALID,C,MEDIUM,"Theo hình: Mi-an-ma 193,4→76,1 (giảm), VN 61,35→261,9 (tăng) → C. Nhưng số liệu thật là VN 2015 ≈ 193 tỉ, Mi-an-ma ≈ 61 tỉ → nhãn năm 2015 bị đảo; GT A khớp số liệu thật chứ không khớp hình.",False,False
+Geography_0064_test_001_question_51_page_22_key_C_vqa.png,Geography,"<bound method Series.gt of sample_id    Geography_0064_test_001_question_51_page_22_ke...
+domain                                               Geography
+gt                                                           C
+qwen                                                         D
+gemini                                                       D
+instruct                                                     B
+multi                                                    False
+w                                                         2484
+h                                                          723
+Name: 32, dtype: object>",D,D,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,D,HIGH,"Cán cân: Ma-lai 21,7; Xin-ga-po 68,5; In-đô 12,1; VN 54,4. D: 54,4 − 21,7 = 32,7 (đúng chính xác). C: 68,5/54,4 = 1,26 (chỉ xấp xỉ) → đáp án D.",True,True
+Geography_0317_test_078_question_62_page_2_key_A_vqa.png,Geography,"<bound method Series.gt of sample_id    Geography_0317_test_078_question_62_page_2_key...
+domain                                               Geography
+gt                                                           A
+qwen                                                         D
+gemini                                                       D
+instruct                                                     B
+multi                                                    False
+w                                                         2481
+h                                                         1412
+Name: 33, dtype: object>",D,D,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,D,HIGH,"Cả hai giảm năm 2016 so với 2013 → A sai. Tăng trưởng 2019/2010: Ma-lai ×1,43; Xin-ga-po ×1,58 → Xin-ga-po tăng nhanh hơn (D).",True,True
+Geography_0400_test_090_question_72_page_57_key_C_vqa.png,Geography,"<bound method Series.gt of sample_id    Geography_0400_test_090_question_72_page_57_ke...
+domain                                               Geography
+gt                                                           C
+qwen                                                         B
+gemini                                                       B
+instruct                                                     C
+multi                                                    False
+w                                                         2481
+h                                                          802
+Name: 34, dtype: object>",B,B,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",AMBIGUOUS,B/C,MEDIUM,"Nhóm phát triển +0,041 (tăng tuyệt đối lớn nhất) nhưng +5,0% (tương đối thấp hơn nhóm đang phát triển +6,1%). 'Tăng nhanh nhất' (B) đúng theo tuyệt đối, sai theo tương đối; 'cao và tăng trung bình' (C) mơ hồ.",False,False
+Geography_0477_test_092_question_70_page_22_key_D_vqa.png,Geography,"<bound method Series.gt of sample_id    Geography_0477_test_092_question_70_page_22_ke...
+domain                                               Geography
+gt                                                           D
+qwen                                                         A
+gemini                                                       A
+instruct                                                     A
+multi                                                    False
+w                                                         2550
+h                                                         2007
+Name: 35, dtype: object>",A,A,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,A,HIGH,"Biểu đồ miền đơn vị %, tổng 100% qua nhiều năm → sự thay đổi cơ cấu sản lượng (A), không phải tốc độ tăng trưởng (D).",True,True
+Geography_0228_test_057_question_47_page_1_key_C_vqa.png,Geography,"<bound method Series.gt of sample_id    Geography_0228_test_057_question_47_page_1_key...
+domain                                               Geography
+gt                                                           C
+qwen                                                         D
+gemini                                                       D
+instruct                                                     B
+multi                                                    False
+w                                                         2484
+h                                                          713
+Name: 36, dtype: object>",D,D,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,D,HIGH,"Tỉ trọng xuất khẩu: Thái 52,5%; Ma-lai 52,8%; Phi 43,3%; Mi-an-ma 52,0%. 'D. Mi-an-ma thấp hơn Thái Lan' đúng; 'C. Thái Lan cao hơn Ma-lai' sai (ảnh in nhãn D trước C).",True,True
+Geography_0063_test_001_question_51_page_17_key_B_vqa.png,Geography,"<bound method Series.gt of sample_id    Geography_0063_test_001_question_51_page_17_ke...
+domain                                               Geography
+gt                                                           B
+qwen                                                         D
+gemini                                                       D
+instruct                                                     D
+multi                                                    False
+w                                                         2484
+h                                                          970
+Name: 37, dtype: object>",D,D,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,D,HIGH,"Tỉ trọng XK: Cam-pu-chia 48,9%; Phi 40,5%; Ma-lai 52,7%; Mi-an-ma 53,2%. A, B, C đều đúng; D 'Ma-lai thấp hơn Cam-pu-chia' sai → câu hỏi tìm nhận xét sai → D.",True,True
+IQTest_0003_test_001_question_3_page_2_key_E_vqa.png,IQTest,"<bound method Series.gt of sample_id    IQTest_0003_test_001_question_3_page_2_key_E_v...
+domain                                                  IQTest
+gt                                                           E
+qwen                                                         B
+gemini                                                       B
+instruct                                                     C
+multi                                                    False
+w                                                         1242
+h                                                          425
+Name: 38, dtype: object>",B,B,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",UNSURE,?,LOW,Cần vùng giao giữa hình vuông và hai đường tròn cắt nhau (như vị trí chấm ở hình mẫu). Không xác định chắc chắn được phương án từ ảnh độ phân giải này.,False,False
+IQTest_0075_test_001_question_80_page_55_key_B_vqa.png,IQTest,"<bound method Series.gt of sample_id    IQTest_0075_test_001_question_80_page_55_key_B...
+domain                                                  IQTest
+gt                                                           B
+qwen                                                         D
+gemini                                                       D
+instruct                                                     A
+multi                                                    False
+w                                                         1242
+h                                                          600
+Name: 39, dtype: object>",D,D,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",UNSURE,?,LOW,Chưa tìm ra quy luật lưới 4×4 đủ chắc chắn; B và D chỉ khác ô dưới-trái.,False,False
+IQTest_0169_test_003_question_25_page_25_key_A_vqa.png,IQTest,"<bound method Series.gt of sample_id    IQTest_0169_test_003_question_25_page_25_key_A...
+domain                                                  IQTest
+gt                                                           A
+qwen                                                         D
+gemini                                                       D
+instruct                                                     C
+multi                                                    False
+w                                                          648
+h                                                          600
+Name: 40, dtype: object>",D,D,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,D,HIGH,"Các ô đối đỉnh: 5↔25, 7↔49 (bình phương) → 2↔? = 4 → D.",True,True
+IQTest_0077_test_001_question_82_page_56_key_C_vqa.png,IQTest,"<bound method Series.gt of sample_id    IQTest_0077_test_001_question_82_page_56_key_C...
+domain                                                  IQTest
+gt                                                           C
+qwen                                                         B
+gemini                                                       B
+instruct                                                     B
+multi                                                    False
+w                                                         1242
+h                                                          613
+Name: 41, dtype: object>",B,B,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",UNSURE,?,LOW,Bài gấp hình lập phương; không đủ chắc chắn về quan hệ các mặt từ ảnh để kết luận.,False,False
+IQTest_0076_test_001_question_81_page_56_key_B_vqa.png,IQTest,"<bound method Series.gt of sample_id    IQTest_0076_test_001_question_81_page_56_key_B...
+domain                                                  IQTest
+gt                                                           B
+qwen                                                         A
+gemini                                                       A
+instruct                                                     A
+multi                                                    False
+w                                                         1242
+h                                                          562
+Name: 42, dtype: object>",A,A,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",UNSURE,?,LOW,"Quy luật 'đỉnh kề khác màu' cho A (xanh), nhưng hình có cạnh đỏ–đỏ nên quy luật đó không đúng; chưa tìm ra quy luật nhất quán.",False,False
+IQTest_0156_test_003_question_12_page_12_key_C_vqa.png,IQTest,"<bound method Series.gt of sample_id    IQTest_0156_test_003_question_12_page_12_key_C...
+domain                                                  IQTest
+gt                                                           C
+qwen                                                         A
+gemini                                                       A
+instruct                                                     B
+multi                                                    False
+w                                                         1242
+h                                                          931
+Name: 43, dtype: object>",A,A,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_CORRECT,C,MEDIUM,"Tâm xen kẽ rỗng/đặc và mỗi bước thêm một nhánh; hình 5 là tâm rỗng, đủ 4 nhánh (dọc dài, ngang ngắn) → C.",False,False
+IQTest_0204_test_004_question_29_page_25_key_D_vqa.png,IQTest,"<bound method Series.gt of sample_id    IQTest_0204_test_004_question_29_page_25_key_D...
+domain                                                  IQTest
+gt                                                           D
+qwen                                                         B
+gemini                                                       B
+instruct                                                     B
+multi                                                    False
+w                                                          470
+h                                                          531
+Name: 44, dtype: object>",B,B,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,B,HIGH,"11d1 → d(d+3): 2→25, 3→36, 4→47, 6→69 ⇒ 5→58 (B). GT D = 64 không khớp quy luật.",True,True
+IQTest_0046_test_001_question_48_page_29_key_A_vqa.png,IQTest,"<bound method Series.gt of sample_id    IQTest_0046_test_001_question_48_page_29_key_A...
+domain                                                  IQTest
+gt                                                           A
+qwen                                                         B
+gemini                                                       B
+instruct                                                     C
+multi                                                    False
+w                                                         1242
+h                                                          319
+Name: 45, dtype: object>",B,B,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,B,HIGH,"Mỗi hàng có tròn, thoi, vuông với số phần tư đen 1, 2, 3. Hàng 3 có vuông (3) và tròn (1) → thiếu hình thoi có 2 phần tư đen = B.",True,True
+IQTest_0023_test_001_question_23_page_14_key_A_vqa.png,IQTest,"<bound method Series.gt of sample_id    IQTest_0023_test_001_question_23_page_14_key_A...
+domain                                                  IQTest
+gt                                                           A
+qwen                                                         D
+gemini                                                       D
+instruct                                                     D
+multi                                                    False
+w                                                         1242
+h                                                          685
+Name: 46, dtype: object>",D,D,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,D,MEDIUM,"Mọi quân domino (trừ ô trống) có tổng 7: (2,5), (6,1), (1,6), (5,2), (3,4) → ? tổng 7 = D (5,2). A = (6,3) có tổng 9.",True,True
+IQTest_0200_test_004_question_20_page_20_key_C_vqa.png,IQTest,"<bound method Series.gt of sample_id    IQTest_0200_test_004_question_20_page_20_key_C...
+domain                                                  IQTest
+gt                                                           C
+qwen                                                         B
+gemini                                                       B
+instruct                                                     B
+multi                                                    False
+w                                                         1275
+h                                                          926
+Name: 47, dtype: object>",B,B,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",UNSURE,?,LOW,Quy tắc chồng hình (phần trùng triệt tiêu) gợi ý ? chứa elip ngang và các vòng ở vị trí tương ứng; không phân biệt chắc được IV với III (vòng có gạch).,False,False
+Math_0168_test_028_question_30_page_4_key_D_vqa.png,Math,"<bound method Series.gt of sample_id    Math_0168_test_028_question_30_page_4_key_D_vq...
+domain                                                    Math
+gt                                                           D
+qwen                                                         A
+gemini                                                       A
+instruct                                                     A
+multi                                                    False
+w                                                         2481
+h                                                          711
+Name: 48, dtype: object>",A,A,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,A,HIGH,f(x) = 3m − 5 có 3 nghiệm ⇔ −2 < 3m − 5 < 2 ⇔ 1 < m < 7/3 → chỉ m = 2 → 1 giá trị (A).,True,True
+Math_0387_test_078_question_40_page_5_key_D_vqa.png,Math,"<bound method Series.gt of sample_id    Math_0387_test_078_question_40_page_5_key_D_vq...
+domain                                                    Math
+gt                                                           D
+qwen                                                         A
+gemini                                                       A
+instruct                                                     2
+multi                                                    False
+w                                                         2550
+h                                                          927
+Name: 49, dtype: object>",A,A,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",AMBIGUOUS,A?,MEDIUM,"t = x+1: ∫₋₂⁵ f(|t|)dt = ∫₀² f + ∫₀⁵ f. Đồ thị không ghi hoành độ các giao điểm. Nếu các nghiệm là 0,1,2,3,4,5 thì kết quả = (3−10) + (3−10+5−6+16) = 1 (A). GT 4 không suy ra được từ hình.",False,False
+Math_0217_test_041_question_29_page_3_key_A_vqa.png,Math,"<bound method Series.gt of sample_id    Math_0217_test_041_question_29_page_3_key_A_vq...
+domain                                                    Math
+gt                                                           A
+qwen                                                         D
+gemini                                                       D
+instruct                                                     A
+multi                                                    False
+w                                                         2481
+h                                                         1281
+Name: 50, dtype: object>",D,D,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_CORRECT,A,HIGH,Bề lõm lên → a > 0; có 3 cực trị → ab < 0 → b < 0; cắt Oy dưới gốc → c < 0 → A.,False,False
+Math_0132_test_023_question_4_page_1_key_D_vqa.png,Math,"<bound method Series.gt of sample_id    Math_0132_test_023_question_4_page_1_key_D_vqa...
+domain                                                    Math
+gt                                                           D
+qwen                                                         C
+gemini                                                       C
+instruct                                                     A
+multi                                                    False
+w                                                         2550
+h                                                          675
+Name: 51, dtype: object>",C,C,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",ITEM_INVALID,C=D,HIGH,"Cực tiểu tại x = 0, nhưng phương án C và D giống hệt nhau (x = 0) → câu có hai đáp án đúng; chấm 'sai' cho C là lỗi đề.",False,False
+Math_0114_test_019_question_46_page_10_key_A_vqa.png,Math,"<bound method Series.gt of sample_id    Math_0114_test_019_question_46_page_10_key_A_v...
+domain                                                    Math
+gt                                                           A
+qwen                                                         D
+gemini                                                       D
+instruct                                                   0-1
+multi                                                    False
+w                                                         2550
+h                                                          874
+Name: 52, dtype: object>",D,D,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",ITEM_INVALID,-,MEDIUM,"f' có 4 nghiệm (một trên mỗi khoảng (−∞,−1), (−1,0), (0,2), (2,+∞)); u = (x+1)/(x−1) đơn điệu và nhận mọi giá trị ≠ 1 → g có 4 cực trị, không có trong phương án. GT 8 ứng với biến thể dùng |x| → nghi đề bị chép sai.",False,False
+Math_0080_test_014_question_33_page_4_key_C_vqa.png,Math,"<bound method Series.gt of sample_id    Math_0080_test_014_question_33_page_4_key_C_vq...
+domain                                                    Math
+gt                                                           C
+qwen                                                         D
+gemini                                                       D
+instruct                                                     D
+multi                                                    False
+w                                                         2481
+h                                                          559
+Name: 53, dtype: object>",D,D,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,D,HIGH,"f(x) = m có 3 nghiệm ⇔ −1 < m < 3 ⇔ m ∈ {0, 1, 2} → 3 giá trị (D).",True,True
+Math_0165_test_028_question_10_page_2_key_A_vqa.png,Math,"<bound method Series.gt of sample_id    Math_0165_test_028_question_10_page_2_key_A_vq...
+domain                                                    Math
+gt                                                           A
+qwen                                                         D
+gemini                                                       D
+instruct                                                     D
+multi                                                    False
+w                                                         2481
+h                                                          564
+Name: 54, dtype: object>",D,D,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,D,HIGH,Đồ thị quay xuống (a < 0) và cực tiểu tại x = 0 nằm dưới Ox (c < 0) → y = −x⁴ + 3x² − 1 (D). Phương án A có a > 0.,True,True
+Math_0166_test_028_question_11_page_2_key_D_vqa.png,Math,"<bound method Series.gt of sample_id    Math_0166_test_028_question_11_page_2_key_D_vq...
+domain                                                    Math
+gt                                                           D
+qwen                                                         B
+gemini                                                       B
+instruct                                                     B
+multi                                                    False
+w                                                         2481
+h                                                          598
+Name: 55, dtype: object>",B,B,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,B,HIGH,"f(x) = 1/3: trên (−∞,0) giảm từ +∞ về −1 → 1 nghiệm; trên (0,1) tăng từ −∞ lên 2 → 1 nghiệm; trên (1,+∞) giảm từ 2 về −∞ → 1 nghiệm → 3 (B).",True,True
+Physics_0178_test_070_question_6_page_1_key_B_vqa.png,Physics,"<bound method Series.gt of sample_id    Physics_0178_test_070_question_6_page_1_key_B_...
+domain                                                 Physics
+gt                                                           B
+qwen                                                         D
+gemini                                                       D
+instruct                                                     D
+multi                                                    False
+w                                                         2481
+h                                                          624
+Name: 56, dtype: object>",D,D,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,D,HIGH,Pin mặt trời (quang điện) không phải nguồn điện hoá học → D. Pin nhiên liệu là nguồn điện hoá học. (Ảnh 'ắc quy xe điện' thực ra là bộ sạc.),True,True
+Physics_0039_test_018_question_34_page_5_key_A_vqa.png,Physics,"<bound method Series.gt of sample_id    Physics_0039_test_018_question_34_page_5_key_A...
+domain                                                 Physics
+gt                                                           A
+qwen                                                         C
+gemini                                                       C
+instruct                                 là dòng điện tức thời
+multi                                                    False
+w                                                         2550
+h                                                         1666
+Name: 57, dtype: object>",C,C,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",ITEM_INVALID,-,MEDIUM,"I₀ = 1,2; i(0) = 0,6 và đang giảm → φᵢ = π/3; về 0 tại t = 0,01 s → ω = 50π/3. u_L sớm pha π/2 → u = 60cos(50πt/3 + 5π/6). Không phương án nào khớp; A dùng pha của i (thiếu +π/2), đơn vị ghi (A) cũng sai.",False,False
+Physics_0079_test_037_question_7_page_2_key_D_vqa.png,Physics,"<bound method Series.gt of sample_id    Physics_0079_test_037_question_7_page_2_key_D_...
+domain                                                 Physics
+gt                                                           D
+qwen                                                         A
+gemini                                                       A
+instruct                                                     B
+multi                                                    False
+w                                                         2550
+h                                                         1433
+Name: 58, dtype: object>",A,A,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,A,HIGH,"Tại Z_C = 80, U_C = U = 120 (đường tiệm cận) → Z = 80, I = 1,5 A; P_R = I²R = 135 → R = 60 → R + r = 80; U_C = U ⇔ (R+r)² + Z_L² = 2Z_L·Z_C → Z_L = 80; U_Cmax = U·√((R+r)² + Z_L²)/(R+r) = 120√2 → A.",True,True
+Physics_0069_test_031_question_16_page_2_key_A_vqa.png,Physics,"<bound method Series.gt of sample_id    Physics_0069_test_031_question_16_page_2_key_A...
+domain                                                 Physics
+gt                                                           A
+qwen                                                         C
+gemini                                                       C
+instruct                                                     C
+multi                                                    False
+w                                                         2481
+h                                                          652
+Name: 59, dtype: object>",C,C,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_CORRECT,A,LOW,"φ(0) = π, φ tăng π sau mỗi 2 ô; nếu vạch ở ô thứ 2 là t = 1 s (nhãn trục bị cắt) thì φ(1) = 2π → x = 4 cm (A). Phụ thuộc nhãn trục bị khuất.",False,False
+Physics_0314_test_104_question_38_page_4_key_D_vqa.png,Physics,"<bound method Series.gt of sample_id    Physics_0314_test_104_question_38_page_4_key_D...
+domain                                                 Physics
+gt                                                           D
+qwen                                                         B
+gemini                                                       B
+instruct                                            31.6227766
+multi                                                    False
+w                                                          732
+h                                                          216
+Name: 60, dtype: object>",B,B,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,B,MEDIUM,"ω ≈ 10π, A₀ = 6 cm. Qua vùng ma sát CD (tâm dịch −0,5 cm), vật ra khỏi D và dừng tại x ≈ 5,92 cm; tổng góc pha ≈ 1,56 rad → t ≈ 0,0496 s → v_tb ≈ 119 cm/s, gần 100 nhất (B). GT 200 không khớp.",True,True
+Physics_0327_test_110_question_39_page_5_key_D_vqa.png,Physics,"<bound method Series.gt of sample_id    Physics_0327_test_110_question_39_page_5_key_D...
+domain                                                 Physics
+gt                                                           D
+qwen                                                         C
+gemini                                                       C
+instruct                                                     C
+multi                                                    False
+w                                                         2550
+h                                                         1190
+Name: 61, dtype: object>",C,C,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_CORRECT,D,MEDIUM,"Đọc lưới: T ≈ 0,6 s → ω ≈ 10,5 rad/s, Δl₀ ≈ 9,1 cm; x₁, x₂ lệch pha 2π/3 → A = √13 ≈ 3,6 cm; tại t = 0,4 s x ≈ −1,5 cm → độ giãn ≈ 7,6 cm → k ≈ 3,95 N/m → W = ½kA² ≈ 2,5 mJ ≈ D. Ước lượng từ lưới nên chỉ tin cậy vừa.",False,False
+Physics_0057_test_025_question_40_page_5_key_C_vqa.png,Physics,"<bound method Series.gt of sample_id    Physics_0057_test_025_question_40_page_5_key_C...
+domain                                                 Physics
+gt                                                           C
+qwen                                                         A
+gemini                                                       A
+instruct                                                     C
+multi                                                    False
+w                                                         2481
+h                                                         1099
+Name: 62, dtype: object>",A,A,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",UNSURE,?,LOW,Cần chu kỳ của hai con lắc từ lưới; đồ thị (2) chỉ thấy đoạn đầu nên không xác định chắc tỉ số chu kỳ.,False,False
+Physics_0287_test_095_question_17_page_3_key_C_vqa.png,Physics,"<bound method Series.gt of sample_id    Physics_0287_test_095_question_17_page_3_key_C...
+domain                                                 Physics
+gt                                                           C
+qwen                                                         B
+gemini                                                       B
+instruct                                                     B
+multi                                                    False
+w                                                         2481
+h                                                          772
+Name: 63, dtype: object>",B,B,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,B,HIGH,"B hướng vào trong, từ thông tăng → dòng cảm ứng tạo từ trường hướng ra → ngược chiều kim đồng hồ khi nhìn từ trước: M→Q→P→N (B). MNPQ là cùng chiều kim đồng hồ.",True,True
+Physics_0217_test_080_question_29_page_4_key_B_vqa.png,Physics,"<bound method Series.gt of sample_id    Physics_0217_test_080_question_29_page_4_key_B...
+domain                                                 Physics
+gt                                                           B
+qwen                                                         D
+gemini                                                       D
+instruct                                                     C
+multi                                                    False
+w                                                         2481
+h                                                         1067
+Name: 64, dtype: object>",D,D,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",ITEM_INVALID,-,MEDIUM,Lực Lorentz phải hướng vào tâm. Hình 3 đúng nếu theo nhãn q > 0 (nhưng kí hiệu vẽ là ⊖); Hình 4 đúng nếu theo kí hiệu ⊕ (nhưng nhãn ghi q < 0). Nhãn và kí hiệu mâu thuẫn → đề lỗi.,False,False
+Physics_0305_test_101_question_30_page_4_key_C_vqa.png,Physics,"<bound method Series.gt of sample_id    Physics_0305_test_101_question_30_page_4_key_C...
+domain                                                 Physics
+gt                                                           C
+qwen                                                         D
+gemini                                                       D
+instruct                                                     R
+multi                                                    False
+w                                                         2484
+h                                                          630
+Name: 65, dtype: object>",D,D,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_CORRECT,C,HIGH,U_AM = I·√(R² + Z_C²) cực đại khi cộng hưởng: Z_L = Z_C = 100 → I = U/R = 2 A → U_AM = 2·100√2 = 200√2 V (C).,False,False
+Physics_0083_test_038_question_36_page_6_key_B_vqa.png,Physics,"<bound method Series.gt of sample_id    Physics_0083_test_038_question_36_page_6_key_B...
+domain                                                 Physics
+gt                                                           B
+qwen                                                         D
+gemini                                                       D
+instruct                                                     B
+multi                                                    False
+w                                                         2550
+h                                                         1328
+Name: 66, dtype: object>",D,D,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,D,MEDIUM,"ω = 5π, T = 0,4 s, Δl₀ = 4 cm. t = 0,2 s: vật ở biên dưới (giãn 8 cm, đã đi 8 cm). F = 4 N dời VTCB đến 8 cm → vật đứng yên. F = 8 N: dao động biên độ 4 quanh 12 trong 2T → đi 32 cm, về lại 8. F = 12 N: biên độ 8 quanh 16; giãn 20 cm (lực đàn hồi 20 N) sau 12 cm → tổng 8 + 32 + 12 = 52 cm (D), giả sử F hướng xuống.",True,True
+Physics_0086_test_039_question_28_page_4_key_C_vqa.png,Physics,"<bound method Series.gt of sample_id    Physics_0086_test_039_question_28_page_4_key_C...
+domain                                                 Physics
+gt                                                           C
+qwen                                                         A
+gemini                                                       A
+instruct                                                     C
+multi                                                    False
+w                                                         2550
+h                                                          565
+Name: 67, dtype: object>",A,A,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",UNSURE,?,LOW,q₁/q₂ = ω₂/ω₁ khi i₁ = i₂ (cùng I₀); không xác định chắc từ hình mạch nào có tần số gấp đôi.,False,False
+Physics_0303_test_100_question_39_page_4_key_A_vqa.png,Physics,"<bound method Series.gt of sample_id    Physics_0303_test_100_question_39_page_4_key_A...
+domain                                                 Physics
+gt                                                           A
+qwen                                                         C
+gemini                                                       C
+instruct                                                     D
+multi                                                    False
+w                                                         2484
+h                                                          626
+Name: 68, dtype: object>",C,C,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_CORRECT,A,MEDIUM,"Theo lưới: λ = 12 ô; M cách nút 1 ô → biên độ A/2; N cách nút 4 ô → biên độ 0,866A. Li độ tỉ lệ biên độ (cùng cos ωt): 4/(−A/2) = 0,5/(−0,866) → A ≈ 13,9 ≈ 14 mm (A).",False,False
+Biology_0338_test_081_question_120_page_30_key_C_vqa.png,Biology,"<bound method Series.gt of sample_id    Biology_0338_test_081_question_120_page_30_key...
+domain                                                 Biology
+gt                                                           C
+qwen                                                         B
+gemini                                                       D
+instruct                                                     C
+multi                                                    False
+w                                                         2481
+h                                                         1500
+Name: 69, dtype: object>",B,D,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_CORRECT,C,MEDIUM,"Mạch 2 (5'→3') đọc như mARN: XUU UGG XGU UGX XAG UUX = Leu-Trp-Arg-Cys-Gln-Phe → mạch 2 là mạch bổ sung (I sai); vị trí 9: XGU→XGX vẫn Arg (II sai); vị trí 13: XAG→UAG (mã kết thúc) → ngắn hơn (III đúng); mất cặp ở vị trí 1 gây dịch khung, có thể xuất hiện mã kết thúc (IV đúng) → 2.",False,False
+Biology_0262_test_061_question_9_page_2_key_D_vqa.png,Biology,"<bound method Series.gt of sample_id    Biology_0262_test_061_question_9_page_2_key_D_...
+domain                                                 Biology
+gt                                                           D
+qwen                                                         A
+gemini                                                       C
+instruct                                                     C
+multi                                                    False
+w                                                         2481
+h                                                          812
+Name: 70, dtype: object>",A,C,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_CORRECT,D,MEDIUM,"A giảm ADN → mất đoạn (I đúng); B tăng ADN → lặp đoạn, còn chuyển đoạn không làm đổi tổng ADN (II sai); C 36 NST, 9 pg → tam bội, lặp đoạn không đổi số NST (III sai); D không đổi → đảo đoạn có thể (IV đúng) → 2.",False,False
+Biology_0174_test_040_question_119_page_5_key_A_vqa.png,Biology,"<bound method Series.gt of sample_id    Biology_0174_test_040_question_119_page_5_key_...
+domain                                                 Biology
+gt                                                           A
+qwen                                                         C
+gemini                                                       B
+instruct                                                     B
+multi                                                    False
+w                                                         2550
+h                                                         1763
+Name: 71, dtype: object>",C,B,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",UNSURE,C?,LOW,"I (sói săn nai + bò rừng tăng tranh thức ăn), III (trùng lặp ổ sinh thái dinh dưỡng), IV (sói tập trung săn nai → bò rừng tăng) đều có cơ sở từ đồ thị; II sai. Mình nghiêng về 3 (C) nhưng các phát biểu mang tính diễn giải.",False,False
+Biology_0279_test_071_question_24_page_3_key_D_vqa.png,Biology,"<bound method Series.gt of sample_id    Biology_0279_test_071_question_24_page_3_key_D...
+domain                                                 Biology
+gt                                                           D
+qwen                                                         B
+gemini                                                       A
+instruct                                                     C
+multi                                                    False
+w                                                         2481
+h                                                         1225
+Name: 72, dtype: object>",B,A,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,A,HIGH,"Giống phả hệ câu 5: trội NST thường. Xác định được KG 23 người (I đúng); 16 người bình thường đều aa (+ có thể 19–21 là AA) → ít nhất 16 đồng hợp (II đúng); người bệnh 1, 3, 7, 8, 11, 12, 22 là Aa (III sai); người bình thường aa không mang alen bệnh (IV đúng) → 3 (A).",False,True
+Biology_0153_test_037_question_2_page_1_key_A_vqa.png,Biology,"<bound method Series.gt of sample_id    Biology_0153_test_037_question_2_page_1_key_A_...
+domain                                                 Biology
+gt                                                           A
+qwen                                                         D
+gemini                                                       B
+instruct                                                     B
+multi                                                    False
+w                                                         2484
+h                                                          925
+Name: 73, dtype: object>",D,B,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",AMBIGUOUS,A/?,MEDIUM,"Hoán vị chỉ ở con cái (ruồi giấm), f = 17%. Nếu 'biến dị tổ hợp' = con nhận giao tử hoán vị từ mẹ → 17% (A). Nếu = kiểu hình khác bố mẹ → 0,2075 + 0,085 = 29,25% (không có phương án). Phụ thuộc định nghĩa.",False,False
+Biology_0313_test_081_question_111_page_40_key_C_vqa.png,Biology,"<bound method Series.gt of sample_id    Biology_0313_test_081_question_111_page_40_key...
+domain                                                 Biology
+gt                                                           C
+qwen                                                         A
+gemini                                                       D
+instruct                                                     D
+multi                                                    False
+w                                                         2481
+h                                                         1131
+Name: 74, dtype: object>",A,D,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,D,MEDIUM,Cùng lưới thức ăn với câu 13: chuỗi dài nhất 7 mắt xích (1 đúng); C–E là vật ăn thịt–con mồi (2 sai); sinh khối A lớn nhất (3 đúng); C tuyệt diệt thì D (con mồi của C) tăng (4 sai) → 2 (D). Key câu 13 cũng coi phát biểu 'D giảm' là sai → GT ở đây không nhất quán.,False,True
+Biology_0181_test_043_question_120_page_6_key_D_vqa.png,Biology,"<bound method Series.gt of sample_id    Biology_0181_test_043_question_120_page_6_key_...
+domain                                                 Biology
+gt                                                           D
+qwen                                                         B
+gemini                                                       A
+instruct                                                     B
+multi                                                    False
+w                                                         2484
+h                                                         1554
+Name: 75, dtype: object>",B,A,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,A,MEDIUM,"mARN: X = XUG AXU GAG GUG AXU → Leu-Thr-Glu-Val-Thr (III đúng); Z = Leu-Thr-Val-Glu-Ser có 5 loại, X có 4 (IV sai); codon (mARN) AGA/AGX không xuất hiện trong dữ liệu (I, II sai) → 1 (A). Nếu hiểu 'codon' là bộ ba ADN thì I đúng → 2. Không cách hiểu nào cho 3.",False,True
+Biology_0227_test_053_question_112_page_36_key_C_vqa.png,Biology,"<bound method Series.gt of sample_id    Biology_0227_test_053_question_112_page_36_key...
+domain                                                 Biology
+gt                                                           C
+qwen                                                         B
+gemini                                                       D
+instruct                                                     B
+multi                                                    False
+w                                                         2481
+h                                                         1350
+Name: 76, dtype: object>",B,D,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,D,MEDIUM,"6 chuỗi (I đúng); mắt xích chung = Cỏ, Thỏ, Gà, Hổ, Cáo, Mèo rừng = 6, không phải 5 (II sai); mất gà → cáo, mèo săn thỏ nhiều hơn → thỏ giảm (III đúng); tiêu thụ bậc 2: hổ, cáo, mèo rừng (IV đúng) → 3 (D).",False,True
+Biology_0043_test_011_question_119_page_5_key_D_vqa.png,Biology,"<bound method Series.gt of sample_id    Biology_0043_test_011_question_119_page_5_key_...
+domain                                                 Biology
+gt                                                           D
+qwen                                                         B
+gemini                                                       C
+instruct                                                     B
+multi                                                    False
+w                                                         2550
+h                                                         1417
+Name: 77, dtype: object>",B,C,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,C,MEDIUM,"Chim sáo ăn Lutana (bậc 1) và sâu (bậc 2) → I đúng; 4 chuỗi (Lutana–côn trùng–cóc, Lutana–sáo, mía–sâu–sáo, cỏ–sâu–sáo) → II đúng; sau khi cóc chết, sinh khối mía 25→8 và cỏ 27→11 → III đúng; cóc không phải loài ưu thế (sinh khối, số lượng không chiếm ưu thế) → IV sai → 3 (C).",False,True
+Biology_0207_test_051_question_120_page_5_key_D_vqa.png,Biology,"<bound method Series.gt of sample_id    Biology_0207_test_051_question_120_page_5_key_...
+domain                                                 Biology
+gt                                                           D
+qwen                                                         C
+gemini                                                       B
+instruct                                                     C
+multi                                                    False
+w                                                         2484
+h                                                         1489
+Name: 78, dtype: object>",C,B,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",AMBIGUOUS,B?,MEDIUM,"mARN AUG XUU UGG XGG XAU XGU UAA. Đúng 3 bộ ba có vị trí 3 thoái hoá hoàn toàn (XUU, XGG, XGU) → I đúng. IV đúng nếu tính AUG; II đúng hoặc sai tuỳ có tính AUG (AUG và UGG đều luôn đổi axit amin). Ảnh có ghi '(ý I.)' cạnh phương án D → ĐÁP ÁN BỊ RÒ TRONG ẢNH. Đáp án phụ thuộc cách hiểu 'triplet mã hoá'.",False,False
+Biology_0008_test_001_question_119_page_10_key_D_vqa.png,Biology,"<bound method Series.gt of sample_id    Biology_0008_test_001_question_119_page_10_key...
+domain                                                 Biology
+gt                                                           D
+qwen                                                         B
+gemini                                                       C
+instruct                                                     B
+multi                                                    False
+w                                                         2550
+h                                                         1321
+Name: 79, dtype: object>",B,C,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,C,MEDIUM,"Trùng với câu 77 (cùng đề, ảnh khác) → 3 phát biểu đúng (C).",False,True
+Biology_0265_test_062_question_40_page_5_key_B_vqa.png,Biology,"<bound method Series.gt of sample_id    Biology_0265_test_062_question_40_page_5_key_B...
+domain                                                 Biology
+gt                                                           B
+qwen                                                         D
+gemini                                                       C
+instruct                                                     D
+multi                                                    False
+w                                                         1495
+h                                                          709
+Name: 80, dtype: object>",D,C,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_CORRECT,B,MEDIUM,"SV sản xuất A, B. 7 chuỗi: BCE, BDH, BGH, BGK, ADH, AGH, AGK (II đúng); H có thể là động vật không xương sống (I đúng); A giảm → D, G ăn nhiều B hơn → B giảm (III đúng); H giảm → D, G tăng → A giảm (IV đúng) → 4 (B).",False,False
+Biology_0239_test_053_question_120_page_50_key_B_vqa.png,Biology,"<bound method Series.gt of sample_id    Biology_0239_test_053_question_120_page_50_key...
+domain                                                 Biology
+gt                                                           B
+qwen                                                         D
+gemini                                                       A
+instruct                                                     D
+multi                                                    False
+w                                                         2481
+h                                                         2043
+Name: 81, dtype: object>",D,A,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",UNSURE,?,LOW,"Phả hệ hai bệnh liên kết hoàn toàn, nhiều cách suy KG; chưa giải đủ chắc chắn.",False,False
+Biology_0081_test_018_question_111_page_4_key_D_vqa.png,Biology,"<bound method Series.gt of sample_id    Biology_0081_test_018_question_111_page_4_key_...
+domain                                                 Biology
+gt                                                           D
+qwen                                                         A
+gemini                                                       B
+instruct                                                     B
+multi                                                    False
+w                                                         2550
+h                                                          703
+Name: 82, dtype: object>",A,B,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",UNSURE,?,LOW,"Màu lông chuột 3 kiểu hình (đen/xanh/trắng), cần dựng mô hình gen; chưa đủ chắc chắn.",False,False
+Biology_0271_test_067_question_28_page_3_key_A_vqa.png,Biology,"<bound method Series.gt of sample_id    Biology_0271_test_067_question_28_page_3_key_A...
+domain                                                 Biology
+gt                                                           A
+qwen                                                         B
+gemini                                                       C
+instruct                                                     B
+multi                                                    False
+w                                                         2481
+h                                                         2240
+Name: 83, dtype: object>",B,C,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,C,HIGH,Trùng nội dung câu 69 (key ở câu 69 = C = 2 phát biểu). Ở đây GT = A (3) → hai câu giống hệt nhau mang đáp án khác nhau; theo phân tích ở câu 69 đáp án đúng là 2 (C).,False,True
+Biology_0243_test_055_question_120_page_3_key_B_vqa.png,Biology,"<bound method Series.gt of sample_id    Biology_0243_test_055_question_120_page_3_key_...
+domain                                                 Biology
+gt                                                           B
+qwen                                                         C
+gemini                                                       D
+instruct                                                     A
+multi                                                    False
+w                                                         2484
+h                                                          465
+Name: 84, dtype: object>",C,D,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,D,HIGH,"Bố mẹ (thế hệ I, cặp phải) đều bình thường sinh con trai và con gái bị bệnh → bệnh lặn; con gái bệnh có bố bình thường → không liên kết X → lặn NST thường (D). Trội (B) không thể xảy ra.",False,True
+Biology_0283_test_072_question_32_page_4_key_C_vqa.png,Biology,"<bound method Series.gt of sample_id    Biology_0283_test_072_question_32_page_4_key_C...
+domain                                                 Biology
+gt                                                           C
+qwen                                                         B
+gemini                                                       A
+instruct                                                     B
+multi                                                    False
+w                                                         2481
+h                                                         1145
+Name: 85, dtype: object>",B,A,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,A,MEDIUM,"SV sản xuất G, E; 12 chuỗi. H tham gia 9, E tham gia 8 → I sai; ngắn nhất G–H–A (3 mắt xích) → II đúng; mất K còn 7 chuỗi (III sai); E là SV sản xuất (IV sai) → 1 (A).",False,True
+Chemistry_0289_test_104_question_75_page_3_key_C_vqa.png,Chemistry,"<bound method Series.gt of sample_id    Chemistry_0289_test_104_question_75_page_3_key...
+domain                                               Chemistry
+gt                                                           C
+qwen                                                         A
+gemini                                                       B
+instruct                                                     C
+multi                                                    False
+w                                                         2481
+h                                                          281
+Name: 86, dtype: object>",A,B,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,A,MEDIUM,"C thoả mãn: Na₂CO₃ + 2H₂SO₄ → NaHSO₄ (X); Na₂CO₃ + H₂SO₄ → Na₂SO₄ (Y); cả hai + BaCl₂ → BaSO₄ (Z). B, D cũng thoả mãn. A (HCl, NaOH): NaHCO₃ và CO₂ + NaOH đều quay về Na₂CO₃ → Z trùng chất đầu → không thoả mãn → A.",True,False
+Chemistry_0195_test_058_question_69_page_3_key_A_vqa.png,Chemistry,"<bound method Series.gt of sample_id    Chemistry_0195_test_058_question_69_page_3_key...
+domain                                               Chemistry
+gt                                                           A
+qwen                                                         B
+gemini                                                       C
+instruct                                                   NaN
+multi                                                    False
+w                                                         2484
+h                                                          756
+Name: 87, dtype: object>",B,C,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",ITEM_INVALID,-,MEDIUM,"X tạo 4Ag, X₂ cháy chỉ ra CO₂ + Na₂CO₃ → X₂ = (COONa)₂ → X = OHC–CHO (M = 58), không có trong phương án. 118 là của X₄ (HOOC–COOC₂H₅) → đề hỏi nhầm X thay vì X₄.",False,False
+Chemistry_0094_test_034_question_16_page_2_key_C_vqa.png,Chemistry,"<bound method Series.gt of sample_id    Chemistry_0094_test_034_question_16_page_2_key...
+domain                                               Chemistry
+gt                                                           C
+qwen                                                         D
+gemini                                                       B
+instruct                                                     C
+multi                                                    False
+w                                                         2481
+h                                                          443
+Name: 88, dtype: object>",D,B,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",ITEM_INVALID,C*,MEDIUM,"Như in (mọi mũi tên đi sang phải), chất X + E tạo Ba(OH)₂ là không thể với bất kỳ phương án nào. Nếu hai mũi tên đầu ngược chiều (giống câu 86) thì C: Ba(OH)₂ + CO₂ → BaCO₃ / Ba(HCO₃)₂, + NaHSO₄ → BaSO₄ → khớp GT. Lỗi chép sơ đồ.",False,False
+Chemistry_0302_test_109_question_80_page_25_key_B_vqa.png,Chemistry,"<bound method Series.gt of sample_id    Chemistry_0302_test_109_question_80_page_25_ke...
+domain                                               Chemistry
+gt                                                           B
+qwen                                                         D
+gemini                                                       C
+instruct                                                     D
+multi                                                    False
+w                                                          998
+h                                                          493
+Name: 89, dtype: object>",D,C,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_CORRECT,B,MEDIUM,"Điều chế C₂H₄: (a) sai (đá bọt không phải CaCO₃ tinh khiết); (b) đúng theo SGK (giúp sôi đều); (c) đúng (NaOH hấp thụ SO₂, CO₂); (d) đúng; (e) đúng; (f) đúng (kết tủa MnO₂) → 5 (B).",False,False
+DrivingTest_0348_test_002_question_569_page_138_key_1_vqa.png,DrivingTest,"<bound method Series.gt of sample_id    DrivingTest_0348_test_002_question_569_page_13...
+domain                                             DrivingTest
+gt                                                           1
+qwen                                                         3
+gemini                                                       2
+instruct                                                     2
+multi                                                    False
+w                                                         2550
+h                                                         1476
+Name: 90, dtype: object>",3,2,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",UNSURE,3?,LOW,"Đèn đỏ áp dụng cho cả hai chiều đối diện → nghiêng về 'cả hai xe' (3), nhưng không chắc vị trí xe con so với vạch dừng.",False,False
+DrivingTest_0097_test_001_question_191_page_192_key_2_vqa.png,DrivingTest,"<bound method Series.gt of sample_id    DrivingTest_0097_test_001_question_191_page_19...
+domain                                             DrivingTest
+gt                                                           2
+qwen                                                         1
+gemini                                                       3
+instruct                                                     3
+multi                                                    False
+w                                                         3000
+h                                                         2115
+Name: 91, dtype: object>",1,3,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_CORRECT,2,MEDIUM,Xe tải ở làn giữa (chỉ đi thẳng; biển cấm rẽ trái phía trên) lại rẽ trái → vi phạm; xe con rẽ phải ở làn phải được phép → xe tải (2).,False,False
+DrivingTest_0320_test_002_question_533_page_124_key_3_vqa.png,DrivingTest,"<bound method Series.gt of sample_id    DrivingTest_0320_test_002_question_533_page_12...
+domain                                             DrivingTest
+gt                                                           3
+qwen                                                         1
+gemini                                                       2
+instruct                                                     2
+multi                                                    False
+w                                                         2550
+h                                                         1398
+Name: 92, dtype: object>",1,2,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",UNSURE,?,LOW,"Ngã ba có biển giao nhau với đường không ưu tiên; thứ tự phụ thuộc xác định đường chính cho từng xe từ ảnh, chưa đủ chắc chắn.",False,False
+DrivingTest_0291_test_002_question_496_page_109_key_1_vqa.png,DrivingTest,"<bound method Series.gt of sample_id    DrivingTest_0291_test_002_question_496_page_10...
+domain                                             DrivingTest
+gt                                                           1
+qwen                                                         2
+gemini                                                       3
+instruct                                                     3
+multi                                                    False
+w                                                         2550
+h                                                         1510
+Name: 93, dtype: object>",2,3,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",UNSURE,?,LOW,Xe tải đi trên đường ưu tiên; xe khách và xe con đều có biển nhường đường. Thứ tự giữa hai xe này phụ thuộc hướng đi trong ảnh; chưa đủ chắc chắn.,False,False
+DrivingTest_0189_test_002_question_382_page_72_key_2_vqa.png,DrivingTest,"<bound method Series.gt of sample_id    DrivingTest_0189_test_002_question_382_page_72...
+domain                                             DrivingTest
+gt                                                           2
+qwen                                                         1
+gemini                                                       4
+instruct                                                     4
+multi                                                    False
+w                                                         2550
+h                                                         1054
+Name: 94, dtype: object>",1,4,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,4,MEDIUM,"Theo QCVN 41, biển P.242a (một đường sắt) và P.242b (nhiều đường sắt) đều là 'Nơi đường sắt giao vuông góc với đường bộ' → Biển 1 và 2 (đáp án 4). GT chỉ chọn Biển 2.",False,True
+DrivingTest_0307_test_002_question_512_page_117_key_2_vqa.png,DrivingTest,"<bound method Series.gt of sample_id    DrivingTest_0307_test_002_question_512_page_11...
+domain                                             DrivingTest
+gt                                                           2
+qwen                                                         4
+gemini                                                       1
+instruct                                                     1
+multi                                                    False
+w                                                         2550
+h                                                         1887
+Name: 95, dtype: object>",4,1,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_CORRECT,2,LOW,Nếu biển là P.123a cấm rẽ trái (theo QCVN 41:2019 không cấm quay đầu) thì chỉ cấm hướng 3 → GT đúng. Không chắc chắn về hình dạng biển trong ảnh.,False,False
+DrivingTest_0072_test_001_question_166_page_167_key_2_vqa.png,DrivingTest,"<bound method Series.gt of sample_id    DrivingTest_0072_test_001_question_166_page_16...
+domain                                             DrivingTest
+gt                                                           2
+qwen                                                         4
+gemini                                                       1
+instruct                                                     2
+multi                                                    False
+w                                                         3000
+h                                                         2115
+Name: 96, dtype: object>",4,1,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",UNSURE,?,LOW,"Ngã tư có biển ưu tiên và nhường đường; cần xác định đường chính và quy tắc bên phải cho 4 xe, chưa đủ chắc chắn.",False,False
+DrivingTest_0354_test_002_question_575_page_141_key_2_vqa.png,DrivingTest,"<bound method Series.gt of sample_id    DrivingTest_0354_test_002_question_575_page_14...
+domain                                             DrivingTest
+gt                                                           2
+qwen                                                         3
+gemini                                                       1
+instruct                                                     3
+multi                                                    False
+w                                                         2519
+h                                                         1370
+Name: 97, dtype: object>",3,1,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_CORRECT,2,MEDIUM,Biển tam giác vàng 'giao nhau với đường không ưu tiên' (phía bạn) và biển nhường đường đặt trước xe tải ở đường nhánh → xe tải phải nhường (2).,False,False
+Geography_0297_test_073_question_23_page_3_key_A_vqa.png,Geography,"<bound method Series.gt of sample_id    Geography_0297_test_073_question_23_page_3_key...
+domain                                               Geography
+gt                                                           A
+qwen                                                         C
+gemini                                                       D
+instruct                                                     D
+multi                                                    False
+w                                                         2482
+h                                                          874
+Name: 98, dtype: object>",C,D,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_CORRECT,A,MEDIUM,Tổng sản lượng gồm sản lượng nuôi trồng (thành phần) + giá trị xuất khẩu khác đơn vị → cột chồng (tổng = nuôi trồng + khai thác) kết hợp đường (A).,False,False
+Geography_0157_test_037_question_80_page_5_key_D_vqa.png,Geography,"<bound method Series.gt of sample_id    Geography_0157_test_037_question_80_page_5_key...
+domain                                               Geography
+gt                                                           D
+qwen                                                         C
+gemini                                                       A
+instruct                                                     B
+multi                                                    False
+w                                                         2484
+h                                                          841
+Name: 99, dtype: object>",C,A,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",AMBIGUOUS,D*,LOW,Đề hỏi thể hiện 'số dân thành thị' (một chuỗi số tuyệt đối) → cột (D) là hợp lý. Nhưng có cả tỉ lệ dân thành thị → 'kết hợp' (A) cũng được nhiều đề chọn. GT khả dĩ.,False,False
+Geography_0077_test_015_question_14_page_2_key_C_vqa.png,Geography,"<bound method Series.gt of sample_id    Geography_0077_test_015_question_14_page_2_key...
+domain                                               Geography
+gt                                                           C
+qwen                                                         D
+gemini                                                       B
+instruct                                                     B
+multi                                                    False
+w                                                         2481
+h                                                         1499
+Name: 100, dtype: object>",D,B,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",ITEM_INVALID,B*,MEDIUM,"Nông–lâm–ngư 20,3 → 26,3 thực ra TĂNG; công nghiệp–xây dựng 41,1 → 32,7 GIẢM → C sai, B sai theo số liệu; dịch vụ 38,6 → 41 không phải luôn lớn nhất (năm 2010 CN–XD 41,1 lớn nhất) → A sai; D sai. Biểu đồ mâu thuẫn với thực tế (chú giải màu có thể bị đảo). Thực tế VN 2010→2016 nông nghiệp giảm → đề kỳ vọng B.",False,False
+Geography_0152_test_036_question_73_page_3_key_C_vqa.png,Geography,"<bound method Series.gt of sample_id    Geography_0152_test_036_question_73_page_3_key...
+domain                                               Geography
+gt                                                           C
+qwen                                                         D
+gemini                                                       B
+instruct                                                     D
+multi                                                    False
+w                                                         2484
+h                                                         1551
+Name: 101, dtype: object>",D,B,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,B,HIGH,Biểu đồ cột ghép giá trị tuyệt đối (triệu tấn) của các vụ ở 2 năm → thể hiện quy mô sản lượng (B). Không thể hiện tốc độ tăng (C cần chỉ số %).,False,True
+Geography_0452_test_092_question_24_page_28_key_C_vqa.png,Geography,"<bound method Series.gt of sample_id    Geography_0452_test_092_question_24_page_28_ke...
+domain                                               Geography
+gt                                                           C
+qwen                                                         B
+gemini                                                       D
+instruct                                                     B
+multi                                                    False
+w                                                         2550
+h                                                         1752
+Name: 102, dtype: object>",B,D,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",AMBIGUOUS,B/D,MEDIUM,"Hai biểu đồ tròn kích thước khác nhau → theo quy ước 'quy mô và cơ cấu'. C và D cùng nói 'quy mô và cơ cấu', chỉ khác phần '(đơn vị: %)'; quy mô không thể có đơn vị %, nên nếu không có số liệu tuyệt đối thì chỉ đúng là cơ cấu (B). Phương án gây nhiễu, chọn C là gượng ép.",False,False
+Geography_0039_test_001_question_35_page_45_key_B_vqa.png,Geography,"<bound method Series.gt of sample_id    Geography_0039_test_001_question_35_page_45_ke...
+domain                                               Geography
+gt                                                           B
+qwen                                                         D
+gemini                                                       A
+instruct                                                     B
+multi                                                    False
+w                                                         2484
+h                                                          997
+Name: 103, dtype: object>",D,A,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",AMBIGUOUS,A?,MEDIUM,"Chuyển dịch cơ cấu dân số qua 4 năm → biểu đồ miền là chuẩn nhất; 'tròn, miền' (A) chứa cả hai dạng cơ cấu. B 'cột, miền' cũng chấp nhận được với cột chồng 100%. Đề mơ hồ.",False,False
+IQTest_0010_test_001_question_10_page_5_key_C_vqa.png,IQTest,"<bound method Series.gt of sample_id    IQTest_0010_test_001_question_10_page_5_key_C_...
+domain                                                  IQTest
+gt                                                           C
+qwen                                                         E
+gemini                                                       A
+instruct                                                     E
+multi                                                    False
+w                                                         1242
+h                                                          495
+Name: 104, dtype: object>",E,A,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",UNSURE,?,LOW,Chuỗi hình que xoay; chưa xác định chắc quy luật xoay/đảo của các đoạn.,False,False
+IQTest_0051_test_001_question_53_page_33_key_C_vqa.png,IQTest,"<bound method Series.gt of sample_id    IQTest_0051_test_001_question_53_page_33_key_C...
+domain                                                  IQTest
+gt                                                           C
+qwen                                                         B
+gemini                                                       D
+instruct                                                     B
+multi                                                    False
+w                                                         1242
+h                                                          768
+Name: 105, dtype: object>",B,D,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_CORRECT,C,LOW,Hai tam giác tiến dần vào nhau (tách rời → chạm đáy → chồng một phần → chồng nhiều hơn); bước tiếp theo chồng sâu hơn trước khi hai đỉnh gặp nhau → C. Quy luật dịch chuyển hợp lý nhưng không duy nhất.,False,False
+IQTest_0081_test_001_question_86_page_58_key_F_vqa.png,IQTest,"<bound method Series.gt of sample_id    IQTest_0081_test_001_question_86_page_58_key_F...
+domain                                                  IQTest
+gt                                                           F
+qwen                                                         C
+gemini                                                       E
+instruct                                                     B
+multi                                                    False
+w                                                         1242
+h                                                          501
+Name: 106, dtype: object>",C,E,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",UNSURE,?,LOW,Lưới 3×3 các ô có nét chéo/nét dọc; chưa xác định chắc quy luật.,False,False
+IQTest_0147_test_003_question_2_page_1_key_C_vqa.png,IQTest,"<bound method Series.gt of sample_id    IQTest_0147_test_003_question_2_page_1_key_C_v...
+domain                                                  IQTest
+gt                                                           C
+qwen                                                         B
+gemini                                                       A
+instruct                                                     B
+multi                                                    False
+w                                                          583
+h                                                          646
+Name: 107, dtype: object>",B,A,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",UNSURE,?,LOW,Lưới 4×4 các ô vuông có đường chéo và viền xoay; chưa tìm ra quy luật đủ chắc chắn.,False,False
+IQTest_0138_test_002_question_44_page_34_key_A_vqa.png,IQTest,"<bound method Series.gt of sample_id    IQTest_0138_test_002_question_44_page_34_key_A...
+domain                                                  IQTest
+gt                                                           A
+qwen                                                         D
+gemini                                                       B
+instruct                                                     C
+multi                                                    False
+w                                                         1242
+h                                                          723
+Name: 108, dtype: object>",D,B,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",UNSURE,?,LOW,"Mũi tên xoay SW → S → SE (ngược chiều kim đồng hồ) gợi ý bước sau là E, nhưng không phương án nào có mũi tên chỉ E; quy luật hai hình tròn chưa rõ. Có thể mũi tên biến mất (A).",False,False
+IQTest_0131_test_002_question_37_page_29_key_C_vqa.png,IQTest,"<bound method Series.gt of sample_id    IQTest_0131_test_002_question_37_page_29_key_C...
+domain                                                  IQTest
+gt                                                           C
+qwen                                                         B
+gemini                                                       A
+instruct                                                     C
+multi                                                    False
+w                                                         1242
+h                                                          626
+Name: 109, dtype: object>",B,A,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",UNSURE,?,LOW,"Xúc xắc xoay qua các bước; cần dựng khai triển mặt, chưa đủ chắc chắn.",False,False
+IQTest_0112_test_002_question_17_page_16_key_C_vqa.png,IQTest,"<bound method Series.gt of sample_id    IQTest_0112_test_002_question_17_page_16_key_C...
+domain                                                  IQTest
+gt                                                           C
+qwen                                                         B
+gemini                                                       A
+instruct                                                     B
+multi                                                    False
+w                                                          628
+h                                                          540
+Name: 110, dtype: object>",B,A,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",UNSURE,?,LOW,Lục giác 6 tam giác có chấm/vòng/mũi tên xoay; chưa xác định chắc quy luật đối xứng.,False,False
+IQTest_0034_test_001_question_35_page_22_key_B_vqa.png,IQTest,"<bound method Series.gt of sample_id    IQTest_0034_test_001_question_35_page_22_key_B...
+domain                                                  IQTest
+gt                                                           B
+qwen                                                         C
+gemini                                                       A
+instruct                                                     B
+multi                                                    False
+w                                                         1242
+h                                                          814
+Name: 111, dtype: object>",C,A,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",ITEM_INVALID,-,LOW,Câu 'tìm điểm khác biệt' giữa ba ảnh Doraemon gần như giống hệt nhau; ở độ phân giải này không thấy khác biệt nào → không kiểm chứng được.,False,False
+IQTest_0074_test_001_question_79_page_55_key_C_vqa.png,IQTest,"<bound method Series.gt of sample_id    IQTest_0074_test_001_question_79_page_55_key_C...
+domain                                                  IQTest
+gt                                                           C
+qwen                                                         A
+gemini                                                       B
+instruct                                                     A
+multi                                                    False
+w                                                         1242
+h                                                          496
+Name: 112, dtype: object>",A,B,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",UNSURE,?,LOW,"Hình mẫu (hai vòng tròn + vuông + tam giác chồng nhau); cần quy tắc giao nhau cụ thể, chưa đủ chắc chắn.",False,False
+IQTest_0055_test_001_question_58_page_36_key_A_vqa.png,IQTest,"<bound method Series.gt of sample_id    IQTest_0055_test_001_question_58_page_36_key_A...
+domain                                                  IQTest
+gt                                                           A
+qwen                                                         D
+gemini                                                       C
+instruct                                                     C
+multi                                                    False
+w                                                         1242
+h                                                          943
+Name: 113, dtype: object>",D,C,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",UNSURE,?,LOW,"Vị trí hình tròn đen/trắng nhỏ trên vòng lớn thay đổi; số hình nhỏ xen kẽ 2/1/2, nhưng phương án A có 2 hình nhỏ → chưa xác định chắc quy luật.",False,False
+IQTest_0127_test_002_question_33_page_27_key_A_vqa.png,IQTest,"<bound method Series.gt of sample_id    IQTest_0127_test_002_question_33_page_27_key_A...
+domain                                                  IQTest
+gt                                                           A
+qwen                                                         D
+gemini                                                       B
+instruct                                                     B
+multi                                                    False
+w                                                         1242
+h                                                          606
+Name: 114, dtype: object>",D,B,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_CORRECT,A,MEDIUM,Hình chữ U lồng nhau xoay 90° mỗi bước (mở phải → mở trên → mở trái → mở dưới) → hình mở dưới (∩) = A.,False,False
+IQTest_0027_test_001_question_27_page_17_key_C_vqa.png,IQTest,"<bound method Series.gt of sample_id    IQTest_0027_test_001_question_27_page_17_key_C...
+domain                                                  IQTest
+gt                                                           C
+qwen                                                         B
+gemini                                                       A
+instruct                                                     C
+multi                                                    False
+w                                                         1242
+h                                                         1063
+Name: 115, dtype: object>",B,A,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_CORRECT,C/D,LOW,"Cột 2 là ảnh gương của cột 3, mỗi cột là dịch vòng của cột 1 → hai ô trên của phần thiếu để trống, ô dưới là ô vuông có khung → C hoặc D (khác nhau hướng đường chéo); loại A và B (đều có nét ngang). GT C hợp lý.",False,False
+IQTest_0111_test_002_question_16_page_15_key_C_vqa.png,IQTest,"<bound method Series.gt of sample_id    IQTest_0111_test_002_question_16_page_15_key_C...
+domain                                                  IQTest
+gt                                                           C
+qwen                                                         B
+gemini                                                       D
+instruct                                                     B
+multi                                                    False
+w                                                          682
+h                                                          615
+Name: 116, dtype: object>",B,D,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_CORRECT,C,LOW,Cùng quy luật hai tam giác tiến vào nhau như câu 105 → C (nhất quán với GT câu 105).,False,False
+IQTest_0041_test_001_question_43_page_26_key_E_vqa.png,IQTest,"<bound method Series.gt of sample_id    IQTest_0041_test_001_question_43_page_26_key_E...
+domain                                                  IQTest
+gt                                                           E
+qwen                                                         H
+gemini                                                       F
+instruct                                                     C
+multi                                                    False
+w                                                         1242
+h                                                          773
+Name: 117, dtype: object>",H,F,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",UNSURE,?,LOW,Lưới 3×3 các cung tròn kết hợp theo hàng/cột; chưa xác định chắc quy tắc chồng cung.,False,False
+IQTest_0014_test_001_question_14_page_9_key_D_vqa.png,IQTest,"<bound method Series.gt of sample_id    IQTest_0014_test_001_question_14_page_9_key_D_...
+domain                                                  IQTest
+gt                                                           D
+qwen                                                         C
+gemini                                                       A
+instruct                                                     D
+multi                                                    False
+w                                                         1242
+h                                                         1304
+Name: 118, dtype: object>",C,A,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",UNSURE,?,LOW,"Lưới chấm 5×5, các hình biến đổi theo quy luật chưa xác định được.",False,False
+Math_0167_test_028_question_17_page_3_key_B_vqa.png,Math,"<bound method Series.gt of sample_id    Math_0167_test_028_question_17_page_3_key_B_vq...
+domain                                                    Math
+gt                                                           B
+qwen                                                         C
+gemini                                                       D
+instruct                                                     C
+multi                                                    False
+w                                                         2481
+h                                                          783
+Name: 119, dtype: object>",C,D,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,D,HIGH,y' < 0 trên (−∞;0) và (0;2) → nghịch biến trên (0;2) (D). (2;+∞) có y' > 0 nên đồng biến → B sai.,False,True
+Physics_0164_test_066_question_38_page_5_key_A_vqa.png,Physics,"<bound method Series.gt of sample_id    Physics_0164_test_066_question_38_page_5_key_A...
+domain                                                 Physics
+gt                                                           A
+qwen                                                         D
+gemini                                                       C
+instruct                                                     C
+multi                                                    False
+w                                                         2481
+h                                                         1117
+Name: 120, dtype: object>",D,C,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,C,MEDIUM,"k=100, m₁=m₂=0,2 kg: hệ dao động biên độ 8 cm quanh VTCB nén 4 cm; m₂ rời ở chiều dài tự nhiên với v ≈ 1,095 m/s; sau đó m₁ dao động (ω₁ ≈ 22,4 rad/s, A₁ ≈ 5,3 cm) và m₂ bay lên rơi xuống. Giải số được hai vật va chạm sau ≈ 0,25 s → gần nhất là C (0,397 s). GT 2,22 s gấp ~8 chu kỳ dao động, không hợp lý.",False,True
+Physics_0043_test_020_question_40_page_4_key_A_vqa.png,Physics,"<bound method Series.gt of sample_id    Physics_0043_test_020_question_40_page_4_key_A...
+domain                                                 Physics
+gt                                                           A
+qwen                                                         C
+gemini                                                   L\max
+instruct                                                     B
+multi                                                    False
+w                                                         1871
+h                                                          457
+Name: 121, dtype: object>",C,L\max,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_CORRECT,A,MEDIUM,"U_L(∞) = U = 200 = U_L(50); U_L(120) = 270 → R ≈ 49,9, Z_C ≈ 46,4 → U_Lmax = U·√(R²+Z_C²)/R ≈ 273 V ≈ 275 V (A).",False,False
+Physics_0084_test_038_question_38_page_6_key_C_vqa.png,Physics,"<bound method Series.gt of sample_id    Physics_0084_test_038_question_38_page_6_key_C...
+domain                                                 Physics
+gt                                                           C
+qwen                                                         D
+gemini                                                       B
+instruct                                                     B
+multi                                                    False
+w                                                         2550
+h                                                         1976
+Name: 122, dtype: object>",D,B,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_WRONG,A/D,HIGH,"Z_L = 120, Z_C = 100, r = 30 → cos φ_d = 30/123,7 = 0,243. Tổng cos φ_d + cos φ ≤ 0,243 + 1 = 1,243 < 1,26 → GT C (1,26) không thể đạt. Đáp án đúng là 1,22 hoặc 1,19 tuỳ R₁ đọc từ lưới.",False,False
+Physics_0009_test_002_question_37_page_5_key_D_vqa.png,Physics,"<bound method Series.gt of sample_id    Physics_0009_test_002_question_37_page_5_key_D...
+domain                                                 Physics
+gt                                                           D
+qwen                                                         C
+gemini                                                       A
+instruct                                                     D
+multi                                                    False
+w                                                         2550
+h                                                          702
+Name: 123, dtype: object>",C,A,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_CORRECT,D,MEDIUM,Dòng i đạt cực đại sớm hơn u một phần tư chu kỳ (u trễ pha π/2 so với i) → tụ điện (D).,False,False
+Physics_0337_test_113_question_38_page_5_key_A_vqa.png,Physics,"<bound method Series.gt of sample_id    Physics_0337_test_113_question_38_page_5_key_A...
+domain                                                 Physics
+gt                                                           A
+qwen                                                         B
+gemini                                                       C
+instruct                                                     B
+multi                                                    False
+w                                                         2484
+h                                                         1171
+Name: 124, dtype: object>",B,C,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",UNSURE,?,LOW,"Hai đồ thị thế năng đàn hồi; cần trích biên độ và độ giãn từ lưới, chưa đủ chắc chắn.",False,False
+"Physics_0246_test_087_question_5-6_page_1_key_A,D_vqa.png",Physics,"<bound method Series.gt of sample_id    Physics_0246_test_087_question_5-6_page_1_key_...
+domain                                                 Physics
+gt                                                          AD
+qwen                                                      B, C
+gemini                                                    A, C
+instruct                                                     B
+multi                                                     True
+w                                                          798
+h                                                          510
+Name: 125, dtype: object>","B, C","A, C","claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",ITEM_INVALID,A?,MEDIUM,"Câu ghép 5+6. Câu 5: P₁V₁/T₁ = P₂V₂/T₂ → T₁ = 333·8,65·8/80 ≈ 288 K = 15 °C (A, khớp GT). Câu 6 bị cắt, chỉ thấy phương án A và B → không thể chọn D từ ảnh.",False,False
+Physics_0022_test_007_question_38_page_5_key_A_vqa.png,Physics,"<bound method Series.gt of sample_id    Physics_0022_test_007_question_38_page_5_key_A...
+domain                                                 Physics
+gt                                                           A
+qwen                                                         B
+gemini                                                       C
+instruct                                                  2max
+multi                                                    False
+w                                                         2481
+h                                                         1169
+Name: 126, dtype: object>",B,C,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",UNSURE,?,LOW,"Đồ thị thế năng đàn hồi; các giá trị đọc từ lưới cho kết quả không nhất quán với 0,32 J → chưa kết luận.",False,False
+Physics_0081_test_037_question_39_page_7_key_B_vqa.png,Physics,"<bound method Series.gt of sample_id    Physics_0081_test_037_question_39_page_7_key_B...
+domain                                                 Physics
+gt                                                           B
+qwen                                                         C
+gemini                                                       D
+instruct                                                     C
+multi                                                    False
+w                                                         2550
+h                                                          655
+Name: 127, dtype: object>",C,D,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",GT_CORRECT,B,LOW,"U_Lmax = U√(1+a²) = 200, U_L tại cộng hưởng = U·a ứng với cos φ = 1; với tỉ lệ đọc được từ hình thì U ≈ 92–115 V → U₀ ≈ 130–163 V → gần nhất là 165 V (B). Đọc lưới mang tính ước lượng.",False,False
+Physics_0341_test_114_question_39_page_5_key_C_vqa.png,Physics,"<bound method Series.gt of sample_id    Physics_0341_test_114_question_39_page_5_key_C...
+domain                                                 Physics
+gt                                                           C
+qwen                                                         A
+gemini                                                       D
+instruct                                                     A
+multi                                                    False
+w                                                         2484
+h                                                         1289
+Name: 128, dtype: object>",A,D,"claude-opus-5.5 (LLM, single pass; GT and Qwen/Gemini answers were visible during audit -> NOT blind)",ITEM_INVALID,-,MEDIUM,"Hình chỉ có các chấm đỏ, không ghi nhãn M và N; đề nói 'M là cực tiểu' rồi lại hỏi M → không xác định được câu trả lời từ ảnh.",False,False

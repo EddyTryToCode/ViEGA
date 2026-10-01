@@ -1,0 +1,40 @@
+{
+  "both_wrong_stratum": {
+    "items": 169,
+    "audited_v1_human": 41,
+    "v1_questionable": 22,
+    "audited_claude": 128,
+    "claude_verdicts": {
+      "GT_WRONG": 51,
+      "UNSURE": 29,
+      "GT_CORRECT": 27,
+      "ITEM_INVALID": 12,
+      "AMBIGUOUS": 9
+    },
+    "questionable_total": 94,
+    "unsure": 29,
+    "share_questionable_lower": 0.556,
+    "share_questionable_upper": 0.728
+  },
+  "benchmark_level": {
+    "questionable_items_lower": 94,
+    "questionable_items_with_other_stratum_est": 99.4,
+    "share_of_benchmark": 0.039
+  },
+  "qwen_thinking": {
+    "reported": 0.6625,
+    "excluding_questionable": 0.6894,
+    "rescored_where_gt_wrong_and_model_matches": 0.6845
+  },
+  "gemini_flash": {
+    "reported": 0.9117,
+    "excluding_questionable": 0.9487,
+    "rescored_where_gt_wrong_and_model_matches": 0.9309
+  },
+  "caveats": [
+    "Claude audit is a single LLM pass and was not blind to model answers (anchoring risk).",
+    "UNSURE items (mostly IQTest, DrivingTest) are counted as valid in the lower bound.",
+    "Qwen-correct items were never GT-audited; errors there are masked if the model matches a wrong key.",
+    "Human verification of the 34 HIGH-confidence GT_WRONG items is required before reporting."
+  ]
+}
