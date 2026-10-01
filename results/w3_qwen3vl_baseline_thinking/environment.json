@@ -1,0 +1,15 @@
+{
+  "timestamp": "2026-09-17T05:14:57.989359",
+  "python_version": "3.12.14",
+  "system": "Linux",
+  "release": "6.8.0-87-generic",
+  "machine": "x86_64",
+  "cuda_available": true,
+  "gpu_name": "NVIDIA GeForce RTX 3090",
+  "gpu_memory_gb": 23.56,
+  "runner_mode": "llama_cpp",
+  "runner_base_url": "http://127.0.0.1:8088",
+  "research_model_name": "Qwen/Qwen3-VL-8B-Thinking",
+  "backend_model_id": "/workspace/vmmu/src/models/Qwen3VL-8B-Thinking/Qwen3VL-8B-Thinking-Q4_K_M.gguf",
+  "torch_version": "2.14.0+cu130"
+}

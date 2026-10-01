@@ -16,7 +16,7 @@ def extract_answer_from_text(text: Optional[str]) -> Optional[str]:
         return None
     matches = re.findall(r'\{([^}]*)\}', text)
     if matches:
-        return matches[0].strip()
+        return matches[-1].strip()
     
     # Optional robust fallback if curly braces are omitted by model:
     # Look for explicit patterns like 'Đáp án: A', 'Answer: A', or trailing single letter
@@ -35,11 +35,20 @@ def normalize_answer(answer: Optional[str]) -> str:
     return normalized.upper()
 
 
-def check_answer_correctness(extracted_answer: Optional[str], ground_truth: str) -> bool:
+def check_answer_correctness(extracted_answer: Optional[str], ground_truth: str, is_multiple_choice: bool = False) -> bool:
     """Check whether extracted answer matches ground truth after normalization."""
     if extracted_answer is None or not ground_truth:
         return False
-    return normalize_answer(extracted_answer) == normalize_answer(ground_truth)
+        
+    if is_multiple_choice:
+        # For multiple questions, ground truth is like "CB" and extracted might be "C, B"
+        # We extract only alphanumeric characters, split into lists, sort, and compare
+        # to ensure order-agnostic matching (e.g., ["C", "B"] == ["B", "C"])
+        norm_extracted = re.sub(r'[^A-Z0-9]', '', str(extracted_answer).upper())
+        norm_gt = re.sub(r'[^A-Z0-9]', '', str(ground_truth).upper())
+        return sorted(list(norm_extracted)) == sorted(list(norm_gt))
+    else:
+        return normalize_answer(extracted_answer) == normalize_answer(ground_truth)
 
 
 def calculate_rates_by_subject(results: List[Dict[str, Any]]) -> Dict[str, Any]:

@@ -1,0 +1,2 @@
+total_samples,samples_with_cost,samples_with_tokens,total_prompt_tokens,total_completion_tokens,total_tokens,avg_prompt_tokens,avg_completion_tokens,total_input_cost_usd,total_output_cost_usd,total_cost_usd,avg_cost_per_sample_usd
+2548,2548,2548,2847130,728030,7135587,1117.4,285.73,0.427,0.4368,0.8638,0.000339

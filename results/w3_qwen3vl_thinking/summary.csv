@@ -1,0 +1,2 @@
+model,total_samples,valid_extractions,extraction_rate,correct_answers,accuracy,errors,avg_latency_ms,avg_completion_tokens
+Qwen/Qwen3-VL-8B-Thinking,20,12,0.6,7,0.35,0,113800.86417619998,4296.5

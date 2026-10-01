@@ -1,0 +1,21 @@
+api_key_env: GEMINI_API_KEY
+max_output_tokens: 16384
+model_id: gemini-3.8-flash
+model_key: gemini-3.8-flash
+pricing:
+  cached_input_usd_per_1m: 0.0375
+  input_usd_per_1m: 0.15
+  output_usd_per_1m: 0.6
+  version: 2026-09
+provider: gemini
+reasoning:
+  enabled: true
+  thinking_level: medium
+retry:
+  base_delay_s: 2.0
+  max_retries: 2
+temperature: 0.0
+timeout_s: 180
+tools:
+  enabled: false
+  web_search: false

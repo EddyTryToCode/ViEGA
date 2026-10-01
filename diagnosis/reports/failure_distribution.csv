@@ -1,0 +1,9 @@
+﻿domain,chart,diagram,multi_region,photo,symbolic_or_abstract,table,traffic_scene,Total
+Biology,25,97,6,0,1,24,0,153
+Chemistry,20,29,3,1,14,29,0,96
+DrivingTest,0,9,0,5,82,0,54,150
+Geography,52,0,0,0,1,63,0,116
+IQTest,0,8,1,0,110,3,0,122
+Math,2,56,0,0,0,15,0,73
+Physics,63,67,19,1,0,0,0,150
+Total,162,266,29,7,208,134,54,860

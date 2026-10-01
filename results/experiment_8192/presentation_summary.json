@@ -1,0 +1,21 @@
+{
+  "model": "gemini-3.8-flash",
+  "provider": "gemini",
+  "n": 0,
+  "accuracy": 80.0,
+  "ci_95": "[0.0% - 0.0%]",
+  "valid_rate": 96.0,
+  "avg_latency_ms": 12036.27,
+  "avg_completion_tokens": 230.92,
+  "total_cost_usd": 0.0077,
+  "subject_accuracy": {
+    "subject": 0.0,
+    "N": 0.0,
+    "correct": 0.0,
+    "accuracy": 0.0,
+    "ci_95_str": 0.0,
+    "valid_rate": 0.0,
+    "avg_latency_ms": 0.0,
+    "avg_completion_tokens": 0.0
+  }
+}

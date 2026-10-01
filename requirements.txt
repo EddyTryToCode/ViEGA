@@ -1,0 +1,19 @@
+# Python 3.10 (conda env: vmmu-thesis). Versions as used on 2026-10-01.
+pyarrow==25.0.1
+pandas==2.3.3
+numpy==2.2.5
+pillow==12.2.0
+httpx==0.28.1
+PyYAML==6.0.3
+tqdm==4.70.0
+scipy==1.15.3
+statsmodels==0.15.0
+scikit-learn==1.7.2
+matplotlib==3.10.8
+nbformat==5.10.4
+pytest==9.1.1
+# optional: frontier baselines / Modal / model download
+google-genai==2.22.0
+openai==3.8.0
+huggingface_hub==1.29.0
+modal==1.5.5

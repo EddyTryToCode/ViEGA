@@ -1,0 +1,2 @@
+total_samples,correct_count,accuracy,ci_95_lower,ci_95_upper,ci_95_str,valid_count,valid_rate,invalid_count,invalid_rate,avg_latency_ms,avg_prompt_tokens,avg_completion_tokens,avg_total_tokens,throughput_tokens_per_sec,throughput_samples_per_sec
+2548,1688,0.6625,0.6439,0.6806,"[64.4%, 68.1%]",2548,1.0,0,0.0,47798.5,2295.1,5249.5,7544.6,109.83,0.02

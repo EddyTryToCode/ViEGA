@@ -1,0 +1,17 @@
+comparison,subject,n,acc_other,acc_thinking,thinking_only_correct,other_only_correct,p_mcnemar
+thinking_vs_instruct_rescored,ALL,2548,0.4682,0.6625,688,193,7.905054839631139e-66
+thinking_vs_instruct_rescored,Biology,341,0.4018,0.5513,77,26,4.945479817326376e-07
+thinking_vs_instruct_rescored,Chemistry,302,0.4404,0.6821,89,16,1.87131274564586e-13
+thinking_vs_instruct_rescored,DrivingTest,367,0.5368,0.5913,58,38,0.05191052214883844
+thinking_vs_instruct_rescored,Geography,481,0.5405,0.7588,138,33,1.8039381899389884e-16
+thinking_vs_instruct_rescored,IQTest,240,0.3292,0.4917,65,26,5.311762926784264e-05
+thinking_vs_instruct_rescored,Math,456,0.5417,0.8399,158,22,1.4588452820485694e-26
+thinking_vs_instruct_rescored,Physics,361,0.3878,0.5845,103,32,6.796791472915328e-10
+thinking_vs_gemini_3.8_flash,ALL,2548,0.9117,0.6625,56,691,4.0172052522994753e-140
+thinking_vs_gemini_3.8_flash,Biology,341,0.8651,0.5513,12,119,2.587003859247397e-23
+thinking_vs_gemini_3.8_flash,Chemistry,302,0.9139,0.6821,5,75,4.252865905071769e-17
+thinking_vs_gemini_3.8_flash,DrivingTest,367,0.9292,0.5913,12,136,8.95281620858886e-28
+thinking_vs_gemini_3.8_flash,Geography,481,0.9563,0.7588,5,100,5.006007865146344e-24
+thinking_vs_gemini_3.8_flash,IQTest,240,0.8208,0.4917,8,87,6.741612423029947e-18
+thinking_vs_gemini_3.8_flash,Math,456,0.9474,0.8399,3,52,1.5418777365994174e-12
+thinking_vs_gemini_3.8_flash,Physics,361,0.892,0.5845,11,122,7.60362214208212e-25

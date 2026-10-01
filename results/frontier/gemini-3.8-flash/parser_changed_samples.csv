@@ -1,0 +1,997 @@
+sample_id,subject,multiple_question,ground_truth,old_parsed,new_parsed,old_correct,new_correct
+IQTest_0083_test_001_question_89_page_60_key_E_vqa.png,IQTest,False,E,h,E,False,True
+IQTest_0048_test_001_question_50_page_29_key_C_vqa.png,IQTest,False,C,65536,C,False,True
+IQTest_0084_test_001_question_93_page_64_key_C_vqa.png,IQTest,False,C,(quả trứng),C,False,True
+IQTest_0148_test_003_question_4_page_4_key_B_vqa.png,IQTest,False,B,10,B,False,True
+IQTest_0231_test_004_question_58_page_54_key_C_vqa.png,IQTest,False,C,Chậu,C,False,True
+IQTest_0044_test_001_question_46_page_28_key_B_vqa.png,IQTest,False,B,Số trên,B,False,True
+IQTest_0199_test_004_question_19_page_19_key_D_vqa.png,IQTest,False,D,(Số ở trên + Số ở dưới bên trái),D,False,True
+IQTest_0068_test_001_question_73_page_49_key_B_vqa.png,IQTest,False,B,?,B,False,True
+IQTest_0079_test_001_question_84_page_57_key_A_vqa.png,IQTest,False,A,25,A,False,True
+IQTest_0196_test_004_question_16_page_16_key_B_vqa.png,IQTest,False,B,Kết quả,B,False,True
+IQTest_0039_test_001_question_40_page_25_key_D_vqa.png,IQTest,False,D,E,D,False,True
+IQTest_0229_test_004_question_56_page_52_key_B_vqa.png,IQTest,False,B,",",B,False,True
+IQTest_0207_test_004_question_32_page_28_key_C_vqa.png,IQTest,False,C,Cỏ 4 lá,C,False,True
+IQTest_0153_test_003_question_9_page_9_key_C_vqa.png,IQTest,False,C,4,C,False,True
+IQTest_0070_test_001_question_75_page_51_key_A_vqa.png,IQTest,False,A,7,A,False,True
+IQTest_0227_test_004_question_54_page_50_key_B_vqa.png,IQTest,False,B,7 + 4 + 5 + 9,B,False,True
+IQTest_0069_test_001_question_74_page_50_key_C_vqa.png,IQTest,False,C,4,C,False,True
+IQTest_0235_test_004_question_62_page_57_key_D_vqa.png,IQTest,False,D,+1,D,False,True
+IQTest_0211_test_004_question_36_page_33_key_A_vqa.png,IQTest,False,A,Con ong,A,False,True
+IQTest_0223_test_004_question_50_page_46_key_B_vqa.png,IQTest,False,B,quả chanh,B,False,True
+IQTest_0195_test_004_question_15_page_15_key_C_vqa.png,IQTest,False,C,Kiến,C,False,True
+IQTest_0220_test_004_question_47_page_43_key_A_vqa.png,IQTest,False,A,Kết quả,A,False,True
+IQTest_0030_test_001_question_31_page_19_key_D_vqa.png,IQTest,False,D,+1,D,False,True
+IQTest_0184_test_004_question_4_page_4_key_A_vqa.png,IQTest,False,A,cases,A,False,True
+IQTest_0221_test_004_question_48_page_44_key_D_vqa.png,IQTest,False,D,Bích,D,False,True
+IQTest_0031_test_001_question_32_page_20_key_B_vqa.png,IQTest,False,B,(nhát cắt),B,False,True
+IQTest_0193_test_004_question_13_page_13_key_A_vqa.png,IQTest,False,A,Bạch tuộc,A,False,True
+IQTest_0218_test_004_question_45_page_41_key_C_vqa.png,IQTest,False,C,(quả trứng),C,False,True
+IQTest_0106_test_002_question_11_page_10_key_A_vqa.png,IQTest,False,A,27,A,False,True
+IQTest_0191_test_004_question_11_page_11_key_B_vqa.png,IQTest,False,B,Số ở giữa,B,False,True
+IQTest_0233_test_004_question_60_page_56_key_D_vqa.png,IQTest,False,D,"hình thoi, chấm tròn, dấu cộng",D,False,True
+IQTest_0189_test_004_question_9_page_9_key_C_vqa.png,IQTest,False,C,G,C,False,True
+IQTest_0117_test_002_question_22_page_19_key_B_vqa.png,IQTest,False,B,\pi,B,False,True
+IQTest_0095_test_001_question_105_page_70_key_D_vqa.png,IQTest,False,D,Số thứ nhất,D,False,True
+IQTest_0108_test_002_question_13_page_12_key_C_vqa.png,IQTest,False,C,65536,C,False,True
+IQTest_0187_test_004_question_7_page_7_key_C_vqa.png,IQTest,False,C,+3,C,False,True
+Math_0448_test_258_question_28_page_4_key_D_vqa.png,Math,False,D,3a,D,False,True
+Math_0304_test_059_question_43_page_5_key_D_vqa.png,Math,False,D,aligned,D,False,True
+Math_0100_test_017_question_29_page_4_key_C_vqa.png,Math,False,C,R,C,False,True
+Math_0019_test_004_question_27_page_4_key_B_vqa.png,Math,False,B,\text{CĐ,B,False,True
+Math_0230_test_044_question_31_page_4_key_A_vqa.png,Math,False,A,b,A,False,True
+Math_0127_test_022_question_39_page_6_key_D_vqa.png,Math,False,D,1,D,False,True
+Math_0401_test_080_question_45_page_6_key_B_vqa.png,Math,False,B,B'BG,B,False,True
+Math_0219_test_041_question_38_page_4_key_A_vqa.png,Math,False,A,a\sqrt{3,A,False,True
+Math_0064_test_010_question_30_page_4_key_D_vqa.png,Math,False,D,và,D,False,True
+Math_0418_test_086_question_47_page_6_key_B_vqa.png,Math,False,B,"x_1, x_2, x_3, x_4\",B,False,True
+Math_0417_test_086_question_35_page_4_key_B_vqa.png,Math,False,B,0,B,False,True
+Math_0041_test_007_question_31_page_4_key_C_vqa.png,Math,False,C,CT,C,False,True
+Math_0059_test_010_question_12_page_2_key_D_vqa.png,Math,False,D,ABC,D,False,True
+Math_0128_test_022_question_43_page_6_key_A_vqa.png,Math,False,A,ABC,A,False,True
+Math_0025_test_005_question_14_page_2_key_D_vqa.png,Math,False,D,\Delta ABC,D,False,True
+Math_0220_test_041_question_40_page_5_key_D_vqa.png,Math,False,D,3,D,False,True
+Math_0066_test_010_question_44_page_6_key_C_vqa.png,Math,False,C,a,C,False,True
+Math_0053_test_009_question_3_page_1_key_B_vqa.png,Math,False,B,\text{CĐ,B,False,True
+Math_0247_test_045_question_49_page_8_key_A_vqa.png,Math,False,A,ax+3,A,False,True
+Math_0181_test_033_question_36_page_4_key_C_vqa.png,Math,False,C,1,C,False,True
+Math_0152_test_026_question_36_page_4_key_D_vqa.png,Math,False,D,a\sqrt{3,D,False,True
+Math_0282_test_052_question_26_page_3_key_C_vqa.png,Math,False,C,\text{CĐ,C,False,True
+Math_0445_test_258_question_14_page_2_key_B_vqa.png,Math,False,B,\triangle ABC,B,False,True
+Math_0352_test_070_question_1_page_3_key_C_vqa.png,Math,False,C,R,C,False,True
+Math_0316_test_062_question_46_page_6_key_C_vqa.png,Math,False,C,1,C,False,True
+Math_0113_test_019_question_44_page_9_key_C_vqa.png,Math,False,C,cm,C,False,True
+Math_0125_test_022_question_35_page_5_key_C_vqa.png,Math,False,C,A'CA,C,False,True
+Math_0016_test_004_question_9_page_1_key_D_vqa.png,Math,False,D,1,D,False,True
+Math_0315_test_062_question_42_page_5_key_B_vqa.png,Math,False,B,(2a)^2\sqrt{3,B,False,True
+Math_0403_test_080_question_50_page_7_key_D_vqa.png,Math,False,D,x \to +\infty,D,False,True
+Math_0056_test_009_question_25_page_3_key_A_vqa.png,Math,False,A,matrix,A,False,True
+Math_0009_test_002_question_8_page_1_key_D_vqa.png,Math,False,D,\text{CĐ,D,False,True
+Math_0422_test_087_question_16_page_3_key_D_vqa.png,Math,False,D,-0 + 1,D,False,True
+Math_0237_test_045_question_9_page_2_key_C_vqa.png,Math,False,C,p; q\,C,False,True
+Math_0397_test_080_question_13_page_2_key_D_vqa.png,Math,False,D,R,D,False,True
+Math_0311_test_062_question_30_page_3_key_A_vqa.png,Math,False,A,và,A,False,True
+Math_0307_test_059_question_49_page_6_key_A_vqa.png,Math,False,A,AB^2 + AC^2 - BC^2,A,False,True
+Math_0139_test_024_question_24_page_3_key_A_vqa.png,Math,False,A,R,A,False,True
+Math_0145_test_025_question_16_page_2_key_C_vqa.png,Math,False,C,x \to +\infty,C,False,True
+Math_0406_test_082_question_37_page_4_key_A_vqa.png,Math,False,A,\text{nước,A,False,True
+Math_0212_test_040_question_44_page_5_key_A_vqa.png,Math,False,A,CT,A,False,True
+Math_0275_test_051_question_16_page_2_key_A_vqa.png,Math,False,A,x \to 1^-,A,False,True
+Math_0341_test_066_question_39_page_4_key_C_vqa.png,Math,False,C,x^2 + x - 2,C,False,True
+Math_0306_test_059_question_47_page_5_key_A_vqa.png,Math,False,A,x^4,A,False,True
+Math_0404_test_081_question_14_page_2_key_A_vqa.png,Math,False,A,array,A,False,True
+Math_0112_test_019_question_32_page_7_key_B_vqa.png,Math,False,B,"3, 4, 5, \dots, 31\",B,False,True
+Math_0078_test_014_question_26_page_3_key_A_vqa.png,Math,False,A,CT,A,False,True
+Math_0180_test_033_question_35_page_4_key_C_vqa.png,Math,False,C,và,C,False,True
+Math_0272_test_050_question_37_page_4_key_A_vqa.png,Math,False,A,aligned,A,False,True
+Math_0302_test_059_question_34_page_4_key_C_vqa.png,Math,False,C,\text{CĐ,C,False,True
+Math_0267_test_050_question_8_page_1_key_B_vqa.png,Math,False,B,-1,B,False,True
+Math_0284_test_052_question_38_page_4_key_A_vqa.png,Math,False,A,(cách),A,False,True
+Math_0094_test_016_question_49_page_6_key_D_vqa.png,Math,False,D,-1; 1; 3\,D,False,True
+Math_0251_test_046_question_28_page_4_key_B_vqa.png,Math,False,B,\cos x,B,False,True
+Math_0111_test_019_question_6_page_2_key_B_vqa.png,Math,False,B,R,B,False,True
+Math_0233_test_044_question_48_page_6_key_D_vqa.png,Math,False,D,-3,D,False,True
+Math_0287_test_053_question_18_page_2_key_B_vqa.png,Math,False,B,2,B,False,True
+Math_0049_test_008_question_31_page_4_key_A_vqa.png,Math,False,A,CT,A,False,True
+Math_0326_test_064_question_44_page_5_key_A_vqa.png,Math,False,A,1,A,False,True
+Math_0435_test_090_question_30_page_3_key_D_vqa.png,Math,False,D,H,D,False,True
+Math_0096_test_017_question_5_page_1_key_D_vqa.png,Math,False,D,m,D,False,True
+Math_0320_test_063_question_35_page_4_key_B_vqa.png,Math,False,B,x \to +\infty,B,False,True
+Math_0245_test_045_question_43_page_7_key_A_vqa.png,Math,False,A,2,A,False,True
+Math_0036_test_006_question_44_page_6_key_B_vqa.png,Math,False,B,AB^2 - \Delta x^2,B,False,True
+Math_0376_test_075_question_45_page_5_key_B_vqa.png,Math,False,B,[0; \pi],B,False,True
+Math_0411_test_084_question_19_page_3_key_C_vqa.png,Math,False,C,5,C,False,True
+Math_0174_test_033_question_3_page_1_key_B_vqa.png,Math,False,B,x \to -\infty,B,False,True
+Math_0020_test_004_question_30_page_4_key_C_vqa.png,Math,False,C,AM'A',C,False,True
+Math_0303_test_059_question_39_page_4_key_B_vqa.png,Math,False,B,cm,B,False,True
+Math_0260_test_047_question_45_page_5_key_B_vqa.png,Math,False,B,aligned,B,False,True
+Math_0188_test_036_question_18_page_2_key_A_vqa.png,Math,False,A,array,A,False,True
+Math_0022_test_004_question_44_page_6_key_A_vqa.png,Math,False,A,1,A,False,True
+Math_0126_test_022_question_36_page_5_key_C_vqa.png,Math,False,C,2,C,False,True
+Math_0328_test_065_question_2_page_1_key_B_vqa.png,Math,False,B,x \to -\infty,B,False,True
+Math_0225_test_043_question_45_page_5_key_B_vqa.png,Math,False,B,aligned,B,False,True
+Math_0244_test_045_question_42_page_7_key_A_vqa.png,Math,False,A,1,A,False,True
+Math_0321_test_063_question_43_page_5_key_D_vqa.png,Math,False,D,a\sqrt{3,D,False,True
+Math_0250_test_046_question_21_page_3_key_A_vqa.png,Math,False,A,5,A,False,True
+Math_0388_test_078_question_46_page_6_key_D_vqa.png,Math,False,D,và,D,False,True
+Math_0171_test_031_question_12_page_2_key_B_vqa.png,Math,False,B,2x + 3,B,False,True
+Math_0223_test_043_question_21_page_2_key_B_vqa.png,Math,False,B,array,B,False,True
+Math_0006_test_001_question_48_page_6_key_A_vqa.png,Math,False,A,cm,A,False,True
+Math_0327_test_064_question_48_page_6_key_D_vqa.png,Math,False,D,\max,D,False,True
+Math_0330_test_065_question_17_page_2_key_A_vqa.png,Math,False,A,3,A,False,True
+Math_0202_test_038_question_36_page_4_key_D_vqa.png,Math,False,D,R,D,False,True
+Math_0042_test_007_question_41_page_5_key_D_vqa.png,Math,False,D,aligned,D,False,True
+Math_0312_test_062_question_32_page_4_key_D_vqa.png,Math,False,D,SBA,D,False,True
+Math_0331_test_065_question_22_page_3_key_A_vqa.png,Math,False,A,[-2; 2],A,False,True
+Math_0374_test_075_question_32_page_4_key_A_vqa.png,Math,False,A,hoặc,A,False,True
+Math_0133_test_023_question_35_page_5_key_B_vqa.png,Math,False,B,SBA,B,False,True
+Math_0367_test_071_question_37_page_4_key_A_vqa.png,Math,False,A,\text{trụ,A,False,True
+Math_0075_test_014_question_3_page_1_key_C_vqa.png,Math,False,C,x \to \pm\infty,C,False,True
+Math_0221_test_041_question_41_page_5_key_C_vqa.png,Math,False,C,array,C,False,True
+Math_0420_test_087_question_7_page_1_key_C_vqa.png,Math,False,C,4,C,False,True
+Math_0288_test_053_question_21_page_2_key_C_vqa.png,Math,False,C,\text{cđ,C,False,True
+Math_0372_test_075_question_11_page_2_key_D_vqa.png,Math,False,D,R,D,False,True
+Math_0092_test_016_question_42_page_5_key_A_vqa.png,Math,False,A,2,A,False,True
+Math_0054_test_009_question_4_page_1_key_C_vqa.png,Math,False,C,R,C,False,True
+Math_0371_test_073_question_38_page_4_key_B_vqa.png,Math,False,B,3,B,False,True
+Math_0024_test_005_question_9_page_1_key_A_vqa.png,Math,False,A,x \to +\infty,A,False,True
+Math_0427_test_087_question_42_page_5_key_A_vqa.png,Math,False,A,x-1,A,False,True
+Math_0413_test_084_question_34_page_4_key_B_vqa.png,Math,False,B,R,B,False,True
+Math_0146_test_025_question_21_page_3_key_D_vqa.png,Math,False,D,2,D,False,True
+Math_0014_test_003_question_31_page_3_key_A_vqa.png,Math,False,A,CT,A,False,True
+Math_0310_test_062_question_11_page_2_key_A_vqa.png,Math,False,A,\text{CĐ,A,False,True
+Math_0346_test_068_question_13_page_2_key_A_vqa.png,Math,False,A,aligned,A,False,True
+Math_0052_test_008_question_50_page_7_key_C_vqa.png,Math,False,C,x,C,False,True
+Math_0342_test_066_question_44_page_5_key_A_vqa.png,Math,False,A,-1,A,False,True
+Math_0082_test_014_question_41_page_5_key_B_vqa.png,Math,False,B,array,B,False,True
+Math_0129_test_022_question_44_page_7_key_C_vqa.png,Math,False,C,cm,C,False,True
+Math_0377_test_075_question_48_page_6_key_A_vqa.png,Math,False,A,1-x,A,False,True
+Math_0243_test_045_question_39_page_6_key_A_vqa.png,Math,False,A,1458,A,False,True
+Math_0098_test_017_question_21_page_3_key_C_vqa.png,Math,False,C,2,C,False,True
+Math_0407_test_082_question_44_page_5_key_B_vqa.png,Math,False,B,[0; 6],B,False,True
+Math_0093_test_016_question_44_page_5_key_C_vqa.png,Math,False,C,d,C,False,True
+Math_0339_test_066_question_32_page_4_key_D_vqa.png,Math,False,D,\text{tp,D,False,True
+Math_0239_test_045_question_17_page_3_key_A_vqa.png,Math,False,A,1,A,False,True
+Math_0356_test_070_question_13_page_2_key_C_vqa.png,Math,False,C,CT,C,False,True
+Math_0086_test_016_question_4_page_1_key_C_vqa.png,Math,False,C,[-1; 3],C,False,True
+Math_0134_test_023_question_44_page_7_key_A_vqa.png,Math,False,A,m,A,False,True
+Math_0242_test_045_question_33_page_5_key_C_vqa.png,Math,False,C,AC,C,False,True
+Math_0153_test_026_question_46_page_5_key_A_vqa.png,Math,False,A,dm,A,False,True
+Math_0073_test_012_question_43_page_4_key_D_vqa.png,Math,False,D,C'AC,D,False,True
+Math_0444_test_258_question_9_page_2_key_B_vqa.png,Math,False,B,ax+b,B,False,True
+Math_0319_test_063_question_17_page_2_key_C_vqa.png,Math,False,C,\text{CĐ,C,False,True
+Math_0106_test_018_question_46_page_9_key_B_vqa.png,Math,False,B,8x,B,False,True
+Math_0249_test_046_question_20_page_3_key_A_vqa.png,Math,False,A,x \to -\infty,A,False,True
+Math_0067_test_010_question_48_page_7_key_C_vqa.png,Math,False,C,x,C,False,True
+Math_0231_test_044_question_44_page_6_key_B_vqa.png,Math,False,B,\text{trụ,B,False,True
+Math_0095_test_017_question_2_page_1_key_D_vqa.png,Math,False,D,cases,D,False,True
+Math_0176_test_033_question_11_page_2_key_D_vqa.png,Math,False,D,CT,D,False,True
+Math_0378_test_076_question_14_page_2_key_A_vqa.png,Math,False,A,2,A,False,True
+Math_0136_test_023_question_48_page_8_key_B_vqa.png,Math,False,B,x_0,B,False,True
+Math_0043_test_007_question_44_page_5_key_C_vqa.png,Math,False,C,x,C,False,True
+Math_0392_test_079_question_43_page_5_key_A_vqa.png,Math,False,A,n,A,False,True
+Math_0277_test_051_question_28_page_3_key_C_vqa.png,Math,False,C,CT,C,False,True
+Math_0081_test_014_question_36_page_4_key_D_vqa.png,Math,False,D,theo giao tuyến,D,False,True
+Math_0162_test_027_question_45_page_5_key_A_vqa.png,Math,False,A,BC'A,A,False,True
+Math_0195_test_037_question_32_page_4_key_B_vqa.png,Math,False,B,\text{CĐ,B,False,True
+Math_0396_test_080_question_4_page_1_key_A_vqa.png,Math,False,A,x \to -\infty,A,False,True
+Math_0398_test_080_question_26_page_4_key_B_vqa.png,Math,False,B,C'BC,B,False,True
+Math_0285_test_052_question_39_page_4_key_A_vqa.png,Math,False,A,-1; 0; 2\,A,False,True
+Math_0216_test_041_question_4_page_1_key_C_vqa.png,Math,False,C,[-3; 3],C,False,True
+Math_0196_test_037_question_45_page_5_key_D_vqa.png,Math,False,D,2,D,False,True
+Math_0314_test_062_question_39_page_5_key_B_vqa.png,Math,False,B,aligned,B,False,True
+Math_0359_test_070_question_33_page_5_key_A_vqa.png,Math,False,A,c,A,False,True
+Math_0118_test_020_question_35_page_6_key_A_vqa.png,Math,False,A,\frac{\pi,A,False,True
+Math_0258_test_047_question_39_page_4_key_C_vqa.png,Math,False,C,AA'^2 + A'B'^2,C,False,True
+Math_0087_test_016_question_8_page_2_key_C_vqa.png,Math,False,C,\text{CĐ,C,False,True
+Math_0186_test_035_question_19_page_3_key_C_vqa.png,Math,False,C,ax+b,C,False,True
+Math_0252_test_046_question_31_page_4_key_B_vqa.png,Math,False,B,\text{tròn,B,False,True
+Math_0385_test_078_question_7_page_1_key_A_vqa.png,Math,False,A,R,A,False,True
+Math_0421_test_087_question_10_page_2_key_B_vqa.png,Math,False,B,-1,B,False,True
+Math_0449_test_258_question_30_page_5_key_D_vqa.png,Math,False,D,cases,D,False,True
+Math_0291_test_053_question_48_page_4_key_A_vqa.png,Math,False,A,aligned,A,False,True
+Math_0337_test_066_question_11_page_2_key_B_vqa.png,Math,False,B,x \to +\infty,B,False,True
+Math_0121_test_020_question_47_page_8_key_D_vqa.png,Math,False,D,array,D,False,True
+Math_0443_test_092_question_39_page_4_key_B_vqa.png,Math,False,B,Z,B,False,True
+Math_0280_test_052_question_18_page_2_key_C_vqa.png,Math,False,C,R,C,False,True
+Math_0117_test_020_question_25_page_4_key_B_vqa.png,Math,False,B,y_A + y_C,B,False,True
+Math_0088_test_016_question_15_page_2_key_D_vqa.png,Math,False,D,2x - 3,D,False,True
+Math_0264_test_048_question_39_page_4_key_C_vqa.png,Math,False,C,a\sqrt{2,C,False,True
+Math_0380_test_076_question_26_page_3_key_C_vqa.png,Math,False,C,SAH,C,False,True
+Math_0148_test_026_question_22_page_2_key_B_vqa.png,Math,False,B,x-2,B,False,True
+Math_0060_test_010_question_18_page_2_key_D_vqa.png,Math,False,D,R,D,False,True
+Math_0057_test_009_question_27_page_4_key_B_vqa.png,Math,False,B,-2,B,False,True
+Math_0141_test_024_question_42_page_5_key_C_vqa.png,Math,False,C,R,C,False,True
+Math_0281_test_052_question_20_page_2_key_A_vqa.png,Math,False,A,x \to \pm\infty,A,False,True
+Math_0203_test_038_question_44_page_5_key_A_vqa.png,Math,False,A,3x^2,A,False,True
+Math_0410_test_083_question_44_page_5_key_C_vqa.png,Math,False,C,(cm),C,False,True
+Math_0452_test_259_question_15_page_2_key_B_vqa.png,Math,False,B,CT,B,False,True
+Math_0029_test_005_question_31_page_4_key_A_vqa.png,Math,False,A,0; 1\,A,False,True
+Math_0363_test_070_question_46_page_6_key_D_vqa.png,Math,False,D,3,D,False,True
+Math_0366_test_071_question_13_page_2_key_D_vqa.png,Math,False,D,x^6,D,False,True
+Math_0213_test_040_question_45_page_6_key_B_vqa.png,Math,False,B,a\sqrt{3,B,False,True
+Math_0382_test_076_question_42_page_4_key_C_vqa.png,Math,False,C,1,C,False,True
+Math_0061_test_010_question_23_page_3_key_C_vqa.png,Math,False,C,R,C,False,True
+Math_0207_test_039_question_13_page_3_key_A_vqa.png,Math,False,A,x \to +\infty,A,False,True
+Math_0426_test_087_question_35_page_5_key_D_vqa.png,Math,False,D,x_1,D,False,True
+Math_0416_test_086_question_30_page_3_key_D_vqa.png,Math,False,D,CT,D,False,True
+Math_0119_test_020_question_37_page_6_key_B_vqa.png,Math,False,B,1,B,False,True
+Math_0384_test_078_question_1_page_1_key_D_vqa.png,Math,False,D,1,D,False,True
+Math_0293_test_055_question_6_page_1_key_A_vqa.png,Math,False,A,R,A,False,True
+Math_0051_test_008_question_41_page_6_key_A_vqa.png,Math,False,A,array,A,False,True
+Math_0432_test_090_question_15_page_2_key_D_vqa.png,Math,False,D,x \to -\infty,D,False,True
+Math_0357_test_070_question_22_page_3_key_D_vqa.png,Math,False,D,x \to -\infty,D,False,True
+Math_0317_test_062_question_49_page_6_key_D_vqa.png,Math,False,D,2m,D,False,True
+Math_0079_test_014_question_31_page_4_key_B_vqa.png,Math,False,B,và,B,False,True
+Math_0335_test_065_question_46_page_6_key_A_vqa.png,Math,False,A,t-1,A,False,True
+Math_0379_test_076_question_23_page_2_key_A_vqa.png,Math,False,A,ax+b,A,False,True
+Math_0441_test_091_question_45_page_5_key_B_vqa.png,Math,False,B,aligned,B,False,True
+Math_0104_test_018_question_7_page_2_key_A_vqa.png,Math,False,A,\text{CĐ,A,False,True
+Math_0122_test_021_question_7_page_2_key_C_vqa.png,Math,False,C,1,C,False,True
+Math_0300_test_057_question_15_page_2_key_C_vqa.png,Math,False,C,5,C,False,True
+Math_0440_test_091_question_38_page_4_key_A_vqa.png,Math,False,A,1,A,False,True
+Math_0161_test_027_question_44_page_5_key_B_vqa.png,Math,False,B,20,B,False,True
+Math_0084_test_016_question_1_page_1_key_A_vqa.png,Math,False,A,1,A,False,True
+Math_0210_test_040_question_25_page_3_key_C_vqa.png,Math,False,C,m,C,False,True
+Math_0393_test_079_question_47_page_6_key_C_vqa.png,Math,False,C,0,C,False,True
+Math_0257_test_047_question_34_page_4_key_B_vqa.png,Math,False,B,CB'H,B,False,True
+Math_0389_test_079_question_23_page_3_key_D_vqa.png,Math,False,D,CT,D,False,True
+Math_0143_test_024_question_48_page_6_key_B_vqa.png,Math,False,B,1,B,False,True
+Math_0278_test_051_question_32_page_3_key_C_vqa.png,Math,False,C,2,C,False,True
+Math_0120_test_020_question_40_page_7_key_B_vqa.png,Math,False,B,\text{trụ,B,False,True
+Math_0430_test_089_question_37_page_3_key_C_vqa.png,Math,False,C,1,C,False,True
+Math_0070_test_012_question_14_page_2_key_B_vqa.png,Math,False,B,3,B,False,True
+Math_0351_test_070_question_1_page_2_key_B_vqa.png,Math,False,B,-x - 2,B,False,True
+Math_0010_test_003_question_9_page_1_key_C_vqa.png,Math,False,C,aligned,C,False,True
+Math_0399_test_080_question_35_page_5_key_A_vqa.png,Math,False,A,3,A,False,True
+Math_0456_test_259_question_47_page_6_key_D_vqa.png,Math,False,D,f'(x),D,False,True
+Math_0246_test_045_question_48_page_8_key_B_vqa.png,Math,False,B,h - y,B,False,True
+Math_0218_test_041_question_36_page_4_key_A_vqa.png,Math,False,A,u \in [-1; 2],A,False,True
+Math_0072_test_012_question_40_page_4_key_B_vqa.png,Math,False,B,x,B,False,True
+Math_0386_test_078_question_37_page_5_key_D_vqa.png,Math,False,D,2,D,False,True
+Math_0065_test_010_question_33_page_5_key_A_vqa.png,Math,False,A,R,A,False,True
+Math_0431_test_089_question_39_page_3_key_D_vqa.png,Math,False,D,5,D,False,True
+Math_0345_test_068_question_4_page_1_key_A_vqa.png,Math,False,A,Số điểm cực trị của,A,False,True
+Math_0074_test_012_question_48_page_5_key_B_vqa.png,Math,False,B,"-2, 0, 2\",B,False,True
+Math_0419_test_086_question_49_page_6_key_B_vqa.png,Math,False,B,1,B,False,True
+Math_0232_test_044_question_46_page_6_key_D_vqa.png,Math,False,D,0; 4\,D,False,True
+Math_0209_test_040_question_10_page_2_key_C_vqa.png,Math,False,C,1,C,False,True
+Math_0350_test_068_question_50_page_6_key_D_vqa.png,Math,False,D,\text{CĐ,D,False,True
+Math_0099_test_017_question_24_page_3_key_A_vqa.png,Math,False,A,\text{CĐ,A,False,True
+Math_0361_test_070_question_44_page_6_key_C_vqa.png,Math,False,C,\pi,C,False,True
+Math_0400_test_080_question_44_page_6_key_C_vqa.png,Math,False,C,m,C,False,True
+Math_0437_test_090_question_48_page_5_key_C_vqa.png,Math,False,C,vì,C,False,True
+Math_0322_test_063_question_44_page_5_key_B_vqa.png,Math,False,B,R,B,False,True
+Math_0332_test_065_question_27_page_4_key_B_vqa.png,Math,False,B,ax - 2,B,False,True
+Math_0224_test_043_question_34_page_4_key_B_vqa.png,Math,False,B,2,B,False,True
+Math_0253_test_046_question_41_page_6_key_C_vqa.png,Math,False,C,2b,C,False,True
+Math_0189_test_036_question_24_page_3_key_B_vqa.png,Math,False,B,R,B,False,True
+Math_0142_test_024_question_45_page_5_key_B_vqa.png,Math,False,B,-1,B,False,True
+Math_0340_test_066_question_36_page_4_key_C_vqa.png,Math,False,C,a,C,False,True
+Math_0187_test_035_question_47_page_6_key_C_vqa.png,Math,False,C,x,C,False,True
+Math_0271_test_050_question_30_page_3_key_D_vqa.png,Math,False,D,C'BA',D,False,True
+Math_0262_test_048_question_27_page_3_key_A_vqa.png,Math,False,A,m,A,False,True
+Math_0235_test_045_question_2_page_1_key_C_vqa.png,Math,False,C,2b,C,False,True
+Math_0083_test_014_question_42_page_5_key_A_vqa.png,Math,False,A,(km),A,False,True
+Math_0297_test_055_question_48_page_6_key_D_vqa.png,Math,False,D,S_1,D,False,True
+Math_0021_test_004_question_31_page_4_key_D_vqa.png,Math,False,D,1; 3\,D,False,True
+Math_0454_test_259_question_33_page_4_key_B_vqa.png,Math,False,B,AC^2 - AB^2,B,False,True
+Math_0201_test_038_question_31_page_4_key_B_vqa.png,Math,False,B,SDA,B,False,True
+Math_0375_test_075_question_42_page_5_key_A_vqa.png,Math,False,A,ABCD,A,False,True
+Math_0289_test_053_question_28_page_2_key_A_vqa.png,Math,False,A,CT,A,False,True
+Math_0394_test_079_question_49_page_6_key_A_vqa.png,Math,False,A,[0; 5],A,False,True
+Math_0194_test_037_question_28_page_3_key_A_vqa.png,Math,False,A,SCA,A,False,True
+Math_0116_test_020_question_18_page_3_key_B_vqa.png,Math,False,B,SCA,B,False,True
+Math_0450_test_258_question_31_page_5_key_C_vqa.png,Math,False,C,\text{CT,C,False,True
+Math_0265_test_048_question_41_page_5_key_B_vqa.png,Math,False,B,R,B,False,True
+Math_0402_test_080_question_47_page_6_key_B_vqa.png,Math,False,B,x^2,B,False,True
+Math_0123_test_021_question_44_page_7_key_B_vqa.png,Math,False,B,\text{vuông,B,False,True
+Math_0391_test_079_question_38_page_4_key_A_vqa.png,Math,False,A,h,A,False,True
+Math_0313_test_062_question_33_page_4_key_D_vqa.png,Math,False,D,ax+b,D,False,True
+Math_0423_test_087_question_17_page_3_key_D_vqa.png,Math,False,D,3,D,False,True
+Math_0424_test_087_question_22_page_3_key_D_vqa.png,Math,False,D,R,D,False,True
+Math_0155_test_026_question_50_page_6_key_C_vqa.png,Math,False,C,(x_B - x_A)^2 + (y_B - y_A)^2,C,False,True
+Math_0348_test_068_question_41_page_5_key_A_vqa.png,Math,False,A,ax - b,A,False,True
+Math_0160_test_027_question_36_page_4_key_B_vqa.png,Math,False,B,1,B,False,True
+Geography_0181_test_044_question_21_page_3_key_C_vqa.png,Geography,False,C,"399,3",C,False,True
+Geography_0139_test_033_question_78_page_3_key_B_vqa.png,Geography,False,B,364,B,False,True
+Geography_0060_test_001_question_51_page_1_key_D_vqa.png,Geography,False,D,GDP bình quân đầu người,D,False,True
+Geography_0301_test_074_question_75_page_3_key_A_vqa.png,Geography,False,A,Mật độ dân số,A,False,True
+Geography_0055_test_001_question_43_page_16_key_B_vqa.png,Geography,False,B,",",B,False,True
+Geography_0146_test_035_question_41_page_1_key_B_vqa.png,Geography,False,B,Mật độ dân số,B,False,True
+Geography_0433_test_091_question_64_page_17_key_D_vqa.png,Geography,False,D,Chi tiêu bình quân (USD/người),D,False,True
+Geography_0235_test_059_question_69_page_3_key_D_vqa.png,Geography,False,D,219,D,False,True
+Geography_0136_test_031_question_17_page_2_key_B_vqa.png,Geography,False,B,Số dân nông thôn,B,False,True
+Geography_0293_test_073_question_10_page_2_key_D_vqa.png,Geography,False,D,"11508,0",D,False,True
+Geography_0138_test_033_question_77_page_3_key_D_vqa.png,Geography,False,D,",",D,False,True
+Geography_0215_test_053_question_75_page_4_key_A_vqa.png,Geography,False,A,"2075,7",A,False,True
+Geography_0450_test_092_question_23_page_28_key_B_vqa.png,Geography,False,B,C,B,False,True
+Geography_0225_test_056_question_27_page_2_key_C_vqa.png,Geography,False,C,"1059,1",C,False,True
+Geography_0291_test_072_question_14_page_3_key_B_vqa.png,Geography,False,B,C,B,False,True
+Geography_0321_test_079_question_62_page_2_key_C_vqa.png,Geography,False,C,",",C,False,True
+Geography_0131_test_030_question_19_page_2_key_B_vqa.png,Geography,False,B,1135,B,False,True
+Geography_0457_test_092_question_31_page_40_key_A_vqa.png,Geography,False,A,Tổng,A,False,True
+Geography_0396_test_090_question_69_page_56_key_A_vqa.png,Geography,False,A,",",A,False,True
+Geography_0099_test_029_question_41_page_32_key_D_vqa.png,Geography,False,D,USD,D,False,True
+Geography_0168_test_041_question_68_page_3_key_A_vqa.png,Geography,False,A,"19,8",A,False,True
+Geography_0308_test_076_question_21_page_2_key_A_vqa.png,Geography,False,A,người/km,A,False,True
+Geography_0154_test_037_question_41_page_1_key_B_vqa.png,Geography,False,B,"154,05",B,False,True
+Geography_0366_test_090_question_13_page_30_key_A_vqa.png,Geography,False,A,"4\,249,5",A,False,True
+Geography_0071_test_006_question_14_page_3_key_A_vqa.png,Geography,False,A,",",A,False,True
+Geography_0300_test_074_question_73_page_3_key_C_vqa.png,Geography,False,C,"355,1",C,False,True
+Geography_0381_test_090_question_38_page_27_key_A_vqa.png,Geography,False,A,",",A,False,True
+Geography_0144_test_034_question_19_page_2_key_A_vqa.png,Geography,False,A,389,A,False,True
+Geography_0095_test_029_question_41_page_16_key_D_vqa.png,Geography,False,D,"7,0",D,False,True
+Geography_0379_test_090_question_37_page_4_key_C_vqa.png,Geography,False,C,"759,2",C,False,True
+Geography_0043_test_001_question_37_page_28_key_C_vqa.png,Geography,False,C,642,C,False,True
+Geography_0230_test_058_question_61_page_15_key_D_vqa.png,Geography,False,D,4136,D,False,True
+Geography_0191_test_047_question_41_page_1_key_C_vqa.png,Geography,False,C,"188,6",C,False,True
+Geography_0096_test_029_question_41_page_20_key_C_vqa.png,Geography,False,C,"1205,5",C,False,True
+Geography_0466_test_092_question_40_page_36_key_B_vqa.png,Geography,False,B,",",B,False,True
+Geography_0092_test_029_question_41_page_4_key_B_vqa.png,Geography,False,B,Mật độ dân số,B,False,True
+Geography_0058_test_001_question_45_page_10_key_B_vqa.png,Geography,False,B,nghìn km,B,False,True
+Geography_0362_test_089_question_78_page_4_key_D_vqa.png,Geography,False,D,",",D,False,True
+Geography_0022_test_001_question_19_page_68_key_B_vqa.png,Geography,False,B,Dân số,B,False,True
+Geography_0158_test_038_question_41_page_1_key_B_vqa.png,Geography,False,B,",",B,False,True
+Geography_0264_test_066_question_22_page_2_key_D_vqa.png,Geography,False,D,Mật độ dân số,D,False,True
+Geography_0031_test_001_question_28_page_73_key_B_vqa.png,Geography,False,B,Dân số,B,False,True
+Geography_0386_test_090_question_40_page_5_key_C_vqa.png,Geography,False,C,"1470,7",C,False,True
+Geography_0103_test_029_question_45_page_8_key_D_vqa.png,Geography,False,D,Tỉ suất sinh,D,False,True
+Geography_0184_test_045_question_68_page_3_key_B_vqa.png,Geography,False,B,Mật độ dân số,B,False,True
+Geography_0467_test_092_question_40_page_41_key_C_vqa.png,Geography,False,C,2000,C,False,True
+Geography_0246_test_062_question_2_page_7_key_B_vqa.png,Geography,False,B,",",B,False,True
+Geography_0360_test_089_question_67_page_3_key_B_vqa.png,Geography,False,B,"45,2",B,False,True
+Geography_0082_test_020_question_14_page_3_key_D_vqa.png,Geography,False,D,Năng suất,D,False,True
+Geography_0460_test_092_question_36_page_16_key_A_vqa.png,Geography,False,A,Sản lượng bình quân,A,False,True
+Geography_0085_test_023_question_14_page_3_key_C_vqa.png,Geography,False,C,người/km,C,False,True
+Geography_0369_test_090_question_18_page_18_key_D_vqa.png,Geography,False,D,Cân bằng ẩm,D,False,True
+Geography_0234_test_059_question_63_page_2_key_C_vqa.png,Geography,False,C,Mật độ dân số,C,False,True
+Geography_0108_test_029_question_45_page_28_key_A_vqa.png,Geography,False,A,",",A,False,True
+Geography_0473_test_092_question_60_page_3_key_A_vqa.png,Geography,False,A,"3,4",A,False,True
+Geography_0017_test_001_question_12_page_48_key_C_vqa.png,Geography,False,C,1135,C,False,True
+Geography_0176_test_043_question_29_page_3_key_C_vqa.png,Geography,False,C,"1119{,",C,False,True
+Geography_0430_test_091_question_60_page_3_key_A_vqa.png,Geography,False,A,15\ 553,A,False,True
+Geography_0429_test_091_question_58_page_32_key_C_vqa.png,Geography,False,C,"976{,",C,False,True
+Geography_0104_test_029_question_45_page_12_key_B_vqa.png,Geography,False,B,km,B,False,True
+Geography_0199_test_049_question_8_page_1_key_C_vqa.png,Geography,False,C,Tỉ lệ gia tăng tự nhiên,C,False,True
+Geography_0094_test_029_question_41_page_12_key_B_vqa.png,Geography,False,B,"5190,1",B,False,True
+Geography_0355_test_088_question_13_page_2_key_B_vqa.png,Geography,False,B,",",B,False,True
+Geography_0019_test_001_question_13_page_77_key_C_vqa.png,Geography,False,C,",",C,False,True
+Geography_0470_test_092_question_56_page_2_key_D_vqa.png,Geography,False,D,"101043,7",D,False,True
+Geography_0155_test_037_question_45_page_1_key_B_vqa.png,Geography,False,B,"1059,1",B,False,True
+Geography_0080_test_018_question_18_page_2_key_A_vqa.png,Geography,False,A,",",A,False,True
+Geography_0083_test_021_question_13_page_3_key_A_vqa.png,Geography,False,A,",",A,False,True
+Geography_0361_test_089_question_68_page_3_key_D_vqa.png,Geography,False,D,3542101,D,False,True
+Geography_0331_test_082_question_17_page_2_key_D_vqa.png,Geography,False,D,Năng suất,D,False,True
+Geography_0135_test_031_question_7_page_1_key_C_vqa.png,Geography,False,C,15,C,False,True
+Geography_0101_test_029_question_45_page_1_key_A_vqa.png,Geography,False,A,"11,5",A,False,True
+Geography_0166_test_040_question_57_page_1_key_C_vqa.png,Geography,False,C,Mật độ dân số,C,False,True
+Geography_0458_test_092_question_35_page_16_key_A_vqa.png,Geography,False,A,",",A,False,True
+Geography_0435_test_091_question_66_page_33_key_D_vqa.png,Geography,False,D,141\ 250,D,False,True
+Geography_0159_test_038_question_45_page_1_key_B_vqa.png,Geography,False,B,",",B,False,True
+Geography_0276_test_069_question_46_page_9_key_A_vqa.png,Geography,False,A,17033,A,False,True
+Geography_0304_test_075_question_61_page_2_key_A_vqa.png,Geography,False,A,205305,A,False,True
+Geography_0284_test_070_question_29_page_3_key_D_vqa.png,Geography,False,D,C,D,False,True
+Geography_0009_test_001_question_4_page_67_key_C_vqa.png,Geography,False,C,"294,5",C,False,True
+Geography_0288_test_071_question_70_page_4_key_C_vqa.png,Geography,False,C,",",C,False,True
+Geography_0219_test_054_question_74_page_4_key_C_vqa.png,Geography,False,C,359,C,False,True
+Geography_0289_test_072_question_7_page_1_key_A_vqa.png,Geography,False,A,mm,A,False,True
+Geography_0224_test_056_question_18_page_2_key_B_vqa.png,Geography,False,B,Mật độ dân số,B,False,True
+Geography_0239_test_060_question_65_page_3_key_A_vqa.png,Geography,False,A,"2369,7",A,False,True
+Geography_0206_test_050_question_34_page_3_key_D_vqa.png,Geography,False,D,"97\,263",D,False,True
+Geography_0274_test_069_question_41_page_4_key_B_vqa.png,Geography,False,B,101\ 726,B,False,True
+Geography_0324_test_080_question_61_page_2_key_D_vqa.png,Geography,False,D,Bình quân sản lượng lúa,D,False,True
+Geography_0421_test_091_question_40_page_24_key_C_vqa.png,Geography,False,C,"7816,2",C,False,True
+Geography_0377_test_090_question_36_page_4_key_C_vqa.png,Geography,False,C,"3,4",C,False,True
+Geography_0261_test_065_question_20_page_3_key_C_vqa.png,Geography,False,C,"2728,3",C,False,True
+Geography_0074_test_009_question_18_page_3_key_A_vqa.png,Geography,False,A,"143,6",A,False,True
+Geography_0422_test_091_question_40_page_40_key_B_vqa.png,Geography,False,B,38.165,B,False,True
+Geography_0130_test_030_question_1_page_1_key_A_vqa.png,Geography,False,A,Số dân,A,False,True
+Geography_0098_test_029_question_41_page_28_key_A_vqa.png,Geography,False,A,Tỉ lệ dân thành thị,A,False,True
+Geography_0343_test_084_question_19_page_3_key_D_vqa.png,Geography,False,D,",",D,False,True
+Geography_0367_test_090_question_13_page_60_key_D_vqa.png,Geography,False,D,C,D,False,True
+Geography_0363_test_090_question_4_page_29_key_B_vqa.png,Geography,False,B,",",B,False,True
+Geography_0256_test_064_question_45_page_1_key_A_vqa.png,Geography,False,A,Mật độ dân số,A,False,True
+Geography_0417_test_091_question_38_page_39_key_C_vqa.png,Geography,False,C,",",C,False,True
+Geography_0217_test_054_question_48_page_1_key_D_vqa.png,Geography,False,D,",",D,False,True
+Geography_0052_test_001_question_39_page_90_key_B_vqa.png,Geography,False,B,Tỉ lệ dân thành thị,B,False,True
+Geography_0229_test_057_question_58_page_2_key_A_vqa.png,Geography,False,A,Số dân,A,False,True
+Geography_0053_test_001_question_39_page_95_key_A_vqa.png,Geography,False,A,C,A,False,True
+Geography_0145_test_034_question_37_page_4_key_B_vqa.png,Geography,False,B,3464,B,False,True
+Geography_0382_test_090_question_39_page_4_key_D_vqa.png,Geography,False,D,"3\,116,5",D,False,True
+Geography_0443_test_092_question_6_page_49_key_A_vqa.png,Geography,False,A,"11\,674,3",A,False,True
+Geography_0209_test_052_question_44_page_1_key_B_vqa.png,Geography,False,B,"7645,3",B,False,True
+Geography_0255_test_064_question_41_page_1_key_B_vqa.png,Geography,False,B,",",B,False,True
+Geography_0054_test_001_question_43_page_1_key_A_vqa.png,Geography,False,A,\text{Dân số,A,False,True
+Geography_0299_test_073_question_40_page_6_key_B_vqa.png,Geography,False,B,Mật độ dân số,B,False,True
+Geography_0476_test_092_question_68_page_4_key_C_vqa.png,Geography,False,C,",",C,False,True
+Geography_0285_test_070_question_37_page_4_key_D_vqa.png,Geography,False,D,m,D,False,True
+Geography_0005_test_001_question_3_page_43_key_C_vqa.png,Geography,False,C,"505,9",C,False,True
+Geography_0028_test_001_question_27_page_27_key_C_vqa.png,Geography,False,C,"88,6",C,False,True
+Geography_0478_test_092_question_72_page_23_key_C_vqa.png,Geography,False,C,Tỉ trọng,C,False,True
+Geography_0016_test_001_question_11_page_30_key_C_vqa.png,Geography,False,C,USD,C,False,True
+Geography_0242_test_061_question_63_page_2_key_A_vqa.png,Geography,False,A,",",A,False,True
+Geography_0398_test_090_question_71_page_42_key_B_vqa.png,Geography,False,B,"9,0",B,False,True
+Geography_0479_test_092_question_77_page_24_key_C_vqa.png,Geography,False,C,"10,1",C,False,True
+Geography_0354_test_087_question_30_page_4_key_B_vqa.png,Geography,False,B,"49047,3",B,False,True
+Geography_0027_test_001_question_25_page_63_key_D_vqa.png,Geography,False,D,",",D,False,True
+Geography_0059_test_001_question_49_page_5_key_D_vqa.png,Geography,False,D,\text{Số dân thành thị,D,False,True
+Chemistry_0184_test_056_question_62_page_9_key_D_vqa.png,Chemistry,False,D,CH,D,False,True
+Chemistry_0259_test_091_question_29_page_5_key_B_vqa.png,Chemistry,False,B,NaOH,B,False,True
+Chemistry_0153_test_054_question_57_page_29_key_C_vqa.png,Chemistry,False,C,NH,C,False,True
+Chemistry_0264_test_095_question_24_page_2_key_B_vqa.png,Chemistry,False,B,C,B,False,True
+Chemistry_0272_test_099_question_4_page_1_key_A_vqa.png,Chemistry,False,A,298,A,False,True
+Chemistry_0126_test_047_question_3_page_1_key_D_vqa.png,Chemistry,False,D,OH,D,False,True
+Chemistry_0258_test_091_question_2_page_1_key_D_vqa.png,Chemistry,False,D,C,D,False,True
+Chemistry_0024_test_007_question_3_page_1_key_B_vqa.png,Chemistry,False,B,CH,B,False,True
+Chemistry_0164_test_054_question_73_page_32_key_C_vqa.png,Chemistry,False,C,Br,C,False,True
+Chemistry_0002_test_001_question_16_page_2_key_D_vqa.png,Chemistry,False,D,NH,D,False,True
+Chemistry_0235_test_078_question_30_page_3_key_B_vqa.png,Chemistry,False,B,Cu(OH),B,False,True
+Chemistry_0166_test_055_question_5_page_16_key_A_vqa.png,Chemistry,False,A,Zn,A,False,True
+Chemistry_0252_test_089_question_11_page_43_key_B_vqa.png,Chemistry,False,B,Ca(OH),B,False,True
+Chemistry_0296_test_107_question_76_page_4_key_B_vqa.png,Chemistry,False,B,C,B,False,True
+Chemistry_0182_test_055_question_71_page_11_key_B_vqa.png,Chemistry,False,B,CO,B,False,True
+Chemistry_0168_test_055_question_22_page_27_key_A_vqa.png,Chemistry,False,A,HCl,A,False,True
+Chemistry_0285_test_102_question_16_page_4_key_B_vqa.png,Chemistry,False,B,[\text{SO,B,False,True
+Chemistry_0228_test_073_question_79_page_4_key_D_vqa.png,Chemistry,False,D,C,D,False,True
+Chemistry_0178_test_055_question_34_page_7_key_B_vqa.png,Chemistry,False,B,CH,B,False,True
+Chemistry_0076_test_028_question_2_page_1_key_A_vqa.png,Chemistry,False,A,CH,A,False,True
+Chemistry_0204_test_063_question_36_page_3_key_D_vqa.png,Chemistry,False,D,CO,D,False,True
+Chemistry_0171_test_055_question_25_page_22_key_B_vqa.png,Chemistry,False,B,CO,B,False,True
+Chemistry_0106_test_037_question_13_page_3_key_D_vqa.png,Chemistry,False,D,CO,D,False,True
+Chemistry_0234_test_078_question_22_page_2_key_B_vqa.png,Chemistry,False,B,C,B,False,True
+Chemistry_0152_test_054_question_55_page_13_key_B_vqa.png,Chemistry,False,B,Al,B,False,True
+Chemistry_0226_test_072_question_78_page_4_key_C_vqa.png,Chemistry,False,C,5,C,False,True
+Chemistry_0099_test_036_question_3_page_1_key_B_vqa.png,Chemistry,False,B,CH,B,False,True
+Chemistry_0163_test_054_question_72_page_23_key_B_vqa.png,Chemistry,False,B,NaAlO,B,False,True
+Chemistry_0293_test_106_question_77_page_4_key_B_vqa.png,Chemistry,False,B,CaCO,B,False,True
+Chemistry_0017_test_005_question_16_page_2_key_B_vqa.png,Chemistry,False,B,pH,B,False,True
+Chemistry_0145_test_053_question_78_page_4_key_B_vqa.png,Chemistry,False,B,s,B,False,True
+Chemistry_0282_test_102_question_1_page_1_key_A_vqa.png,Chemistry,False,A,C,A,False,True
+Chemistry_0253_test_089_question_20_page_10_key_C_vqa.png,Chemistry,False,C,CO,C,False,True
+Chemistry_0223_test_070_question_73_page_3_key_B_vqa.png,Chemistry,False,B,I,B,False,True
+Chemistry_0058_test_020_question_13_page_2_key_A_vqa.png,Chemistry,False,A,CH,A,False,True
+Chemistry_0227_test_073_question_78_page_3_key_D_vqa.png,Chemistry,False,D,Cu,D,False,True
+Chemistry_0301_test_109_question_75_page_24_key_D_vqa.png,Chemistry,False,D,BaCO,D,False,True
+Chemistry_0170_test_055_question_25_page_18_key_C_vqa.png,Chemistry,False,C,Y,C,False,True
+Chemistry_0005_test_002_question_8_page_1_key_B_vqa.png,Chemistry,False,B,Pt,B,False,True
+Chemistry_0009_test_003_question_9_page_2_key_A_vqa.png,Chemistry,False,A,+\bullet,A,False,True
+Chemistry_0210_test_065_question_80_page_4_key_C_vqa.png,Chemistry,False,C,C,B,True,False
+Chemistry_0100_test_036_question_9_page_2_key_A_vqa.png,Chemistry,False,A,",",A,False,True
+Chemistry_0138_test_049_question_16_page_3_key_C_vqa.png,Chemistry,False,C,H,C,False,True
+Chemistry_0274_test_099_question_20_page_3_key_A_vqa.png,Chemistry,False,A,K,A,False,True
+Chemistry_0123_test_043_question_17_page_2_key_D_vqa.png,Chemistry,False,D,amu,D,False,True
+Chemistry_0080_test_028_question_17_page_4_key_C_vqa.png,Chemistry,False,C,\text{pin,C,False,True
+Chemistry_0266_test_095_question_30_page_3_key_C_vqa.png,Chemistry,False,C,CO,C,False,True
+Chemistry_0018_test_005_question_18_page_3_key_A_vqa.png,Chemistry,False,A,HCl,A,False,True
+Chemistry_0006_test_002_question_13_page_2_key_D_vqa.png,Chemistry,False,D,C=C,D,False,True
+Chemistry_0295_test_107_question_71_page_3_key_C_vqa.png,Chemistry,False,C,I,C,False,True
+Chemistry_0188_test_056_question_76_page_17_key_D_vqa.png,Chemistry,False,D,X,D,False,True
+Chemistry_0262_test_094_question_74_page_3_key_C_vqa.png,Chemistry,False,C,NH,C,False,True
+Chemistry_0218_test_069_question_56_page_2_key_B_vqa.png,Chemistry,False,B,C,B,False,True
+Chemistry_0287_test_103_question_30_page_2_key_D_vqa.png,Chemistry,False,D,"(1), (2)",D,False,True
+Chemistry_0041_test_013_question_69_page_3_key_A_vqa.png,Chemistry,False,A,NH,A,False,True
+Chemistry_0007_test_002_question_16_page_3_key_B_vqa.png,Chemistry,False,B,KOH,B,False,True
+Chemistry_0224_test_070_question_79_page_4_key_D_vqa.png,Chemistry,False,D,I \cdot \Delta t,D,False,True
+Chemistry_0206_test_064_question_15_page_2_key_B_vqa.png,Chemistry,False,B,\text{OH,B,False,True
+Chemistry_0140_test_052_question_1_page_1_key_A_vqa.png,Chemistry,False,A,",",A,False,True
+Chemistry_0194_test_058_question_66_page_2_key_D_vqa.png,Chemistry,False,D,X,D,False,True
+Chemistry_0177_test_055_question_34_page_3_key_B_vqa.png,Chemistry,False,B,Al,B,False,True
+Chemistry_0230_test_075_question_57_page_3_key_D_vqa.png,Chemistry,False,D,Ca(OH),D,False,True
+Chemistry_0004_test_002_question_6_page_1_key_B_vqa.png,Chemistry,False,B,HNO,B,False,True
+Chemistry_0298_test_108_question_77_page_4_key_A_vqa.png,Chemistry,False,A,s,A,False,True
+Chemistry_0196_test_059_question_34_page_4_key_A_vqa.png,Chemistry,False,A,CO,A,False,True
+Chemistry_0243_test_085_question_78_page_3_key_B_vqa.png,Chemistry,False,B,MgCl,B,False,True
+Chemistry_0095_test_035_question_4_page_1_key_A_vqa.png,Chemistry,False,A,K,A,False,True
+Chemistry_0193_test_058_question_58_page_2_key_C_vqa.png,Chemistry,False,C,AgNO,C,False,True
+Chemistry_0093_test_034_question_1_page_1_key_B_vqa.png,Chemistry,False,B,CH,B,False,True
+Chemistry_0229_test_074_question_55_page_2_key_C_vqa.png,Chemistry,False,C,Cu,C,False,True
+Chemistry_0291_test_106_question_69_page_2_key_A_vqa.png,Chemistry,False,A,\text{đp,A,False,True
+Chemistry_0028_test_007_question_10_page_2_key_A_vqa.png,Chemistry,False,A,cm,A,False,True
+Chemistry_0149_test_054_question_36_page_27_key_C_vqa.png,Chemistry,False,C,X,C,False,True
+Chemistry_0191_test_058_question_28_page_6_key_D_vqa.png,Chemistry,False,D,Cl,D,False,True
+Chemistry_0175_test_055_question_31_page_19_key_B_vqa.png,Chemistry,False,B,H,B,False,True
+Chemistry_0125_test_046_question_11_page_2_key_D_vqa.png,Chemistry,False,D,pH,D,False,True
+"Chemistry_0022_test_006_question_17-18_page_3_key_D,D_vqa.png",Chemistry,True,DD,\text{Cu,"D, D",False,True
+Chemistry_0150_test_054_question_37_page_27_key_D_vqa.png,Chemistry,False,D,NaOH,D,False,True
+Chemistry_0189_test_057_question_57_page_2_key_C_vqa.png,Chemistry,False,C,Br,C,False,True
+Chemistry_0281_test_101_question_25_page_3_key_D_vqa.png,Chemistry,False,D,pH,D,False,True
+Chemistry_0278_test_100_question_31_page_3_key_B_vqa.png,Chemistry,False,B,C,B,False,True
+Chemistry_0089_test_032_question_18_page_3_key_D_vqa.png,Chemistry,False,D,B,D,False,True
+Chemistry_0183_test_055_question_78_page_34_key_A_vqa.png,Chemistry,False,A,CO,A,False,True
+Chemistry_0146_test_053_question_79_page_4_key_C_vqa.png,Chemistry,False,C,Zn,C,False,True
+Chemistry_0212_test_066_question_70_page_4_key_D_vqa.png,Chemistry,False,D,HCl,D,False,True
+Chemistry_0187_test_056_question_76_page_14_key_D_vqa.png,Chemistry,False,D,X,D,False,True
+Chemistry_0290_test_104_question_78_page_4_key_B_vqa.png,Chemistry,False,B,s,B,False,True
+Chemistry_0205_test_064_question_12_page_2_key_B_vqa.png,Chemistry,False,B,CuSO,B,False,True
+Chemistry_0277_test_100_question_25_page_3_key_B_vqa.png,Chemistry,False,B,AgNO,B,False,True
+Chemistry_0107_test_037_question_16_page_3_key_D_vqa.png,Chemistry,False,D,pH,D,False,True
+Chemistry_0213_test_067_question_32_page_3_key_B_vqa.png,Chemistry,False,B,I,B,False,True
+Chemistry_0047_test_016_question_32_page_4_key_C_vqa.png,Chemistry,False,C,CO,C,False,True
+Chemistry_0148_test_054_question_31_page_9_key_B_vqa.png,Chemistry,False,B,HCl,B,False,True
+Chemistry_0132_test_047_question_16_page_3_key_D_vqa.png,Chemistry,False,D,OH,D,False,True
+Chemistry_0118_test_042_question_14_page_2_key_A_vqa.png,Chemistry,False,A,Mg,A,False,True
+Chemistry_0036_test_010_question_51_page_1_key_C_vqa.png,Chemistry,False,C,H,C,False,True
+Chemistry_0286_test_102_question_20_page_5_key_C_vqa.png,Chemistry,False,C,\text{Mn,C,False,True
+Chemistry_0144_test_052_question_13_page_3_key_B_vqa.png,Chemistry,False,B,M,B,False,True
+Chemistry_0023_test_007_question_1_page_1_key_B_vqa.png,Chemistry,False,B,NaCl,B,False,True
+Chemistry_0222_test_070_question_67_page_2_key_B_vqa.png,Chemistry,False,B,"\text{đpdd, mnc",B,False,True
+Chemistry_0238_test_082_question_76_page_3_key_A_vqa.png,Chemistry,False,A,CO,A,False,True
+Chemistry_0052_test_018_question_70_page_3_key_B_vqa.png,Chemistry,False,B,BaCO,B,False,True
+Chemistry_0039_test_012_question_60_page_2_key_D_vqa.png,Chemistry,False,D,H,D,False,True
+Chemistry_0247_test_087_question_37_page_5_key_A_vqa.png,Chemistry,False,A,CO,A,False,True
+Chemistry_0116_test_040_question_16_page_2_key_C_vqa.png,Chemistry,False,C,pH,C,False,True
+Chemistry_0063_test_022_question_7_page_1_key_D_vqa.png,Chemistry,False,D,C,D,False,True
+Chemistry_0220_test_069_question_75_page_4_key_A_vqa.png,Chemistry,False,A,Tổng điện tích dương,A,False,True
+Chemistry_0237_test_080_question_62_page_2_key_D_vqa.png,Chemistry,False,D,CH,D,False,True
+Chemistry_0030_test_007_question_16_page_3_key_B_vqa.png,Chemistry,False,B,pH,B,False,True
+Chemistry_0300_test_109_question_56_page_2_key_A_vqa.png,Chemistry,False,A,Cu(OH),A,False,True
+Chemistry_0061_test_021_question_9_page_2_key_D_vqa.png,Chemistry,False,D,NaCl,D,False,True
+Chemistry_0239_test_083_question_37_page_3_key_A_vqa.png,Chemistry,False,A,HCl,A,False,True
+"Chemistry_0073_test_026_question_12-13_page_1_key_C,B_vqa.png",Chemistry,True,CB,\text{Cu,"C, B",False,True
+Chemistry_0242_test_085_question_75_page_3_key_B_vqa.png,Chemistry,False,B,E,B,False,True
+Chemistry_0200_test_062_question_78_page_3_key_C_vqa.png,Chemistry,False,C,2+,C,False,True
+Chemistry_0074_test_027_question_13_page_2_key_D_vqa.png,Chemistry,False,D,C,D,False,True
+Chemistry_0185_test_056_question_71_page_2_key_C_vqa.png,Chemistry,False,C,HCl,C,False,True
+Chemistry_0020_test_006_question_13_page_2_key_D_vqa.png,Chemistry,False,D,C,D,False,True
+Chemistry_0084_test_030_question_4_page_1_key_D_vqa.png,Chemistry,False,D,CO,D,False,True
+Chemistry_0056_test_019_question_3_page_1_key_B_vqa.png,Chemistry,False,B,-CH,B,False,True
+Chemistry_0294_test_106_question_78_page_4_key_D_vqa.png,Chemistry,False,D,C,D,False,True
+Chemistry_0043_test_014_question_57_page_2_key_D_vqa.png,Chemistry,False,D,NH,D,False,True
+Chemistry_0292_test_106_question_72_page_3_key_D_vqa.png,Chemistry,False,D,\text{vòng,D,False,True
+Chemistry_0284_test_102_question_5_page_1_key_D_vqa.png,Chemistry,False,D,H,D,False,True
+Chemistry_0181_test_055_question_66_page_10_key_B_vqa.png,Chemistry,False,B,Z,B,False,True
+Chemistry_0216_test_068_question_80_page_4_key_C_vqa.png,Chemistry,False,C,X,C,False,True
+Chemistry_0038_test_010_question_65_page_3_key_B_vqa.png,Chemistry,False,B,H,B,False,True
+Chemistry_0012_test_004_question_9_page_2_key_B_vqa.png,Chemistry,False,B,CH,B,False,True
+Chemistry_0197_test_060_question_73_page_3_key_C_vqa.png,Chemistry,False,C,P_2O_5,C,False,True
+Chemistry_0062_test_021_question_17_page_3_key_B_vqa.png,Chemistry,False,B,\text{pư,B,False,True
+Chemistry_0246_test_087_question_16_page_3_key_B_vqa.png,Chemistry,False,B,C,B,False,True
+Chemistry_0097_test_035_question_11_page_2_key_C_vqa.png,Chemistry,False,C,pH,C,False,True
+Chemistry_0198_test_060_question_78_page_4_key_D_vqa.png,Chemistry,False,D,NaCl,D,False,True
+Chemistry_0113_test_039_question_12_page_2_key_A_vqa.png,Chemistry,False,A,Cr,A,False,True
+Chemistry_0055_test_019_question_1_page_1_key_B_vqa.png,Chemistry,False,B,OH,B,False,True
+Chemistry_0044_test_015_question_1_page_1_key_B_vqa.png,Chemistry,False,B,HCl,B,False,True
+Chemistry_0021_test_006_question_16_page_3_key_A_vqa.png,Chemistry,False,A,pI,A,False,True
+Chemistry_0161_test_054_question_71_page_3_key_A_vqa.png,Chemistry,False,A,ml,A,False,True
+Chemistry_0029_test_007_question_13_page_3_key_B_vqa.png,Chemistry,False,B,Br,B,False,True
+Chemistry_0010_test_003_question_13_page_2_key_B_vqa.png,Chemistry,False,B,CH,B,False,True
+Chemistry_0072_test_025_question_4_page_1_key_D_vqa.png,Chemistry,False,D,H,D,False,True
+Chemistry_0162_test_054_question_71_page_37_key_A_vqa.png,Chemistry,False,A,\text{HCO,A,False,True
+Chemistry_0111_test_038_question_9_page_2_key_D_vqa.png,Chemistry,False,D,b\text{ (chất đầu),D,False,True
+Chemistry_0098_test_035_question_17_page_3_key_C_vqa.png,Chemistry,False,C,H,C,False,True
+Chemistry_0251_test_089_question_11_page_40_key_A_vqa.png,Chemistry,False,A,KHSO,A,False,True
+Chemistry_0283_test_102_question_3_page_1_key_D_vqa.png,Chemistry,False,D,pH,D,False,True
+Chemistry_0186_test_056_question_74_page_29_key_A_vqa.png,Chemistry,False,A,X,A,False,True
+Chemistry_0109_test_037_question_18_page_4_key_C_vqa.png,Chemistry,False,C,\text{pin,C,False,True
+Chemistry_0203_test_063_question_35_page_3_key_C_vqa.png,Chemistry,False,C,cases,C,False,True
+Chemistry_0049_test_017_question_73_page_3_key_C_vqa.png,Chemistry,False,C,CO,C,False,True
+Chemistry_0279_test_100_question_35_page_4_key_A_vqa.png,Chemistry,False,A,C,A,False,True
+Chemistry_0147_test_053_question_80_page_4_key_D_vqa.png,Chemistry,False,D,NaOH,D,False,True
+Chemistry_0078_test_028_question_12_page_3_key_B_vqa.png,Chemistry,False,B,pH,B,False,True
+Chemistry_0160_test_054_question_68_page_40_key_D_vqa.png,Chemistry,False,D,Cl,D,False,True
+Chemistry_0192_test_058_question_31_page_6_key_A_vqa.png,Chemistry,False,A,Ba(OH),A,False,True
+Chemistry_0248_test_088_question_55_page_2_key_D_vqa.png,Chemistry,False,D,H,D,False,True
+Chemistry_0209_test_065_question_78_page_4_key_B_vqa.png,Chemistry,False,B,Ba(OH),B,False,True
+Chemistry_0270_test_098_question_75_page_3_key_B_vqa.png,Chemistry,False,B,CO,B,False,True
+Chemistry_0207_test_064_question_29_page_3_key_A_vqa.png,Chemistry,False,A,NaCl,A,False,True
+Chemistry_0276_test_099_question_29_page_5_key_A_vqa.png,Chemistry,False,A,C,A,False,True
+Chemistry_0299_test_109_question_32_page_21_key_B_vqa.png,Chemistry,False,B,H,B,False,True
+Chemistry_0042_test_013_question_79_page_4_key_B_vqa.png,Chemistry,False,B,Cu,B,False,True
+Chemistry_0048_test_017_question_64_page_2_key_C_vqa.png,Chemistry,False,C,NaOH,C,False,True
+Chemistry_0275_test_099_question_28_page_5_key_C_vqa.png,Chemistry,False,C,298,C,False,True
+Chemistry_0202_test_063_question_19_page_2_key_C_vqa.png,Chemistry,False,C,Ca(OH),C,False,True
+Chemistry_0271_test_099_question_2_page_1_key_C_vqa.png,Chemistry,False,C,NaCl,C,False,True
+"Chemistry_0075_test_027_question_17-18_page_2_key_A,B_vqa.png",Chemistry,True,AB,Zn,"A, B",False,True
+Chemistry_0250_test_088_question_71_page_3_key_D_vqa.png,Chemistry,False,D,NaOH,D,False,True
+Chemistry_0190_test_058_question_1_page_8_key_C_vqa.png,Chemistry,False,C,NH,C,False,True
+Chemistry_0232_test_077_question_36_page_3_key_A_vqa.png,Chemistry,False,A,",",A,False,True
+"Chemistry_0139_test_049_question_17-18_page_3_key_A,B_vqa.png",Chemistry,True,AB,\text{Mg,"A, B",False,True
+"Chemistry_0003_test_001_question_17-18_page_2_key_D,B_vqa.png",Chemistry,True,DB,Ag,"D, B",False,True
+Chemistry_0066_test_023_question_2_page_1_key_C_vqa.png,Chemistry,False,C,Ca,C,False,True
+Chemistry_0110_test_038_question_1_page_1_key_C_vqa.png,Chemistry,False,C,\text{oxh/kh,C,False,True
+Chemistry_0249_test_088_question_68_page_3_key_A_vqa.png,Chemistry,False,A,NH,A,False,True
+Chemistry_0033_test_009_question_53_page_2_key_A_vqa.png,Chemistry,False,A,Ca(OH),A,False,True
+Chemistry_0034_test_009_question_65_page_3_key_A_vqa.png,Chemistry,False,A,HCl,A,False,True
+Chemistry_0069_test_023_question_8_page_3_key_B_vqa.png,Chemistry,False,B,HCl,B,False,True
+Chemistry_0001_test_001_question_13_page_2_key_D_vqa.png,Chemistry,False,D,CH,D,False,True
+Chemistry_0255_test_089_question_30_page_53_key_A_vqa.png,Chemistry,False,A,Cu(OH),A,False,True
+Chemistry_0088_test_032_question_15_page_2_key_C_vqa.png,Chemistry,False,C,b\text{ (chất tham gia),C,False,True
+Chemistry_0151_test_054_question_40_page_11_key_D_vqa.png,Chemistry,False,D,"X, T\",D,False,True
+Chemistry_0037_test_010_question_63_page_2_key_D_vqa.png,Chemistry,False,D,CH,D,False,True
+Chemistry_0090_test_033_question_11_page_2_key_C_vqa.png,Chemistry,False,C,CH,C,False,True
+Chemistry_0131_test_047_question_15_page_3_key_A_vqa.png,Chemistry,False,A,Tổng điện tích dương,A,False,True
+Chemistry_0158_test_054_question_67_page_31_key_D_vqa.png,Chemistry,False,D,Ba(OH),D,False,True
+Chemistry_0060_test_021_question_7_page_2_key_C_vqa.png,Chemistry,False,C,Zn,C,False,True
+Chemistry_0172_test_055_question_27_page_14_key_A_vqa.png,Chemistry,False,A,CO,A,False,True
+Chemistry_0013_test_004_question_13_page_2_key_C_vqa.png,Chemistry,False,C,\text{Br,C,False,True
+Chemistry_0288_test_104_question_74_page_3_key_A_vqa.png,Chemistry,False,A,CH,A,False,True
+Chemistry_0257_test_090_question_78_page_4_key_B_vqa.png,Chemistry,False,B,X,B,False,True
+Chemistry_0199_test_061_question_65_page_3_key_D_vqa.png,Chemistry,False,D,NO,D,False,True
+Chemistry_0121_test_043_question_7_page_1_key_A_vqa.png,Chemistry,False,A,\text{Mg,A,False,True
+Chemistry_0134_test_048_question_5_page_1_key_A_vqa.png,Chemistry,False,A,\text{C,A,False,True
+Chemistry_0112_test_038_question_13_page_2_key_B_vqa.png,Chemistry,False,B,CH,B,False,True
+Chemistry_0214_test_068_question_75_page_3_key_C_vqa.png,Chemistry,False,C,P,C,False,True
+Chemistry_0256_test_089_question_32_page_29_key_D_vqa.png,Chemistry,False,D,\text{NaOH,D,False,True
+Chemistry_0219_test_069_question_61_page_2_key_A_vqa.png,Chemistry,False,A,Na,A,False,True
+Chemistry_0225_test_071_question_72_page_3_key_B_vqa.png,Chemistry,False,B,NaCl,B,False,True
+Chemistry_0280_test_100_question_49_page_6_key_D_vqa.png,Chemistry,False,D,",",D,False,True
+Chemistry_0114_test_039_question_17_page_2_key_C_vqa.png,Chemistry,False,C,E,C,False,True
+Chemistry_0273_test_099_question_19_page_3_key_C_vqa.png,Chemistry,False,C,C=O,C,False,True
+Chemistry_0054_test_018_question_77_page_4_key_B_vqa.png,Chemistry,False,B,Cr,B,False,True
+Chemistry_0077_test_028_question_3_page_1_key_C_vqa.png,Chemistry,False,C,Ca,C,False,True
+Chemistry_0167_test_055_question_13_page_25_key_A_vqa.png,Chemistry,False,A,CaCO,A,False,True
+Chemistry_0240_test_084_question_38_page_4_key_A_vqa.png,Chemistry,False,A,Ca,A,False,True
+Chemistry_0215_test_068_question_79_page_3_key_B_vqa.png,Chemistry,False,B,Cu,B,False,True
+Chemistry_0263_test_094_question_75_page_3_key_D_vqa.png,Chemistry,False,D,CO,D,False,True
+Chemistry_0221_test_069_question_78_page_5_key_A_vqa.png,Chemistry,False,A,CH,A,False,True
+"Chemistry_0117_test_040_question_17-18_page_3_key_C,A_vqa.png",Chemistry,True,CA,Cu,"C, A",False,True
+Chemistry_0085_test_030_question_11_page_3_key_C_vqa.png,Chemistry,False,C,mol,C,False,True
+Chemistry_0265_test_095_question_27_page_2_key_C_vqa.png,Chemistry,False,C,H,C,False,True
+Chemistry_0051_test_018_question_53_page_1_key_C_vqa.png,Chemistry,False,C,H,C,False,True
+Chemistry_0245_test_086_question_73_page_3_key_B_vqa.png,Chemistry,False,B,C,B,False,True
+Chemistry_0244_test_086_question_70_page_3_key_C_vqa.png,Chemistry,False,C,NaHCO,C,False,True
+"Chemistry_0092_test_033_question_17-18_page_2_key_D,A_vqa.png",Chemistry,True,DA,\text{Zn,"D, A",False,True
+Chemistry_0128_test_047_question_5_page_1_key_D_vqa.png,Chemistry,False,D,C,D,False,True
+Chemistry_0115_test_040_question_9_page_2_key_B_vqa.png,Chemistry,False,B,CH,B,False,True
+Chemistry_0261_test_093_question_39_page_4_key_C_vqa.png,Chemistry,False,C,H_2,C,False,True
+Chemistry_0179_test_055_question_35_page_15_key_B_vqa.png,Chemistry,False,B,NaHCO,B,False,True
+Chemistry_0096_test_035_question_7_page_2_key_C_vqa.png,Chemistry,False,C,HCl,C,False,True
+Chemistry_0045_test_015_question_33_page_3_key_A_vqa.png,Chemistry,False,A,\text{HCl,A,False,True
+Chemistry_0122_test_043_question_13_page_2_key_B_vqa.png,Chemistry,False,B,NaHCO,B,False,True
+Chemistry_0053_test_018_question_73_page_3_key_A_vqa.png,Chemistry,False,A,-C,A,False,True
+Chemistry_0133_test_047_question_17_page_3_key_C_vqa.png,Chemistry,False,C,K,C,False,True
+Chemistry_0019_test_006_question_7_page_1_key_D_vqa.png,Chemistry,False,D,SO,D,False,True
+Chemistry_0027_test_007_question_9_page_2_key_B_vqa.png,Chemistry,False,B,C,B,False,True
+Chemistry_0233_test_077_question_37_page_4_key_C_vqa.png,Chemistry,False,C,là,C,False,True
+Chemistry_0008_test_003_question_7_page_2_key_B_vqa.png,Chemistry,False,B,C,B,False,True
+Chemistry_0157_test_054_question_67_page_18_key_B_vqa.png,Chemistry,False,B,HCl,B,False,True
+Chemistry_0091_test_033_question_16_page_2_key_C_vqa.png,Chemistry,False,C,COOH,C,False,True
+Chemistry_0173_test_055_question_27_page_18_key_D_vqa.png,Chemistry,False,D,Cu(OH),D,False,True
+Chemistry_0159_test_054_question_68_page_18_key_D_vqa.png,Chemistry,False,D,H,D,False,True
+Chemistry_0102_test_036_question_13_page_3_key_A_vqa.png,Chemistry,False,A,CH,A,False,True
+Chemistry_0108_test_037_question_17_page_4_key_C_vqa.png,Chemistry,False,C,Ag,C,False,True
+Chemistry_0046_test_016_question_28_page_3_key_C_vqa.png,Chemistry,False,C,T,C,False,True
+Chemistry_0103_test_036_question_14_page_3_key_B_vqa.png,Chemistry,False,B,HCOOC,B,False,True
+Chemistry_0057_test_019_question_12_page_3_key_D_vqa.png,Chemistry,False,D,HNO,D,False,True
+"Chemistry_0015_test_004_question_17-18_page_3_key_C,A_vqa.png",Chemistry,True,CA,\text{Cu,"C, A",False,True
+Chemistry_0105_test_037_question_9_page_2_key_B_vqa.png,Chemistry,False,B,+\bullet,B,False,True
+Chemistry_0137_test_049_question_13_page_2_key_A_vqa.png,Chemistry,False,A,CH,A,False,True
+Chemistry_0260_test_092_question_57_page_2_key_C_vqa.png,Chemistry,False,C,H,C,False,True
+"Chemistry_0082_test_029_question_17-18_page_4_key_B,A_vqa.png",Chemistry,True,BA,\text{Ag,"B, A",False,True
+Chemistry_0142_test_052_question_10_page_2_key_A_vqa.png,Chemistry,False,A,pH,A,False,True
+Chemistry_0040_test_013_question_50_page_1_key_B_vqa.png,Chemistry,False,B,OH,B,False,True
+Chemistry_0141_test_052_question_7_page_2_key_D_vqa.png,Chemistry,False,D,C,D,False,True
+Chemistry_0104_test_037_question_7_page_2_key_B_vqa.png,Chemistry,False,B,C,B,False,True
+Chemistry_0014_test_004_question_16_page_3_key_C_vqa.png,Chemistry,False,C,pH,C,False,True
+Chemistry_0176_test_055_question_33_page_7_key_D_vqa.png,Chemistry,False,D,CO,D,False,True
+Chemistry_0087_test_030_question_17_page_4_key_A_vqa.png,Chemistry,False,A,X,A,False,True
+Biology_0233_test_053_question_118_page_31_key_C_vqa.png,Biology,False,C,X,C,False,True
+Biology_0304_test_081_question_108_page_33_key_A_vqa.png,Biology,False,A,I,A,False,True
+Biology_0144_test_035_question_4_page_1_key_D_vqa.png,Biology,False,D,Na,D,False,True
+Biology_0186_test_046_question_102_page_3_key_C_vqa.png,Biology,False,C,g,C,False,True
+Biology_0338_test_081_question_120_page_30_key_C_vqa.png,Biology,False,C,GAA,C,False,True
+Biology_0334_test_081_question_120_page_10_key_B_vqa.png,Biology,False,B,TAX,B,False,True
+Biology_0096_test_023_question_3_page_1_key_A_vqa.png,Biology,False,A,O,A,False,True
+Biology_0018_test_004_question_117_page_4_key_A_vqa.png,Biology,False,A,Kích thước,A,False,True
+Biology_0260_test_060_question_115_page_3_key_C_vqa.png,Biology,False,C,M,C,False,True
+Biology_0309_test_081_question_111_page_12_key_A_vqa.png,Biology,False,A,",",A,False,True
+Biology_0087_test_019_question_3_page_1_key_B_vqa.png,Biology,False,B,mol/m,B,False,True
+Biology_0246_test_056_question_116_page_4_key_A_vqa.png,Biology,False,A,1,A,False,True
+Biology_0151_test_036_question_15_page_5_key_D_vqa.png,Biology,False,D,C,D,False,True
+Biology_0062_test_014_question_116_page_5_key_A_vqa.png,Biology,False,A,"C, D\",A,False,True
+Biology_0200_test_050_question_118_page_5_key_C_vqa.png,Biology,False,C,đỏ,C,False,True
+Biology_0164_test_038_question_13_page_3_key_A_vqa.png,Biology,False,A,F,A,False,True
+Biology_0068_test_015_question_115_page_5_key_D_vqa.png,Biology,False,D,I,D,False,True
+Biology_0232_test_053_question_115_page_31_key_A_vqa.png,Biology,False,A,1,A,False,True
+Biology_0324_test_081_question_115_page_46_key_C_vqa.png,Biology,False,C,đỏ,C,False,True
+Biology_0176_test_042_question_116_page_5_key_A_vqa.png,Biology,False,A,1,A,False,True
+Biology_0009_test_002_question_3_page_1_key_A_vqa.png,Biology,False,A,O,A,False,True
+Biology_0094_test_021_question_7_page_2_key_C_vqa.png,Biology,False,C,AB,C,False,True
+Biology_0268_test_064_question_30_page_3_key_C_vqa.png,Biology,False,C,1,C,False,True
+Biology_0171_test_040_question_105_page_3_key_D_vqa.png,Biology,False,D,F,D,False,True
+Biology_0202_test_051_question_108_page_2_key_A_vqa.png,Biology,False,A,I-3,A,False,True
+Biology_0149_test_036_question_11_page_3_key_B_vqa.png,Biology,False,B,A+G,B,False,True
+Biology_0215_test_053_question_92_page_20_key_D_vqa.png,Biology,False,D,m,D,False,True
+Biology_0266_test_063_question_96_page_2_key_A_vqa.png,Biology,False,A,"0,48",A,False,True
+Biology_0020_test_004_question_119_page_5_key_D_vqa.png,Biology,False,D,... XGA - TAX - AXX ...,D,False,True
+Biology_0253_test_059_question_95_page_2_key_C_vqa.png,Biology,False,C,(1)\text{ Phiên mã,C,False,True
+Biology_0019_test_004_question_118_page_5_key_C_vqa.png,Biology,False,C,",",C,False,True
+Biology_0273_test_068_question_118_page_6_key_A_vqa.png,Biology,False,A,",",A,False,True
+Biology_0037_test_010_question_27_page_22_key_C_vqa.png,Biology,False,C,ABb,C,False,True
+Biology_0238_test_053_question_120_page_26_key_A_vqa.png,Biology,False,A,1j,A,False,True
+Biology_0275_test_069_question_40_page_8_key_C_vqa.png,Biology,False,C,1,C,False,True
+Biology_0294_test_079_question_114_page_3_key_A_vqa.png,Biology,False,A,\text{vàng,A,False,True
+Biology_0319_test_081_question_113_page_13_key_B_vqa.png,Biology,False,B,P,B,False,True
+Biology_0274_test_069_question_32_page_5_key_D_vqa.png,Biology,False,D,A,D,False,True
+Biology_0117_test_028_question_10_page_3_key_A_vqa.png,Biology,False,A,",",A,False,True
+Biology_0190_test_046_question_116_page_5_key_C_vqa.png,Biology,False,C,g/cm,C,False,True
+Biology_0029_test_007_question_29_page_4_key_B_vqa.png,Biology,False,B,C,B,False,True
+Biology_0225_test_053_question_112_page_24_key_C_vqa.png,Biology,False,C,Kích thước quần thể,C,False,True
+Biology_0321_test_081_question_113_page_29_key_C_vqa.png,Biology,False,C,F,C,False,True
+Biology_0341_test_081_question_120_page_47_key_C_vqa.png,Biology,False,C,TAX,C,False,True
+Biology_0280_test_071_question_29_page_4_key_C_vqa.png,Biology,False,C,F,C,False,True
+Biology_0179_test_043_question_117_page_4_key_B_vqa.png,Biology,False,B,",",B,False,True
+Biology_0045_test_012_question_107_page_3_key_B_vqa.png,Biology,False,B,8,B,False,True
+Biology_0159_test_038_question_1_page_1_key_B_vqa.png,Biology,False,B,mol/m,B,False,True
+Biology_0320_test_081_question_113_page_24_key_A_vqa.png,Biology,False,A,F,A,False,True
+Biology_0315_test_081_question_112_page_8_key_A_vqa.png,Biology,False,A,1 + 1,A,False,True
+Biology_0021_test_005_question_20_page_2_key_D_vqa.png,Biology,False,D,Q,D,False,True
+Biology_0175_test_041_question_116_page_3_key_A_vqa.png,Biology,False,A,1,A,False,True
+Biology_0165_test_038_question_15_page_4_key_D_vqa.png,Biology,False,D,C,D,False,True
+Biology_0293_test_079_question_113_page_3_key_A_vqa.png,Biology,False,A,G,A,False,True
+Biology_0110_test_026_question_13_page_4_key_C_vqa.png,Biology,False,C,T-A,C,False,True
+Biology_0333_test_081_question_119_page_14_key_C_vqa.png,Biology,False,C,/,C,False,True
+Biology_0058_test_013_question_111_page_4_key_C_vqa.png,Biology,False,C,Ab,C,False,True
+Biology_0089_test_019_question_9_page_3_key_A_vqa.png,Biology,False,A,(người mang kiểu gen,A,False,True
+Biology_0035_test_009_question_37_page_4_key_B_vqa.png,Biology,False,B,F,B,False,True
+Biology_0059_test_013_question_114_page_5_key_B_vqa.png,Biology,False,B,2,B,False,True
+Biology_0220_test_053_question_100_page_22_key_D_vqa.png,Biology,False,D,AA,D,False,True
+Biology_0152_test_037_question_1_page_1_key_C_vqa.png,Biology,False,C,T-A,C,False,True
+Biology_0330_test_081_question_116_page_29_key_B_vqa.png,Biology,False,B,g/m,B,False,True
+Biology_0337_test_081_question_120_page_25_key_B_vqa.png,Biology,False,B,A,B,False,True
+Biology_0287_test_077_question_34_page_3_key_A_vqa.png,Biology,False,A,aB,A,False,True
+Biology_0339_test_081_question_120_page_35_key_C_vqa.png,Biology,False,C,XAX,C,False,True
+Biology_0270_test_066_question_17_page_3_key_D_vqa.png,Biology,False,D,I^O alk,D,False,True
+Biology_0140_test_034_question_13_page_3_key_A_vqa.png,Biology,False,A,15,A,False,True
+Biology_0235_test_053_question_118_page_63_key_C_vqa.png,Biology,False,C,III,C,False,True
+Biology_0282_test_072_question_29_page_4_key_D_vqa.png,Biology,False,D,"0,2",D,False,True
+Biology_0048_test_012_question_113_page_4_key_B_vqa.png,Biology,False,B,",",B,False,True
+Biology_0025_test_006_question_113_page_4_key_B_vqa.png,Biology,False,B,",",B,False,True
+Biology_0014_test_004_question_103_page_2_key_C_vqa.png,Biology,False,C,CO,C,False,True
+Biology_0277_test_070_question_40_page_6_key_B_vqa.png,Biology,False,B,1,B,False,True
+Biology_0289_test_078_question_116_page_3_key_A_vqa.png,Biology,False,A,15,A,False,True
+Biology_0204_test_051_question_112_page_3_key_C_vqa.png,Biology,False,C,quả dẹt,C,False,True
+Biology_0099_test_024_question_4_page_1_key_D_vqa.png,Biology,False,D,K,D,False,True
+Biology_0292_test_079_question_112_page_2_key_A_vqa.png,Biology,False,A,A,C,True,False
+Biology_0026_test_006_question_118_page_4_key_C_vqa.png,Biology,False,C,1,C,False,True
+Biology_0193_test_049_question_116_page_4_key_A_vqa.png,Biology,False,A,15,A,False,True
+Biology_0295_test_079_question_118_page_4_key_C_vqa.png,Biology,False,C,1,C,False,True
+Biology_0305_test_081_question_108_page_39_key_C_vqa.png,Biology,False,C,I,C,False,True
+Biology_0201_test_050_question_119_page_6_key_A_vqa.png,Biology,False,A,-,A,False,True
+Biology_0316_test_081_question_112_page_13_key_B_vqa.png,Biology,False,B,Cao,B,False,True
+Biology_0314_test_081_question_111_page_45_key_A_vqa.png,Biology,False,A,C,A,False,True
+Biology_0322_test_081_question_113_page_46_key_C_vqa.png,Biology,False,C,"0,32",C,False,True
+Biology_0079_test_017_question_114_page_4_key_C_vqa.png,Biology,False,C,",",C,False,True
+Biology_0302_test_081_question_108_page_23_key_A_vqa.png,Biology,False,A,mH,A,False,True
+Biology_0323_test_081_question_115_page_13_key_B_vqa.png,Biology,False,B,,B,False,True
+Biology_0046_test_012_question_111_page_3_key_A_vqa.png,Biology,False,A,1,A,False,True
+Biology_0317_test_081_question_112_page_28_key_A_vqa.png,Biology,False,A,H,A,False,True
+Biology_0267_test_064_question_28_page_3_key_D_vqa.png,Biology,False,D,"a_1a_2, a_3a_3\",D,False,True
+Biology_0078_test_017_question_113_page_4_key_C_vqa.png,Biology,False,C,Kích thước quần thể,C,False,True
+Biology_0226_test_053_question_112_page_30_key_B_vqa.png,Biology,False,B,- TAX GGT XAA TXT GGT TXT GGT TXT TXT GAG XAA -,B,False,True
+Biology_0030_test_007_question_31_page_5_key_B_vqa.png,Biology,False,B,-GAX-,B,False,True
+Biology_0308_test_081_question_111_page_8_key_D_vqa.png,Biology,False,D,Diện tích,D,False,True
+Biology_0223_test_053_question_111_page_55_key_D_vqa.png,Biology,False,D,A,D,False,True
+Biology_0155_test_037_question_12_page_4_key_D_vqa.png,Biology,False,D,Độ phong phú,D,False,True
+Biology_0242_test_054_question_114_page_5_key_B_vqa.png,Biology,False,B,A,B,False,True
+"Biology_0106_test_024_question_17-18_page_6_key_C,A_vqa.png",Biology,True,CA,Mật độ,"C, A",False,True
+Biology_0205_test_051_question_113_page_4_key_D_vqa.png,Biology,False,D,F,D,False,True
+Biology_0076_test_017_question_111_page_3_key_C_vqa.png,Biology,False,C,1,C,False,True
+Biology_0224_test_053_question_111_page_61_key_A_vqa.png,Biology,False,A,II,A,False,True
+Biology_0256_test_059_question_99_page_3_key_B_vqa.png,Biology,False,B,X,B,False,True
+Biology_0264_test_062_question_35_page_4_key_D_vqa.png,Biology,False,D,1,D,False,True
+Biology_0133_test_032_question_3_page_1_key_A_vqa.png,Biology,False,A,CO,A,False,True
+Physics_0359_test_121_question_31_page_5_key_C_vqa.png,Physics,False,C,\frac{l,C,False,True
+Physics_0187_test_071_question_35_page_4_key_A_vqa.png,Physics,False,A,C\max,A,False,True
+Physics_0332_test_112_question_32_page_4_key_C_vqa.png,Physics,False,C,T,C,False,True
+Physics_0355_test_120_question_26_page_3_key_D_vqa.png,Physics,False,D,1,D,False,True
+Physics_0326_test_110_question_38_page_5_key_B_vqa.png,Physics,False,B,cm,B,False,True
+Physics_0071_test_032_question_37_page_6_key_C_vqa.png,Physics,False,C,A,C,False,True
+Physics_0077_test_034_question_22_page_4_key_D_vqa.png,Physics,False,D,mm,D,False,True
+Physics_0348_test_118_question_26_page_3_key_D_vqa.png,Physics,False,D,1,D,False,True
+Physics_0213_test_080_question_2_page_1_key_C_vqa.png,Physics,False,C,V,C,False,True
+Physics_0065_test_029_question_29_page_4_key_B_vqa.png,Physics,False,B,\pi,B,False,True
+Physics_0023_test_007_question_39_page_5_key_C_vqa.png,Physics,False,C,s,C,False,True
+Physics_0255_test_089_question_6_page_1_key_D_vqa.png,Physics,False,D,Pa,D,False,True
+Physics_0088_test_039_question_33_page_5_key_B_vqa.png,Physics,False,B,ô,B,False,True
+Physics_0028_test_009_question_23_page_5_key_C_vqa.png,Physics,False,C,|\Delta \Phi|,C,False,True
+Physics_0133_test_058_question_35_page_5_key_D_vqa.png,Physics,False,D,d\max,D,False,True
+Physics_0026_test_008_question_40_page_6_key_C_vqa.png,Physics,False,C,\text{ms,C,False,True
+Physics_0207_test_077_question_40_page_5_key_B_vqa.png,Physics,False,B,C\max,B,False,True
+Physics_0037_test_017_question_40_page_5_key_A_vqa.png,Physics,False,A,2,A,False,True
+Physics_0221_test_081_question_33_page_3_key_C_vqa.png,Physics,False,C,U^2 R,C,False,True
+Physics_0060_test_028_question_39_page_4_key_D_vqa.png,Physics,False,D,(m_A + m_B)g,D,False,True
+Physics_0063_test_029_question_17_page_3_key_C_vqa.png,Physics,False,C,",",C,False,True
+Physics_0073_test_033_question_30_page_5_key_B_vqa.png,Physics,False,B,",",B,False,True
+Physics_0211_test_078_question_40_page_5_key_D_vqa.png,Physics,False,D,AN,D,False,True
+Physics_0279_test_094_question_8_page_1_key_A_vqa.png,Physics,False,A,cm,A,False,True
+Physics_0349_test_118_question_32_page_4_key_C_vqa.png,Physics,False,C,A,C,False,True
+Physics_0222_test_081_question_38_page_4_key_C_vqa.png,Physics,False,C,1,C,False,True
+Physics_0274_test_093_question_14_page_3_key_A_vqa.png,Physics,False,A,V,A,False,True
+Physics_0124_test_053_question_35_page_4_key_D_vqa.png,Physics,False,D,1,D,False,True
+Physics_0151_test_063_question_36_page_5_key_C_vqa.png,Physics,False,C,01,C,False,True
+Physics_0068_test_030_question_39_page_4_key_D_vqa.png,Physics,False,D,\max,D,False,True
+Physics_0203_test_076_question_34_page_4_key_B_vqa.png,Physics,False,B,MB,B,False,True
+Physics_0259_test_089_question_18_page_3_key_D_vqa.png,Physics,False,D,m,D,False,True
+Physics_0238_test_084_question_3_page_1_key_A_vqa.png,Physics,False,A,\max,A,False,True
+Physics_0317_test_106_question_37_page_4_key_C_vqa.png,Physics,False,C,m/s,C,False,True
+Physics_0015_test_004_question_40_page_5_key_D_vqa.png,Physics,False,D,10,D,False,True
+Physics_0159_test_065_question_29_page_3_key_A_vqa.png,Physics,False,A,1,A,False,True
+Physics_0358_test_120_question_38_page_5_key_D_vqa.png,Physics,False,D,AB,D,False,True
+Physics_0244_test_086_question_18_page_3_key_A_vqa.png,Physics,False,A,V,A,False,True
+Physics_0260_test_090_question_2_page_1_key_C_vqa.png,Physics,False,C,J/kg.K,C,False,True
+Physics_0298_test_099_question_30_page_3_key_D_vqa.png,Physics,False,D,1,D,False,True
+Physics_0130_test_055_question_33_page_3_key_C_vqa.png,Physics,False,C,3,C,False,True
+Physics_0302_test_100_question_28_page_3_key_A_vqa.png,Physics,False,A,ms,A,False,True
+Physics_0309_test_103_question_29_page_3_key_D_vqa.png,Physics,False,D,AB,D,False,True
+Physics_0039_test_018_question_34_page_5_key_A_vqa.png,Physics,False,A,A,2,True,False
+Physics_0128_test_055_question_1_page_1_key_C_vqa.png,Physics,False,C,s,C,False,True
+Physics_0202_test_076_question_33_page_4_key_D_vqa.png,Physics,False,D,1,D,False,True
+Physics_0062_test_029_question_16_page_2_key_C_vqa.png,Physics,False,C,m,C,False,True
+Physics_0167_test_067_question_40_page_4_key_C_vqa.png,Physics,False,C,AN,C,False,True
+Physics_0267_test_091_question_16_page_2_key_D_vqa.png,Physics,False,D,s,D,False,True
+Physics_0232_test_083_question_7_page_2_key_C_vqa.png,Physics,False,C,Pa,C,False,True
+Physics_0198_test_074_question_38_page_4_key_D_vqa.png,Physics,False,D,m/s,D,False,True
+Physics_0225_test_082_question_8_page_1_key_C_vqa.png,Physics,False,C,p',C,False,True
+Physics_0090_test_039_question_39_page_6_key_A_vqa.png,Physics,False,A,\lambda,A,False,True
+Physics_0330_test_111_question_23_page_3_key_D_vqa.png,Physics,False,D,Hz,D,False,True
+Physics_0042_test_020_question_39_page_4_key_B_vqa.png,Physics,False,B,T,B,False,True
+Physics_0075_test_033_question_36_page_6_key_B_vqa.png,Physics,False,B,m \cdot v_0,B,False,True
+Physics_0105_test_044_question_39_page_4_key_D_vqa.png,Physics,False,D,C_2,D,False,True
+Physics_0076_test_033_question_40_page_7_key_C_vqa.png,Physics,False,C,L_1,C,False,True
+Physics_0301_test_099_question_37_page_4_key_D_vqa.png,Physics,False,D,",",D,False,True
+Physics_0218_test_080_question_35_page_5_key_A_vqa.png,Physics,False,A,cm,A,False,True
+Physics_0253_test_088_question_12_page_2_key_B_vqa.png,Physics,False,B,F,B,False,True
+Physics_0172_test_069_question_16_page_2_key_A_vqa.png,Physics,False,A,cm,A,False,True
+Physics_0097_test_042_question_20_page_2_key_B_vqa.png,Physics,False,B,A,B,False,True
+Physics_0029_test_009_question_31_page_6_key_D_vqa.png,Physics,False,D,\frac{l,D,False,True
+Physics_0066_test_029_question_33_page_5_key_D_vqa.png,Physics,False,D,",",D,False,True
+Physics_0262_test_090_question_7_page_2_key_C_vqa.png,Physics,False,C,const,C,False,True
+Physics_0241_test_085_question_3_page_1_key_C_vqa.png,Physics,False,C,x,C,False,True
+Physics_0256_test_089_question_7_page_1_key_B_vqa.png,Physics,False,B,hằng số,B,False,True
+Physics_0156_test_064_question_35_page_4_key_B_vqa.png,Physics,False,B,\text{đh,B,False,True
+Physics_0294_test_097_question_35_page_4_key_C_vqa.png,Physics,False,C,0R,C,False,True
+Physics_0094_test_041_question_34_page_3_key_B_vqa.png,Physics,False,B,t\max,B,False,True
+Physics_0350_test_118_question_37_page_5_key_A_vqa.png,Physics,False,A,",",A,False,True
+Physics_0189_test_071_question_40_page_5_key_C_vqa.png,Physics,False,C,kg,C,False,True
+Physics_0074_test_033_question_34_page_6_key_C_vqa.png,Physics,False,C,",",C,False,True
+Physics_0142_test_061_question_29_page_5_key_A_vqa.png,Physics,False,A,\pi,A,False,True
+Physics_0340_test_114_question_38_page_5_key_B_vqa.png,Physics,False,B,\pi,B,False,True
+Physics_0115_test_048_question_14_page_2_key_D_vqa.png,Physics,False,D,cm,D,False,True
+Physics_0184_test_071_question_27_page_3_key_B_vqa.png,Physics,False,B,V,B,False,True
+Physics_0161_test_065_question_34_page_4_key_C_vqa.png,Physics,False,C,",",C,False,True
+Physics_0085_test_039_question_20_page_3_key_A_vqa.png,Physics,False,A,E,A,False,True
+Physics_0292_test_096_question_17_page_3_key_A_vqa.png,Physics,False,A,v,A,False,True
+Physics_0204_test_076_question_38_page_4_key_C_vqa.png,Physics,False,C,\frac{k,C,False,True
+Physics_0098_test_042_question_32_page_3_key_C_vqa.png,Physics,False,C,",",C,False,True
+"Physics_0261_test_090_question_3-4_page_1_key_D,B_vqa.png",Physics,True,DB,m,"D, B",False,True
+Physics_0273_test_093_question_12_page_3_key_B_vqa.png,Physics,False,B,mm,B,False,True
+Physics_0284_test_095_question_7_page_1_key_D_vqa.png,Physics,False,D,p \cdot V,D,False,True
+Physics_0107_test_045_question_28_page_5_key_C_vqa.png,Physics,False,C,O_1,C,False,True
+Physics_0020_test_007_question_27_page_3_key_D_vqa.png,Physics,False,D,cm,D,False,True
+Physics_0258_test_089_question_10_page_2_key_D_vqa.png,Physics,False,D,N,D,False,True
+Physics_0311_test_103_question_34_page_4_key_D_vqa.png,Physics,False,D,12,D,False,True
+Physics_0009_test_002_question_37_page_5_key_D_vqa.png,Physics,False,D,ô,D,False,True
+Physics_0132_test_056_question_31_page_6_key_C_vqa.png,Physics,False,C,cm,C,False,True
+Physics_0093_test_041_question_33_page_3_key_D_vqa.png,Physics,False,D,W,D,False,True
+Physics_0237_test_083_question_18_page_3_key_C_vqa.png,Physics,False,C,Bq,C,False,True
+"Physics_0271_test_093_question_3-4_page_1_key_D,B_vqa.png",Physics,True,DB,\text{mt,"D, B",False,True
+Physics_0040_test_018_question_38_page_6_key_D_vqa.png,Physics,False,D,U_4,D,False,True
+Physics_0214_test_080_question_4_page_1_key_A_vqa.png,Physics,False,A,F,A,False,True
+Physics_0137_test_059_question_36_page_7_key_C_vqa.png,Physics,False,C,MB,C,False,True
+Physics_0209_test_078_question_33_page_4_key_C_vqa.png,Physics,False,C,dq,C,False,True
+Physics_0293_test_096_question_18_page_3_key_A_vqa.png,Physics,False,A,cm,A,False,True
+"Physics_0002_test_001_question_3-4_page_1_key_A,A_vqa.png",Physics,True,AA,K,"A, A",False,True
+Physics_0051_test_024_question_7_page_1_key_B_vqa.png,Physics,False,B,ô,B,False,True
+Physics_0048_test_022_question_25_page_13_key_A_vqa.png,Physics,False,A,nt,A,False,True
+Physics_0216_test_080_question_21_page_3_key_C_vqa.png,Physics,False,C,gh,C,False,True
+Physics_0307_test_102_question_38_page_5_key_C_vqa.png,Physics,False,C,U^2,C,False,True
+Physics_0038_test_018_question_30_page_5_key_D_vqa.png,Physics,False,D,",",D,False,True
+Physics_0190_test_072_question_21_page_3_key_A_vqa.png,Physics,False,A,cm,A,False,True
+Physics_0329_test_111_question_17_page_2_key_D_vqa.png,Physics,False,D,cm,D,False,True
+Physics_0233_test_083_question_8_page_2_key_D_vqa.png,Physics,False,D,p,D,False,True
+Physics_0152_test_063_question_37_page_5_key_B_vqa.png,Physics,False,B,r,B,False,True
+Physics_0155_test_064_question_30_page_3_key_C_vqa.png,Physics,False,C,",",C,False,True
+Physics_0053_test_024_question_23_page_3_key_D_vqa.png,Physics,False,D,Hz,D,False,True
+Physics_0160_test_065_question_33_page_4_key_A_vqa.png,Physics,False,A,V,A,False,True
+Physics_0177_test_070_question_5_page_1_key_D_vqa.png,Physics,False,D,|Q|,D,False,True
+Physics_0087_test_039_question_31_page_5_key_C_vqa.png,Physics,False,C,E,C,False,True
+Physics_0165_test_066_question_40_page_5_key_C_vqa.png,Physics,False,C,AM,C,False,True
+"Physics_0289_test_096_question_3-4_page_1_key_C,D_vqa.png",Physics,True,CD,C,"C, D",False,True
+Physics_0146_test_062_question_31_page_3_key_A_vqa.png,Physics,False,A,\text{đm,A,False,True
+Physics_0343_test_116_question_5_page_1_key_D_vqa.png,Physics,False,D,M,D,False,True
+Physics_0047_test_021_question_40_page_5_key_B_vqa.png,Physics,False,B,MA,B,False,True
+Physics_0312_test_103_question_36_page_4_key_C_vqa.png,Physics,False,C,U \cdot \omega L,C,False,True
+Physics_0235_test_083_question_10_page_3_key_B_vqa.png,Physics,False,B,cm,B,False,True
+Physics_0016_test_006_question_29_page_3_key_A_vqa.png,Physics,False,A,S,A,False,True
+Physics_0149_test_063_question_31_page_4_key_A_vqa.png,Physics,False,A,vòng/phút,A,False,True
+Physics_0140_test_061_question_2_page_1_key_C_vqa.png,Physics,False,C,23,C,False,True
+Physics_0162_test_065_question_38_page_5_key_A_vqa.png,Physics,False,A,F,A,False,True
+Physics_0310_test_103_question_33_page_4_key_A_vqa.png,Physics,False,A,rad/s,A,False,True
+Physics_0196_test_073_question_38_page_4_key_D_vqa.png,Physics,False,D,12,D,False,True
+Physics_0150_test_063_question_32_page_4_key_D_vqa.png,Physics,False,D,",",D,False,True
+Physics_0072_test_033_question_14_page_3_key_C_vqa.png,Physics,False,C,-7,C,False,True
+Physics_0338_test_113_question_39_page_5_key_C_vqa.png,Physics,False,C,s,C,False,True
+Physics_0108_test_045_question_30_page_5_key_B_vqa.png,Physics,False,B,\lambda_1,B,False,True
+Physics_0306_test_101_question_37_page_5_key_A_vqa.png,Physics,False,A,U_0,A,False,True
+Physics_0176_test_069_question_40_page_5_key_C_vqa.png,Physics,False,C,-\frac{t,C,False,True
+Physics_0278_test_094_question_6_page_1_key_C_vqa.png,Physics,False,C,K,C,False,True
+Physics_0322_test_109_question_37_page_4_key_C_vqa.png,Physics,False,C,s,C,False,True
+Physics_0106_test_044_question_40_page_4_key_C_vqa.png,Physics,False,C,V,C,False,True
+Physics_0114_test_047_question_39_page_5_key_B_vqa.png,Physics,False,B,rad/s,B,False,True
+Physics_0321_test_109_question_33_page_3_key_A_vqa.png,Physics,False,A,V,A,False,True
+Physics_0035_test_016_question_39_page_6_key_A_vqa.png,Physics,False,A,1,A,False,True
+Physics_0018_test_006_question_39_page_5_key_A_vqa.png,Physics,False,A,R_2,A,False,True
+Physics_0058_test_026_question_5_page_1_key_D_vqa.png,Physics,False,D,M,D,False,True
+Physics_0234_test_083_question_9_page_2_key_D_vqa.png,Physics,False,D,He,D,False,True
+Physics_0212_test_079_question_34_page_4_key_C_vqa.png,Physics,False,C,AM,C,False,True
+Physics_0313_test_104_question_37_page_4_key_A_vqa.png,Physics,False,A,U^2 R,A,False,True
+Physics_0153_test_063_question_40_page_6_key_C_vqa.png,Physics,False,C,\max,C,False,True
+Physics_0272_test_093_question_7_page_2_key_A_vqa.png,Physics,False,A,p \cdot V,A,False,True
+Physics_0299_test_099_question_33_page_4_key_D_vqa.png,Physics,False,D,NB,D,False,True
+Physics_0013_test_004_question_35_page_4_key_A_vqa.png,Physics,False,A,\text{đ,A,False,True
+Physics_0333_test_112_question_39_page_5_key_A_vqa.png,Physics,False,A,R_2,A,False,True
+"Physics_0251_test_088_question_4-5_page_1_key_B,C_vqa.png",Physics,True,BC,C,"B, C",False,True
+"Physics_0277_test_094_question_3-4_page_1_key_C,C_vqa.png",Physics,True,CC,J,"C, C",False,True
+Physics_0109_test_046_question_6_page_2_key_D_vqa.png,Physics,False,D,1,D,False,True
+Physics_0300_test_099_question_36_page_4_key_B_vqa.png,Physics,False,B,cm,B,False,True
+Physics_0145_test_061_question_38_page_6_key_C_vqa.png,Physics,False,C,cm,C,False,True
+Physics_0197_test_074_question_32_page_3_key_D_vqa.png,Physics,False,D,ms,D,False,True
+Physics_0120_test_049_question_40_page_5_key_B_vqa.png,Physics,False,B,rad/s,B,False,True
+Physics_0010_test_003_question_38_page_3_key_B_vqa.png,Physics,False,B,N,B,False,True
+Physics_0113_test_047_question_35_page_4_key_A_vqa.png,Physics,False,A,cm,A,False,True
+Physics_0227_test_082_question_14_page_2_key_D_vqa.png,Physics,False,D,\Delta \Phi,D,False,True
+Physics_0102_test_044_question_11_page_1_key_A_vqa.png,Physics,False,A,\lambda,A,False,True
+Physics_0134_test_058_question_37_page_5_key_C_vqa.png,Physics,False,C,OCA,C,False,True
+Physics_0078_test_036_question_11_page_2_key_B_vqa.png,Physics,False,B,13,B,False,True
+Physics_0089_test_039_question_38_page_6_key_D_vqa.png,Physics,False,D,\pi,D,False,True
+Physics_0011_test_004_question_6_page_1_key_B_vqa.png,Physics,False,B,F,B,False,True
+Physics_0240_test_085_question_2_page_1_key_B_vqa.png,Physics,False,B,F_2,B,False,True
+Physics_0125_test_053_question_40_page_5_key_C_vqa.png,Physics,False,C,\max,C,False,True
+Physics_0281_test_094_question_12_page_2_key_B_vqa.png,Physics,False,B,MN,B,False,True
+Physics_0082_test_038_question_26_page_4_key_D_vqa.png,Physics,False,D,\max,D,False,True
+Physics_0163_test_066_question_34_page_4_key_D_vqa.png,Physics,False,D,AN,D,False,True
+Physics_0179_test_070_question_33_page_4_key_C_vqa.png,Physics,False,C,V,C,False,True
+Physics_0157_test_064_question_36_page_4_key_C_vqa.png,Physics,False,C,1,C,False,True
+Physics_0195_test_073_question_35_page_3_key_B_vqa.png,Physics,False,B,s,B,False,True
+Physics_0351_test_118_question_38_page_5_key_D_vqa.png,Physics,False,D,AB,D,False,True
+Physics_0127_test_054_question_37_page_5_key_C_vqa.png,Physics,False,C,AN,C,False,True
+Physics_0030_test_009_question_33_page_7_key_B_vqa.png,Physics,False,B,MB,B,False,True
+Physics_0103_test_044_question_24_page_2_key_C_vqa.png,Physics,False,C,\text{max,C,False,True
+Physics_0070_test_032_question_23_page_4_key_B_vqa.png,Physics,False,B,\text{tp,B,False,True
+Physics_0007_test_002_question_33_page_4_key_D_vqa.png,Physics,False,D,AM,D,False,True
+Physics_0111_test_047_question_4_page_5_key_D_vqa.png,Physics,False,D,k_1,D,False,True
+Physics_0006_test_002_question_30_page_4_key_D_vqa.png,Physics,False,D,1,D,False,True
+Physics_0275_test_093_question_18_page_4_key_B_vqa.png,Physics,False,B,cm,B,False,True
+Physics_0356_test_120_question_32_page_4_key_C_vqa.png,Physics,False,C,A,C,False,True
+Physics_0324_test_110_question_29_page_3_key_C_vqa.png,Physics,False,C,2,C,False,True
+Physics_0183_test_070_question_40_page_5_key_C_vqa.png,Physics,False,C,P,C,False,True
+Physics_0263_test_090_question_8_page_2_key_B_vqa.png,Physics,False,B,C,B,False,True
+Physics_0122_test_051_question_32_page_5_key_C_vqa.png,Physics,False,C,RC,C,False,True
+Physics_0148_test_062_question_33_page_3_key_C_vqa.png,Physics,False,C,U\cos\varphi,C,False,True
+Physics_0193_test_072_question_38_page_5_key_C_vqa.png,Physics,False,C,dh,C,False,True
+Physics_0138_test_060_question_6_page_2_key_A_vqa.png,Physics,False,A,2,A,False,True
+Physics_0049_test_022_question_35_page_25_key_B_vqa.png,Physics,False,B,cm,B,False,True
+Physics_0112_test_047_question_29_page_4_key_C_vqa.png,Physics,False,C,y,C,False,True
+Physics_0323_test_109_question_38_page_4_key_C_vqa.png,Physics,False,C,cm,C,False,True
+Physics_0264_test_090_question_18_page_3_key_B_vqa.png,Physics,False,B,kg,B,False,True
+Physics_0147_test_062_question_32_page_3_key_A_vqa.png,Physics,False,A,cm,A,False,True
+Physics_0100_test_042_question_36_page_4_key_D_vqa.png,Physics,False,D,\pi,D,False,True
+Physics_0056_test_025_question_39_page_5_key_D_vqa.png,Physics,False,D,Hz,D,False,True
+Physics_0219_test_081_question_31_page_3_key_A_vqa.png,Physics,False,A,\text{đm,A,False,True
+Physics_0110_test_046_question_31_page_6_key_D_vqa.png,Physics,False,D,\dfrac{k,D,False,True
+Physics_0036_test_017_question_29_page_4_key_D_vqa.png,Physics,False,D,cm,D,False,True
+Physics_0045_test_021_question_23_page_3_key_C_vqa.png,Physics,False,C,A,C,False,True
+Physics_0158_test_064_question_38_page_5_key_A_vqa.png,Physics,False,A,\pi,A,False,True
+Physics_0024_test_008_question_3_page_5_key_B_vqa.png,Physics,False,B,\pi,B,False,True
+Physics_0173_test_069_question_23_page_3_key_C_vqa.png,Physics,False,C,E,C,False,True
+Physics_0346_test_117_question_16_page_2_key_C_vqa.png,Physics,False,C,\Delta \Phi,C,False,True
+Physics_0315_test_104_question_39_page_4_key_C_vqa.png,Physics,False,C,OCA,C,False,True
+Physics_0199_test_075_question_38_page_4_key_C_vqa.png,Physics,False,C,",",C,False,True
+Physics_0126_test_054_question_33_page_4_key_B_vqa.png,Physics,False,B,cm,B,False,True
+Physics_0249_test_087_question_13_page_2_key_B_vqa.png,Physics,False,B,S,B,False,True
+Physics_0033_test_011_question_36_page_5_key_B_vqa.png,Physics,False,B,C,B,False,True
+Physics_0328_test_111_question_7_page_1_key_B_vqa.png,Physics,False,B,s,B,False,True
+Physics_0119_test_049_question_34_page_4_key_A_vqa.png,Physics,False,A,m,A,False,True
+Physics_0170_test_068_question_38_page_5_key_B_vqa.png,Physics,False,B,kg,B,False,True
+Physics_0194_test_072_question_40_page_5_key_B_vqa.png,Physics,False,B,AN,B,False,True
+Physics_0032_test_009_question_39_page_8_key_D_vqa.png,Physics,False,D,1,D,False,True
+Physics_0121_test_050_question_40_page_6_key_B_vqa.png,Physics,False,B,cm,B,False,True
+Physics_0208_test_078_question_32_page_3_key_D_vqa.png,Physics,False,D,1,D,False,True
+Physics_0080_test_037_question_31_page_6_key_C_vqa.png,Physics,False,C,nt,C,False,True
+Physics_0034_test_011_question_40_page_6_key_B_vqa.png,Physics,False,B,m_2 g,B,False,True
+Physics_0054_test_025_question_28_page_3_key_C_vqa.png,Physics,False,C,\xi,C,False,True
+Physics_0064_test_029_question_20_page_3_key_B_vqa.png,Physics,False,B,V,B,False,True
+Physics_0304_test_100_question_40_page_5_key_A_vqa.png,Physics,False,A,A_{A',A,False,True
+Physics_0027_test_009_question_13_page_3_key_A_vqa.png,Physics,False,A,b,A,False,True

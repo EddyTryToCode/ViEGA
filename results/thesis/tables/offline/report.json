@@ -1,0 +1,52 @@
+{
+  "thinking_accuracy": {
+    "group": "ALL",
+    "k": 1688,
+    "n": 2548,
+    "rate": 0.6625,
+    "ci_low": 0.6437,
+    "ci_high": 0.6808
+  },
+  "backend": [
+    {
+      "subset": "local llama.cpp (2486)",
+      "n": 2486,
+      "accuracy": 0.6677,
+      "median_prompt_tokens": 2231.0,
+      "median_completion_tokens": 2616.5
+    },
+    {
+      "subset": "OpenRouter recovery (62)",
+      "n": 62,
+      "accuracy": 0.4516,
+      "median_prompt_tokens": 2530.0,
+      "median_completion_tokens": 17402.0
+    }
+  ],
+  "failure_detector": {
+    "subject_only": {
+      "auroc": 0.6351,
+      "ci_low": 0.6134,
+      "ci_high": 0.6553,
+      "recall_at_20pct": 0.2721,
+      "recall_at_33pct": 0.4291,
+      "recall_at_50pct": 0.65
+    },
+    "subject+length": {
+      "auroc": 0.7604,
+      "ci_low": 0.7427,
+      "ci_high": 0.7788,
+      "recall_at_20pct": 0.3826,
+      "recall_at_33pct": 0.5779,
+      "recall_at_50pct": 0.7733
+    }
+  },
+  "p2_pilot": {
+    "group": "ALL",
+    "k": 15,
+    "n": 50,
+    "rate": 0.3,
+    "ci_low": 0.1786,
+    "ci_high": 0.4461
+  }
+}

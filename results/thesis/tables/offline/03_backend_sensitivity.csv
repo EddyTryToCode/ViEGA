@@ -1,0 +1,3 @@
+subset,n,accuracy,median_prompt_tokens,median_completion_tokens
+local llama.cpp (2486),2486,0.6677,2231.0,2616.5
+OpenRouter recovery (62),62,0.4516,2530.0,17402.0

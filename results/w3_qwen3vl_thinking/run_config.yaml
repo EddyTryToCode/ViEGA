@@ -1,0 +1,10 @@
+backend_model_id: Qwen3VL-8B-Thinking-Q4_K_M.gguf
+condition: multimodal
+config_max_output_tokens: 8192
+config_seed: 3407
+config_temperature: 0.0
+mmproj_file: mmproj-Qwen3VL-8B-Thinking-F16.gguf
+model_name: Qwen/Qwen3-VL-8B-Thinking
+prompt_language: vn
+runner_mode: llama_cpp
+total_evaluated: 20

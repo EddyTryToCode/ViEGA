@@ -1,0 +1,12 @@
+group,k,n,rate,ci_low,ci_high
+questionable_GT / all 224,22,224,0.0982,0.0626,0.1449
+benchmark-questionable / 168 failures,20,168,0.119,0.0743,0.1779
+UNCERTAIN / 148 real failures,108,148,0.7297,0.6506,0.7994
+E5 / 148 real failures,27,148,0.1824,0.1238,0.2542
+benchmark-questionable / Biology failures,1,24,0.0417,0.0011,0.2112
+benchmark-questionable / Chemistry failures,4,24,0.1667,0.0474,0.3738
+benchmark-questionable / DrivingTest failures,0,24,0.0,0.0,0.1425
+benchmark-questionable / Geography failures,1,24,0.0417,0.0011,0.2112
+benchmark-questionable / IQTest failures,2,24,0.0833,0.0103,0.27
+benchmark-questionable / Math failures,11,24,0.4583,0.2555,0.6718
+benchmark-questionable / Physics failures,1,24,0.0417,0.0011,0.2112

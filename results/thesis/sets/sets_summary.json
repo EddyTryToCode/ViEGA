@@ -1,0 +1,46 @@
+{
+  "H": {
+    "n": 210,
+    "baseline_correct": 145,
+    "by_subject": {
+      "Math": 35,
+      "Geography": 35,
+      "Chemistry": 35,
+      "DrivingTest": 35,
+      "Biology": 35,
+      "Physics": 35
+    },
+    "by_visual_type": {
+      "diagram": 79,
+      "chart": 45,
+      "table": 38,
+      "multi_region": 7,
+      "symbolic_or_abstract": 26,
+      "photo": 4,
+      "traffic_scene": 11
+    }
+  },
+  "F": {
+    "n": 200,
+    "baseline_correct": 0,
+    "by_subject": {
+      "Biology": 34,
+      "Chemistry": 20,
+      "DrivingTest": 32,
+      "Geography": 25,
+      "IQTest": 40,
+      "Math": 16,
+      "Physics": 33
+    },
+    "by_visual_type": {
+      "chart": 34,
+      "diagram": 60,
+      "multi_region": 6,
+      "table": 31,
+      "symbolic_or_abstract": 56,
+      "photo": 1,
+      "traffic_scene": 12
+    }
+  },
+  "seed": 3407
+}

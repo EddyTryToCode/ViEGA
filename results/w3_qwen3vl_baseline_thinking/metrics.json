@@ -1,0 +1,94 @@
+{
+  "overall": {
+    "total_samples": 2548,
+    "correct_count": 1688,
+    "accuracy": 0.6625,
+    "ci_95_lower": 0.6439,
+    "ci_95_upper": 0.6806,
+    "ci_95_str": "[64.4%, 68.1%]",
+    "valid_count": 2548,
+    "valid_rate": 1.0,
+    "invalid_count": 0,
+    "invalid_rate": 0.0,
+    "avg_latency_ms": 47798.5,
+    "avg_prompt_tokens": 2295.1,
+    "avg_completion_tokens": 5249.5,
+    "avg_total_tokens": 7544.6,
+    "throughput_tokens_per_sec": 109.83,
+    "throughput_samples_per_sec": 0.02
+  },
+  "subject_breakdown": [
+    {
+      "subject": "Math",
+      "N": 456,
+      "correct": 383,
+      "accuracy": 0.8399,
+      "ci_95_str": "[80.3%, 87.1%]",
+      "valid_rate": 1.0,
+      "avg_latency_ms": 46463.4,
+      "avg_completion_tokens": 4969.8
+    },
+    {
+      "subject": "Geography",
+      "N": 481,
+      "correct": 365,
+      "accuracy": 0.7588,
+      "ci_95_str": "[71.9%, 79.5%]",
+      "valid_rate": 1.0,
+      "avg_latency_ms": 22908.51,
+      "avg_completion_tokens": 2219.1
+    },
+    {
+      "subject": "Chemistry",
+      "N": 302,
+      "correct": 206,
+      "accuracy": 0.6821,
+      "ci_95_str": "[62.8%, 73.2%]",
+      "valid_rate": 1.0,
+      "avg_latency_ms": 54296.74,
+      "avg_completion_tokens": 6507.5
+    },
+    {
+      "subject": "DrivingTest",
+      "N": 367,
+      "correct": 217,
+      "accuracy": 0.5913,
+      "ci_95_str": "[54.0%, 64.0%]",
+      "valid_rate": 1.0,
+      "avg_latency_ms": 32774.47,
+      "avg_completion_tokens": 3085.3
+    },
+    {
+      "subject": "Physics",
+      "N": 361,
+      "correct": 211,
+      "accuracy": 0.5845,
+      "ci_95_str": "[53.3%, 63.4%]",
+      "valid_rate": 1.0,
+      "avg_latency_ms": 64091.56,
+      "avg_completion_tokens": 8001.7
+    },
+    {
+      "subject": "Biology",
+      "N": 341,
+      "correct": 188,
+      "accuracy": 0.5513,
+      "ci_95_str": "[49.8%, 60.3%]",
+      "valid_rate": 1.0,
+      "avg_latency_ms": 64582.04,
+      "avg_completion_tokens": 6749.1
+    },
+    {
+      "subject": "IQTest",
+      "N": 240,
+      "correct": 118,
+      "accuracy": 0.4917,
+      "ci_95_str": "[42.9%, 55.5%]",
+      "valid_rate": 1.0,
+      "avg_latency_ms": 66662.11,
+      "avg_completion_tokens": 7310.1
+    }
+  ],
+  "recovered_samples_count": 62,
+  "recovery_timestamp": "20260920_123725"
+}

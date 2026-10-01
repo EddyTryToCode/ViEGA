@@ -1,0 +1,8 @@
+﻿domain,n_pilot,recovered_pilot,universe_failures,domain_weight_pct,pilot_recovery_rate_pct,weighted_contribution_pct
+Chemistry,6,4,96,11.16,66.67,7.44
+Biology,8,4,153,17.79,50.0,8.9
+Math,5,2,73,8.49,40.0,3.4
+Physics,8,2,150,17.44,25.0,4.36
+Geography,7,1,116,13.49,14.29,1.93
+DrivingTest,8,1,150,17.44,12.5,2.18
+IQTest,8,1,122,14.19,12.5,1.77

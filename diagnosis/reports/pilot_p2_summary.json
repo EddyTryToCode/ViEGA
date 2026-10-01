@@ -1,0 +1,9 @@
+{
+  "probe": "P2_Structured_Reasoning",
+  "total_samples": 50,
+  "recovered_samples": 15,
+  "recovery_rate_pct": 30.0,
+  "avg_latency_ms": 64504.185309410095,
+  "avg_completion_tokens": 7948.1,
+  "timestamp": "2026-09-20 21:49:14"
+}

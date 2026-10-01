@@ -1,0 +1,39 @@
+{
+  "overall": {
+    "total_samples": 25,
+    "correct_count": 17,
+    "accuracy": 0.68,
+    "ci_95_lower": 0.4841,
+    "ci_95_upper": 0.8279,
+    "ci_95_str": "[48.4%, 82.8%]",
+    "valid_count": 18,
+    "valid_rate": 0.72,
+    "invalid_count": 7,
+    "invalid_rate": 0.28,
+    "avg_latency_ms": 11192.59,
+    "avg_prompt_tokens": 1126.8,
+    "avg_completion_tokens": 189.6,
+    "avg_total_tokens": 3555.7,
+    "throughput_tokens_per_sec": 16.94,
+    "throughput_samples_per_sec": 0.09
+  },
+  "costs": {
+    "total_samples": 25,
+    "samples_with_cost": 25,
+    "samples_with_tokens": 25,
+    "total_prompt_tokens": 28169,
+    "total_completion_tokens": 4739,
+    "total_tokens": 88892,
+    "avg_prompt_tokens": 1126.76,
+    "avg_completion_tokens": 189.56,
+    "total_input_cost_usd": 0.0042,
+    "total_output_cost_usd": 0.0028,
+    "total_cost_usd": 0.0071,
+    "avg_cost_per_sample_usd": 0.000283
+  },
+  "model": "gemini-3.8-flash",
+  "provider": "gemini",
+  "target_count": 25,
+  "evaluated_count": 25,
+  "timestamp": "2026-09-09T02:03:17.665089+00:00"
+}

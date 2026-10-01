@@ -1,0 +1,72 @@
+# Model registry for thesis experiments (src/thesis/client.py).
+# Self-hosted llama-server is the primary backend: same GGUF (Q4_K_M) and sampling as the
+# 66.25% baseline (results/w3_qwen3vl_baseline_thinking/run_config.yaml).
+# Prices are USD per 1M tokens (OpenRouter public prices, checked 2026-10-01); self-hosted = 0.
+
+backends:
+  llama_thinking:        # llama-server serving Qwen3-VL-8B-Thinking (Kaggle / Modal / local)
+    base_url: ${LLAMA_THINKING_URL}   # comma-separated for several servers; '/v1' appended
+    kind: llama_cpp
+    max_concurrency: 4   # per server; must match llama-server --parallel
+  llama_instruct:        # llama-server serving Qwen3-VL-8B-Instruct
+    base_url: ${LLAMA_INSTRUCT_URL}
+    kind: llama_cpp
+    max_concurrency: 4
+  openrouter:
+    base_url: https://openrouter.ai/api/v1
+    api_key_env: OPENROUTER_API_KEY
+    kind: openrouter
+    max_concurrency: 4
+  gemini_openai:         # Gemini OpenAI-compatible endpoint
+    base_url: https://generativelanguage.googleapis.com/v1beta/openai
+    api_key_env: GEMINI_API_KEY
+    kind: gemini
+    max_concurrency: 2
+  mock:
+    base_url: http://mock
+    kind: mock
+    max_concurrency: 16
+
+models:
+  thinking:
+    backend: llama_thinking
+    model_id: qwen3-vl-8b-thinking
+    params: {temperature: 0.0, top_p: 1.0, top_k: 40, seed: 3407, max_tokens: 16384, thinking_budget_tokens: 12000}
+    fallback_thinking_budget_tokens: 15000
+  instruct:
+    backend: llama_instruct
+    model_id: qwen3-vl-8b-instruct
+    params: {temperature: 0.0, top_p: 1.0, top_k: 40, seed: 3407, max_tokens: 4096}
+  # Paid fallback only (disabled by default via cap); kept for the residual-run scenario.
+  thinking_openrouter:
+    backend: openrouter
+    model_id: qwen/qwen3-vl-8b-thinking
+    params: {temperature: 0.0, top_p: 1.0, top_k: 40, seed: 3407, max_tokens: 16384}
+    price_in_per_m: 0.18
+    price_out_per_m: 2.10
+  gemma_free:
+    backend: openrouter
+    model_id: google/gemma-4-31b-it:free
+    params: {temperature: 0.0, top_p: 1.0, seed: 3407, max_tokens: 4096}
+  text_reasoner_free:    # C5 / I5 text-only strong reasoner; confirm choice at smoke test
+    backend: openrouter
+    model_id: qwen/qwen3.8-27b:free
+    params: {temperature: 0.0, seed: 3407, max_tokens: 16384}
+  mock:
+    backend: mock
+    model_id: mock
+    params: {}
+  # Google AI Studio (paid credit ~$5): prices from ai.google.dev/gemini-api/docs/pricing (2026-10-01),
+  # output price includes thinking tokens.
+  gemini_flash:          # LLM-judge + visual tagging (same model as the v1 tags)
+    backend: gemini_openai
+    model_id: gemini-3.8-flash
+    params: {temperature: 0.0, max_tokens: 8192, reasoning_effort: low}
+    price_in_per_m: 0.75
+    price_out_per_m: 3.75
+  gemini_flash_lite:     # auto variants
+    backend: gemini_openai
+    model_id: gemini-3.1-flash-lite
+    params: {temperature: 0.0, max_tokens: 8192, reasoning_effort: low}
+    price_in_per_m: 0.25
+    price_out_per_m: 1.50

@@ -1,0 +1,9 @@
+subject,median_tokens_correct,median_tokens_wrong,acc_near_budget,n_near_budget
+ALL,1748.0,9416.0,0.3812,648
+Biology,3195.5,12005.0,0.3162,117
+Chemistry,2330.5,12005.0,0.4158,101
+DrivingTest,606.0,1247.5,0.4493,69
+Geography,1078.0,1766.5,0.5,26
+IQTest,2508.0,12005.0,0.3238,105
+Math,2917.0,12005.0,0.4933,75
+Physics,3850.0,12005.0,0.3419,155

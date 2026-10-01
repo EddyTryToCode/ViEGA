@@ -235,8 +235,8 @@ class VMMUEvaluator:
         existing_predictions = self.load_existing_predictions()
         running_correct = sum(1 for p in existing_predictions if p.get("is_correct"))
         running_total = len(existing_predictions)
-        running_latency_sum = sum(p.get("latency_ms", 0.0) for p in existing_predictions)
-        running_tokens_sum = sum(p.get("completion_tokens", 0) for p in existing_predictions)
+        running_latency_sum = sum((p.get("latency_ms") or 0.0) for p in existing_predictions)
+        running_tokens_sum = sum((p.get("completion_tokens") or 0) for p in existing_predictions)
         error_count = 0
 
         # Process with tqdm progress bar
@@ -264,8 +264,8 @@ class VMMUEvaluator:
                     running_total += 1
                     if pred_record.get("is_correct"):
                         running_correct += 1
-                    running_latency_sum += pred_record.get("latency_ms", 0.0)
-                    running_tokens_sum += pred_record.get("completion_tokens", 0)
+                    running_latency_sum += (pred_record.get("latency_ms") or 0.0)
+                    running_tokens_sum += (pred_record.get("completion_tokens") or 0)
 
                     acc_so_far = (running_correct / running_total) if running_total > 0 else 0.0
                     avg_lat = (running_latency_sum / running_total) if running_total > 0 else 0.0

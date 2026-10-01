@@ -1,0 +1,15 @@
+{
+  "python_version": "3.10.21",
+  "os": "Linux",
+  "os_release": "6.6.114.1-microsoft-standard-WSL2",
+  "architecture": "x86_64",
+  "hostname": "LAPTOP-QM1RRRPG",
+  "timestamp": "2026-09-09T02:03:17.663975+00:00",
+  "provider": "gemini",
+  "model_id": "gemini-3.8-flash",
+  "manifest_path": "results/manifests/vmmu_full_vqa_manifest.csv",
+  "output_dir": "results/experiment_4096",
+  "temperature": 0.0,
+  "max_output_tokens": 4096,
+  "timeout_s": 180
+}

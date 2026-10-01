@@ -1,0 +1,286 @@
+# Frontier Models Registry for VMMU Benchmark (W4)
+# Note: Keep API keys out of this file. Use environment variables defined in api_key_env.
+
+models:
+  # ----------------------------------------------------------------------------
+  # Google Gemini Models
+  # ----------------------------------------------------------------------------
+  gemini_candidate:
+    provider: gemini
+    model_id: "gemini-3.8-flash"
+    api_key_env: GEMINI_API_KEY
+    temperature: 0.0
+    max_output_tokens: 4096
+    reasoning:
+      enabled: true
+      thinking_level: "medium"
+      thinking_budget: 1024
+    tools:
+      enabled: false
+      web_search: false
+    timeout_s: 180
+    retry:
+      max_retries: 3
+      base_delay_s: 2.0
+    pricing:
+      version: "2026-09"
+      input_usd_per_1m: 0.15
+      output_usd_per_1m: 0.60
+      cached_input_usd_per_1m: 0.0375
+
+  gemini-3.7-flash:
+    provider: gemini
+    model_id: "gemini-3.7-flash"
+    api_key_env: GEMINI_API_KEY
+    max_output_tokens: 4096
+    reasoning:
+      enabled: true
+      thinking_level: "low"
+    tools:
+      enabled: false
+      web_search: false
+    timeout_s: 120
+    retry:
+      max_retries: 3
+      base_delay_s: 2.0
+    pricing:
+      version: "2026-09"
+      input_usd_per_1m: 0.15
+      output_usd_per_1m: 0.60
+      cached_input_usd_per_1m: 0.0375
+
+  gemini-3.1-pro:
+    provider: gemini
+    model_id: "gemini-3.1-pro-preview"
+    api_key_env: GEMINI_API_KEY
+
+    temperature: 0.0
+    max_output_tokens: 32768
+
+    reasoning:
+      enabled: true
+      thinking_level: "high"
+
+    tools:
+      enabled: false
+      web_search: false
+
+    timeout_s: 300
+
+    retry:
+      max_retries: 2
+      base_delay_s: 2.0
+
+    pricing:
+      version: "2026-09"
+      input_usd_per_1m: 2.00
+      output_usd_per_1m: 12.00
+      cached_input_usd_per_1m: 0.20
+
+  gemini-3.8-flash:
+    provider: gemini
+    model_id: "gemini-3.8-flash"
+    api_key_env: GEMINI_API_KEY
+
+    # Deterministic baseline
+    temperature: 0.0
+
+    # Đủ rộng để tránh cắt lời giải
+    max_output_tokens: 16384
+
+    reasoning:
+      enabled: true
+      thinking_level: "medium"
+
+    tools:
+      enabled: false
+      web_search: false
+
+    timeout_s: 180
+
+    retry:
+      max_retries: 2
+      base_delay_s: 2.0
+
+    pricing:
+      version: "2026-09"
+      input_usd_per_1m: 0.15
+      output_usd_per_1m: 0.60
+      cached_input_usd_per_1m: 0.0375
+
+  gemini_20_flash:
+    provider: gemini
+    model_id: "gemini-2.0-flash"
+    api_key_env: GEMINI_API_KEY
+    temperature: 0.0
+    max_output_tokens: 4096
+    reasoning:
+      enabled: false
+      effort: null
+    timeout_s: 180
+    retry:
+      max_retries: 3
+      base_delay_s: 2.0
+    pricing:
+      version: "2026-09"
+      input_usd_per_1m: 0.10
+      output_usd_per_1m: 0.40
+      cached_input_usd_per_1m: 0.025
+
+  gemini-2.0-flash:
+    provider: gemini
+    model_id: "gemini-2.0-flash"
+    api_key_env: GEMINI_API_KEY
+    temperature: 0.0
+    max_output_tokens: 1024
+    reasoning:
+      enabled: false
+      effort: null
+    timeout_s: 180
+    retry:
+      max_retries: 3
+      base_delay_s: 2.0
+    pricing:
+      version: "2026-09"
+      input_usd_per_1m: 0.10
+      output_usd_per_1m: 0.40
+      cached_input_usd_per_1m: 0.025
+
+  gemini-1.5-flash:
+    provider: gemini
+    model_id: "gemini-1.5-flash"
+    api_key_env: GEMINI_API_KEY
+    temperature: 0.0
+    max_output_tokens: 1024
+    reasoning:
+      enabled: false
+      effort: null
+    timeout_s: 180
+    retry:
+      max_retries: 3
+      base_delay_s: 2.0
+    pricing:
+      version: "2026-09"
+      input_usd_per_1m: 0.075
+      output_usd_per_1m: 0.30
+      cached_input_usd_per_1m: 0.01875
+
+  gemini-1.5-pro:
+    provider: gemini
+    model_id: "gemini-1.5-pro"
+    api_key_env: GEMINI_API_KEY
+    temperature: 0.0
+    max_output_tokens: 1024
+    reasoning:
+      enabled: false
+      effort: null
+    timeout_s: 180
+    retry:
+      max_retries: 3
+      base_delay_s: 2.0
+    pricing:
+      version: "2026-09"
+      input_usd_per_1m: 1.25
+      output_usd_per_1m: 5.00
+      cached_input_usd_per_1m: 0.3125
+
+  # ----------------------------------------------------------------------------
+  # OpenAI Models
+  # ----------------------------------------------------------------------------
+  openai_candidate:
+    provider: openai
+    model_id: "gpt-4o-2024-11-20"
+    api_key_env: OPENAI_API_KEY
+    temperature: 0.0
+    max_output_tokens: 1024
+    reasoning:
+      enabled: false
+      effort: null
+    timeout_s: 180
+    retry:
+      max_retries: 3
+      base_delay_s: 2.0
+    pricing:
+      version: "2026-09"
+      input_usd_per_1m: 2.50
+      output_usd_per_1m: 10.00
+      cached_input_usd_per_1m: 1.25
+
+  gpt-4o:
+    provider: openai
+    model_id: "gpt-4o"
+    api_key_env: OPENAI_API_KEY
+    temperature: 0.0
+    max_output_tokens: 1024
+    reasoning:
+      enabled: false
+      effort: null
+    timeout_s: 180
+    retry:
+      max_retries: 3
+      base_delay_s: 2.0
+    pricing:
+      version: "2026-09"
+      input_usd_per_1m: 2.50
+      output_usd_per_1m: 10.00
+      cached_input_usd_per_1m: 1.25
+
+  openai_4o_mini:
+    provider: openai
+    model_id: "gpt-4o-mini-2024-07-18"
+    api_key_env: OPENAI_API_KEY
+    temperature: 0.0
+    max_output_tokens: 1024
+    reasoning:
+      enabled: false
+      effort: null
+    timeout_s: 180
+    retry:
+      max_retries: 3
+      base_delay_s: 2.0
+    pricing:
+      version: "2026-09"
+      input_usd_per_1m: 0.15
+      output_usd_per_1m: 0.60
+      cached_input_usd_per_1m: 0.075
+
+  gpt-4o-mini:
+    provider: openai
+    model_id: "gpt-4o-mini"
+    api_key_env: OPENAI_API_KEY
+    temperature: 0.0
+    max_output_tokens: 1024
+    reasoning:
+      enabled: false
+      effort: null
+    timeout_s: 180
+    retry:
+      max_retries: 3
+      base_delay_s: 2.0
+    pricing:
+      version: "2026-09"
+      input_usd_per_1m: 0.15
+      output_usd_per_1m: 0.60
+      cached_input_usd_per_1m: 0.075
+
+  # ----------------------------------------------------------------------------
+  # OpenRouter Gateway
+  # ----------------------------------------------------------------------------
+  openrouter_candidate:
+    provider: openrouter
+    base_url: "https://openrouter.ai/api/v1"
+    model_id: "google/gemini-2.0-flash-001"
+    api_key_env: OPENROUTER_API_KEY
+    temperature: 0.0
+    max_output_tokens: 1024
+    reasoning:
+      enabled: false
+      effort: null
+    timeout_s: 180
+    retry:
+      max_retries: 3
+      base_delay_s: 2.0
+    pricing:
+      version: "2026-09"
+      input_usd_per_1m: 0.10
+      output_usd_per_1m: 0.40

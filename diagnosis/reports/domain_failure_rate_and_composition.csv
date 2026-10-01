@@ -1,0 +1,8 @@
+﻿domain,difficulty_rank,total_samples,failure_count,correct_count,failure_rate_pct,accuracy_pct,failure_composition_pct
+IQTest,1,240,122,118,50.83,49.17,14.19
+Biology,2,341,153,188,44.87,55.13,17.79
+Physics,3,361,150,211,41.55,58.45,17.44
+DrivingTest,4,367,150,217,40.87,59.13,17.44
+Chemistry,5,302,96,206,31.79,68.21,11.16
+Geography,6,481,116,365,24.12,75.88,13.49
+Math,7,456,73,383,16.01,83.99,8.49

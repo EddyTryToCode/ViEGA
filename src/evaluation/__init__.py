@@ -1,6 +1,12 @@
 """Evaluation and scoring modules for VMMU benchmark."""
 
+from src.evaluation.cost import (
+    calculate_sample_cost,
+    project_run_cost,
+    summarize_costs,
+)
 from src.evaluation.evaluator import VMMUEvaluator
+from src.evaluation.evaluator_frontier_api import FrontierAPIEvaluator
 from src.evaluation.metrics import (
     compute_answer_distribution,
     compute_overall_metrics,
@@ -17,6 +23,10 @@ from src.evaluation.scorer import (
 
 __all__ = [
     "VMMUEvaluator",
+    "FrontierAPIEvaluator",
+    "calculate_sample_cost",
+    "project_run_cost",
+    "summarize_costs",
     "compute_overall_metrics",
     "compute_subject_metrics",
     "compute_answer_distribution",

@@ -1,0 +1,34 @@
+# Secrets
+.env
+*.env
+!.env.example
+api_key/
+*.key
+configs/secrets/
+
+# Python / notebooks
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Large or regenerable data (download VMMU from HF: anvo25/vmmu)
+data/data
+*.parquet
+diagnosis/annotations/images
+diagnosis/annotations_v2/images
+diagnosis/annotations_v2/items.js
+diagnosis/annotations_v2/exports/
+kaggle_bundle/
+tools/
+
+# Superseded prediction backups (pre-recovery originals are kept as *.bak_recovery_*)
+predictions.jsonl.bak
+predictions.jsonl.before_targeted_retry_v2
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store

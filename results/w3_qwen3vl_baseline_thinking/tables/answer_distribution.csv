@@ -1,0 +1,7 @@
+choice,ground_truth_count,ground_truth_pct,prediction_count,prediction_pct,delta_pct
+A,523,20.53,424,16.64,-3.89
+B,553,21.7,627,24.61,2.9
+C,579,22.72,519,20.37,-2.35
+D,491,19.27,514,20.17,0.9
+Other,402,15.78,402,15.78,0.0
+Invalid,0,0.0,62,2.43,2.43

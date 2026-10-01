@@ -1,0 +1,2 @@
+model,provider,n,accuracy,ci_lower,ci_upper,valid_rate,avg_latency_ms,avg_completion_tokens,total_cost_usd
+gemini-3.8-flash,gemini,0,0.68,0.0,0.0,0.72,11192.59,189.56,0.0071

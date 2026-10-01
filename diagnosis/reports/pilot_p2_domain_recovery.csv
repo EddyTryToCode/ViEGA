@@ -1,0 +1,8 @@
+﻿domain,total,recovered,recovery_rate_pct
+Biology,8,4,50.0
+Chemistry,6,4,66.67
+DrivingTest,8,1,12.5
+Geography,7,1,14.29
+IQTest,8,1,12.5
+Math,5,2,40.0
+Physics,8,2,25.0

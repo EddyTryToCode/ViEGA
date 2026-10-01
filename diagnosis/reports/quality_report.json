@@ -1,0 +1,17 @@
+{
+  "benchmark": "VMMU full_vqa",
+  "total_samples": 2548,
+  "qwen_thinking_correct": 1688,
+  "qwen_thinking_accuracy": 66.2480376766091,
+  "qwen_thinking_failures_total": 860,
+  "valid_failures_in_universe": 860,
+  "technical_failures": 0,
+  "reconciled": true,
+  "cross_model_summary": {
+    "qwen_wrong_flash_correct": 691,
+    "qwen_wrong_flash_wrong": 169,
+    "qwen_wrong_normal_correct": 188,
+    "qwen_wrong_normal_wrong": 672
+  },
+  "timestamp": "2026-09-20 20:41:38"
+}

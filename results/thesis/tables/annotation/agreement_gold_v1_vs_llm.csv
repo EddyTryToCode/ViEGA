@@ -1,0 +1,4 @@
+comparison,n,raw_agreement,kappa,ci_low,ci_high
+item validity (168 failures),168,0.905,0.458,0.213,0.657
+coarse family on human-definitive v1 labels,38,0.342,0.153,0.042,0.275
+LLM UNCERTAIN rate where human v1 UNCERTAIN,105,0.019,,,

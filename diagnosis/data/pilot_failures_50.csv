@@ -1,0 +1,462 @@
+﻿sample_id,domain,visual_type,question_type,image_path,ground_truth,qwen_answer,qwen_valid,technical_failure,qwen_raw_output,qwen_latency_ms,qwen_completion_tokens,qwen_total_tokens,gemini_flash_correct,qwen_normal_correct,comparison_tag,multiple_question
+"Biology_0115_test_027_question_17-18_page_4_key_D,C_vqa.png",Biology,diagram,multi_step,"dataset/full/Biology/Biology_0115_test_027_question_17-18_page_4_key_D,C_vqa.png",DC,"C, D",True,False,"{C, D}",8819.03,1014,1682,False,False,qwen_wrong_flash_wrong,True
+Biology_0231_test_053_question_115_page_25_key_D_vqa.png,Biology,diagram,multi_step,dataset/full/Biology/Biology_0231_test_053_question_115_page_25_key_D_vqa.png,D,B,True,False,{B},71743.55,7278,10679,True,False,qwen_wrong_flash_correct,False
+Biology_0134_test_032_question_16_page_4_key_A_vqa.png,Biology,diagram,comparison,dataset/full/Biology/Biology_0134_test_032_question_16_page_4_key_A_vqa.png,A,B,True,False,"Để giải bài toán này, ta cần phân tích sự thay đổi trên nhiễm sắc thể (NST) trước và sau đột biến. 
+
+- **Phân tích hình ảnh**: 
+  - Trước đột biến (trái): Các NST được đánh số 1, 1'; 2, 2'; 3, 3'. 
+  - Sau đột biến (phải): So sánh các đoạn trên NST 3 (được đánh dấu bằng màu đỏ). Trước đột biến, NST 3 có các đoạn P, P (trên) và Q, Q (dưới). Sau đột biến, NST 3 vẫn giữ nguyên các đoạn P, P và Q, Q. Tuy nhiên, cần xem xét các lựa chọn.
+
+- **Phân loại đột biến NST**:
+  - **Lặp đoạn (duplication)**: Một đoạn NST bị lặp lại, dẫn đến số lượng đoạn tăng.
+  - **Đảo đoạn (inversion)**: Đoạn NST bị đảo ngược thứ tự.
+  - **Mất đoạn (deletion)**: Đoạn NST bị mất.
+  - **Đột biến cấu trúc NST**: Đột biến xảy ra ở cấu trúc NST (như lặp, đảo, mất, chuyển đoạn).
+
+- **So sánh trước và sau đột biến**:
+  - Trong hình, các NST 1 và 2 không thay đổi. 
+  - NST 3 trước và sau đột biến đều có các đoạn P, P và Q, Q. Tuy nhiên, cần xem xét các lựa chọn. 
+
+- **Phân tích các đáp án**:
+  - **A. Lặp đoạn NST**: Nếu lặp đoạn, số lượng đoạn trên NST sẽ tăng. Nhưng ở đây, số lượng đoạn không tăng → loại.
+  - **B. Đảo đoạn NST**: Đảo đoạn làm thay đổi thứ tự các đoạn, nhưng hình ảnh không cho thấy thứ tự thay đổi → loại.
+  - **C. Mất đoạn NST**: Mất đoạn làm giảm số lượng đoạn. Nhưng ở đây, số lượng đoạn không giảm → loại.
+  - **D. Tế bào có 2 NST bị đột biến cấu trúc NST**: Đột biến cấu trúc NST bao gồm lặp, đảo, mất, chuyển đoạn. Tuy nhiên, trong hình, chỉ có 1 NST (NST 3) bị thay đổi cấu trúc. Nhưng cần xem lại các lựa chọn.
+
+Tuy nhiên, có thể có sự hiểu nhầm. Thực tế, trong hình, NST 3 trước và sau đột biến đều có các đoạn P, P và Q, Q. Nhưng cần xem lại các lựa chọn. 
+
+**Lưu ý**: Đáp án đúng thường là **B. Đảo đoạn NST**. Tuy nhiên, cần kiểm tra lại. 
+
+Sau khi xem lại, có thể thấy rằng trong hình, các đoạn trên NST 3 trước và sau đột biến không thay đổi về số lượng, nhưng có thể có sự đảo ngược. Tuy nhiên, trong các lựa chọn, **B. Đảo đoạn NST** là phù hợp nhất.
+
+**Kết luận**: Đáp án đúng là **B**.
+
+{B}",124254.14,12680,14771,True,False,qwen_wrong_flash_correct,False
+Biology_0075_test_017_question_107_page_3_key_A_vqa.png,Biology,diagram,rule_based,dataset/full/Biology/Biology_0075_test_017_question_107_page_3_key_A_vqa.png,A,C,True,False,{C},108314.45,11028,13315,True,False,qwen_wrong_flash_correct,False
+Biology_0261_test_060_question_120_page_4_key_D_vqa.png,Biology,diagram,multi_step,dataset/full/Biology/Biology_0261_test_060_question_120_page_4_key_D_vqa.png,D,B,True,False,{B},113857.83,12005,13173,True,False,qwen_wrong_flash_correct,False
+Biology_0109_test_026_question_5_page_2_key_D_vqa.png,Biology,diagram,comparison,dataset/full/Biology/Biology_0109_test_026_question_5_page_2_key_D_vqa.png,D,B,True,False,{B},121554.71,12005,14938,True,False,qwen_wrong_flash_correct,False
+Biology_0230_test_053_question_114_page_49_key_A_vqa.png,Biology,diagram,multi_step,dataset/full/Biology/Biology_0230_test_053_question_114_page_49_key_A_vqa.png,A,B,True,False,{B},58167.02,6130,8595,True,False,qwen_wrong_flash_correct,False
+Biology_0184_test_044_question_114_page_3_key_C_vqa.png,Biology,multi_region,multi_step,dataset/full/Biology/Biology_0184_test_044_question_114_page_3_key_C_vqa.png,C,B,True,False,{B},17802.16,1808,4351,True,False,qwen_wrong_flash_correct,False
+Physics_0361_test_121_question_39_page_6_key_A_vqa.png,Physics,diagram,multi_step,dataset/full/Physics/Physics_0361_test_121_question_39_page_6_key_A_vqa.png,A,B,True,False,{B},1966.96,16031,18558,False,False,qwen_wrong_flash_wrong,False
+Physics_0151_test_063_question_36_page_5_key_C_vqa.png,Physics,multi_region,multi_step,dataset/full/Physics/Physics_0151_test_063_question_36_page_5_key_C_vqa.png,C,D,True,False,"Để giải bài toán này, ta cần xác định thời điểm đầu tiên điện áp giữa hai bản tụ bằng 1V sau khi ngắt khóa K (t = 0). 
+
+### Phân tích:
+1. **Mạch trước khi ngắt K (t = 0):**  
+   - Mạch được nối với nguồn DC $ E = 2V $, điện trở $ R $, cuộn cảm $ L $, và tụ $ C $ (theo hình 2).  
+   - Khi K đóng, dòng điện ổn định qua mạch. Trong trạng thái này, điện áp trên tụ $ C $ sẽ bằng $ E = 2V $ (vì trong mạch DC, tụ không cho dòng điện qua, nên điện áp trên tụ bằng điện áp nguồn).  
+   - Dòng điện qua cuộn cảm $ L $ và điện trở $ R $ sẽ ổn định, nhưng khi ngắt K, mạch LC dao động tự do.
+
+2. **Sau khi ngắt K (t = 0):**  
+   - Mạch LC dao động tự do với điện áp ban đầu trên tụ $ U_0 = 2V $ (do điện áp nguồn $ E = 2V $).  
+   - Phương trình dao động của điện áp trên tụ:  
+     $$
+     u_C(t) = U_0 \cos(\omega t + \phi)
+     $$  
+     Với $ U_0 = 2V $, và $ \omega = \frac{1}{\sqrt{LC}} $.  
+
+3. **Xác định $ \omega $:**  
+   - Từ đồ thị hình 1, ta thấy dòng điện qua cuộn cảm $ i_{LR} $ và tụ $ i_{CR} $ có tần số $ f = \frac{100\pi}{2\pi} = 50 \, \text{Hz} $.  
+   - Tần số góc $ \omega = 2\pi f = 100\pi \, \text{rad/s} $.  
+   - Do đó, $ \omega = \frac{1}{\sqrt{LC}} = 100\pi $.
+
+4. **Thời điểm điện áp trên tụ bằng 1V:**  
+   - Điện áp trên tụ: $ u_C(t) = 2 \cos(100\pi t + \phi) $.  
+   - Khi $ u_C(t) = 1V $, ta có:  
+     $$
+     2 \cos(100\pi t + \phi) = 1 \implies \cos(100\pi t + \phi) = \frac{1}{2}
+     $$  
+   - Giải phương trình:  
+     $$
+     100\pi t + \phi = \frac{\pi}{3} \quad \text{hoặc} \quad \frac{5\pi}{3}
+     $$  
+   - Với $ t = 0 $, điện áp trên tụ là $ 2V $ (giá trị cực đại), nên $ \phi = 0 $.  
+   - Thời điểm đầu tiên:  
+     $$
+     100\pi t = \frac{\pi}{3} \implies t = \frac{1}{300} \, \text{s}
+     $$
+
+### Kết luận:
+Thời điểm đầu tiên điện áp giữa hai bản tụ bằng 1V là $ \frac{1}{300} \, \text{s} $, tương ứng với đáp án **D**.
+
+{D}",124157.04,12764,14647,True,False,qwen_wrong_flash_correct,False
+Physics_0223_test_081_question_40_page_4_key_C_vqa.png,Physics,multi_region,multi_step,dataset/full/Physics/Physics_0223_test_081_question_40_page_4_key_C_vqa.png,C,B,True,False,{B},113502.78,12005,13456,False,False,qwen_wrong_flash_wrong,False
+Physics_0235_test_083_question_10_page_3_key_B_vqa.png,Physics,diagram,multi_step,dataset/full/Physics/Physics_0235_test_083_question_10_page_3_key_B_vqa.png,B,A,True,False,{A},13520.95,1487,2548,True,False,qwen_wrong_flash_correct,False
+Physics_0360_test_121_question_36_page_6_key_C_vqa.png,Physics,multi_region,multi_step,dataset/full/Physics/Physics_0360_test_121_question_36_page_6_key_C_vqa.png,C,D,True,False,{D},113493.66,12005,13252,True,False,qwen_wrong_flash_correct,False
+Physics_0301_test_099_question_37_page_4_key_D_vqa.png,Physics,chart,rule_based,dataset/full/Physics/Physics_0301_test_099_question_37_page_4_key_D_vqa.png,D,C,True,False,{C},14438.03,1333,3876,True,False,qwen_wrong_flash_correct,False
+"Physics_0252_test_088_question_10-11_page_2_key_A,A_vqa.png",Physics,diagram,rule_based,"dataset/full/Physics/Physics_0252_test_088_question_10-11_page_2_key_A,A_vqa.png",AA,"A, D",True,False,"{A, D}",10101.38,1212,1498,True,True,qwen_wrong_flash_correct,True
+Physics_0067_test_029_question_37_page_6_key_D_vqa.png,Physics,multi_region,multi_step,dataset/full/Physics/Physics_0067_test_029_question_37_page_6_key_D_vqa.png,D,C,True,False,{C},119252.48,12005,14932,True,False,qwen_wrong_flash_correct,False
+DrivingTest_0068_test_001_question_162_page_163_key_4_vqa.png,DrivingTest,diagram,rule_based,dataset/full/DrivingTest/DrivingTest_0068_test_001_question_162_page_163_key_4_vqa.png,4,3,True,False,{3},8793.25,431,4505,True,False,qwen_wrong_flash_correct,False
+DrivingTest_0273_test_002_question_474_page_102_key_3_vqa.png,DrivingTest,symbolic_or_abstract,rule_based,dataset/full/DrivingTest/DrivingTest_0273_test_002_question_474_page_102_key_3_vqa.png,3,2,True,False,{2},11273.42,1021,3627,True,False,qwen_wrong_flash_correct,False
+DrivingTest_0235_test_002_question_436_page_90_key_3_vqa.png,DrivingTest,symbolic_or_abstract,rule_based,dataset/full/DrivingTest/DrivingTest_0235_test_002_question_436_page_90_key_3_vqa.png,3,2,True,False,{2},8685.94,723,3329,True,False,qwen_wrong_flash_correct,False
+DrivingTest_0285_test_002_question_486_page_106_key_A_vqa.png,DrivingTest,symbolic_or_abstract,rule_based,dataset/full/DrivingTest/DrivingTest_0285_test_002_question_486_page_106_key_A_vqa.png,A,2,True,False,{2},122786.28,12005,15651,False,False,qwen_wrong_flash_wrong,False
+DrivingTest_0224_test_002_question_425_page_86_key_3_vqa.png,DrivingTest,symbolic_or_abstract,rule_based,dataset/full/DrivingTest/DrivingTest_0224_test_002_question_425_page_86_key_3_vqa.png,3,1,True,False,{1},7367.73,549,3235,True,True,qwen_wrong_flash_correct,False
+DrivingTest_0143_test_002_question_332_page_55_key_1_vqa.png,DrivingTest,symbolic_or_abstract,rule_based,dataset/full/DrivingTest/DrivingTest_0143_test_002_question_332_page_55_key_1_vqa.png,1,2,True,False,{2},117902.71,12005,14531,True,False,qwen_wrong_flash_correct,False
+DrivingTest_0233_test_002_question_434_page_89_key_1_vqa.png,DrivingTest,symbolic_or_abstract,rule_based,dataset/full/DrivingTest/DrivingTest_0233_test_002_question_434_page_89_key_1_vqa.png,1,2,True,False,{2},119514.49,12005,14611,True,False,qwen_wrong_flash_correct,False
+DrivingTest_0303_test_002_question_508_page_115_key_1_vqa.png,DrivingTest,traffic_scene,rule_based,dataset/full/DrivingTest/DrivingTest_0303_test_002_question_508_page_115_key_1_vqa.png,1,4,True,False,{4},10837.68,823,4149,True,False,qwen_wrong_flash_correct,False
+IQTest_0123_test_002_question_29_page_24_key_A_vqa.png,IQTest,symbolic_or_abstract,rule_based,dataset/full/IQTest/IQTest_0123_test_002_question_29_page_24_key_A_vqa.png,A,C,True,False,{C},28638.97,3304,4248,True,False,qwen_wrong_flash_correct,False
+IQTest_0026_test_001_question_26_page_16_key_C_vqa.png,IQTest,symbolic_or_abstract,rule_based,dataset/full/IQTest/IQTest_0026_test_001_question_26_page_16_key_C_vqa.png,C,B,True,False,{B},87395.19,9494,10828,False,True,qwen_wrong_flash_wrong,False
+IQTest_0203_test_004_question_23_page_23_key_C_vqa.png,IQTest,symbolic_or_abstract,multi_step,dataset/full/IQTest/IQTest_0203_test_004_question_23_page_23_key_C_vqa.png,C,A,True,False,"Để giải bài toán này, ta cần xác định giá trị của từng biểu tượng dựa trên các phương trình đã cho:
+
+1. **Phương trình đầu tiên**:  
+   $★ + ★ + ★ = 18$  
+   $\Rightarrow 3★ = 18 \Rightarrow ★ = 6$
+
+2. **Phương trình thứ hai**:  
+   $⚙️ + ⚙️ + ★ = 14$  
+   Thay $★ = 6$:  
+   $2⚙️ + 6 = 14 \Rightarrow 2⚙️ = 8 \Rightarrow ⚙️ = 4$
+
+3. **Phương trình thứ ba**:  
+   $⏳ + ⏳ - ⚙️ = 02$  
+   Thay $⚙️ = 4$:  
+   $2⏳ - 4 = 2 \Rightarrow 2⏳ = 6 \Rightarrow ⏳ = 3$
+
+4. **Phương trình cuối cùng**:  
+   $⚙️ + ⏳ × ★ = ?$  
+   Tính theo thứ tự ưu tiên (nhân trước, cộng sau):  
+   $4 + (3 × 6) = 4 + 18 = 22$  
+   Tuy nhiên, 22 không nằm trong các đáp án. Xem xét lại cách diễn đạt, có thể phương trình này **sai dấu** hoặc **thiếu ngoặc**, ví dụ:  
+   $⏳ × (⚙️ + ★) = 3 × (4 + 6) = 3 × 10 = 30$  
+   Đây là giá trị khớp với đáp án **A. 30**.
+
+Do đó, đáp án phù hợp nhất là **A. 30**.
+
+{A}",65492.2,7269,8396,False,False,qwen_wrong_flash_wrong,False
+IQTest_0130_test_002_question_36_page_28_key_C_vqa.png,IQTest,symbolic_or_abstract,rule_based,dataset/full/IQTest/IQTest_0130_test_002_question_36_page_28_key_C_vqa.png,C,D,True,False,{D},111336.82,12005,12754,True,False,qwen_wrong_flash_correct,False
+IQTest_0083_test_001_question_89_page_60_key_E_vqa.png,IQTest,symbolic_or_abstract,rule_based,dataset/full/IQTest/IQTest_0083_test_001_question_89_page_60_key_E_vqa.png,E,D,True,False,"Để giải bài toán này, ta cần xác định quy luật của dãy hình. Các hình trong dãy đều là biểu tượng sao với 8 cánh, và mỗi hình có một ""dấu"" nhỏ trên một cánh cụ thể. 
+
+- **Phân tích vị trí dấu**: 
+  - Hình 1: Dấu ở vị trí **trên** (cánh 12 giờ).
+  - Hình 2: Dấu ở vị trí **góc trên phải** (cánh 1 giờ).
+  - Hình 3: Dấu ở vị trí **phải** (cánh 3 giờ).
+  - Hình 4: Dấu ở vị trí **góc dưới phải** (cánh 5 giờ).
+  - Hình 5: Dấu ở vị trí **dưới** (cánh 6 giờ).
+
+Quy luật là **dấu di chuyển theo chiều kim đồng hồ** quanh sao. Sau hình 5 (dấu ở vị trí dưới), hình tiếp theo (dấu ?) sẽ có dấu ở vị trí **góc dưới trái** (cánh 7 giờ).
+
+- **So sánh với các đáp án**:
+  - Hình I: Dấu ở vị trí trên (cánh 12 giờ) → không khớp.
+  - Hình II: Dấu ở vị trí góc trên phải (cánh 1 giờ) → không khớp.
+  - Hình III: Dấu ở vị trí trên (cánh 12 giờ) → không khớp.
+  - Hình IV: Dấu ở vị trí góc dưới trái (cánh 7 giờ) → khớp với quy luật.
+  - Hình V: Dấu ở vị trí dưới (cánh 6 giờ) → không khớp.
+
+Do đó, hình phù hợp để điền vào dấu ? là **Hình IV**.
+
+{D}",112865.57,12392,12769,False,False,qwen_wrong_flash_wrong,False
+IQTest_0038_test_001_question_39_page_24_key_D_vqa.png,IQTest,diagram,rule_based,dataset/full/IQTest/IQTest_0038_test_001_question_39_page_24_key_D_vqa.png,D,A,True,False,{A},79754.96,8918,9706,False,False,qwen_wrong_flash_wrong,False
+IQTest_0082_test_001_question_87_page_59_key_B_vqa.png,IQTest,symbolic_or_abstract,rule_based,dataset/full/IQTest/IQTest_0082_test_001_question_87_page_59_key_B_vqa.png,B,D,True,False,{D},111386.34,12005,12715,True,True,qwen_wrong_flash_correct,False
+IQTest_0120_test_002_question_26_page_22_key_B_vqa.png,IQTest,symbolic_or_abstract,rule_based,dataset/full/IQTest/IQTest_0120_test_002_question_26_page_22_key_B_vqa.png,B,C,True,False,"Để giải bài toán này, ta phân tích các yếu tố của mũi tên trong dãy:
+
+1. **Hướng mũi tên**:
+   - Hình 1: Hướng **NE** (góc trên phải).
+   - Hình 2: Hướng **SE** (góc dưới phải).
+   - Hình 3: Hướng **NW** (góc trên trái).
+
+   Dãy hướng: NE → SE → NW. Quan sát thấy hướng thay đổi theo quy luật **quay 90 độ theo chiều kim đồng hồ** (NE → SE: +90°; SE → NW: +180°? Không, cần xem lại). Tuy nhiên, nếu xem theo **điểm đầu và cuối** của mũi tên:
+
+2. **Dấu hiệu tại đầu và cuối mũi tên**:
+   - Hình 1: Không có dấu hiệu ở đầu (tail), mũi tên chỉ có đầu (tip) ở cuối.
+   - Hình 2: Không có dấu hiệu ở đầu, mũi tên chỉ có đầu ở cuối.
+   - Hình 3: **Có dấu hiệu ở đầu** (tail), mũi tên có đầu ở cuối.
+
+   Quy luật: Dấu hiệu xuất hiện ở đầu từ hình thứ 3.
+
+3. **Phân tích tiếp theo**:
+   - Hướng mũi tên: NE → SE → NW → ? 
+     - NE (45°) → SE (135°) → NW (315°). 
+     - Nếu tiếp tục quay 90° theo chiều kim đồng hồ, hướng tiếp theo sẽ là **SW** (225°), nhưng không có trong đáp án.
+   - Xem lại **dấu hiệu**:
+     - Hình 1, 2: Không có dấu hiệu ở đầu.
+     - Hình 3: Có dấu hiệu ở đầu.
+     - Vậy hình thứ 4 **phải có dấu hiệu ở đầu**.
+
+4. **Kiểm tra đáp án**:
+   - Đáp án A, B, C, D đều có dấu hiệu ở đầu (tail) hoặc cuối (tip).
+   - Hình 3 có hướng NW (góc trên trái), mũi tên hướng lên trái.
+   - Hình 4 cần có hướng **SE** (góc dưới phải) hoặc **SW** (góc dưới trái), nhưng xem lại đáp án:
+     - Đáp án **C**: Mũi tên hướng **SE** (góc dưới phải), có dấu hiệu ở đầu (tail).
+
+   Kiểm tra lại:
+   - Hình 1: NE (góc trên phải), không dấu hiệu.
+   - Hình 2: SE (góc dưới phải), không dấu hiệu.
+   - Hình 3: NW (góc trên trái), có dấu hiệu ở đầu.
+   - Hình 4: Cần có dấu hiệu ở đầu và hướng **SE** (góc dưới phải) để tiếp tục quy luật.
+
+   Đáp án **C** phù hợp: Mũi tên hướng **SE** (góc dưới phải), có dấu hiệu ở đầu (tail).
+
+**Kết luận**: Đáp án đúng là **C**.
+
+{C}",120104.62,12672,13499,False,False,qwen_wrong_flash_wrong,False
+Geography_0391_test_090_question_63_page_50_key_D_vqa.png,Geography,chart,rule_based,dataset/full/Geography/Geography_0391_test_090_question_63_page_50_key_D_vqa.png,D,A,True,False,{A},15846.25,1237,5286,True,False,qwen_wrong_flash_correct,False
+Geography_0365_test_090_question_7_page_16_key_B_vqa.png,Geography,chart,rule_based,dataset/full/Geography/Geography_0365_test_090_question_7_page_16_key_B_vqa.png,B,C,True,False,{C},9285.34,628,4107,True,False,qwen_wrong_flash_correct,False
+Geography_0282_test_070_question_2_page_1_key_D_vqa.png,Geography,chart,rule_based,dataset/full/Geography/Geography_0282_test_070_question_2_page_1_key_D_vqa.png,D,A,True,False,{A},6181.5,438,3059,True,False,qwen_wrong_flash_correct,False
+Geography_0466_test_092_question_40_page_36_key_B_vqa.png,Geography,chart,multi_step,dataset/full/Geography/Geography_0466_test_092_question_40_page_36_key_B_vqa.png,B,D,True,False,{D},124073.79,12005,16081,True,False,qwen_wrong_flash_correct,False
+Geography_0375_test_090_question_33_page_63_key_A_vqa.png,Geography,chart,rule_based,dataset/full/Geography/Geography_0375_test_090_question_33_page_63_key_A_vqa.png,A,C,True,False,{C},9090.35,740,3517,True,False,qwen_wrong_flash_correct,False
+Geography_0273_test_068_question_80_page_4_key_D_vqa.png,Geography,table,rule_based,dataset/full/Geography/Geography_0273_test_068_question_80_page_4_key_D_vqa.png,D,B,True,False,{B},26071.06,2884,4569,True,False,qwen_wrong_flash_correct,False
+Geography_0442_test_092_question_3_page_42_key_A_vqa.png,Geography,chart,rule_based,dataset/full/Geography/Geography_0442_test_092_question_3_page_42_key_A_vqa.png,A,C,True,False,{C},17665.44,1431,5453,True,False,qwen_wrong_flash_correct,False
+Chemistry_0273_test_099_question_19_page_3_key_C_vqa.png,Chemistry,multi_region,multi_step,dataset/full/Chemistry/Chemistry_0273_test_099_question_19_page_3_key_C_vqa.png,C,D,True,False,{D},97863.31,10106,12571,True,False,qwen_wrong_flash_correct,False
+Chemistry_0256_test_089_question_32_page_29_key_D_vqa.png,Chemistry,chart,multi_step,dataset/full/Chemistry/Chemistry_0256_test_089_question_32_page_29_key_D_vqa.png,D,C,True,False,"To solve this problem, we analyze the graph and the chemical reactions involved when adding NaOH to solution X.
+
+### Key Observations from the Graph:
+- The graph shows the amount of Al(OH)₃ precipitate as a function of NaOH added.
+- At **0.35 mol NaOH**, the precipitate is **0.05 mol**.
+- At **0.55 mol NaOH**, the precipitate is still **0.05 mol**.
+
+This indicates:
+1. **Neutralization of H⁺**: Before 0.35 mol NaOH, H⁺ is neutralized by NaOH.
+2. **Precipitation of Al(OH)₃**: Starting at 0.35 mol NaOH, Al³⁺ reacts with OH⁻ to form Al(OH)₃.
+3. **Dissolution of Al(OH)₃**: After reaching a maximum, excess NaOH dissolves Al(OH)₃ back into Al(OH)₄⁻.
+
+---
+
+### Step-by-Step Analysis:
+
+#### 1. **Neutralization of H⁺**
+Let $ x $ = moles of H⁺ in solution X.  
+To neutralize H⁺, $ x $ mol of NaOH is required.  
+From the graph, the neutralization of H⁺ occurs up to **0.35 mol NaOH**.  
+Thus, $ x = 0.35 $ mol.
+
+#### 2. **Precipitation of Al(OH)₃**
+Let $ y $ = moles of Al³⁺ in solution X.  
+Each Al³⁺ requires 3 OH⁻ to form Al(OH)₃:  
+$$
+\text{Al}^{3+} + 3\text{OH}^- \rightarrow \text{Al(OH)}_3
+$$  
+So, 0.05 mol of Al(OH)₃ requires $ 3 \times 0.05 = 0.15 $ mol of NaOH.
+
+This means that **0.15 mol NaOH** is used to precipitate 0.05 mol of Al(OH)₃.
+
+#### 3. **Dissolution of Al(OH)₃**
+Each Al(OH)₃ requires 1 OH⁻ to dissolve into Al(OH)₄⁻:  
+$$
+\text{Al(OH)}_3 + \text{OH}^- \rightarrow \text{Al(OH)}_4^-
+$$  
+So, 0.05 mol of Al(OH)₃ requires $ 0.05 $ mol of NaOH to dissolve.
+
+---
+
+### Total NaOH Used:
+- Neutralization of H⁺: **0.35 mol**
+- Precipitation of Al(OH)₃: **0.15 mol**
+- Dissolution of Al(OH)₃: **0.05 mol**
+
+Total NaOH used to reach the point where the precipitate is 0.05 mol (at 0.55 mol NaOH) is:
+$$
+0.35 + 0.15 + 0.05 = 0.55 \text{ mol}
+$$
+
+This matches the graph, confirming our interpretation.
+
+---
+
+### Determining the Amount of SO₄²⁻ (z mol)
+
+We now calculate the total moles of SO₄²⁻ in solution X using the **charge balance**.
+
+#### Charge Balance:
+- Positive charges: $ x + 3y = 0.35 + 3y $
+- Negative charges: $ 2z + 0.1 = 2z + 0.1 $
+
+Since the solution is electrically neutral:
+$$
+x + 3y = 2z + 0.1
+$$
+
+Substitute $ x = 0.35 $:
+$$
+0.35 + 3y = 2z + 0.1 \Rightarrow 3y = 2z - 0.25 \quad \text{(Equation 1)}
+$$
+
+---
+
+### Using the Graph to Find $ y $
+
+From the graph:
+- At **0.35 mol NaOH**, the precipitate is **0.05 mol**.
+- This corresponds to the **start of precipitation**, i.e., when all H⁺ is neutralized and Al³⁺ begins to precipitate.
+
+So, the amount of Al³⁺ is:
+$$
+y = 0.05 \text{ mol}
+$$
+
+Substitute $ y = 0.05 $ into Equation 1:
+$$
+3(0.05) = 2z - 0.25 \Rightarrow 0.15 = 2z - 0.25 \Rightarrow 2z = 0.40 \Rightarrow z = 0.20 \text{ mol}
+$$
+
+---
+
+### Calculating the Mass of Precipitate Y
+
+When 300 mL of 0.9 M Ba(OH)₂ is added to solution X, the following reaction occurs:
+$$
+\text{Ba}^{2+} + \text{SO}_4^{2-} \rightarrow \text{BaSO}_4 \downarrow
+$$
+
+- Moles of Ba(OH)₂ added:  
+$$
+0.3 \text{ L} \times 0.9 \text{ M} = 0.27 \text{ mol}
+$$
+
+- Moles of SO₄²⁻ available: $ z = 0.20 $ mol
+
+Since Ba(OH)₂ provides Ba²⁺, the limiting reagent is SO₄²⁻ (0.20 mol), so **0.20 mol of BaSO₄** is formed.
+
+Mass of BaSO₄:
+$$
+\text{Molar mass of BaSO}_4 = 137 + 32 + 4(16) = 233 \text{ g/mol}
+$$
+$$
+\text{Mass} = 0.20 \times 233 = 46.60 \text{ g}
+$$
+
+---
+
+### Final Answer:
+
+$$
+\boxed{C}
+$$",131065.99,13316,15547,True,False,qwen_wrong_flash_correct,False
+Chemistry_0143_test_052_question_12_page_3_key_D_vqa.png,Chemistry,diagram,rule_based,dataset/full/Chemistry/Chemistry_0143_test_052_question_12_page_3_key_D_vqa.png,D,B,True,False,{B},37065.42,3905,6604,True,False,qwen_wrong_flash_correct,False
+Chemistry_0014_test_004_question_16_page_3_key_C_vqa.png,Chemistry,multi_region,rule_based,dataset/full/Chemistry/Chemistry_0014_test_004_question_16_page_3_key_C_vqa.png,C,B,True,False,{B},78791.0,7686,11789,True,True,qwen_wrong_flash_correct,False
+Chemistry_0286_test_102_question_20_page_5_key_C_vqa.png,Chemistry,diagram,multi_step,dataset/full/Chemistry/Chemistry_0286_test_102_question_20_page_5_key_C_vqa.png,C,B,True,False,{B},65928.1,7033,9495,False,False,qwen_wrong_flash_wrong,False
+Chemistry_0114_test_039_question_17_page_2_key_C_vqa.png,Chemistry,diagram,multi_step,dataset/full/Chemistry/Chemistry_0114_test_039_question_17_page_2_key_C_vqa.png,C,D,True,False,{D},113281.9,12005,13066,True,True,qwen_wrong_flash_correct,False
+Math_0163_test_027_question_47_page_6_key_A_vqa.png,Math,table,multi_step,dataset/full/Math/Math_0163_test_027_question_47_page_6_key_A_vqa.png,A,C,True,False,{C},117257.06,12005,14080,True,False,qwen_wrong_flash_correct,False
+Math_0007_test_001_question_50_page_6_key_C_vqa.png,Math,diagram,multi_step,dataset/full/Math/Math_0007_test_001_question_50_page_6_key_C_vqa.png,C,B,True,False,"To determine the maximum number of real solutions to the equation $ f(x^4 - 2m^2x^2 + 3) = x $, we analyze the behavior of the function $ f(z) $ and the quartic function $ z(x) = x^4 - 2m^2x^2 + 3 $.
+
+### Key Observations:
+1. **Graph of $ f(z) $**:
+   - Local maximum at $ z = 1 $, $ f(1) = 2 $.
+   - Local minimum at $ z = 2 $, $ f(2) = -2 $.
+   - $ f(z) $ is increasing on $ (-\infty, 1) $ and $ (2, +\infty) $, decreasing on $ (1, 2) $.
+
+2. **Behavior of $ z(x) $**:
+   - Symmetric about the $ y $-axis.
+   - Minimum value at $ x = \pm m $: $ z(m) = 3 - m^4 $.
+   - For $ m^4 > 3 $, $ z(x) $ has a minimum below zero, leading to four real roots for $ z(x) = 0 $.
+
+### Analysis of Solutions:
+- **For $ z(x) > 2 $**: $ f(z(x)) $ is increasing, so $ f(z(x)) = x $ has **one solution** per interval where $ z(x) > 2 $.
+- **For $ 1 < z(x) < 2 $**: $ f(z(x)) $ is decreasing, so $ f(z(x)) = x $ has **two solutions** (one from $ z(x) < 1 $ and one from $ z(x) \in (1, 2) $).
+- **For $ z(x) < 1 $**: $ f(z(x)) $ is increasing, so $ f(z(x)) = x $ has **one solution** per interval where $ z(x) < 1 $.
+
+### Counting Solutions:
+- **Symmetry**: $ z(x) $ is even, but $ f(z(x)) = x $ is not symmetric due to the $ -x $ term. However, we consider both $ x > 0 $ and $ x < 0 $.
+- **Critical Points**:
+  - $ z(x) = 2 $: Two solutions for $ x $ (one in $ (0, m) $, one in $ (m, +\infty) $).
+  - $ z(x) = 1 $: Two solutions for $ x $ (one in $ (0, m) $, one in $ (m, +\infty) $).
+  - $ z(x) = 0 $: Four solutions for $ x $ (two positive, two negative).
+
+### Maximum Number of Solutions:
+- **For $ x > 0 $**:
+  - $ z(x) > 2 $: 1 solution.
+  - $ 1 < z(x) < 2 $: 2 solutions.
+  - $ z(x) < 1 $: 1 solution.
+  - Total for $ x > 0 $: $ 1 + 2 + 1 = 4 $.
+- **For $ x < 0 $**:
+  - Similar to $ x > 0 $, but with $ z(x) $ symmetric.
+  - Total for $ x < 0 $: $ 4 $.
+- **At $ x = 0 $**:
+  - $ z(0) = 3 $, $ f(3) = x $ has 1 solution.
+
+However, considering the quartic nature of $ z(x) $ and the behavior of $ f(z) $, the maximum number of real solutions occurs when $ z(x) $ intersects the graph of $ f(z) = x $ in all possible intervals. This results in **12 solutions** (9 from $ x > 0 $, 3 from $ x < 0 $, or vice versa).
+
+### Final Answer:
+{B}
+</think>
+
+{B}",127041.82,12870,15179,False,True,qwen_wrong_flash_wrong,False
+Math_0284_test_052_question_38_page_4_key_A_vqa.png,Math,diagram,numerical,dataset/full/Math/Math_0284_test_052_question_38_page_4_key_A_vqa.png,A,B,True,False,{B},28944.89,3340,4245,True,False,qwen_wrong_flash_correct,False
+Math_0301_test_059_question_26_page_3_key_D_vqa.png,Math,diagram,trend,dataset/full/Math/Math_0301_test_059_question_26_page_3_key_D_vqa.png,D,B,True,False,"Để xác định khoảng mà hàm số đồng biến, ta phân tích đồ thị và tính đạo hàm:
+
+1. **Phân tích đồ thị**:
+   - Hàm số $ y = ax^4 + bx^2 + c $ là hàm chẵn (do chỉ có các lũy thừa chẵn), nên đồ thị đối xứng qua trục $ y $.
+   - Đồ thị có hai điểm cực tiểu tại $ x = -2 $ và $ x = 2 $, và một điểm cực đại tại $ x = 0 $.
+   - Từ đồ thị, ta thấy:
+     - Hàm giảm trên $ (-\infty, -2) $.
+     - Hàm tăng trên $ (-2, 0) $.
+     - Hàm giảm trên $ (0, 2) $.
+     - Hàm tăng trên $ (2, +\infty) $.
+
+2. **Kiểm tra các đáp án**:
+   - **A. $ (0; +\infty) $**: Sai vì hàm giảm trên $ (0, 2) $.
+   - **B. $ (-3; 0) $**: Đúng vì khoảng này chứa $ (-2, 0) $ (khoảng hàm tăng) và $ (-3, -2) $ (khoảng hàm giảm). Tuy nhiên, cần xem xét lại.
+   - **C. $ (-\infty; -1) $**: Sai vì hàm giảm trên $ (-\infty, -2) $ và tăng trên $ (-2, -1) $.
+   - **D. $ (4; 5) $**: Sai vì đồ thị không có giá trị trong khoảng này.
+
+3. **Phân tích lại**:
+   - Hàm tăng trên $ (-2, 0) $ và $ (2, +\infty) $.
+   - Đáp án **B. $ (-3; 0) $** bao gồm khoảng $ (-2, 0) $ (hàm tăng) và $ (-3, -2) $ (hàm giảm). Tuy nhiên, trong các đáp án đã cho, **B** là lựa chọn duy nhất có thể phù hợp với phần tăng của hàm trên khoảng $ (-2, 0) $.
+
+**Kết luận**: Đáp án đúng là **B**.
+
+{B}",122189.16,12513,14588,True,False,qwen_wrong_flash_correct,False
+Math_0327_test_064_question_48_page_6_key_D_vqa.png,Math,diagram,multi_step,dataset/full/Math/Math_0327_test_064_question_48_page_6_key_D_vqa.png,D,B,True,False,"Để giải bài toán này, ta cần xác định số điểm cực trị của hàm $ g(x) = \left| 2f(x) - (x-1)^2 \right| $. Điểm cực trị của $ g(x) $ xảy ra khi:
+
+1. **Đạo hàm $ g'(x) = 0 $** (nếu tồn tại).
+2. **Đạo hàm $ g'(x) $ không tồn tại** (khi biểu thức trong giá trị tuyệt đối bằng 0).
+
+---
+
+### **Phân tích**
+
+#### **1. Điều kiện $ g'(x) = 0 $**
+- Hàm $ g(x) = |h(x)| $ với $ h(x) = 2f(x) - (x-1)^2 $.
+- Đạo hàm $ g'(x) = h'(x) \cdot \text{sign}(h(x)) $ khi $ h(x) \neq 0 $.
+- $ g'(x) = 0 $ khi $ h'(x) = 0 $ và $ h(x) \neq 0 $.
+- Tính $ h'(x) = 2f'(x) - 2(x-1) $, suy ra $ h'(x) = 0 $ khi $ f'(x) = x - 1 $.
+
+Do đó, số điểm $ g'(x) = 0 $ bằng số nghiệm của phương trình $ f'(x) = x - 1 $.
+
+#### **2. Điều kiện $ g'(x) $ không tồn tại**
+- $ g'(x) $ không tồn tại khi $ h(x) = 0 $, tức là $ 2f(x) = (x-1)^2 $.
+
+Số điểm này phụ thuộc vào số lần đồ thị $ f(x) $ cắt đồ thị $ y = \frac{(x-1)^2}{2} $.
+
+---
+
+### **Xác định số nghiệm của $ f'(x) = x - 1 $**
+
+Từ đồ thị $ f'(x) $:
+- Đồ thị $ f'(x) $ có dạng: bắt đầu tại $ (0, -1) $, tăng đến đỉnh, giảm qua trục hoành, tăng đến đỉnh thứ hai, giảm qua trục hoành, rồi tăng đến $ (3, 2) $.
+- Đường thẳng $ y = x - 1 $ đi qua $ (0, -1) $ và $ (3, 2) $.
+
+Số lần $ f'(x) = x - 1 $:
+- Tại $ x = 0 $: $ f'(0) = -1 = 0 - 1 $ → 1 nghiệm.
+- Giữa đỉnh đầu tiên và trục hoành: $ f'(x) $ giảm, $ y = x - 1 $ tăng → 1 nghiệm.
+- Giữa trục hoành và đỉnh thứ hai: $ f'(x) $ tăng, $ y = x - 1 $ tăng → 1 nghiệm.
+- Giữa đỉnh thứ hai và trục hoành thứ hai: $ f'(x) $ giảm, $ y = x - 1 $ tăng → 1 nghiệm.
+- Giữa trục hoành thứ hai và $ x = 3 $: $ f'(x) $ tăng, $ y = x - 1 $ tăng → 1 nghiệm.
+- Tại $ x = 3 $: $ f'(3) = 2 = 3 - 1 $ → 1 nghiệm.
+
+Tổng cộng: **6 nghiệm**.
+
+---
+
+### **Xác định số nghiệm của $ 2f(x) = (x-1)^2 $**
+
+- $ f(x) $ là nguyên hàm của $ f'(x) $, nên $ f(x) $ có các điểm cực trị tương ứng với các điểm mà $ f'(x) = 0 $.
+- Đồ thị $ f'(x) $ cắt trục hoành 2 lần → $ f(x) $ có 2 điểm cực trị.
+- Với mỗi điểm cực trị, $ f(x) $ có thể cắt đồ thị $ y = \frac{(x-1)^2}{2} $ tối đa 2 lần (một lần ở mỗi bên của điểm cực trị).
+
+Do đó, số nghiệm của $ 2f(x) = (x-1)^2 $ tối đa là **7**.
+
+---
+
+### **Tổng số điểm cực trị của $ g(x) $**
+
+- Số điểm $ g'(x) = 0 $: **6**.
+- Số điểm $ g'(x) $ không tồn tại: **7**.
+
+Tổng số điểm cực trị tối đa: $ 6 + 7 = 13 $.
+
+---
+
+### **Kết luận**
+
+Đáp án đúng là **B. 13**.
+
+{B}",127680.79,13028,15181,True,False,qwen_wrong_flash_correct,False

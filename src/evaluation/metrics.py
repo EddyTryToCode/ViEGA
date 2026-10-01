@@ -65,10 +65,10 @@ def compute_overall_metrics(predictions: List[Dict[str, Any]]) -> Dict[str, Any]
     acc = correct_count / total
     ci_lower, ci_upper = compute_wilson_confidence_interval(correct_count, total, 0.95)
 
-    total_latency_ms = sum(p.get("latency_ms", 0.0) for p in predictions)
-    total_prompt_tokens = sum(p.get("prompt_tokens", 0) for p in predictions)
-    total_completion_tokens = sum(p.get("completion_tokens", 0) for p in predictions)
-    total_tokens = sum(p.get("total_tokens", 0) for p in predictions)
+    total_latency_ms = sum((p.get("latency_ms") or 0.0) for p in predictions)
+    total_prompt_tokens = sum((p.get("prompt_tokens") or 0) for p in predictions)
+    total_completion_tokens = sum((p.get("completion_tokens") or 0) for p in predictions)
+    total_tokens = sum((p.get("total_tokens") or 0) for p in predictions)
 
     total_time_sec = total_latency_ms / 1000.0 if total_latency_ms > 0 else 0.0
 
@@ -115,8 +115,8 @@ def compute_subject_metrics(predictions: List[Dict[str, Any]]) -> pd.DataFrame:
         acc = correct / n if n > 0 else 0.0
         ci_lower, ci_upper = compute_wilson_confidence_interval(correct, n, 0.95)
         valid_rate = valid / n if n > 0 else 0.0
-        avg_lat = sum(p.get("latency_ms", 0.0) for p in preds) / n if n > 0 else 0.0
-        avg_tok = sum(p.get("completion_tokens", 0) for p in preds) / n if n > 0 else 0.0
+        avg_lat = sum((p.get("latency_ms") or 0.0) for p in preds) / n if n > 0 else 0.0
+        avg_tok = sum((p.get("completion_tokens") or 0) for p in preds) / n if n > 0 else 0.0
 
         rows.append({
             "subject": subj,
