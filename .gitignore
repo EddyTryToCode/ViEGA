@@ -21,7 +21,7 @@ diagnosis/annotations/images
 diagnosis/annotations_v2/images
 diagnosis/annotations_v2/items.js
 diagnosis/annotations_v2/exports/
-kaggle_bundle/
+kaggle_bundle*
 tools/
 
 # Superseded prediction backups (pre-recovery originals are kept as *.bak_recovery_*)

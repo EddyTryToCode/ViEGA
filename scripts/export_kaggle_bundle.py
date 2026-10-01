@@ -26,6 +26,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--sets", nargs="+", default=["H", "F"])
     ap.add_argument("--out", default="kaggle_bundle")
+    ap.add_argument("--zip", action="store_true", help="also write <out>.zip (upload this to Kaggle)")
     args = ap.parse_args()
 
     out = paths.BASE_DIR / args.out
@@ -41,6 +42,11 @@ def main() -> None:
         if src_dir.exists():
             shutil.copytree(src_dir, out / "results" / "thesis" / sub)
 
+    # baseline predictions: needed for the budget-exhausted filter (I7) and paired analyses
+    base_dst = out / paths.BASELINE_THINKING_PREDICTIONS.relative_to(paths.BASE_DIR)
+    base_dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy(paths.BASELINE_THINKING_PREDICTIONS, base_dst)
+
     data_out = out / "data" / "data"
     data_out.mkdir(parents=True)
     tables = [pq.read_table(f, filters=[("ID", "in", ids)]) for f in data.parquet_files("full_vqa")]
@@ -51,6 +57,9 @@ def main() -> None:
 
     size_mb = sum(p.stat().st_size for p in out.rglob("*") if p.is_file()) / 1e6
     print(f"bundle: {out}  ids={len(ids)}  size={size_mb:.1f} MB")
+    if args.zip:
+        archive = shutil.make_archive(str(out), "zip", root_dir=out)
+        print(f"zip: {archive}  ({Path(archive).stat().st_size / 1e6:.1f} MB)")
 
 
 if __name__ == "__main__":
