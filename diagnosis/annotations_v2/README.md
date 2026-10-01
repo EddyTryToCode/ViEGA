@@ -28,3 +28,28 @@ python scripts/annotation_agreement.py v2   diagnosis/annotations_v2/exports/<fi
 python scripts/annotation_agreement.py pair <file_quyen>.csv <file_ban>.csv                       # liên người gán
 python scripts/annotation_agreement.py pair <file_quyen>.csv <file_quyen_r2>.csv                  # nội người gán
 ```
+
+## Quy trình mới (01/10): Claude gán trước, người duyệt
+Bộ nhãn trước của Claude được tách làm hai phần:
+- **80 ca có nhãn trước** — `claude/prelabels_for_review.csv`.
+- **20 ca mù** (số thứ tự trong `claude/blind_holdout_numbers.json`) — nhãn của Claude **niêm phong** trong `claude/SEALED_*`. **Không mở** cho đến khi bạn gán xong 20 ca này.
+
+### Các bước
+1. **Duyệt 80 ca có nhãn trước:**
+   - đặt tên người gán `quyen_review`;
+   - bấm **Nhập CSV** → chọn `claude/prelabels_for_review.csv`;
+   - duyệt từng ca, sửa nếu không đồng ý, rồi **Ctrl+S**;
+   - xong thì **Xuất CSV** vào `exports/`.
+2. **Gán mù 20 ca:**
+   - đặt tên `quyen`, **không** nhập CSV;
+   - tự gán các ca có số trong `blind_holdout_numbers.json`, rồi **Xuất CSV**.
+3. **Ca `PENDING_TRACE` (71 ca):**
+   - baseline cũ không lưu chuỗi suy luận nên chưa gán được lỗi chính;
+   - khi duyệt, bạn chỉ kiểm tra *tính hợp lệ của câu, đáp án tham chiếu, dữ kiện cần thiết*;
+   - lỗi chính sẽ được gán sau lần chạy lại C0′ (05/10).
+4. **Ưu tiên kiểm tra kỹ** các ca có ghi chú "cần người am hiểu luật" (Lái xe) và mọi ca `QUESTIONABLE_GT`.
+
+### Tính độ đồng thuận
+```bash
+python scripts/annotation_agreement.py pair exports/<quyen_blind20>.csv diagnosis/annotations_v2/claude/SEALED_blind20_do_not_open.csv
+```

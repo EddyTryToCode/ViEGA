@@ -473,3 +473,15 @@ Hệ quả:
   - đây là kiểm tra của một LLM, một lượt, và **không mù** với đáp án của các model;
   - 29 câu UNSURE được tính là hợp lệ (cận dưới).
 - **Việc của người (~1 giờ):** xác nhận 34 câu GT_WRONG mức HIGH trong `human_verify_high_confidence.csv` (mỗi câu có sẵn lời giải để đối chiếu). Đây là điều kiện để báo cáo con số trên.
+
+### PHÁT HIỆN 01/10 — Baseline không lưu chuỗi suy luận
+- **2.162/2.548 dự đoán baseline (85%) chỉ lưu đáp án cuối** (vd `{C}`): runner cũ bỏ mất trường `reasoning_content` của llama.cpp. Riêng lần chạy thử 20 câu (`w3_qwen3vl_thinking`) thì có lưu.
+- Bộ v2 có **81/100 ca không có chuỗi suy luận**.
+- Hệ quả:
+  - (1) giải thích phần lớn 73% UNCERTAIN của bộ gán nhãn v1 (người gán không có CoT để đọc);
+  - (2) nhãn LLM-judge trên những ca này được gán khi không có chuỗi suy luận → chỉ dùng làm tham khảo;
+  - (3) không thể "deep-dive CoT" trên baseline cũ.
+- **Cách xử lý:** runner mới (`src/thesis/runner.py`) lưu `reasoning_content`. Lần chạy lại C0′ ngày 05/10 cung cấp chuỗi suy luận cho mọi ca.
+  - Nhãn lỗi chính gán trên chuỗi C0′ của các ca vẫn sai ở C0′.
+  - Các ca C0′ làm đúng được xếp UNSTABLE, không gán E1–E8.
+- **Gán nhãn trước 05/10:** chỉ làm phần không cần chuỗi suy luận — kiểm tra hợp lệ của câu/GT, dữ kiện cần thiết, lời giải tham chiếu, can thiệp tối thiểu dự kiến. Nhãn lỗi chính chỉ gán cho 19 ca có chuỗi suy luận.
