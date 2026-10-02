@@ -121,6 +121,7 @@ def make_record(item: Item, client: ChatClient, prompt: Prompt, result: ChatResu
         "provider": result.provider,
         "model_reported": result.model_reported,
         "attempts": result.attempts,
+        "timings": result.timings,
         "n_images": len(prompt.images),
         "prompt_version": prompt.version,
         "created_utc": datetime.now(timezone.utc).isoformat(),

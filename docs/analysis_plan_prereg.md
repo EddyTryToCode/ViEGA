@@ -86,3 +86,11 @@ Phân bố họ theo cờ BUDGET_EXHAUSTED · độ dài reasoning theo điều 
 - **Phân tích chính** (H1, H2, H3) chạy trên ca lỗi **đã loại** các câu có GT kết luận là WRONG hoặc AMBIGUOUS. **Phân tích độ nhạy** chạy trên bộ gốc.
 - **Accuracy báo cáo song song** theo hai cách: GT gốc và GT đã kiểm chứng (loại câu WRONG/AMBIGUOUS).
 - Các ca thuộc họ KNOWLEDGE_OR_ITEM được đối chiếu với kết quả audit GT.
+
+### Deviation D1 (2026-10-02, trước khi có dữ liệu E1/E2)
+- **Thay đổi:** chạy trên Kaggle 2× T4 với KV cache `q8_0` và 4 slot song song mỗi GPU. Baseline dùng RTX 3090, KV f16, 1 slot.
+- **Lý do:** smoke đo được 33 token/s với 2 slot f16. Với cấu hình này, P1 cần khoảng 25–30 giờ GPU, vượt quota miễn phí (~30 giờ/tuần).
+- **Ảnh hưởng:**
+  - Đầu ra ở temp 0 có thể khác baseline.
+  - Mọi so sánh điều kiện/can thiệp đều ghép cặp với **C0′ chạy cùng cấu hình**, nên tính hợp lệ của H1–H3 không đổi.
+  - Độ lệch C0 so với C0′ được báo cáo như độ nhạy theo backend (cổng G2).

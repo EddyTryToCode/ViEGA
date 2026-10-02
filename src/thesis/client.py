@@ -143,6 +143,7 @@ class ChatResult:
     model_reported: Optional[str]
     attempts: int
     raw_usage: Dict[str, Any]
+    timings: Optional[Dict[str, Any]] = None  # llama.cpp per-request timings (prompt/decode tok/s)
 
     @property
     def truncated(self) -> bool:
@@ -230,6 +231,7 @@ class ChatClient:
             model_reported=data.get("model"),
             attempts=attempt,
             raw_usage=usage,
+            timings=data.get("timings"),
         )
 
     async def _mock(self, prompt: Prompt) -> ChatResult:

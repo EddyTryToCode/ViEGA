@@ -24,11 +24,11 @@ Chạy các thí nghiệm E1/E2 bằng **llama.cpp + Qwen3-VL-8B-Thinking Q4_K_M
 Kết quả nằm ở tab Output: `thesis_runs/` và `thesis_runs.zip`. Mọi job đều chạy tiếp được từ chỗ dừng."""),
     code("""# ===== CONFIG (chỉ sửa ở đây) =====
 QUEUE_NAME = 'P1'          # 'P1' = E1 trên H (bản người làm); 'P2' = can thiệp trên H; 'P3' = H bản tự động; 'P4' = F; 'I7'
-PARALLEL = 2               # số slot mỗi GPU. T4 15 GB: 2 an toàn với KV f16; 3 cần KV_TYPE='q8_0' (ghi deviation)
-KV_TYPE = 'f16'
+PARALLEL = 4               # số slot mỗi GPU. Với KV q8_0: 4 slot ≈ cùng VRAM với 2 slot f16 (~13 GB/T4). Hết VRAM → 3
+KV_TYPE = 'q8_0'           # deviation đã ghi trong prereg §7 (mọi so sánh ghép cặp với C0′ cùng cấu hình)
 CTX_PER_SLOT = 18432       # prompt (~2,5k) + output tối đa 16.384
 DEADLINE_HOURS = 11.3      # dừng nhận job mới trước giới hạn 12 giờ của Kaggle
-SMOKE_LIMIT = 6            # số câu chạy thử ở cell Smoke
+SMOKE_LIMIT = 16           # số câu chạy thử (≥ 2 vòng đầy slot để đo tốc độ đúng hơn)
 LLAMA_TAG = 'b11053'
 HF_REPO = 'Qwen/Qwen3-VL-8B-Thinking-GGUF'
 MODEL_FILE, MMPROJ_FILE = 'Qwen3VL-8B-Thinking-Q4_K_M.gguf', 'mmproj-Qwen3VL-8B-Thinking-F16.gguf'
@@ -175,7 +175,9 @@ dt = cli(f'run-condition --exp E1 --set H --condition C0 --model thinking --limi
 recs = [json.loads(l) for l in open('results/thesis/runs/E1/thinking/C0/predictions.jsonl')]
 new = [r for r in recs if r['created_utc'] >= since]
 tok = sum(r['completion_tokens'] for r in new)
-print(f'{len(new)} câu, {tok} token output, {dt/60:.1f} phút -> {tok/max(dt,1):.0f} token/s tổng')
+print(f'{len(new)} câu, {tok} token output, {dt/60:.1f} phút -> {tok/max(dt,1):.0f} token/s tổng (mẫu nhỏ nên thấp hơn khi chạy đầy tải)')
+dec = [r['timings']['predicted_per_second'] for r in new if r.get('timings')]
+if dec: print(f'tốc độ decode mỗi chuỗi: {sum(dec)/len(dec):.1f} tok/s  -> ước tính đầy tải ≈ {sum(dec)/len(dec)*PARALLEL*len(PORTS):.0f} tok/s (cận trên)')
 for r in new[:3]:
     print(r['sample_id'][:40], '| parsed', r['parsed_answer'], '| GT', r['ground_truth'], '| tokens', r['completion_tokens'],
           '| finish', r['finish_reason'], '| reasoning chars', len(r.get('reasoning_content') or ''))
