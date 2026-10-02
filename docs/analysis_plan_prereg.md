@@ -94,3 +94,7 @@ Phân bố họ theo cờ BUDGET_EXHAUSTED · độ dài reasoning theo điều 
   - Đầu ra ở temp 0 có thể khác baseline.
   - Mọi so sánh điều kiện/can thiệp đều ghép cặp với **C0′ chạy cùng cấu hình**, nên tính hợp lệ của H1–H3 không đổi.
   - Độ lệch C0 so với C0′ được báo cáo như độ nhạy theo backend (cổng G2).
+- **D1 sửa (02/10):** không dùng q8_0.
+  - Lần chạy đầu trên Kaggle (qua đêm 01→02/10) đã dùng KV **f16 × 2 slot**; để mọi điều kiện của E1/E2 cùng một cấu hình, giữ **f16 × 2** cho toàn bộ.
+  - Deviation còn lại chỉ là phần cứng: T4 thay cho RTX 3090, và 2 slot song song.
+  - Mỗi bản ghi có `server_tag` (`kaggle-t4x2-f16-p2-b11053`); các bản ghi chạy qua đêm (trước khi có `server_tag`) cũng thuộc cấu hình này.
