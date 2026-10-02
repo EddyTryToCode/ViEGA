@@ -158,6 +158,10 @@ start_servers()
 from tqdm.auto import tqdm
 os.environ['THESIS_SERVER_TAG'] = f'kaggle-t4x2-{KV_TYPE}-p{PARALLEL}-{LLAMA_TAG}'
 PROGRESS = 'results/thesis/progress.json'
+LOG_EVERY_S = 300   # in một dòng tiến độ ra log mỗi 5 phút (thấy được cả khi chạy Commit)
+
+def _hms(sec):
+    sec = int(sec); return f'{sec//3600}:{sec%3600//60:02d}'
 
 def remaining_s():
     return DEADLINE_HOURS * 3600 - (time.time() - T0)
@@ -184,7 +188,7 @@ def cli(args, timeout=None):
     if os.path.exists(PROGRESS): os.remove(PROGRESS)
     log = open('/kaggle/working/cli.log', 'a'); log.write(f'\n>>> {args}\n'); log.flush()
     proc = subprocess.Popen(f'python -m src.thesis.cli {args}', shell=True, stdout=log, stderr=subprocess.STDOUT)
-    bar, desc = None, None
+    bar, desc, last_log, start_done = None, None, 0.0, None
     while True:
         finished = proc.poll() is not None
         try: pr = json.load(open(PROGRESS))
@@ -194,6 +198,11 @@ def cli(args, timeout=None):
                 if bar: bar.close()
                 desc = pr['desc']; bar = tqdm(total=max(pr['total'], 1), desc=desc, unit='câu', mininterval=5)
             bar.n = pr['done']; bar.refresh()
+            if start_done is None: start_done = pr['done']
+            if time.time() - last_log >= LOG_EVERY_S:
+                last_log = time.time(); el = time.time() - t0; new = pr['done'] - start_done
+                eta = _hms(el / new * (pr['total'] - pr['done'])) if new > 0 else '?'
+                print(f"[{pr['desc']}] {pr['done']}/{pr['total']} ({100*pr['done']/pr['total']:.0f}%) | đã chạy {_hms(el)} | còn ~{eta} | tổng thời gian phiên {_hms(time.time()-T0)}", flush=True)
         if finished: break
         if time.time() - t0 > timeout:
             proc.terminate(); print('\njob dừng ở deadline (chạy tiếp được):', args); break
