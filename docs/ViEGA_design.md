@@ -13,7 +13,7 @@ Khác các agent đa phương thức trong tài liệu (think-act-observe, RL to
  input  ───► │ A0. Base answer (Qwen3-VL-8B-Thinking, C0)   │  luôn trả phí
  (page img)  └───────────────┬──────────────────────────────┘
                              │ tín hiệu lúc test s(x): domain, visual type,
-                             │ độ dài reasoning, chạm trần, định dạng đáp án
+                             │ độ dài reasoning, cạn budget, định dạng đáp án
                              ▼
              ┌──────────────────────────────────────────────┐
              │ R. Router π(s) → {KEEP, I1..I5, I7, ESCALATE} │  V0: quy tắc · V1: cây quyết định
@@ -51,7 +51,7 @@ Khác các agent đa phương thức trong tài liệu (think-act-observe, RL to
 | Tín hiệu | Nguồn | Bằng chứng hiện có |
 |---|---|---|
 | Độ dài reasoning (log token output) | A0 | Dự đoán lỗi AUROC 0,76 [0,74–0,78] cùng domain, so với 0,64 chỉ dùng domain (`results/thesis/tables/offline/05_failure_detector_cv.csv`) |
-| Chạm trần thinking (≥ 12.000) | A0 | Accuracy 38,1% khi chạm trần so với 75,8% khi không; 401/860 lỗi chạm trần |
+| Cạn thinking budget (≥ 12.000) | A0 | Accuracy 38,1% khi cạn budget so với 75,8% khi không; 401/860 lỗi cạn budget |
 | Domain | metadata câu hỏi | Tỉ lệ lỗi 16% (Math) – 51% (IQTest) |
 | Visual type | tagger rẻ (Instruct/Gemini free) | Cần gắn nhãn thêm cho ca đúng |
 | Đáp án A0 có parse được / đúng định dạng | A0 | — |

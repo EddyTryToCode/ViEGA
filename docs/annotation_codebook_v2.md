@@ -13,7 +13,7 @@
 |---|---|
 | Ảnh đề gốc, đáp án đúng (GT), đáp án của model, toàn bộ reasoning của model | Nhãn tự động (họ lỗi phản thực tế), output các điều kiện C1–C5, câu trả lời của Gemini |
 | Với ca thuộc tập H: mô tả hình do VMMU viết (bằng chứng tham khảo) | Nhãn của người gán khác |
-| Số token output và cờ chạm trần 12k | |
+| Số token output và cờ cạn thinking budget 12k | |
 
 ## 1. Quy trình 5 bước cho mỗi ca
 
@@ -74,7 +74,7 @@ Không xác định được                                            → UNCE
 **Thay đổi so với taxonomy E1–E7 của v1:**
 - **E1 tách thành E1-T và E1-V.** Mục đích là phân biệt lỗi đọc chữ trong đề với lỗi đọc hình.
 - **Thêm EK (Knowledge).** MMMU coi thiếu kiến thức là một nhóm lỗi riêng.
-- **Thêm E8 (Non-convergence).** Lý do: 46,6% lỗi chạm trần 12k token.
+- **Thêm E8 (Non-convergence).** Lý do: 46,6% lỗi cạn thinking budget 12k (bị ép dừng suy luận).
 - **E7 (Verification) chỉ dùng làm lỗi phụ:** model thấy mâu thuẫn mà vẫn chốt.
 
 ### Bước 5 — Can thiệp tối thiểu (`minimal_intervention`) và mức tin cậy (`confidence`)

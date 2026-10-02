@@ -104,7 +104,7 @@ def judge_context(sid: str, ground_truth: str, model_answer: Any, reasoning: str
         JUDGE_PROMPT,
         f"\nĐÁP ÁN CHUẨN (GT): {ground_truth}",
         f"ĐÁP ÁN CỦA MÔ HÌNH: {model_answer}",
-        f"SỐ TOKEN OUTPUT: {tokens}" + (" (đã chạm trần suy luận 12.000 token)" if tokens >= data.BUDGET_EXHAUSTED_TOKENS else ""),
+        f"SỐ TOKEN OUTPUT: {tokens}" + (" (đã dùng hết thinking budget 12.000 token: suy luận bị ép dừng, đáp án đưa ra khi chưa giải xong)" if tokens >= data.BUDGET_EXHAUSTED_TOKENS else ""),
     ]
     if description:
         parts.append(f"MÔ TẢ HÌNH DO NGƯỜI VIẾT (tham khảo): {description}")

@@ -109,7 +109,7 @@ function render(){
   if(!view.length){$("meta").textContent="Không có ca nào trong bộ này.";return}
   const it=view[idx],all=store.load(),a=all[it.sample_id]||{};
   $("pos").textContent=`#${it.no} (${idx+1}/${view.length})`;
-  $("meta").innerHTML=`<span class="tag">${esc(it.domain)}</span><span class="tag">${esc(it.visual_type||"untagged")}</span><span class="tag gt">GT: ${esc(it.ground_truth)}</span><span class="tag pred">Model: ${esc(it.model_answer)}</span><span class="tag${it.budget_exhausted?" warn":""}">${it.completion_tokens} token${it.budget_exhausted?" · chạm trần 12k":""}</span>`;
+  $("meta").innerHTML=`<span class="tag">${esc(it.domain)}</span><span class="tag">${esc(it.visual_type||"untagged")}</span><span class="tag gt">GT: ${esc(it.ground_truth)}</span><span class="tag pred">Model: ${esc(it.model_answer)}</span><span class="tag${it.budget_exhausted?" warn":""}">${it.completion_tokens} token${it.budget_exhausted?" · cạn thinking budget 12k":""}</span>`;
   $("img").src=$("imglink").href="images/"+encodeURIComponent(it.sample_id)+".png";
   $("descCard").style.display=it.human_description?"":"none";$("desc").textContent=it.human_description||"";
   $("search").value="";renderReasoning("");

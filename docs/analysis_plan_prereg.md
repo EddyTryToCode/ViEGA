@@ -32,7 +32,7 @@
 - **Điều kiện chẩn đoán:** C0′ (chạy lại prompt gốc), C1 (text + crop), C2 (C1 + mô tả), C3 (text + mô tả, không ảnh), C4 (chỉ text), C5 (C3 → model text mạnh; chỉ trên ca C3 sai).
 - **Can thiệp lúc test:**
   - I0 (= C0′, retry); I1 (chốt đáp án); I2 (P2); I3 (tự-OCR → trả lời); I4 (tự-zoom); I5 (tự-mô tả → model text mạnh);
-  - I6 (Gemini, đã có sẵn, chỉ làm tham chiếu chi phí); I7 (trần thinking 24k, chỉ trên ca chạm trần).
+  - I6 (Gemini, đã có sẵn, chỉ làm tham chiếu chi phí); I7 (trần thinking 24k, chỉ trên ca cạn budget).
 - **Sinh:** llama.cpp Q4_K_M, temperature 0, top_p 1, top_k 40, seed 3407, thinking 12.000 (fallback 15.000 khi bị cắt mà chưa có đáp án), max 16.384 — giống baseline.
 - **Parser chính:** `extract_answer_from_text` trên phần content cuối; parser lỏng (cả reasoning) chỉ dùng cho độ bền.
 

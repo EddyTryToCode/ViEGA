@@ -134,9 +134,9 @@ không đơn điệu → ghi nhận, phân tích độ nhạy
 | I4 | Instruct đưa bbox → crop → Thinking trả lời | VISUAL-EVIDENCE | 1 |
 | I5 | Instruct mô tả → model text mạnh trả lời | REASONING-CAPACITY | 0 |
 | I6 | Escalate = dự đoán Gemini đã có | tham chiếu | 0 |
-| I7 | Nới trần thinking 12k → 24k (prompt gốc) — **chỉ trên ca lỗi chạm trần** | BUDGET-EXHAUSTED (cờ cắt ngang mọi họ) | 1 (dài) |
+| I7 | Nới trần thinking 12k → 24k (prompt gốc) — **chỉ trên ca lỗi cạn budget** | BUDGET-EXHAUSTED (cờ cắt ngang mọi họ) | 1 (dài) |
 
-**Cờ cắt ngang BUDGET-EXHAUSTED** (baseline dùng ≥ 12.000 token output): báo cáo phân bố họ riêng cho nhóm có cờ và nhóm không có cờ. Câu hỏi bổ sung: các ca chạm trần là do *thiếu compute* (I7 hồi phục) hay do *suy luận không hội tụ vì bằng chứng mơ hồ* (C1–C3 hồi phục và rút ngắn reasoning)?
+**Cờ cắt ngang BUDGET-EXHAUSTED** (baseline dùng ≥ 12.000 token output): báo cáo phân bố họ riêng cho nhóm có cờ và nhóm không có cờ. Câu hỏi bổ sung: các ca cạn budget là do *thiếu compute* (I7 hồi phục) hay do *suy luận không hội tụ vì bằng chứng mơ hồ* (C1–C3 hồi phục và rút ngắn reasoning)?
 
 ### E3 — ViEGA định tuyến (RQ3) · không cần gọi model
 - **Tín hiệu lúc test:** domain, visual type, độ dài reasoning, bất đồng C0/C0′, độ khớp text OCR, mức tin cậy tự báo.
@@ -213,7 +213,7 @@ Prefill (ảnh + ~2,3k token prompt) chỉ mất ~2–3 giây/request, không đ
 | P3 · E1 trên H, bản tự động (4 điều kiện) | 4,0M (2,0M nếu chỉ 105 câu) | ~9 giờ (4,5) |
 | P4 · E1 + E2 trên F | 14,9M | ~35 giờ |
 | P5 · MMMU-Pro 200 × 3 | ~3M | ~7 giờ |
-| I7 · trần 24k trên 131 ca chạm trần (2 slot) | ~2,4M | ~8 giờ |
+| I7 · trần 24k trên 131 ca cạn budget (2 slot) | ~2,4M | ~8 giờ |
 | Bước tool của Instruct (~250 token output, bị chặn bởi prefill) | nhỏ | ~1–2 giờ |
 | **Tổng** | **~33M** | **~80 giờ** |
 
@@ -392,9 +392,9 @@ P3–P5 (F, fidelity, MMMU-Pro) nếu có compute · gán lại 30 ca (κ nội 
 4. **OpenRouter không áp trần thinking:** median 17,4k token output so với trần 12.005 ở local; 28/62 ca recovery đúng (45,2%). Prompt token tương đương nhau. *(Đã sửa nhận định sai trước đó "398 so với 2.295 token" — con số 398 chỉ là một mẫu đơn lẻ.)*
 4b. **PHÁT HIỆN MỚI — cạn ngân sách suy luận:**
    - **401/860 ca lỗi (46,6%)** dùng hết đúng 12.005 token, tức là bị cắt ở trần thinking 12k.
-   - Accuracy khi chạm trần là 38,1%, so với 75,8% khi không chạm.
-   - Tỉ lệ chạm trần trong các ca lỗi: Physics 102/150, IQTest 71/122, Chemistry 59/96, Biology 80/153, Math 38/73, DrivingTest 38/150, Geography 13/116.
-   - P2 hồi phục 7/22 ca chạm trần và 8/28 ca không chạm; 13/15 ca hồi phục kết thúc dưới 12k → P2 **không** chỉ thắng nhờ không có trần.
+   - Accuracy khi cạn budget là 38,1%, so với 75,8% khi không chạm.
+   - Tỉ lệ cạn budget trong các ca lỗi: Physics 102/150, IQTest 71/122, Chemistry 59/96, Biology 80/153, Math 38/73, DrivingTest 38/150, Geography 13/116.
+   - P2 hồi phục 7/22 ca cạn budget và 8/28 ca không chạm; 13/15 ca hồi phục kết thúc dưới 12k → P2 **không** chỉ thắng nhờ không có trần.
    - Độ dài suy luận cùng domain dự đoán được lỗi với AUROC 0,76 (CI 0,74–0,78), cao hơn 0,64 nếu chỉ dùng domain → **tín hiệu lúc test cho ViEGA**.
    - Bảng chi tiết trong `results/thesis/tables/offline/`.
 5. P2 chạy qua OpenRouter; 15/15 ca hồi phục vẫn đúng với parser chặt; mẫu P2 lấy theo hạn ngạch domain.
@@ -494,3 +494,10 @@ Hệ quả:
 - **Hệ quả cho thesis:**
   - (1) mỗi lần chạy lại ở temp 0, trên phần cứng/batching khác, có thể "hồi phục" khoảng **15% ca lỗi** (10/65) — tức là mức nền để so với mọi can thiệp (P2 30% trong pilot phải được so với con số này);
   - (2) tập "lỗi ổn định" của H = 55 ca (sai ở cả C0 lẫn C0′).
+
+### Thuật ngữ (đính chính 02/10)
+- **Cạn thinking budget 12k** (cờ BUDGET_EXHAUSTED):
+  - phần suy luận dùng hết 12.000 token, llama.cpp ép dừng suy nghĩ, model đưa đáp án ngay (thường chỉ `{X}`, tổng 12.005 token);
+  - `finish_reason = stop` — **không phải truncation**;
+  - kiểm chứng trên C0′: 44/210 câu, chuỗi suy luận đều bị ngắt giữa câu.
+- **Truncation:** chạm trần output 16.384 (`finish = length`), rất hiếm (1/210 ở C0′; baseline có 62 ca null đã xử lý ở bước recovery).
