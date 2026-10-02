@@ -33,3 +33,4 @@ predictions.jsonl.before_targeted_retry_v2
 .idea/
 .DS_Store
 thesis_runs.zip
+results/thesis/progress.json
