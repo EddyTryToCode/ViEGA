@@ -12,6 +12,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import json
+import os
 import re
 from dataclasses import asdict
 from datetime import datetime, timezone
@@ -124,14 +125,38 @@ def make_record(item: Item, client: ChatClient, prompt: Prompt, result: ChatResu
         "timings": result.timings,
         "n_images": len(prompt.images),
         "prompt_version": prompt.version,
+        "server_tag": os.getenv("THESIS_SERVER_TAG"),  # e.g. kaggle-t4-f16-p2 (backend config provenance)
         "created_utc": datetime.now(timezone.utc).isoformat(),
         **meta,
     })
     return rec
 
 
-async def _run_many(ids: List[str], worker: Callable[[str], Any], desc: str) -> None:
-    await tqdm_asyncio.gather(*(worker(sid) for sid in ids), desc=desc)
+PROGRESS_FILE = paths.RESULTS_DIR / "progress.json"
+
+
+def _write_progress(desc: str, done: int, total: int, start: int = 0) -> None:
+    """Atomic progress snapshot (read by the Kaggle notebook to draw a live tqdm bar)."""
+    tmp = PROGRESS_FILE.with_suffix(".tmp")
+    PROGRESS_FILE.parent.mkdir(parents=True, exist_ok=True)
+    tmp.write_text(json.dumps({"desc": desc, "done": done, "total": total, "start": start, "utc": datetime.now(timezone.utc).isoformat()}), encoding="utf-8")
+    tmp.replace(PROGRESS_FILE)
+
+
+async def _run_many(ids: List[str], worker: Callable[[str], Any], desc: str, already: int = 0) -> None:
+    """Run workers concurrently; progress counts items finished in earlier sessions (``already``)."""
+    total, done = len(ids) + already, already
+    _write_progress(desc, done, total, already)
+
+    async def tracked(sid: str) -> None:
+        nonlocal done
+        try:
+            await worker(sid)
+        finally:
+            done += 1
+            _write_progress(desc, done, total, already)
+
+    await tqdm_asyncio.gather(*(tracked(sid) for sid in ids), desc=desc)
 
 
 async def run_condition(
@@ -148,7 +173,8 @@ async def run_condition(
     out = run_dir(exp, client.spec.key, condition, source)
     pred_path, err_path = out / "predictions.jsonl", out / "errors.jsonl"
     write_run_config(out, client, {"exp": exp, "condition": condition, "variant_source": source, "set": set_name})
-    todo = [sid for sid in (ids or items) if sid not in completed_ids(pred_path)]
+    wanted = list(ids or items)
+    todo = [sid for sid in wanted if sid not in completed_ids(pred_path)]
 
     async def worker(sid: str) -> None:
         try:
@@ -158,7 +184,7 @@ async def run_condition(
         except Exception as e:  # recorded, retried on next invocation
             append_jsonl(err_path, {"sample_id": sid, "error": repr(e), "created_utc": datetime.now(timezone.utc).isoformat()})
 
-    await _run_many(todo, worker, f"{exp}/{client.spec.key}/{condition}")
+    await _run_many(todo, worker, f"{exp}/{client.spec.key}/{condition}", already=len(wanted) - len(todo))
     return pred_path
 
 
@@ -272,5 +298,5 @@ async def run_intervention(
         except Exception as e:
             append_jsonl(err_path, {"sample_id": sid, "error": repr(e), "created_utc": datetime.now(timezone.utc).isoformat()})
 
-    await _run_many(todo, worker, f"{exp}/{answer_client.spec.key}/{name}")
+    await _run_many(todo, worker, f"{exp}/{answer_client.spec.key}/{name}", already=len(ids) - len(todo))
     return pred_path

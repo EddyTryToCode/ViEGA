@@ -20,12 +20,16 @@ Chạy các thí nghiệm E1/E2 bằng **llama.cpp + Qwen3-VL-8B-Thinking Q4_K_M
 1. Settings → Accelerator **GPU T4 x2**, Internet **On**, Persistence **Files only**.
 2. Add Input → dataset bundle (`vmmu-thesis-bundle`). Từ phiên thứ 2: thêm Output của phiên trước làm Input.
 3. Chạy thử từng cell (Interactive) đến cell **Smoke**. OK thì **Save Version → Save & Run All (Commit)** để chạy nền tới 12 giờ.
+4. Kết quả được tự lưu mỗi 10 phút vào `/kaggle/working/thesis_runs.zip` — kể cả khi đang chạy, tải về được từ panel Output.
 
 Kết quả nằm ở tab Output: `thesis_runs/` và `thesis_runs.zip`. Mọi job đều chạy tiếp được từ chỗ dừng."""),
     code("""# ===== CONFIG (chỉ sửa ở đây) =====
 QUEUE_NAME = 'P1'          # 'P1' = E1 trên H (bản người làm); 'P2' = can thiệp trên H; 'P3' = H bản tự động; 'P4' = F; 'I7'
-PARALLEL = 4               # số slot mỗi GPU. Với KV q8_0: 4 slot ≈ cùng VRAM với 2 slot f16 (~13 GB/T4). Hết VRAM → 3
-KV_TYPE = 'q8_0'           # deviation đã ghi trong prereg §7 (mọi so sánh ghép cặp với C0′ cùng cấu hình)
+# QUAN TRỌNG: mọi điều kiện của CÙNG một thí nghiệm phải chạy CÙNG cấu hình server (so sánh ghép cặp).
+# P1 đã chạy một phần với f16 x 2 slot -> giữ nguyên cho toàn bộ E1/E2. Chỉ đổi cấu hình khi bắt đầu thí nghiệm mới.
+PARALLEL = 2               # số slot mỗi GPU (f16: 2 là tối đa an toàn trên T4 15 GB)
+KV_TYPE = 'f16'            # 'q8_0' cho phép 4 slot nhưng là cấu hình khác -> không trộn với dữ liệu f16
+SNAPSHOT_MIN = 10          # cứ mỗi N phút tự lưu thesis_runs/ + thesis_runs.zip (tải về được bất cứ lúc nào)
 CTX_PER_SLOT = 18432       # prompt (~2,5k) + output tối đa 16.384
 DEADLINE_HOURS = 11.3      # dừng nhận job mới trước giới hạn 12 giờ của Kaggle
 SMOKE_LIMIT = 16           # số câu chạy thử (≥ 2 vòng đầy slot để đo tốc độ đúng hơn)
@@ -149,31 +153,64 @@ def start_servers(parallel=PARALLEL, ctx_per_slot=CTX_PER_SLOT, kv=KV_TYPE):
 
 start_servers()
 !nvidia-smi --query-gpu=index,memory.used,memory.total --format=csv"""),
-    md("## Helpers: chạy job có deadline, lưu kết quả ra Output"),
-    code("""def remaining_s():
+    md("## Helpers: thanh tiến độ %, deadline, tự lưu định kỳ"),
+    code(r"""import threading
+from tqdm.auto import tqdm
+os.environ['THESIS_SERVER_TAG'] = f'kaggle-t4x2-{KV_TYPE}-p{PARALLEL}-{LLAMA_TAG}'
+PROGRESS = 'results/thesis/progress.json'
+
+def remaining_s():
     return DEADLINE_HOURS * 3600 - (time.time() - T0)
 
-def cli(args, timeout=None):
-    t = time.time(); timeout = timeout or max(60, remaining_s())
-    try:
-        r = subprocess.run(f'python -m src.thesis.cli {args}', shell=True, capture_output=True, text=True, timeout=timeout)
-        print(r.stdout[-800:], r.stderr[-800:] if r.returncode else '')
-    except subprocess.TimeoutExpired:
-        print('job stopped at deadline (resume-safe):', args)
-    return time.time() - t
-
-def save_outputs():
+def save_outputs(verbose=True):
     dst = '/kaggle/working/thesis_runs'
     if os.path.exists('results/thesis/runs'):
         shutil.copytree('results/thesis/runs', dst, dirs_exist_ok=True)
-        shutil.make_archive('/kaggle/working/thesis_runs', 'zip', dst)
-    print(subprocess.run('python -m src.thesis.cli status', shell=True, capture_output=True, text=True).stdout)"""),
+        shutil.make_archive('/kaggle/working/thesis_runs', 'zip', root_dir='/kaggle/working', base_dir='thesis_runs')
+    if verbose:
+        print(subprocess.run('python -m src.thesis.cli status', shell=True, capture_output=True, text=True).stdout)
+
+def _snapshot_loop():
+    while True:
+        time.sleep(SNAPSHOT_MIN * 60)
+        try: save_outputs(verbose=False)
+        except Exception as e: print('snapshot error:', e)
+if not any(t.name == 'snapshot' for t in threading.enumerate()):
+    threading.Thread(target=_snapshot_loop, name='snapshot', daemon=True).start()
+
+def cli(args, timeout=None):
+    # Chạy 1 job; hiện thanh tqdm theo số câu đã xong (đọc progress.json do runner ghi). Dừng an toàn ở deadline.
+    t0 = time.time(); timeout = timeout or max(60, remaining_s())
+    if os.path.exists(PROGRESS): os.remove(PROGRESS)
+    log = open('/kaggle/working/cli.log', 'a'); log.write(f'\n>>> {args}\n'); log.flush()
+    proc = subprocess.Popen(f'python -m src.thesis.cli {args}', shell=True, stdout=log, stderr=subprocess.STDOUT)
+    bar, desc = None, None
+    while True:
+        finished = proc.poll() is not None
+        try: pr = json.load(open(PROGRESS))
+        except Exception: pr = None
+        if pr and pr['total'] > 0:
+            if pr['desc'] != desc:
+                if bar: bar.close()
+                desc = pr['desc']; bar = tqdm(total=max(pr['total'], 1), desc=desc, unit='câu', mininterval=5)
+            bar.n = pr['done']; bar.refresh()
+        if finished: break
+        if time.time() - t0 > timeout:
+            proc.terminate(); print('\njob dừng ở deadline (chạy tiếp được):', args); break
+        time.sleep(5)
+    if bar: bar.close()
+    if pr and pr.get('start') == pr['total']:
+        print('(điều kiện này đã xong từ trước — bỏ qua)')
+    print(open('/kaggle/working/cli.log').read()[-300:].split('>>>')[-1].strip()[-300:])
+    return time.time() - t0"""),
     md("## Smoke + đo throughput (dữ liệu thật của E1, không lãng phí)"),
     code("""from datetime import datetime, timezone
 since = datetime.now(timezone.utc).isoformat()
 dt = cli(f'run-condition --exp E1 --set H --condition C0 --model thinking --limit {SMOKE_LIMIT}')
-recs = [json.loads(l) for l in open('results/thesis/runs/E1/thinking/C0/predictions.jsonl')]
+f = 'results/thesis/runs/E1/thinking/C0/predictions.jsonl'
+recs = [json.loads(l) for l in open(f)] if os.path.exists(f) else []
 new = [r for r in recs if r['created_utc'] >= since]
+if not new: print('Smoke: các câu này đã có kết quả từ phiên trước -> bỏ qua đo tốc độ')
 tok = sum(r['completion_tokens'] for r in new)
 print(f'{len(new)} câu, {tok} token output, {dt/60:.1f} phút -> {tok/max(dt,1):.0f} token/s tổng (mẫu nhỏ nên thấp hơn khi chạy đầy tải)')
 dec = [r['timings']['predicted_per_second'] for r in new if r.get('timings')]
@@ -198,9 +235,11 @@ save_outputs()"""),
 }
 if QUEUE_NAME == 'I7':
     start_servers(parallel=2, ctx_per_slot=28672)   # I7 cần ~28k context mỗi slot
-for job in QUEUES[QUEUE_NAME]:
+jobs = QUEUES[QUEUE_NAME]
+for i, job in enumerate(jobs, 1):
     if remaining_s() < 600: print('deadline reached'); break
-    print('>>>', job, f'(còn {remaining_s()/3600:.1f} giờ)'); cli(job); save_outputs()
+    print(f'=== Job {i}/{len(jobs)} ({100*(i-1)/len(jobs):.0f}% hàng đợi) | còn {remaining_s()/3600:.1f} giờ ===', job)
+    cli(job); save_outputs()
 save_outputs()"""),
 ]
 nb = nbf.v4.new_notebook()

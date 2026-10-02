@@ -32,3 +32,4 @@ predictions.jsonl.before_targeted_retry_v2
 .vscode/
 .idea/
 .DS_Store
+thesis_runs.zip

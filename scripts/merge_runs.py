@@ -1,6 +1,8 @@
 """Merge run outputs downloaded from Kaggle/Modal into results/thesis/runs (dedup by sample_id).
 
-Usage: python scripts/merge_runs.py path/to/thesis_runs_or_zip [more ...]
+Usage:
+    python scripts/merge_runs.py path/to/thesis_runs_or_zip [more ...]
+    python scripts/merge_runs.py --file predictions.jsonl --into E1/thinking/C0     # one downloaded file
 """
 from __future__ import annotations
 
@@ -33,7 +35,16 @@ def merge_jsonl(src: Path, dst: Path) -> int:
     return n
 
 
+def runs_root(root: Path) -> Path:
+    """Accept a runs dir itself or any wrapper (e.g. a 'thesis_runs/' folder inside a zip or Kaggle output)."""
+    for cand in [root, *sorted(root.rglob("thesis_runs")), *sorted(root.rglob("runs"))]:
+        if cand.is_dir() and any(c.name in {"E1", "E2", "tools", "SMOKE"} for c in cand.iterdir() if c.is_dir()):
+            return cand
+    return root
+
+
 def merge_dir(root: Path) -> int:
+    root = runs_root(root)
     total = 0
     for f in root.rglob("*.jsonl"):
         if f.name == "errors.jsonl":
@@ -48,6 +59,11 @@ def merge_dir(root: Path) -> int:
 
 
 def main() -> None:
+    if len(sys.argv) >= 5 and sys.argv[1] == "--file" and sys.argv[3] == "--into":
+        src, rel = Path(sys.argv[2]), sys.argv[4]
+        n = merge_jsonl(src, paths.RUNS_DIR / rel / src.name)
+        print(f"{src}: merged {n} new records into {paths.RUNS_DIR / rel}")
+        return
     for arg in sys.argv[1:]:
         p = Path(arg)
         if p.suffix == ".zip":

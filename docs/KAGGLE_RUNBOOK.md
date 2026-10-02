@@ -86,3 +86,23 @@ Dữ liệu chạy ở chế độ tương tác **không được lưu** khi t�
 - **Backend:** llama.cpp `b11053` (hoặc bản build từ cùng tag); model `Qwen3VL-8B-Thinking-Q4_K_M.gguf` + `mmproj-…-F16.gguf`.
 - **Sampling:** temp 0, top_k 40, seed 3407, thinking budget 12.000 (fallback 15.000), giống `results/w3_qwen3vl_baseline_thinking/run_config.yaml`.
 - **Khác biệt phần cứng** so với baseline: T4 thay vì RTX 3090, nhiều slot song song. Kết quả ở nhiệt độ 0 có thể khác nhẹ do thứ tự tính toán. Đây là lý do chạy C0′ làm mốc ghép cặp, và cũng là một số liệu báo cáo (độ ổn định khi chạy lại).
+
+---
+## Cứu và chạy tiếp từ một phiên đang chạy hoặc vừa dừng (cập nhật 02/10)
+1. **Tải dữ liệu hiện có:** panel phải → **Output** (`/kaggle/working`):
+   - **`thesis_runs.zip`** — notebook mới tự lưu mỗi 10 phút; notebook cũ chỉ lưu sau mỗi job;
+   - hoặc từng file đang ghi dở: `vmmu/results/thesis/runs/E1/thinking/<C0|C1__human|…>/predictions.jsonl` (⋮ → Download).
+2. **Gộp vào repo:**
+   ```bash
+   python scripts/merge_runs.py ~/Downloads/thesis_runs.zip
+   python scripts/merge_runs.py --file ~/Downloads/predictions.jsonl --into E1/thinking/C0   # với từng file lẻ
+   python -m src.thesis.cli status
+   ```
+3. **Đóng gói để Kaggle không chạy lại các câu đã xong:**
+   - chạy `python scripts/export_runs_for_kaggle.py` → `ViEGA/thesis_runs.zip`;
+   - upload thành Dataset `vmmu-thesis-runs`. Lần sau dùng **New Version** của chính dataset này.
+4. **Trên notebook:**
+   - **Add Input:** `vmmu-thesis-runs` (cùng với bundle);
+   - cell "Gộp kết quả" phải in `records merged … > 0`;
+   - Commit với cùng `QUEUE_NAME`.
+5. **Không đổi cấu hình server giữa chừng một thí nghiệm** (mặc định f16 × 2 slot, giống lần chạy đầu). Mỗi bản ghi có `server_tag` để kiểm tra.
