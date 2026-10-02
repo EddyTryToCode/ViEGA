@@ -78,7 +78,7 @@ Dữ liệu chạy ở chế độ tương tác **không được lưu** khi t�
 | Server không lên, log có `out of memory` | Config: `PARALLEL = 1`; hoặc giữ 2 và đặt `KV_TYPE = 'q8_0'` (ghi lại là deviation trong prereg) |
 | Bản dựng sẵn báo lỗi `libcudart` hoặc driver | Không cần làm gì, notebook tự build từ source |
 | `huggingface_hub` tải chậm hoặc lỗi | Chạy lại cell tải model; file đã tải sẽ không tải lại |
-| Smoke có `parsed None` nhiều, `finish length` | Bình thường với câu khó (chạm trần 12k); runner đã tự thử lại với budget 15k như baseline |
+| Smoke có `parsed None` hoặc `finish length` | `length` = chạm trần output 16.384 (rất hiếm: 1/210 ở C0′); runner tự thử lại với thinking budget 15k như baseline. Khác với **cạn thinking budget 12k** (`finish = stop`, suy luận bị ép dừng rồi đưa đáp án) — hiện tượng bình thường ở câu khó |
 | Hết quota tuần | Đợi reset; hoặc báo Claude để chuyển phần còn lại sang Modal / Vast.ai |
 | Muốn dừng sớm | Stop phiên; dữ liệu đến thời điểm đó vẫn có trong Output (nếu là commit) |
 
