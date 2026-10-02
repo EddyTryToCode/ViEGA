@@ -485,3 +485,12 @@ Hệ quả:
   - Nhãn lỗi chính gán trên chuỗi C0′ của các ca vẫn sai ở C0′.
   - Các ca C0′ làm đúng được xếp UNSTABLE, không gán E1–E8.
 - **Gán nhãn trước 05/10:** chỉ làm phần không cần chuỗi suy luận — kiểm tra hợp lệ của câu/GT, dữ kiện cần thiết, lời giải tham chiếu, can thiệp tối thiểu dự kiến. Nhãn lỗi chính chỉ gán cho 19 ca có chuỗi suy luận.
+
+### Kết quả đầu tiên 02/10 — C0′ trên tập H (Kaggle, f16 × 2)
+- Xong 210/210 câu trong 6,1 giờ (**47 token/s**, ~105 s/câu); chuỗi suy luận được lưu cho 210/210 câu; thinking budget 12k có hiệu lực (44 câu dừng đúng ở 12.005 token).
+- **Độ ổn định khi chạy lại:** accuracy 69,0% (baseline) → 63,3% (C0′).
+  - 32/210 câu (15%) đổi đúng/sai: 10 sai→đúng, 22 đúng→sai; McNemar p = 0,050.
+  - Cổng G2 (≤ 3 điểm) **không đạt** → theo prereg: báo cáo độ bất ổn định và dùng C0′ làm mốc ghép cặp.
+- **Hệ quả cho thesis:**
+  - (1) mỗi lần chạy lại ở temp 0, trên phần cứng/batching khác, có thể "hồi phục" khoảng **15% ca lỗi** (10/65) — tức là mức nền để so với mọi can thiệp (P2 30% trong pilot phải được so với con số này);
+  - (2) tập "lỗi ổn định" của H = 55 ca (sai ở cả C0 lẫn C0′).
