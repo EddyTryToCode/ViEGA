@@ -46,6 +46,9 @@ def main(ref: str) -> None:
     if (out / "thesis_runs").exists():
         subprocess.run([sys.executable, str(ROOT / "scripts" / "merge_runs.py"), str(out / "thesis_runs")], check=True)
         subprocess.run([sys.executable, "-m", "src.thesis.cli", "status"], cwd=ROOT, check=True)
+        print("\n=== integrity checks ===")
+        rc = subprocess.run([sys.executable, str(ROOT / "scripts" / "validate_runs.py")], cwd=ROOT).returncode
+        print("VALIDATION FAILED — do not use these results before inspecting" if rc else "validation passed")
 
 
 if __name__ == "__main__":

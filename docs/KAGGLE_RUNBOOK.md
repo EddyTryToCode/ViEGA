@@ -106,3 +106,22 @@ Dữ liệu chạy ở chế độ tương tác **không được lưu** khi t�
    - cell "Gộp kết quả" phải in `records merged … > 0`;
    - Commit với cùng `QUEUE_NAME`.
 5. **Không đổi cấu hình server giữa chừng một thí nghiệm** (mặc định f16 × 2 slot, giống lần chạy đầu). Mỗi bản ghi có `server_tag` để kiểm tra.
+
+## Kiểm tra tính toàn vẹn của kết quả (chống "kết quả ảo")
+Chạy tự động trong `fetch_kaggle_output.py`, hoặc chạy tay `python scripts/validate_runs.py`.
+
+**FAIL** (kết quả không được dùng cho tới khi điều tra xong):
+- bản ghi mock hoặc rỗng không có dấu hiệu sinh thật;
+- trùng `sample_id`;
+- chấm lại bằng scorer gốc cho kết quả khác;
+- GT khác VMMU;
+- số ảnh sai so với điều kiện (C3/C4 phải 0 ảnh);
+- output chứa ID lộ đáp án;
+- thiếu token hoặc latency.
+
+**WARN** (cần lưu ý, không chặn):
+- phân bố đáp án suy biến;
+- chuỗi suy luận giống hệt nhau giữa các điều kiện;
+- thiếu chuỗi suy luận;
+- trộn cấu hình server trong cùng một thí nghiệm;
+- truncation thật.
