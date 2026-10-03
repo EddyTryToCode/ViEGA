@@ -24,7 +24,7 @@ Chạy các thí nghiệm E1/E2 bằng **llama.cpp + Qwen3-VL-8B-Thinking Q4_K_M
 
 Kết quả nằm ở tab Output: `thesis_runs/` và `thesis_runs.zip`. Mọi job đều chạy tiếp được từ chỗ dừng."""),
     code("""# ===== CONFIG (chỉ sửa ở đây) =====
-QUEUE_NAME = 'P1'          # 'P1' = E1 trên H (bản người làm); 'P2' = can thiệp trên H; 'P3' = H bản tự động; 'P4' = F; 'I7'
+QUEUE_NAME = 'P5'          # 'P5' = can thiệp ViEGA (I5 tự-mô tả, I2, I7) trên H; 'P1' = E1 trên H; 'P2'; 'P3' = H auto; 'P4' = F; 'I7'
 # QUAN TRỌNG: mọi điều kiện của CÙNG một thí nghiệm phải chạy CÙNG cấu hình server (so sánh ghép cặp).
 # P1 đã chạy một phần với f16 x 2 slot -> giữ nguyên cho toàn bộ E1/E2. Chỉ đổi cấu hình khi bắt đầu thí nghiệm mới.
 PARALLEL = 2               # số slot mỗi GPU (f16: 2 là tối đa an toàn trên T4 15 GB)
@@ -132,14 +132,14 @@ mmproj_path = hf_hub_download(HF_REPO, MMPROJ_FILE, local_dir='/tmp/models')
 print(model_path, mmproj_path)"""),
     md("## Khởi động 2 server (mỗi GPU một server)"),
     code("""procs = []
-def start_servers(parallel=PARALLEL, ctx_per_slot=CTX_PER_SLOT, kv=KV_TYPE):
+def start_servers(parallel=PARALLEL, ctx_per_slot=CTX_PER_SLOT, kv=KV_TYPE, n_predict=16384):
     for p in procs: p.terminate()
     procs.clear(); time.sleep(3)
     for gpu, port in enumerate(PORTS):
         cmd = [server, '-m', model_path, '--mmproj', mmproj_path, '-ngl', '99', '-fa', 'on',
                '--ctx-size', str(parallel * ctx_per_slot), '--parallel', str(parallel),
                '-ctk', kv, '-ctv', kv, '--host', '127.0.0.1', '--port', str(port),
-               '-n', '16384', '--seed', '3407', '--temp', '0']
+               '-n', str(n_predict), '--seed', '3407', '--temp', '0']
         env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(gpu))
         procs.append(subprocess.Popen(cmd, env=env, stdout=open(f'/kaggle/working/server_{port}.log', 'w'), stderr=subprocess.STDOUT))
     for port in PORTS:
@@ -151,6 +151,7 @@ def start_servers(parallel=PARALLEL, ctx_per_slot=CTX_PER_SLOT, kv=KV_TYPE):
             raise RuntimeError(open(f'/kaggle/working/server_{port}.log').read()[-3000:])
         print('server', port, 'ready')
     os.environ['LLAMA_THINKING_URL'] = ','.join(f'http://127.0.0.1:{p}' for p in PORTS)
+    os.environ['THESIS_SERVER_TAG'] = f'kaggle-t4x2-{kv}-p{parallel}-{LLAMA_TAG}' + ('' if n_predict == 16384 else f'-n{n_predict}')
     # client concurrency per server must equal --parallel
     import yaml
     cfg = yaml.safe_load(open('configs/thesis_models.yaml'))
@@ -247,12 +248,33 @@ save_outputs()"""),
   'P4': ['run-condition --exp E1 --set F --condition C0 --model thinking'] +
         [f'run-condition --exp E1 --set F --condition {c} --source auto --model thinking' for c in ('C1', 'C3', 'C2', 'C4')],
   'I7': ['run-intervention --exp E2 --set H+F --name I7 --model thinking --failures-only --budget-exhausted-only'],
+  # P5 (03/10, 14 giờ GPU cuối): theo thứ tự ưu tiên; chạy lại cùng queue ở commit sau sẽ tiếp từ chỗ dừng.
+  #  1-2. I5 tự-mô tả (Thinking tự OCR+mô tả ảnh, rồi tự suy luận KHÔNG ảnh) = phiên bản thật của C3 (+7,6 điểm, p=0,023)
+  #       trên 65 câu sai + 40 câu đúng (đối chứng gây hại)
+  #  3.   I2 (P2 structured reasoning) trên 65 câu sai
+  #  4.   I7 (thinking budget 24k) trên 30 câu sai đã cạn budget 12k -> tự đổi cấu hình server
+  'P5': ['run-intervention --exp E2 --set H --name I5 --model thinking --tool-model thinking --failures-only',
+         'run-intervention --exp E2 --set H --name I5 --model thinking --tool-model thinking --correct-only --limit 40',
+         'run-intervention --exp E2 --set H --name I2 --model thinking --failures-only',
+         'run-intervention --exp E2 --set H --name I7 --model thinking --failures-only --budget-exhausted-only'],
 }
+def start_i7_servers():
+    # I7: thinking budget 24k + max_tokens 28.672 -> mỗi slot cần ~31k context và -n 28672
+    # (nếu giữ -n 16384, llama-server tự cắt max_tokens xuống 16.384 -> I7 vô nghĩa).
+    try:
+        start_servers(parallel=2, ctx_per_slot=31744, n_predict=28672)
+    except RuntimeError as e:
+        print('2 slot x 31k không đủ VRAM -> dùng 1 slot/GPU (ghi nhận trong server_tag)'); start_servers(parallel=1, ctx_per_slot=31744, n_predict=28672)
+    print(subprocess.run('nvidia-smi --query-gpu=index,memory.used,memory.total --format=csv', shell=True, capture_output=True, text=True).stdout)
+
 if QUEUE_NAME == 'I7':
-    start_servers(parallel=2, ctx_per_slot=28672)   # I7 cần ~28k context mỗi slot
+    start_i7_servers()
 jobs = QUEUES[QUEUE_NAME]
+i7_started = QUEUE_NAME == 'I7'
 for i, job in enumerate(jobs, 1):
     if remaining_s() < 600: print('deadline reached'); break
+    if '--name I7' in job and not i7_started:
+        start_i7_servers(); i7_started = True
     print(f'=== Job {i}/{len(jobs)} ({100*(i-1)/len(jobs):.0f}% hàng đợi) | còn {remaining_s()/3600:.1f} giờ ===', job)
     cli(job); save_outputs()
 save_outputs()"""),

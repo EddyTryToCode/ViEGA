@@ -32,6 +32,7 @@ Outcomes = Dict[str, Optional[bool]]
 
 def attribute(o: Outcomes) -> Tuple[str, List[str]]:
     """Return (family, flags) for one baseline failure."""
+    o = {k: (None if v is None else bool(v)) for k, v in o.items()}  # accept numpy/pandas booleans
     if o.get("C0") is True:
         raise ValueError("attribute() is defined for baseline failures only (C0 must be False)")
     flags: List[str] = []

@@ -185,3 +185,10 @@ def test_cost_tracker_ledger(tmp_path):
     with pytest.raises(BudgetExceeded):
         t2.check()
     assert CostTracker(cap_usd=1.0, ledger=led, budget="other").spent_usd == 0
+
+
+def test_attribution_accepts_numpy_bools():
+    import numpy as np
+
+    fam, _ = attribution.attribute({"C0": np.bool_(False), "C0p": np.bool_(False), "C1": np.bool_(True)})
+    assert fam == "INTEGRATION"
