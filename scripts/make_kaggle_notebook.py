@@ -39,7 +39,13 @@ MODEL_FILE, MMPROJ_FILE = 'Qwen3VL-8B-Thinking-Q4_K_M.gguf', 'mmproj-Qwen3VL-8B-
 PORTS = [8080, 8081]"""),
     code("""import os, glob, json, shutil, subprocess, time, pathlib, urllib.request
 T0 = time.time()
-cands = [p for p in glob.glob('/kaggle/input/**/src/thesis/cli.py', recursive=True)]
+# Datasets uploaded via CLI may arrive as .zip/.tar files instead of folders -> unpack them to /tmp/inputs
+import zipfile, tarfile
+for a in glob.glob('/kaggle/input/**/*.zip', recursive=True) + glob.glob('/kaggle/input/**/*.tar', recursive=True):
+    dst = os.path.join('/tmp/inputs', os.path.relpath(a, '/kaggle/input'))
+    if not os.path.exists(dst):
+        (zipfile.ZipFile(a) if a.endswith('.zip') else tarfile.open(a)).extractall(dst)
+cands = [p for p in glob.glob('/kaggle/input/**/src/thesis/cli.py', recursive=True) + glob.glob('/tmp/inputs/**/src/thesis/cli.py', recursive=True)]
 assert cands, 'Không tìm thấy bundle: hãy Add Input dataset chứa thư mục src/thesis'
 BUNDLE = str(pathlib.Path(cands[0]).parents[2])
 WORK = '/tmp/vmmu'   # NOT under /kaggle/working: everything there is uploaded as Output (slow)
@@ -64,7 +70,7 @@ print('bundle:', BUNDLE)
     return n
 
 added = 0
-for prev in glob.glob('/kaggle/input/**/thesis_runs', recursive=True):
+for prev in glob.glob('/kaggle/input/**/thesis_runs', recursive=True) + glob.glob('/tmp/inputs/**/thesis_runs', recursive=True):
     for f in glob.glob(prev + '/**/*.jsonl', recursive=True):
         if f.endswith('errors.jsonl'): continue
         rel = os.path.relpath(f, prev)
