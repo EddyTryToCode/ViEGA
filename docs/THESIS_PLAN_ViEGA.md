@@ -501,3 +501,8 @@ Hệ quả:
   - `finish_reason = stop` — **không phải truncation**;
   - kiểm chứng trên C0′: 44/210 câu, chuỗi suy luận đều bị ngắt giữa câu.
 - **Truncation:** chạm trần output 16.384 (`finish = length`), rất hiếm (1/210 ở C0′; baseline có 62 ca null đã xử lý ở bước recovery).
+
+### Kaggle phiên 2 (02→03/10, f16 × 2): C1, C3 xong; C2 197/210
+- Trên 197 câu có đủ điều kiện: C0′ 65,0% · C1 67,5% · C2 70,6% · **C3 72,1%** (C0′→C3: +7,1 điểm, McNemar p = 0,044).
+- Phiên tự dừng đúng 11,3 giờ. Kaggle cần thêm khoảng 2,5 giờ để lưu Output vì model, bản build llama.cpp và bundle (6.188 file) nằm trong `/kaggle/working` → đã chuyển sang `/tmp`. Từ nay chỉ kết quả và log được lưu.
+- Lấy kết quả: `python scripts/fetch_kaggle_output.py <owner>/<kernel>` (tự lật trang, chỉ tải kết quả, tự gộp).

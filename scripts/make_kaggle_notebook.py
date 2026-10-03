@@ -42,7 +42,7 @@ T0 = time.time()
 cands = [p for p in glob.glob('/kaggle/input/**/src/thesis/cli.py', recursive=True)]
 assert cands, 'Không tìm thấy bundle: hãy Add Input dataset chứa thư mục src/thesis'
 BUNDLE = str(pathlib.Path(cands[0]).parents[2])
-WORK = '/kaggle/working/vmmu'
+WORK = '/tmp/vmmu'   # NOT under /kaggle/working: everything there is uploaded as Output (slow)
 shutil.copytree(BUNDLE, WORK, dirs_exist_ok=True)
 os.chdir(WORK)
 print('bundle:', BUNDLE)
@@ -74,7 +74,7 @@ for prev in glob.glob('/kaggle/input/**/thesis_runs', recursive=True):
         os.makedirs(os.path.dirname(dst), exist_ok=True); shutil.copy(f, dst) if not os.path.exists(dst) else None
 print('records merged from previous runs:', added)"""),
     md("## llama.cpp: chẩn đoán → bản dựng sẵn (cần GLIBC ≥ 2.38 + gói cudart) → nếu không được thì build từ source (~25–40 phút)"),
-    code(r"""LL = pathlib.Path('/kaggle/working/llama'); LL.mkdir(exist_ok=True)
+    code(r"""LL = pathlib.Path('/tmp/llama'); LL.mkdir(exist_ok=True)
 def sh(c):
     r = subprocess.run(c, shell=True, capture_output=True, text=True); return (r.stdout + r.stderr).strip()
 print('glibc  :', sh('ldd --version | head -1'))
@@ -108,21 +108,21 @@ if server is None:
     libcuda = sh("ldconfig -p | grep -oE '/[^ ]*libcuda\.so\.1$' | head -1") or sh("find / -name 'libcuda.so.1' 2>/dev/null | head -1")
     nvcc = sh('which nvcc') or '/usr/local/cuda/bin/nvcc'
     print('build: libcuda =', libcuda, '| nvcc =', nvcc)
-    cmd = (f"cd /kaggle/working && rm -rf llama.cpp && git clone -q --depth 1 --branch {LLAMA_TAG} https://github.com/ggml-org/llama.cpp && cd llama.cpp && "
+    cmd = (f"cd /tmp && rm -rf llama.cpp && git clone -q --depth 1 --branch {LLAMA_TAG} https://github.com/ggml-org/llama.cpp && cd llama.cpp && "
            f"cmake -B build -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=75 -DLLAMA_CURL=OFF -DCMAKE_BUILD_TYPE=Release "
            f"-DCMAKE_CUDA_COMPILER={nvcc} -DCUDA_cuda_driver_LIBRARY={libcuda} -DCMAKE_LIBRARY_PATH=/usr/local/cuda/lib64/stubs "
            f"> /kaggle/working/cmake.log 2>&1 && cmake --build build -j 4 --target llama-server >> /kaggle/working/cmake.log 2>&1")
     if subprocess.run(cmd, shell=True).returncode:
         print(sh('tail -60 /kaggle/working/cmake.log'))
         raise RuntimeError('build failed — gửi 60 dòng log ở trên cho Claude')
-    server, LIBPATH = '/kaggle/working/llama.cpp/build/bin/llama-server', '/kaggle/working/llama.cpp/build/bin'
+    server, LIBPATH = '/tmp/llama.cpp/build/bin/llama-server', '/tmp/llama.cpp/build/bin'
     assert works(server, LIBPATH), 'build xong nhưng không thấy GPU'
 
 os.environ['LD_LIBRARY_PATH'] = LIBPATH + ':' + os.environ.get('LD_LIBRARY_PATH', '')
 print('llama-server:', server)"""),
     code("""from huggingface_hub import hf_hub_download
-model_path = hf_hub_download(HF_REPO, MODEL_FILE, local_dir='/kaggle/working/models')
-mmproj_path = hf_hub_download(HF_REPO, MMPROJ_FILE, local_dir='/kaggle/working/models')
+model_path = hf_hub_download(HF_REPO, MODEL_FILE, local_dir='/tmp/models')
+mmproj_path = hf_hub_download(HF_REPO, MMPROJ_FILE, local_dir='/tmp/models')
 print(model_path, mmproj_path)"""),
     md("## Khởi động 2 server (mỗi GPU một server)"),
     code("""procs = []
