@@ -1,12 +1,20 @@
 #!/usr/bin/env bash
-# Local: pull + merge + validate every INTERVAL s; when the pod queue is done, pull once more and STOP
-# (not destroy) the instance so billing drops to storage only. Usage: monitor.sh <instance-id> <host> <port>
+# Local watcher. Every INTERVAL s: pull + merge + integrity check, re-score the frozen ViEGA policy,
+# log remaining credit. When the pod queue reports QUEUE_DONE: final pull + analysis, then STOP (not destroy) the instance.
+# Usage: monitor.sh <instance-id> <host> <port>     (log: scripts/cloud/monitor.log)
 id=$1; host=$2; port=$3; INTERVAL=${INTERVAL:-2700}; REPO=$(cd "$(dirname "$0")/../.." && pwd)
+PY=/home/host/miniconda3/envs/vmmu-thesis/bin/python; V=~/.local/bin/vastai
 while true; do
-  echo "=== $(date -u +%FT%TZ) pull"; bash $REPO/scripts/cloud/vast_sync.sh pull $host $port 2>&1 | grep -v -E "Welcome|Have fun"
-  if ssh -p $port root@$host 'grep -q QUEUE_DONE /workspace/queue.log' 2>/dev/null; then
-    bash $REPO/scripts/cloud/vast_sync.sh pull $host $port 2>&1 | tail -4
-    ~/.local/bin/vastai stop instance $id && echo "QUEUE_DONE -> instance $id stopped"; break
+  echo "=== $(date -u +%FT%TZ) pull"
+  bash $REPO/scripts/cloud/vast_sync.sh pull $host $port 2>&1 | grep -E "merged|FAIL|WARN:|START|END|QUEUE|GPU_FAULT|RESTART"
+  (cd $REPO && $PY scripts/analyze_viega.py > /dev/null 2>&1 && echo "analysis -> results/thesis/tables/viega/summary.md")
+  credit=$($V show user --raw 2>/dev/null | python3 -c "import json,sys; print(round(json.load(sys.stdin).get('credit',0),2))")
+  echo "credit \$$credit"
+  python3 -c "import sys; sys.exit(0 if float('${credit:-0}') < 1.5 else 1)" && echo "!! LOW CREDIT (<\$1.5) - top up or the instance will be stopped by Vast"
+  if ssh -p $port -o LogLevel=ERROR root@$host 'grep -q QUEUE_DONE /workspace/queue.log' 2>/dev/null; then
+    bash $REPO/scripts/cloud/vast_sync.sh pull $host $port 2>&1 | grep -E "merged|FAIL"
+    (cd $REPO && $PY scripts/analyze_viega.py > /dev/null 2>&1)
+    $V stop instance $id && echo "QUEUE_DONE -> instance $id stopped at $(date -u +%FT%TZ)"; break
   fi
   sleep $INTERVAL
 done
