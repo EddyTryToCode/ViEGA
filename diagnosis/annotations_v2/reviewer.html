@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duyệt nhãn lỗi</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--muted:#5d6676;--line:#dde1e7;--accent:#2457c5;--ok:#1d7f4e;--bad:#b3261e;--warn:#9a6b00;--mark:#ffe58a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15181d;--card:#1e2229;--ink:#e6e9ee;--muted:#9aa3b2;--line:#323843;--accent:#7ea6ff;--ok:#5fcf93;--bad:#ff8a80;--warn:#e7b84a;--mark:#6b5a12}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+header h1{font-size:16px;margin:0 8px 0 0}
+input,select,button,textarea{font:inherit;color:inherit}
+input[type=text],select,textarea{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 8px}
+button{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 12px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.bar{height:6px;background:var(--line);border-radius:3px;flex:1;min-width:120px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--ok)}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:16px;max-width:1500px;margin:auto}
+@media (max-width:900px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h2{font-size:15px;margin:0 0 8px}
+.meta{color:var(--muted);font-size:13px}
+.pill{display:inline-block;border-radius:999px;padding:1px 10px;font-size:13px;border:1px solid var(--line);margin-right:6px}
+img.page{width:100%;border:1px solid var(--line);border-radius:6px;background:#fff}
+.big{font-size:18px;font-weight:600}
+.quote{background:var(--mark);padding:6px 10px;border-radius:6px;font-style:italic}
+.facts li{margin:3px 0}
+.st-ok{color:var(--ok)}.st-bad{color:var(--bad)}.st-unk{color:var(--muted)}
+.trace{max-height:420px;overflow:auto;white-space:pre-wrap;font:13px/1.45 ui-monospace,Consolas,monospace;border:1px solid var(--line);border-radius:6px;padding:10px;background:var(--bg)}
+mark{background:var(--mark);color:inherit}
+.q{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.q p{margin:0 0 6px;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts label{border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer}
+.opts input{margin-right:5px}
+.help{color:var(--muted);font-size:13px;margin:2px 0 6px}
+textarea{width:100%;min-height:54px}
+.nav{display:flex;gap:8px;justify-content:space-between;margin-top:12px}
+.warn{color:var(--warn)}
+details summary{cursor:pointer;color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Duyệt nhãn lỗi</h1>
+  <label>Người duyệt <input id="who" type="text" placeholder="vd: quyen" style="width:110px"></label>
+  <select id="filter"><option value="todo">Chưa duyệt</option><option value="all">Tất cả</option><option value="done">Đã duyệt</option></select>
+  <span id="count" class="meta"></span><div class="bar"><i id="prog" style="width:0"></i></div>
+  <button id="exp" class="primary">Xuất kết quả (CSV)</button>
+</header>
+<main>
+  <section>
+    <div class="card">
+      <div class="meta" id="head"></div>
+      <div style="margin:6px 0 10px"><span class="pill" id="gt"></span><span class="pill" id="ma"></span></div>
+      <img class="page" id="img" alt="Ảnh câu hỏi">
+      <details style="margin-top:8px"><summary>Mô tả hình do người viết (nếu có)</summary><p id="desc" class="meta"></p></details>
+    </div>
+  </section>
+  <section>
+    <div class="card">
+      <h2>Nhận định của Claude</h2>
+      <div id="claude"></div>
+      <details style="margin-top:10px" id="trwrap"><summary>Xem suy luận của model (câu được trích đã tô vàng)</summary><div class="trace" id="trace"></div></details>
+      <div id="form">
+        <div class="q"><p>1. Đoạn tô vàng có đúng là chỗ model mắc lỗi như Claude mô tả không?</p>
+          <div class="help">Chỉ cần đọc đoạn trích và đối chiếu với hình/đề. Không cần tự giải cả bài.</div>
+          <div class="opts" data-q="q1"></div></div>
+        <div class="q"><p>2. Bạn có đồng ý với <u>loại lỗi chính</u> không?</p>
+          <div class="opts" data-q="q2"></div>
+          <div id="altwrap" style="display:none;margin-top:6px">Theo bạn lỗi chính là: <select id="alt"></select></div></div>
+        <div class="q"><p>3. Bản thân câu hỏi / đáp án có vấn đề gì không?</p>
+          <div class="opts" data-q="q3"></div></div>
+        <div class="q"><p>Ghi chú (không bắt buộc)</p><textarea id="note" placeholder="vd: theo luật GTĐB, biển 2 mới là biển chỉ dẫn…"></textarea></div>
+      </div>
+      <div class="nav"><button id="prev">← Câu trước</button><span class="meta" id="saved"></span><button id="next" class="primary">Lưu &amp; câu tiếp →</button></div>
+    </div>
+  </section>
+</main>
+<script src="review_data.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const FAIL={"E1-T":["Đọc sai chữ trong đề","Model đọc nhầm/bỏ sót chữ, số trong phần đề bài."],
+"E1-V":["Đọc sai chi tiết trong hình","Model đọc nhầm số liệu, nhãn, ký hiệu, chiều mũi tên… trong hình."],
+"E2/E3":["Bỏ sót hoặc nhìn nhầm vùng trong hình","Model không để ý tới chi tiết cần thiết trong hình, hoặc lấy nhầm chỗ."],
+"E4":["Đọc đúng nhưng hiểu sai","Model nhìn đúng nhưng hiểu sai ý nghĩa (nhầm chú giải, nhầm chuỗi số, nhầm loại biển…)."],
+"EK":["Thiếu hoặc sai kiến thức / luật","Model áp dụng sai kiến thức môn học hoặc luật giao thông."],
+"E5":["Lập luận hoặc tính toán sai","Dữ kiện đúng hết nhưng các bước suy luận / tính toán sai."],
+"E6":["Ra đúng nhưng ghi nhầm đáp án","Lập luận ra kết quả đúng nhưng chọn nhầm chữ cái."],
+"E8":["Suy nghĩ lặp vòng / hết thời gian suy nghĩ","Model lặp đi lặp lại, dao động, bị cắt khi hết giới hạn suy nghĩ."],
+"UNCERTAIN":["Không xác định được","Không đủ thông tin để chỉ ra lỗi."],
+"NOT_A_MODEL_FAILURE":["Lỗi do đề / đáp án","Đề hoặc đáp án của bộ dữ liệu có vấn đề, không phải lỗi model."],
+"PENDING_TRACE":["(Đang chờ dữ liệu)","Chưa có suy luận của model — bỏ qua câu này lúc này."]};
+const MI={TEXT_OCR:"Đưa chữ của đề dạng văn bản",ZOOM_CROP:"Phóng to / cắt vùng hình",DESCRIPTION:"Mô tả hình bằng lời",REASONING_SCAFFOLD:"Gợi các bước giải",MORE_BUDGET:"Cho thêm thời gian suy nghĩ",KNOWLEDGE_HINT:"Nhắc kiến thức / luật",NONE_POSSIBLE:"Không cách nào trong danh sách"};
+const SRC={T:"Chữ trong đề",V:"Chi tiết trong hình",K:"Kiến thức / luật"};
+const ST={OK:["model nêu đúng","st-ok"],MISREAD:["model đọc sai","st-bad"],MISSED:["model bỏ sót","st-bad"],MISINTERP:["model hiểu sai","st-bad"],WRONG_KNOWLEDGE:["model dùng sai kiến thức","st-bad"],UNCLEAR:["không rõ từ suy luận","st-unk"]};
+const VAL={VALID:"Câu hỏi hợp lệ, đáp án đúng",QUESTIONABLE_GT:"Nghi đáp án của bộ dữ liệu sai",AMBIGUOUS_ITEM:"Đề mơ hồ / thiếu dữ kiện"};
+const CONF={HIGH:"chắc chắn (có câu trích)",MEDIUM:"khá chắc",LOW:"phỏng đoán"};
+const Q={q1:[["yes","Đúng"],["no","Không đúng"],["na","Không có đoạn trích / không chắc"]],
+q2:[["agree","Đồng ý"],["disagree","Không đồng ý"],["unsure","Không chắc"]],
+q3:[["ok","Không có vấn đề"],["gt","Nghi đáp án sai"],["amb","Đề mơ hồ / ảnh khó đọc"]]};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const items=window.REVIEW||[];let view=[],idx=0;
+const store={k(){return"review_v1_"+($("who").value.trim()||"anon")},
+ load(){try{return JSON.parse(localStorage.getItem(this.k())||"{}")}catch(e){return{}}},
+ save(d){try{localStorage.setItem(this.k(),JSON.stringify(d))}catch(e){alert("Trình duyệt không cho lưu — hãy bấm Xuất kết quả thường xuyên.")}}};
+try{$("who").value=localStorage.getItem("review_v1_who")||""}catch(e){}
+for(const [q,opts] of Object.entries(Q)){const box=document.querySelector(`[data-q=${q}]`);
+ box.innerHTML=opts.map(([v,t])=>`<label><input type="radio" name="${q}" value="${v}">${t}</label>`).join("")}
+$("alt").innerHTML=Object.entries(FAIL).filter(([k])=>k!=="PENDING_TRACE").map(([k,[t]])=>`<option value="${k}">${t}</option>`).join("");
+document.querySelectorAll('[name=q2]').forEach(r=>r.onchange=()=>$("altwrap").style.display=r.value==="disagree"&&r.checked?"block":"none");
+function pick(q){const r=document.querySelector(`[name=${q}]:checked`);return r?r.value:""}
+function setPick(q,v){document.querySelectorAll(`[name=${q}]`).forEach(r=>r.checked=r.value===v)}
+function applyFilter(){const all=store.load(),f=$("filter").value;
+ view=items.filter(it=>f==="all"||(f==="done"?all[it.sample_id]:!all[it.sample_id]));idx=Math.max(0,Math.min(idx,view.length-1));render()}
+function highlight(text,quote){if(!quote||!quote.trim())return esc(text);
+ const re=new RegExp(quote.trim().split(/\s+/).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("\\s+"));const m=re.exec(text);
+ return m?esc(text.slice(0,m.index))+'<mark id="hl">'+esc(m[0])+"</mark>"+esc(text.slice(m.index+m[0].length)):esc(text)}
+function render(){const all=store.load(),done=items.filter(it=>all[it.sample_id]).length;
+ $("count").textContent=`Đã duyệt ${done}/${items.length}`;$("prog").style.width=(100*done/items.length)+"%";
+ if(!view.length){$("claude").innerHTML="<p>Không còn câu nào trong bộ lọc này 🎉</p>";return}
+ const it=view[idx],L=it.label,tr=it.trace,[fn,fd]=FAIL[L.primary_failure]||[L.primary_failure,""];
+ $("head").textContent=`Câu #${it.no} · ${it.domain} · tập ${it.set} · (${idx+1}/${view.length} trong bộ lọc)`;
+ $("gt").innerHTML=`Đáp án đúng: <b>${esc(it.ground_truth)}</b>`;
+ $("ma").innerHTML=tr?`Model chọn: <b>${esc(tr.answer)}</b>${tr.correct?" (lần chạy này đúng)":""}`:`Model chọn: <b>${esc(it.baseline_answer)}</b>`;
+ $("img").src="images/"+it.sample_id+".png";$("desc").textContent=it.human_description||"(không có)";
+ const facts=(L.required_evidence||"").split(" | ").filter(Boolean),sts=(L.evidence_check||"").split(" | ");
+ const sec=L.secondary_failure&&FAIL[L.secondary_failure]?` <span class="meta">(lỗi phụ: ${FAIL[L.secondary_failure][0]})</span>`:"";
+ $("claude").innerHTML=`
+  <div class="meta">Câu hỏi: ${VAL[L.item_validity]||esc(L.item_validity)}</div>
+  <div class="big" style="margin:6px 0 2px">${esc(fn)}${sec}</div><div class="meta">${esc(fd)}</div>
+  ${L.evidence_quote?`<p style="margin:10px 0 4px">Câu của model chứa lỗi:</p><div class="quote">“${esc(L.evidence_quote)}”</div>`:`<p class="meta">Không có câu trích cụ thể.</p>`}
+  <p style="margin:10px 0 4px">Giải thích:</p><div>${esc(L.notes)}</div>
+  <details style="margin-top:8px"><summary>Các dữ kiện cần để giải đúng</summary><ul class="facts">${facts.map((f,i)=>{const m=f.match(/^\[(\w)\]\s*(.*)$/)||[0,"T",f];const s=ST[sts[i]]||[sts[i]||"",""];
+    return`<li><b>${SRC[m[1]]||m[1]}:</b> ${esc(m[2])} — <span class="${s[1]}">${s[0]}</span></li>`}).join("")}</ul></details>
+  <p class="meta" style="margin-top:8px">Cách sửa ít nhất: ${MI[L.minimal_intervention]||"—"} · Mức tin cậy của Claude: ${CONF[L.confidence]||"—"}</p>
+  ${L.primary_failure==="PENDING_TRACE"?'<p class="warn">Câu này đang chờ dữ liệu suy luận — bỏ qua, file cập nhật sẽ có sau.</p>':""}`;
+ $("trwrap").style.display=tr?"block":"none";
+ if(tr){const src=tr.run==="baseline"?"(Lần chạy gốc không lưu suy luận — dưới đây là câu trả lời cuối của lần chạy gốc)\n\n":"";
+  $("trace").innerHTML=highlight(src+(tr.reasoning?tr.reasoning+"\n\n— KẾT LUẬN —\n":"")+tr.final,L.evidence_quote);
+  $("trwrap").ontoggle=()=>{const h=document.getElementById("hl");if(h&&$("trwrap").open)h.scrollIntoView({block:"center"})}}
+ const a=all[it.sample_id]||{};setPick("q1",a.q1||"");setPick("q2",a.q2||"");setPick("q3",a.q3||"");$("note").value=a.note||"";
+ $("altwrap").style.display=a.q2==="disagree"?"block":"none";if(a.alt)$("alt").value=a.alt;
+ $("saved").textContent=a.saved_at?"đã lưu "+a.saved_at.slice(11,16):"";window.scrollTo(0,0)}
+function save(){if(!view.length)return true;const it=view[idx];
+ if(!$("who").value.trim()){alert("Nhập tên người duyệt trước.");return false}
+ const r={q1:pick("q1"),q2:pick("q2"),q3:pick("q3"),alt:pick("q2")==="disagree"?$("alt").value:"",note:$("note").value.trim()};
+ if(!r.q1||!r.q2||!r.q3){alert("Hãy trả lời đủ 3 câu hỏi.");return false}
+ if(it.label.primary_failure==="PENDING_TRACE"){alert("Câu này đang chờ dữ liệu — tạm bỏ qua.");return false}
+ const all=store.load();all[it.sample_id]={...r,saved_at:new Date().toISOString()};store.save(all);return true}
+$("next").onclick=()=>{if(!save())return;const f=$("filter").value;if(f==="todo")applyFilter();else{idx=Math.min(idx+1,view.length-1);render()}};
+$("prev").onclick=()=>{idx=Math.max(0,idx-1);render()};
+$("filter").onchange=()=>{idx=0;applyFilter()};
+$("who").onchange=()=>{try{localStorage.setItem("review_v1_who",$("who").value.trim())}catch(e){}idx=0;applyFilter()};
+$("exp").onclick=()=>{const all=store.load(),who=$("who").value.trim()||"anon";
+ const cols=["reviewer","no","sample_id","claude_primary","q1_quote_correct","q2_primary","q2_alternative","q3_item","note","saved_at"];
+ const cell=v=>{v=String(v??"");return/[",\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v};
+ const lines=[cols.join(",")];items.forEach(it=>{const a=all[it.sample_id];if(!a)return;
+  lines.push([who,it.no,it.sample_id,it.label.primary_failure,a.q1,a.q2,a.alt,a.q3,a.note,a.saved_at].map(cell).join(","))});
+ const b=new Blob(["﻿"+lines.join("\n")],{type:"text/csv"}),el=document.createElement("a");
+ el.href=URL.createObjectURL(b);el.download=`review_${who}_${new Date().toISOString().slice(0,16).replace(/[:T]/g,"")}.csv`;el.click()};
+applyFilter();
+</script>
+</body>
+</html>
