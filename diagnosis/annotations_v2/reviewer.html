@@ -38,6 +38,9 @@ mark{background:var(--mark);color:inherit}
 textarea{width:100%;min-height:54px}
 .nav{display:flex;gap:8px;justify-content:space-between;margin-top:12px}
 .warn{color:var(--warn)}
+.gt{border-radius:8px;padding:8px 12px;margin:0 0 10px;font-size:14px;border:1px solid var(--line)}
+.gt-verified{border-left:5px solid var(--ok)}.gt-unverified{border-left:5px solid var(--muted)}
+.gt-suspect{border-left:5px solid var(--warn)}.gt-confirmed_wrong{border-left:5px solid var(--bad)}
 details summary{cursor:pointer;color:var(--accent)}
 </style>
 </head>
@@ -60,6 +63,7 @@ details summary{cursor:pointer;color:var(--accent)}
   </section>
   <section>
     <div class="card">
+      <div id="gtbox" class="gt"></div>
       <h2>Nhận định của Claude</h2>
       <div id="claude"></div>
       <details style="margin-top:10px" id="trwrap"><summary>Xem suy luận của model (câu được trích đã tô vàng)</summary><div class="trace" id="trace"></div></details>
@@ -97,6 +101,10 @@ const SRC={T:"Chữ trong đề",V:"Chi tiết trong hình",K:"Kiến thức / l
 const ST={OK:["model nêu đúng","st-ok"],MISREAD:["model đọc sai","st-bad"],MISSED:["model bỏ sót","st-bad"],MISINTERP:["model hiểu sai","st-bad"],WRONG_KNOWLEDGE:["model dùng sai kiến thức","st-bad"],UNCLEAR:["không rõ từ suy luận","st-unk"]};
 const VAL={VALID:"Câu hỏi hợp lệ, đáp án đúng",QUESTIONABLE_GT:"Nghi đáp án của bộ dữ liệu sai",AMBIGUOUS_ITEM:"Đề mơ hồ / thiếu dữ kiện"};
 const CONF={HIGH:"chắc chắn (có câu trích)",MEDIUM:"khá chắc",LOW:"phỏng đoán"};
+const GTS={verified:"✅ Đáp án của đề ĐÃ được kiểm chứng (Claude tự giải ra cùng đáp án). Bạn chỉ cần duyệt lỗi của model.",
+unverified:"⚪ Đáp án của đề CHƯA được kiểm chứng. Bạn KHÔNG cần tự kiểm tra — câu này chỉ dùng trong phân tích phụ. Cứ duyệt lỗi của model như bình thường.",
+suspect:"🟡 Đáp án hoặc đề bị NGHI có vấn đề (xem giải thích). Bạn KHÔNG cần tự giải lại; câu này bị loại khỏi phân tích chính. Duyệt nhanh, chọn 'Không chắc' nếu cần.",
+confirmed_wrong:"🔴 Đáp án của đề đã được BẠN XÁC NHẬN LÀ SAI (bước kiểm tra GT trước đó). Không phải lỗi model → không cần duyệt, bấm 'Lưu & câu tiếp'."};
 const Q={q1:[["yes","Đúng"],["no","Không đúng"],["na","Không có đoạn trích / không chắc"]],
 q2:[["agree","Đồng ý"],["disagree","Không đồng ý"],["unsure","Không chắc"]],
 q3:[["ok","Không có vấn đề"],["gt","Nghi đáp án sai"],["amb","Đề mơ hồ / ảnh khó đọc"]]};
@@ -121,6 +129,8 @@ function render(){const all=store.load(),done=items.filter(it=>all[it.sample_id]
  $("count").textContent=`Đã duyệt ${done}/${items.length}`;$("prog").style.width=(100*done/items.length)+"%";
  if(!view.length){$("claude").innerHTML="<p>Không còn câu nào trong bộ lọc này 🎉</p>";return}
  const it=view[idx],L=it.label,tr=it.trace,[fn,fd]=FAIL[L.primary_failure]||[L.primary_failure,""];
+ $("gtbox").className="gt gt-"+it.gt_status;$("gtbox").textContent=GTS[it.gt_status]||"";
+ $("form").style.display=it.gt_status==="confirmed_wrong"?"none":"block";
  $("head").textContent=`Câu #${it.no} · ${it.domain} · tập ${it.set} · (${idx+1}/${view.length} trong bộ lọc)`;
  $("gt").innerHTML=`Đáp án đúng: <b>${esc(it.ground_truth)}</b>`;
  $("ma").innerHTML=tr?`Model chọn: <b>${esc(tr.answer)}</b>${tr.correct?" (lần chạy này đúng)":""}`:`Model chọn: <b>${esc(it.baseline_answer)}</b>`;
@@ -145,7 +155,8 @@ function render(){const all=store.load(),done=items.filter(it=>all[it.sample_id]
  $("saved").textContent=a.saved_at?"đã lưu "+a.saved_at.slice(11,16):"";window.scrollTo(0,0)}
 function save(){if(!view.length)return true;const it=view[idx];
  if(!$("who").value.trim()){alert("Nhập tên người duyệt trước.");return false}
- const r={q1:pick("q1"),q2:pick("q2"),q3:pick("q3"),alt:pick("q2")==="disagree"?$("alt").value:"",note:$("note").value.trim()};
+ const r=it.gt_status==="confirmed_wrong"?{q1:"na",q2:"agree",q3:"gt",alt:"",note:"auto: GT đã xác nhận sai"}:
+  {q1:pick("q1"),q2:pick("q2"),q3:pick("q3"),alt:pick("q2")==="disagree"?$("alt").value:"",note:$("note").value.trim()};
  if(!r.q1||!r.q2||!r.q3){alert("Hãy trả lời đủ 3 câu hỏi.");return false}
  if(it.label.primary_failure==="PENDING_TRACE"){alert("Câu này đang chờ dữ liệu — tạm bỏ qua.");return false}
  const all=store.load();all[it.sample_id]={...r,saved_at:new Date().toISOString()};store.save(all);return true}
@@ -154,10 +165,10 @@ $("prev").onclick=()=>{idx=Math.max(0,idx-1);render()};
 $("filter").onchange=()=>{idx=0;applyFilter()};
 $("who").onchange=()=>{try{localStorage.setItem("review_v1_who",$("who").value.trim())}catch(e){}idx=0;applyFilter()};
 $("exp").onclick=()=>{const all=store.load(),who=$("who").value.trim()||"anon";
- const cols=["reviewer","no","sample_id","claude_primary","q1_quote_correct","q2_primary","q2_alternative","q3_item","note","saved_at"];
+ const cols=["reviewer","no","sample_id","gt_status","claude_primary","q1_quote_correct","q2_primary","q2_alternative","q3_item","note","saved_at"];
  const cell=v=>{v=String(v??"");return/[",\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v};
  const lines=[cols.join(",")];items.forEach(it=>{const a=all[it.sample_id];if(!a)return;
-  lines.push([who,it.no,it.sample_id,it.label.primary_failure,a.q1,a.q2,a.alt,a.q3,a.note,a.saved_at].map(cell).join(","))});
+  lines.push([who,it.no,it.sample_id,it.gt_status,it.label.primary_failure,a.q1,a.q2,a.alt,a.q3,a.note,a.saved_at].map(cell).join(","))});
  const b=new Blob(["﻿"+lines.join("\n")],{type:"text/csv"}),el=document.createElement("a");
  el.href=URL.createObjectURL(b);el.download=`review_${who}_${new Date().toISOString().slice(0,16).replace(/[:T]/g,"")}.csv`;el.click()};
 applyFilter();
