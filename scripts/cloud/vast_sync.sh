@@ -10,6 +10,7 @@ case $cmd in
   push)
     $PY $REPO/scripts/export_kaggle_bundle.py --out cloud_bundle | tail -1
     rsync -az --info=stats1 -e "$SSH" $REPO/cloud_bundle/ root@$host:/workspace/vmmu/
+    $SSH root@$host mkdir -p /workspace/vmmu/scripts/cloud /workspace/vmmu/results/thesis/runs
     rsync -az -e "$SSH" $REPO/scripts/cloud/ root@$host:/workspace/vmmu/scripts/cloud/
     rsync -az -e "$SSH" $REPO/results/thesis/runs/ root@$host:/workspace/vmmu/results/thesis/runs/ ;;
   pull)

@@ -27,7 +27,10 @@ def merge_jsonl(src: Path, dst: Path) -> int:
         for line in src.open(encoding="utf-8"):
             if not line.strip():
                 continue
-            sid = json.loads(line).get("sample_id")
+            try:
+                sid = json.loads(line).get("sample_id")
+            except json.JSONDecodeError:  # half-written last line of a file still being appended; next pull gets it
+                continue
             if sid not in seen:
                 out.write(line if line.endswith("\n") else line + "\n")
                 seen.add(sid)
