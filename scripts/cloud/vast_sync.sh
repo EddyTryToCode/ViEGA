@@ -12,7 +12,9 @@ case $cmd in
     rsync -az --info=stats1 -e "$SSH" $REPO/cloud_bundle/ root@$host:/workspace/vmmu/
     $SSH root@$host mkdir -p /workspace/vmmu/scripts/cloud /workspace/vmmu/results/thesis/runs
     rsync -az -e "$SSH" $REPO/scripts/cloud/ root@$host:/workspace/vmmu/scripts/cloud/
-    rsync -az -e "$SSH" $REPO/results/thesis/runs/ root@$host:/workspace/vmmu/results/thesis/runs/ ;;
+    rsync -az -e "$SSH" $REPO/results/thesis/runs/ root@$host:/workspace/vmmu/results/thesis/runs/
+    # the bundle carries the local client config; restore concurrency = server slots (2) on the pod
+    $SSH root@$host "cd /workspace/vmmu && python3 -c \"import yaml; p='configs/thesis_models.yaml'; c=yaml.safe_load(open(p)); c['backends']['llama_thinking']['max_concurrency']=2; yaml.safe_dump(c, open(p,'w'), sort_keys=False, allow_unicode=True)\"" ;;
   pull)
     dst=$(mktemp -d)/thesis_runs
     rsync -az -e "$SSH" root@$host:/workspace/vmmu/results/thesis/runs/ $dst/

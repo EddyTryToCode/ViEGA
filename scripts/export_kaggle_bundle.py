@@ -24,7 +24,7 @@ SPLITS_ALL_ROWS = ["random_subset_vqa", "cropped_random_subset_vqa", "cropped_ra
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--sets", nargs="+", default=["H", "F", "T", "M"])
+    ap.add_argument("--sets", nargs="+", default=["H", "F", "T", "M", "X"])
     ap.add_argument("--out", default="kaggle_bundle")
     ap.add_argument("--zip", action="store_true", help="also write <out>.zip (upload this to Kaggle)")
     args = ap.parse_args()
