@@ -35,3 +35,5 @@ predictions.jsonl.before_targeted_retry_v2
 thesis_runs.zip
 results/thesis/progress.json
 cloud_bundle/
+scripts/cloud/.instance_id
+scripts/cloud/monitor.log
