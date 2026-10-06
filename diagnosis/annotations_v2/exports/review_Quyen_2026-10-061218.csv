@@ -1,0 +1,101 @@
+﻿reviewer,no,sample_id,gt_status,claude_primary,q1_quote_correct,q2_primary,q2_alternative,q3_item,note,saved_at
+Quyen,1,Biology_0165_test_038_question_15_page_4_key_D_vqa.png,verified,E1-V,yes,agree,,ok,,2026-10-06T07:34:27.038Z
+Quyen,2,IQTest_0113_test_002_question_18_page_16_key_B_vqa.png,verified,E1-V,yes,agree,,amb,,2026-10-06T08:51:28.462Z
+Quyen,3,Physics_0121_test_050_question_40_page_6_key_B_vqa.png,verified,E8,yes,agree,,ok,,2026-10-06T08:55:56.406Z
+Quyen,4,DrivingTest_0275_test_002_question_476_page_103_key_2_vqa.png,verified,EK,yes,agree,,ok,,2026-10-06T08:55:59.487Z
+Quyen,5,Chemistry_0151_test_054_question_40_page_11_key_D_vqa.png,verified,UNCERTAIN,yes,agree,,ok,,2026-10-06T08:56:03.836Z
+Quyen,6,Chemistry_0032_test_008_question_75_page_4_key_C_vqa.png,suspect,NOT_A_MODEL_FAILURE,yes,unsure,,gt,,2026-10-06T08:59:32.177Z
+Quyen,7,Biology_0143_test_035_question_2_page_1_key_A_vqa.png,verified,E4,yes,agree,,ok,,2026-10-06T08:59:37.558Z
+Quyen,8,IQTest_0180_test_003_question_37_page_32_key_A_vqa.png,verified,E1-V,yes,agree,,ok,,2026-10-06T08:59:40.337Z
+Quyen,9,Physics_0022_test_007_question_38_page_5_key_A_vqa.png,suspect,EK,yes,unsure,,gt,,2026-10-06T08:59:48.800Z
+Quyen,10,DrivingTest_0308_test_002_question_513_page_118_key_1_vqa.png,verified,UNCERTAIN,yes,agree,,ok,,2026-10-06T08:59:52.471Z
+Quyen,11,Physics_0156_test_064_question_35_page_4_key_B_vqa.png,verified,E8,yes,agree,,ok,,2026-10-06T09:00:00.063Z
+Quyen,12,IQTest_0175_test_003_question_31_page_30_key_C_vqa.png,verified,UNCERTAIN,yes,agree,,ok,,2026-10-06T09:00:05.238Z
+Quyen,13,Geography_0047_test_001_question_38_page_65_key_B_vqa.png,verified,EK,yes,agree,,ok,,2026-10-06T09:00:07.699Z
+Quyen,14,Physics_0178_test_070_question_6_page_1_key_B_vqa.png,confirmed_wrong,NOT_A_MODEL_FAILURE,na,agree,,gt,auto: GT đã xác nhận sai,2026-10-06T09:00:45.379Z
+Quyen,15,Geography_0254_test_063_question_78_page_4_key_A_vqa.png,verified,EK,yes,agree,,ok,,2026-10-06T09:00:53.496Z
+Quyen,16,Geography_0076_test_014_question_6_page_2_key_D_vqa.png,verified,E4,yes,agree,,ok,,2026-10-06T09:00:56.317Z
+Quyen,17,DrivingTest_0339_test_002_question_559_page_134_key_4_vqa.png,unverified,E4,yes,agree,,amb,Vị trí đèn sau xe máy bị chói sáng nên rất khó nhìn nhưng có vẻ nó đúng là xi nhan phải => cả 2 xe đều sai => GT đang đúng với đáp án 4,2026-10-06T09:08:09.414Z
+Quyen,18,Physics_0065_test_029_question_29_page_4_key_B_vqa.png,verified,E6,yes,agree,,ok,,2026-10-06T09:08:12.610Z
+Quyen,19,Geography_0119_test_029_question_73_page_34_key_A_vqa.png,verified,E2/E3,yes,agree,,ok,,2026-10-06T09:08:16.286Z
+Quyen,20,Physics_0107_test_045_question_28_page_5_key_C_vqa.png,verified,E5,yes,agree,,ok,,2026-10-06T09:08:19.280Z
+Quyen,21,Math_0120_test_020_question_40_page_7_key_B_vqa.png,verified,E4,yes,agree,,ok,,2026-10-06T09:08:21.716Z
+Quyen,22,Math_0165_test_028_question_10_page_2_key_A_vqa.png,confirmed_wrong,NOT_A_MODEL_FAILURE,na,agree,,gt,auto: GT đã xác nhận sai,2026-10-06T09:08:23.421Z
+Quyen,23,Chemistry_0273_test_099_question_19_page_3_key_C_vqa.png,verified,E1-V,yes,agree,,ok,,2026-10-06T09:08:26.973Z
+Quyen,24,Physics_0049_test_022_question_35_page_25_key_B_vqa.png,unverified,UNCERTAIN,yes,agree,,ok,,2026-10-06T09:08:48.506Z
+Quyen,25,Biology_0303_test_081_question_108_page_27_key_A_vqa.png,verified,E5,yes,agree,,ok,,2026-10-06T09:08:51.241Z
+Quyen,26,Geography_0201_test_049_question_29_page_4_key_D_vqa.png,verified,EK,yes,agree,,ok,,2026-10-06T09:08:54.704Z
+Quyen,27,Biology_0072_test_015_question_119_page_6_key_B_vqa.png,verified,EK,yes,agree,,ok,,2026-10-06T09:08:57.970Z
+Quyen,28,DrivingTest_0329_test_002_question_544_page_128_key_1_vqa.png,suspect,NOT_A_MODEL_FAILURE,yes,agree,,ok,"đây không phải biển W.207 mà là biển W.205 ""Đường giao nhau"" (ngã ba cùng cấp)",2026-10-06T09:15:28.242Z
+Quyen,29,Physics_0205_test_076_question_40_page_5_key_D_vqa.png,verified,E8,yes,agree,,ok,,2026-10-06T09:15:32.261Z
+Quyen,30,IQTest_0210_test_004_question_35_page_31_key_B_vqa.png,verified,E8,yes,agree,,ok,,2026-10-06T09:15:38.754Z
+Quyen,31,IQTest_0198_test_004_question_18_page_18_key_B_vqa.png,unverified,UNCERTAIN,yes,agree,,ok,thiếu quy luật về số lượng chấm trắng đen từ mỗi hàng và mỗi cột,2026-10-06T09:22:37.712Z
+Quyen,32,Geography_0479_test_092_question_77_page_24_key_C_vqa.png,verified,E4,yes,agree,,ok,,2026-10-06T09:22:40.165Z
+Quyen,33,IQTest_0161_test_003_question_17_page_17_key_A_vqa.png,unverified,UNCERTAIN,yes,agree,,ok,chưa tìm đúng quy luật có thể bị lừa do màu sắc,2026-10-06T09:24:50.844Z
+Quyen,34,Biology_0037_test_010_question_27_page_22_key_C_vqa.png,unverified,UNCERTAIN,yes,agree,,ok,,2026-10-06T10:29:04.039Z
+Quyen,35,Math_0166_test_028_question_11_page_2_key_D_vqa.png,confirmed_wrong,NOT_A_MODEL_FAILURE,na,agree,,gt,auto: GT đã xác nhận sai,2026-10-06T10:29:05.684Z
+Quyen,36,Chemistry_0048_test_017_question_64_page_2_key_C_vqa.png,verified,UNCERTAIN,yes,agree,,ok,,2026-10-06T10:29:09.102Z
+Quyen,37,DrivingTest_0333_test_002_question_549_page_130_key_2_vqa.png,verified,E2/E3,yes,agree,,ok,,2026-10-06T10:29:12.023Z
+Quyen,38,Biology_0294_test_079_question_114_page_3_key_A_vqa.png,verified,E8,yes,agree,,ok,,2026-10-06T10:29:14.870Z
+Quyen,39,IQTest_0021_test_001_question_21_page_13_key_D_vqa.png,unverified,UNCERTAIN,yes,agree,,ok,,2026-10-06T10:35:45.929Z
+Quyen,40,Chemistry_0220_test_069_question_75_page_4_key_A_vqa.png,verified,EK,yes,agree,,ok,,2026-10-06T10:35:49.472Z
+Quyen,41,Chemistry_0130_test_047_question_11_page_2_key_A_vqa.png,suspect,NOT_A_MODEL_FAILURE,yes,agree,,ok,,2026-10-06T11:55:05.802Z
+Quyen,42,Geography_0152_test_036_question_73_page_3_key_C_vqa.png,confirmed_wrong,NOT_A_MODEL_FAILURE,na,agree,,gt,auto: GT đã xác nhận sai,2026-10-06T11:55:07.510Z
+Quyen,43,Geography_0198_test_048_question_80_page_4_key_C_vqa.png,verified,UNCERTAIN,yes,agree,,ok,,2026-10-06T11:55:11.355Z
+Quyen,44,Biology_0164_test_038_question_13_page_3_key_A_vqa.png,verified,EK,yes,agree,,ok,,2026-10-06T11:55:14.936Z
+Quyen,45,DrivingTest_0340_test_002_question_560_page_134_key_2_vqa.png,verified,E8,yes,agree,,ok,,2026-10-06T11:55:17.758Z
+Quyen,46,DrivingTest_0337_test_002_question_554_page_132_key_2_vqa.png,unverified,UNCERTAIN,yes,agree,,ok,,2026-10-06T11:55:19.956Z
+Quyen,47,Math_0409_test_082_question_49_page_6_key_B_vqa.png,verified,E1-V,yes,agree,,ok,,2026-10-06T11:55:22.612Z
+Quyen,48,Physics_0210_test_078_question_38_page_4_key_A_vqa.png,verified,E6,yes,agree,,ok,,2026-10-06T11:55:25.601Z
+Quyen,49,Chemistry_0140_test_052_question_1_page_1_key_A_vqa.png,verified,UNCERTAIN,yes,agree,,ok,,2026-10-06T11:55:32.361Z
+Quyen,50,IQTest_0150_test_003_question_6_page_6_key_A_vqa.png,verified,E8,yes,agree,,ok,,2026-10-06T11:55:35.800Z
+Quyen,51,DrivingTest_0260_test_002_question_461_page_98_key_3_vqa.png,verified,EK,yes,agree,,ok,,2026-10-06T11:55:40.888Z
+Quyen,52,Chemistry_0302_test_109_question_80_page_25_key_B_vqa.png,verified,UNCERTAIN,yes,agree,,ok,,2026-10-06T11:55:44.427Z
+Quyen,53,Biology_0283_test_072_question_32_page_4_key_C_vqa.png,suspect,E8,yes,agree,,ok,,2026-10-06T11:57:04.972Z
+Quyen,54,DrivingTest_0093_test_001_question_187_page_188_key_1_vqa.png,suspect,NOT_A_MODEL_FAILURE,yes,agree,,ok,,2026-10-06T11:57:10.612Z
+Quyen,55,DrivingTest_0005_test_001_question_44_page_45_key_4_vqa.png,verified,EK,yes,agree,,ok,,2026-10-06T11:57:14.555Z
+Quyen,56,Chemistry_0056_test_019_question_3_page_1_key_B_vqa.png,verified,E1-V,yes,agree,,ok,,2026-10-06T11:57:17.756Z
+Quyen,57,Physics_0063_test_029_question_17_page_3_key_C_vqa.png,verified,E1-V,yes,agree,,ok,,2026-10-06T11:57:20.117Z
+Quyen,58,Geography_0073_test_008_question_18_page_2_key_A_vqa.png,verified,E4,yes,agree,,ok,,2026-10-06T11:57:22.965Z
+Quyen,59,Biology_0156_test_037_question_13_page_4_key_B_vqa.png,verified,EK,yes,agree,,ok,,2026-10-06T11:57:26.585Z
+Quyen,60,Chemistry_0203_test_063_question_35_page_3_key_C_vqa.png,unverified,E8,yes,agree,,ok,,2026-10-06T11:58:15.073Z
+Quyen,61,Chemistry_0154_test_054_question_58_page_2_key_A_vqa.png,confirmed_wrong,NOT_A_MODEL_FAILURE,na,agree,,gt,auto: GT đã xác nhận sai,2026-10-06T11:58:16.234Z
+Quyen,62,Chemistry_0028_test_007_question_10_page_2_key_A_vqa.png,verified,EK,yes,agree,,ok,,2026-10-06T11:58:19.803Z
+Quyen,63,Chemistry_0004_test_002_question_6_page_1_key_B_vqa.png,verified,EK,yes,agree,,ok,,2026-10-06T11:58:22.765Z
+Quyen,64,Biology_0071_test_015_question_118_page_6_key_C_vqa.png,unverified,UNCERTAIN,yes,agree,,ok,,2026-10-06T11:59:26.709Z
+Quyen,65,DrivingTest_0254_test_002_question_455_page_96_key_2_vqa.png,verified,EK,yes,agree,,ok,,2026-10-06T11:59:30.645Z
+Quyen,66,Physics_0016_test_006_question_29_page_3_key_A_vqa.png,unverified,E1-V,yes,agree,,ok,,2026-10-06T12:00:23.941Z
+Quyen,67,DrivingTest_0328_test_002_question_543_page_128_key_1_vqa.png,verified,UNCERTAIN,yes,agree,,ok,,2026-10-06T12:00:27.380Z
+Quyen,68,DrivingTest_0270_test_002_question_471_page_101_key_1_vqa.png,verified,UNCERTAIN,yes,agree,,ok,,2026-10-06T12:00:29.920Z
+Quyen,69,Math_0303_test_059_question_39_page_4_key_B_vqa.png,verified,E1-T,yes,agree,,ok,,2026-10-06T12:00:32.742Z
+Quyen,70,DrivingTest_0062_test_001_question_156_page_157_key_2_vqa.png,verified,E1-V,yes,agree,,ok,,2026-10-06T12:00:35.495Z
+Quyen,71,Geography_0481_test_092_question_80_page_5_key_B_vqa.png,verified,EK,yes,agree,,ok,,2026-10-06T12:00:39.291Z
+Quyen,72,Geography_0186_test_045_question_74_page_3_key_A_vqa.png,verified,UNCERTAIN,yes,agree,,ok,,2026-10-06T12:00:43.663Z
+Quyen,73,Geography_0452_test_092_question_24_page_28_key_C_vqa.png,suspect,NOT_A_MODEL_FAILURE,yes,agree,,ok,,2026-10-06T12:02:03.000Z
+Quyen,74,"Biology_0010_test_002_question_5-6_page_1_key_C,B_vqa.png",verified,E4,yes,agree,,ok,,2026-10-06T12:02:13.738Z
+Quyen,75,Physics_0341_test_114_question_39_page_5_key_C_vqa.png,suspect,NOT_A_MODEL_FAILURE,yes,agree,,ok,,2026-10-06T12:02:18.974Z
+Quyen,76,Chemistry_0226_test_072_question_78_page_4_key_C_vqa.png,verified,E4,yes,agree,,ok,,2026-10-06T12:02:21.497Z
+Quyen,77,Physics_0192_test_072_question_32_page_4_key_A_vqa.png,unverified,UNCERTAIN,yes,agree,,ok,,2026-10-06T12:03:04.513Z
+Quyen,78,Chemistry_0199_test_061_question_65_page_3_key_D_vqa.png,unverified,E8,yes,agree,,ok,,2026-10-06T12:03:37.975Z
+Quyen,79,DrivingTest_0066_test_001_question_160_page_161_key_4_vqa.png,verified,EK,yes,agree,,ok,,2026-10-06T12:03:40.706Z
+Quyen,80,Math_0436_test_090_question_36_page_4_key_B_vqa.png,verified,E6,yes,agree,,ok,,2026-10-06T12:03:49.900Z
+Quyen,81,Biology_0234_test_053_question_118_page_38_key_D_vqa.png,unverified,E8,yes,agree,,ok,,2026-10-06T12:05:29.048Z
+Quyen,82,Physics_0138_test_060_question_6_page_2_key_A_vqa.png,verified,EK,yes,agree,,ok,,2026-10-06T12:05:33.640Z
+Quyen,83,Biology_0085_test_018_question_118_page_6_key_C_vqa.png,suspect,E5,yes,unsure,,gt,,2026-10-06T12:08:11.482Z
+Quyen,84,Geography_0283_test_070_question_19_page_2_key_B_vqa.png,verified,EK,yes,agree,,ok,,2026-10-06T12:08:14.801Z
+Quyen,85,Chemistry_0143_test_052_question_12_page_3_key_D_vqa.png,verified,EK,yes,agree,,ok,,2026-10-06T12:08:17.550Z
+Quyen,86,Physics_0084_test_038_question_38_page_6_key_C_vqa.png,confirmed_wrong,NOT_A_MODEL_FAILURE,na,agree,,gt,auto: GT đã xác nhận sai,2026-10-06T12:08:19.133Z
+Quyen,87,Geography_0075_test_010_question_18_page_2_key_B_vqa.png,verified,E2/E3,yes,agree,,ok,,2026-10-06T12:08:22.086Z
+Quyen,88,DrivingTest_0004_test_001_question_42_page_43_key_4_vqa.png,verified,EK,yes,agree,,ok,,2026-10-06T12:08:24.427Z
+Quyen,89,DrivingTest_0029_test_001_question_123_page_124_key_1_vqa.png,verified,EK,yes,agree,,ok,,2026-10-06T12:08:26.892Z
+Quyen,90,Biology_0060_test_013_question_119_page_6_key_A_vqa.png,unverified,E8,yes,agree,,ok,,2026-10-06T12:17:16.981Z
+Quyen,91,Physics_0154_test_064_question_18_page_2_key_D_vqa.png,verified,E8,yes,agree,,ok,,2026-10-06T12:17:19.444Z
+Quyen,92,IQTest_0065_test_001_question_69_page_45_key_A_vqa.png,verified,E1-V,yes,agree,,ok,,2026-10-06T12:17:23.460Z
+Quyen,93,IQTest_0238_test_004_question_65_page_60_key_B_vqa.png,unverified,UNCERTAIN,yes,agree,,ok,,2026-10-06T12:17:42.002Z
+Quyen,94,DrivingTest_0013_test_001_question_107_page_108_key_1_vqa.png,verified,E1-V,yes,agree,,ok,,2026-10-06T12:17:45.242Z
+Quyen,95,DrivingTest_0053_test_001_question_147_page_148_key_3_vqa.png,verified,EK,yes,agree,,ok,,2026-10-06T12:17:48.983Z
+Quyen,96,Physics_0308_test_102_question_39_page_6_key_C_vqa.png,verified,E5,yes,agree,,ok,,2026-10-06T12:17:52.442Z
+Quyen,97,DrivingTest_0273_test_002_question_474_page_102_key_3_vqa.png,verified,EK,yes,agree,,ok,,2026-10-06T12:17:54.930Z
+Quyen,98,Physics_0110_test_046_question_31_page_6_key_D_vqa.png,verified,UNCERTAIN,yes,agree,,ok,,2026-10-06T12:17:57.445Z
+Quyen,99,Biology_0129_test_031_question_3_page_1_key_D_vqa.png,verified,EK,yes,agree,,ok,,2026-10-06T12:17:59.731Z
+Quyen,100,Geography_0212_test_052_question_63_page_3_key_D_vqa.png,verified,EK,yes,agree,,ok,,2026-10-06T12:18:02.648Z
