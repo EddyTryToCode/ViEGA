@@ -506,3 +506,11 @@ Hệ quả:
 - Trên 197 câu có đủ điều kiện: C0′ 65,0% · C1 67,5% · C2 70,6% · **C3 72,1%** (C0′→C3: +7,1 điểm, McNemar p = 0,044).
 - Phiên tự dừng đúng 11,3 giờ. Kaggle cần thêm khoảng 2,5 giờ để lưu Output vì model, bản build llama.cpp và bundle (6.188 file) nằm trong `/kaggle/working` → đã chuyển sang `/tmp`. Từ nay chỉ kết quả và log được lưu.
 - Lấy kết quả: `python scripts/fetch_kaggle_output.py <owner>/<kernel>` (tự lật trang, chỉ tải kết quả, tự gộp).
+
+---
+## Cập nhật 06/10 — tập test giữ riêng T, tập khái quát M, chạy trên Vast.ai
+- **T** (`results/thesis/sets/T.csv`, 200 câu): lấy ngẫu nhiên trong từng môn, phân bổ theo tỉ lệ môn, từ VMMU trừ H và trừ 34 câu GT sai đã được người xác nhận; seed 3407. Baseline đúng 67,5% (cả tập nguồn 66,9%), nên T đại diện cho phân bố đúng/sai tự nhiên. 18 câu trùng F; F không dùng để viết luật. **Luật ViEGA viết trên H, đóng băng (hash) trước khi xem bất kỳ kết quả nào của T.**
+- **M** (`scripts/build_mmmu_pro_set.py`, 150 câu MMMU-Pro `vision`, 30 môn, seed 3407): đề nằm trong ảnh giống VMMU. Dùng **đúng câu lệnh trả lời của VMMU**, tức kiểm tra khả năng chuyển giao giao thức chứ không tái lập leaderboard.
+- **Tham chiếu cùng lần chạy:** với T/M, câu sai và câu cạn thinking budget được xác định từ C0 của chính lần chạy đó (`--ref-run`), giống thông tin router thấy lúc test.
+- **Phần cứng:** Vast.ai 2× RTX 3090 (cùng loại GPU với baseline), llama.cpp b11053 build từ source, f16 KV, 2 slot/GPU, ctx 31.744/slot, `-n 28672` (một cấu hình cho mọi job, kể cả I7). Script: `scripts/cloud/`.
+- **Thứ tự hàng đợi:** G1 (I5 trên câu đúng còn lại của H; I7 trên 55 câu H cạn budget ở C0′) → G3 (T: C0, I5, I7) → G4 (M: C0, I5, I7) → G2 (C0 chạy lại trên H bằng 3090: đo nhiễu do đổi phần cứng hay vốn có) → I2 còn lại.

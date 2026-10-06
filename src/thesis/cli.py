@@ -22,10 +22,15 @@ from src.thesis.runner import run_condition, run_intervention
 
 
 def _ids_for(set_name: str, failures_only: bool, limit: int | None, budget_exhausted_only: bool = False,
-             correct_only: bool = False) -> List[str]:
+             correct_only: bool = False, ref_run: str | None = None) -> List[str]:
+    """Select item ids. Correctness and budget exhaustion come from the old baseline run, or from
+    ``ref_run`` (a runs/ subdir such as E3/thinking/C0) - required for set M, which has no baseline."""
     rows = []
     for name in set_name.split("+"):
         rows.extend(data.read_set(name))
+    ref = data.load_predictions(paths.RUNS_DIR / ref_run / "predictions.jsonl") if ref_run else None
+    if ref is not None:
+        rows = [dict(r, baseline_correct=data.is_correct(ref[r["sample_id"]])) for r in rows if r["sample_id"] in ref]
     if failures_only:
         rows = [r for r in rows if not r["baseline_correct"]]
     if correct_only:  # harm-control sample: fixed pseudo-random order so --limit is not biased by set order
@@ -33,7 +38,7 @@ def _ids_for(set_name: str, failures_only: bool, limit: int | None, budget_exhau
                       key=lambda r: hashlib.md5(r["sample_id"].encode()).hexdigest())
     ids = [r["sample_id"] for r in rows]
     if budget_exhausted_only:
-        exhausted = set(data.budget_exhausted_ids())
+        exhausted = set(data.budget_exhausted_ids(predictions=paths.RUNS_DIR / ref_run / "predictions.jsonl" if ref_run else None))
         ids = [i for i in ids if i in exhausted]
     return ids[:limit] if limit else ids
 
@@ -71,7 +76,7 @@ def _variants(source: str | None, items: Dict[str, data.Item]) -> Dict[str, data
 
 
 async def cmd_run_condition(args: argparse.Namespace) -> None:
-    ids = _ids_for(args.set, args.failures_only, args.limit, correct_only=args.correct_only)
+    ids = _ids_for(args.set, args.failures_only, args.limit, correct_only=args.correct_only, ref_run=args.ref_run)
     items = data.load_items(ids)
     variants = _variants(args.source, items)
     if args.condition != "C0":
@@ -85,7 +90,7 @@ async def cmd_run_condition(args: argparse.Namespace) -> None:
 
 
 async def cmd_run_intervention(args: argparse.Namespace) -> None:
-    ids = _ids_for(args.set, args.failures_only, args.limit, args.budget_exhausted_only, args.correct_only)
+    ids = _ids_for(args.set, args.failures_only, args.limit, args.budget_exhausted_only, args.correct_only, args.ref_run)
     items = data.load_items(ids)
     keys = [args.model] + ([args.tool_model] if args.tool_model else [])
     clients, tracker = await _with_clients(list(dict.fromkeys(keys)), args.cap_usd)
@@ -164,6 +169,7 @@ def main() -> None:
         r.add_argument("--model", required=True)
         r.add_argument("--failures-only", action="store_true")
         r.add_argument("--correct-only", action="store_true", help="baseline-correct items only (harm control)")
+        r.add_argument("--ref-run", default=None, help="runs/ subdir whose outcomes define failures/budget exhaustion (default: old baseline)")
         r.add_argument("--limit", type=int)
         r.add_argument("--cap-usd", type=float, default=cap_default)
         if name == "run-condition":

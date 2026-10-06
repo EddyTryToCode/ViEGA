@@ -24,7 +24,7 @@ SPLITS_ALL_ROWS = ["random_subset_vqa", "cropped_random_subset_vqa", "cropped_ra
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--sets", nargs="+", default=["H", "F"])
+    ap.add_argument("--sets", nargs="+", default=["H", "F", "T", "M"])
     ap.add_argument("--out", default="kaggle_bundle")
     ap.add_argument("--zip", action="store_true", help="also write <out>.zip (upload this to Kaggle)")
     args = ap.parse_args()
@@ -54,6 +54,8 @@ def main() -> None:
     for split in SPLITS_ALL_ROWS:
         for f in data.parquet_files(split):
             shutil.copy(f, data_out / f.name)
+    for f in paths.DATA_DIR.glob(f"{data.MMMU_PRO_SPLIT}-*.parquet"):  # set M (MMMU-Pro), already a 150-item subset
+        shutil.copy(f, data_out / f.name)
 
     size_mb = sum(p.stat().st_size for p in out.rglob("*") if p.is_file()) / 1e6
     print(f"bundle: {out}  ids={len(ids)}  size={size_mb:.1f} MB")

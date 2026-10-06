@@ -22,7 +22,8 @@ EXPECTED_IMAGES = {"C0": 1, "C1": 1, "C2": 1, "C3": 0, "C4": 0, "C5": 0, "I1": 1
 
 def main() -> int:
     gt = {r["ID"]: (str(r["ground_truth"]).strip(), data.as_bool(r["multiple_question"]))
-          for r in data.read_rows("full_vqa", columns=["ID", "ground_truth", "multiple_question"])}
+          for split in ("full_vqa", data.MMMU_PRO_SPLIT) if any(paths.DATA_DIR.glob(f"{split}-*.parquet"))
+          for r in data.read_rows(split, columns=["ID", "ground_truth", "multiple_question"])}
     fails, warns = [], []
     reasoning_hash = collections.defaultdict(dict)   # (exp, model) -> {sample_id: {cond: hash}}
     tags_by_exp = collections.defaultdict(set)

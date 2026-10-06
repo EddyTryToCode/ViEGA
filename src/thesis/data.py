@@ -112,10 +112,23 @@ class Item:
         return answer_instruction(self.prompt)
 
 
+MMMU_PRO_SPLIT, MMMU_PRO_PREFIX = "mmmu_pro_vision", "MMMUPro_"  # set M (scripts/build_mmmu_pro_set.py)
+
+
+def split_rows(ids: Iterable[str], columns: Sequence[str]) -> List[Dict[str, Any]]:
+    """Rows for VMMU ids (full_vqa) and MMMU-Pro ids (set M) alike."""
+    ids = list(ids)
+    mmmu = [i for i in ids if i.startswith(MMMU_PRO_PREFIX)]
+    vmmu = [i for i in ids if not i.startswith(MMMU_PRO_PREFIX)]
+    return (read_rows("full_vqa", ids=vmmu, columns=columns) if vmmu else []) + \
+        (read_rows(MMMU_PRO_SPLIT, ids=mmmu, columns=columns) if mmmu else [])
+
+
 def load_items(ids: Iterable[str], with_images: bool = True) -> Dict[str, Item]:
+    ids = list(ids)
     columns = ["ID", "vn_prompt", "ground_truth", "subject", "multiple_question"] + (["image"] if with_images else [])
     items: Dict[str, Item] = {}
-    for row in read_rows("full_vqa", ids=ids, columns=columns):
+    for row in split_rows(ids, columns):
         items[row["ID"]] = Item(
             sample_id=row["ID"],
             subject=row["subject"],
@@ -215,9 +228,11 @@ def load_auto_variants(items: Dict[str, Item], path: Optional[Path] = None) -> D
 BUDGET_EXHAUSTED_TOKENS = 12000
 
 
-def budget_exhausted_ids(threshold: int = BUDGET_EXHAUSTED_TOKENS) -> List[str]:
-    """Baseline items whose reasoning hit the 12k thinking budget (completion_tokens >= threshold)."""
-    return [sid for sid, r in load_predictions(paths.BASELINE_THINKING_PREDICTIONS).items() if int(float(r.get("completion_tokens") or 0)) >= threshold]
+def budget_exhausted_ids(threshold: int = BUDGET_EXHAUSTED_TOKENS, predictions: Optional[Path] = None) -> List[str]:
+    """Items whose reasoning hit the 12k thinking budget (completion_tokens >= threshold) in the baseline
+    run, or in ``predictions`` (e.g. a same-hardware C0 run) when given."""
+    preds = load_predictions(predictions or paths.BASELINE_THINKING_PREDICTIONS)
+    return [sid for sid, r in preds.items() if int(float(r.get("completion_tokens") or 0)) >= threshold]
 
 
 # ---------------------------------------------------------------------------
@@ -318,6 +333,36 @@ def build_set_f(n: int = 200, seed: int = 3407, iq_floor: int = 40, exclude: Ite
                 })
     if len(rows) != n:
         raise RuntimeError(f"Set F has {len(rows)} rows, expected {n}")
+    return rows
+
+
+def build_set_t(n: int = 200, seed: int = 3407, exclude: Iterable[str] = (), drop_ids: Iterable[str] = ()) -> List[Dict[str, Any]]:
+    """Set T: held-out test sample for ViEGA (natural outcome mix, i.e. correct AND wrong items).
+
+    Simple random sample within each subject, allocated proportionally to the subject sizes of the
+    remaining pool (all VMMU items minus ``exclude`` = H and F, minus ``drop_ids`` = human-confirmed GT
+    errors). Never used to write or tune routing rules; the frozen ViEGA policy is evaluated on it once.
+    """
+    excluded, dropped = set(exclude), set(drop_ids)
+    baseline = load_predictions(paths.BASELINE_THINKING_PREDICTIONS)
+    by_subject: Dict[str, List[str]] = defaultdict(list)
+    for r in read_rows("full_vqa", columns=["ID", "subject"]):
+        if r["ID"] not in excluded and r["ID"] not in dropped:
+            by_subject[r["subject"]].append(r["ID"])
+    caps = {s: len(v) for s, v in by_subject.items()}
+    alloc = _largest_remainder({s: float(c) for s, c in caps.items()}, n, caps)
+    rng = random.Random(seed)
+    rows: List[Dict[str, Any]] = []
+    for subject in sorted(by_subject):
+        k = alloc[subject]
+        for sid in sorted(rng.sample(sorted(by_subject[subject]), k)):
+            rows.append({
+                "sample_id": sid, "set": "T", "subject": subject, "visual_type": "", "question_type": "",
+                "baseline_correct": is_correct(baseline[sid]), "stratum": subject,
+                "inclusion_prob": round(k / caps[subject], 6),
+            })
+    if len(rows) != n:
+        raise RuntimeError(f"Set T has {len(rows)} rows, expected {n}")
     return rows
 
 
