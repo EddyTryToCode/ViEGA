@@ -37,3 +37,28 @@ Cột "Dùng trong ViEGA" chỉ ghi điều **abstract** của bài nói; trư�
 ## Việc còn lại trước khi viết báo cáo
 - Đọc full-text: Lost in Perception, CADET, AutoTool, Is Escalation Worth It?, Token Budget Saturation (các bài sẽ so sánh trực tiếp).
 - Không trích số liệu nào ngoài abstract cho tới khi đã đọc full-text.
+
+---
+## E. Cascade / deferral kinh điển (bổ sung 07/10, đã kiểm chứng)
+| Bài | Ghi chú |
+|---|---|
+| Self-Consistency — Wang et al., **ICLR 2023**, arXiv:2203.11171 | Bỏ phiếu nhiều lời giải. Thử trên dữ liệu ta: +1 điểm (lần chạy lại ở temp 0 quá giống nhau) |
+| LLM Cascades with Mixture of Thoughts — Yue et al., **ICLR 2024**, arXiv:2310.03094 | Chuyển tầng dựa trên độ nhất quán câu trả lời của model yếu. Thử Thinking và Instruct: AUROC +0,003 |
+| AutoMix — Aggarwal et al., **NeurIPS 2024**, arXiv:2310.12963 | Model nhỏ tự kiểm tra rồi chuyển tầng |
+| FrugalGPT — Chen et al., 2023, arXiv:2305.05176 · LM Cascades: Token-level uncertainty — Gupta et al., 2024, arXiv:2404.10136 · RouteLLM — Ong et al., 2024, arXiv:2406.18665 · Selective Classification — Geifman & El-Yaniv, 2017, arXiv:1705.08500 | Cơ sở cho V1: bộ định tuyến học được trên tín hiệu bất định của model nhỏ; đánh giá bằng đường đánh đổi |
+
+## F. Tác tử / công cụ cho VLM 2025–2026 (đã kiểm chứng)
+| Bài | Cần huấn luyện? | Liên quan |
+|---|---|---|
+| VTool-R1 — Wu et al., **ICLR 2026**, arXiv:2505.19255 | RL | Học "suy nghĩ bằng ảnh" qua công cụ |
+| Eliciting Self-Verification in Multimodal Reasoning Agents (SVRL) — Sathish et al., **ECCV 2026**, arXiv:2609.08025 | RL | Tác tử tự kiểm chứng bằng chứng truy xuất |
+| SVSR — Qian et al., 2026, arXiv:2604.10228 | Có (3 giai đoạn) | Tự kiểm tra và tự sửa |
+| Making Every Tool Call Count — Long et al., 2026, arXiv:2609.03493 | RL | Công cụ cắt ảnh, tìm ảnh, **tìm văn bản (tri thức ngoài)** |
+| SpecEyes — Huang et al., **ECCV 2026**, arXiv:2603.23483 | Không | Tăng tốc tác tử đa phương thức (chi phí độ sâu tác tử) |
+| Reasoning with Image Generation (ReImaGin) — Singhi et al., **COLM 2026**, arXiv:2609.16409 | Không | Công cụ sinh ảnh cho nhiệm vụ không gian |
+| VLM-in-Sandbox — Yang et al., 2026, arXiv:2609.24362 | Không | Không gian làm việc thị giác cho tác tử |
+| Thinking With Tools, Not With Pixels — Shao et al., 2026, arXiv:2608.09682 | — | Lợi ích của công cụ cắt/zoom đến từ **văn bản có cấu trúc** trước khi ảnh trả về, không phải từ pixel |
+| Adaptive VLM Routing for Computer Use Agents — Liu et al., 2026, arXiv:2603.12823 | Không | Định tuyến theo độ khó và độ tin cậy giữa các VLM — cùng ý tưởng với ViEGA V1 |
+| Ares — Yang et al., 2026, arXiv:2603.07915 | Có (bộ chọn) | Chọn mức nỗ lực suy luận theo bước (đối chiếu kết quả âm tính của I7) |
+| Thinking with Images (survey) — Su et al., 2025, arXiv:2506.23918 | — | Tổng quan |
+| Retrieval Meets Reasoning — Tan et al., 2024, arXiv:2405.20834 | Có | Tri thức sách giáo khoa phổ thông giúp suy luận đa phương thức → gợi ý công cụ tri thức (RAG) |
