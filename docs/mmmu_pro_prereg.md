@@ -22,3 +22,10 @@ analysis `scripts/mmmu_pro.py analyze`. Test items = MF minus MC (1,430).
 
 **Known caveats.** VMMU's Vietnamese answer instruction is used for consistency, so Qwen's MMMU-Pro accuracy is not
 comparable to the official leaderboard. Random-escalation accuracy uses Gemini accuracy estimated on the random MC items.
+
+## Addendum (07/10, before the run reaches it): confirmatory test of ViEGA V3
+Rule frozen in `docs/viega_policy_v3_FROZEN.md` (commit 16b61ae). Extra run: I5 (self-describe → text-only answer) on every
+MF item whose Qwen A0 exhausted its 12k thinking budget → `runs/E4/thinking/I5`. **Confirmatory set = the 1,580 MF items
+not in the 150-item pilot M** (M was already inspected). Outcome: V3 vs A0 accuracy (paired McNemar, two-sided) over
+those items, and on the exhausted subset; reported whatever it is. Success = more items fixed than broken with p < 0.05.
+To fund it, F-set jobs C2-auto and C4-auto are cancelled.
