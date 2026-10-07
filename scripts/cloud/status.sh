@@ -22,6 +22,6 @@ except Exception as e: print("progress: n/a", e)
 PY
 echo "--- hang doi:"; grep -E "START|END|QUEUE_DONE|GPU_FAULT" /workspace/queue.log | tail -4
 echo "--- GPU:"; nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader
-echo "tmux queues: $(tmux ls -F \#S 2>/dev/null | tr \"\\n\" \" \")"
+echo "tmux queues: $(tmux ls 2>/dev/null | cut -d: -f1 | paste -sd, -)"
 pgrep -c llama-server | xargs echo "llama-server processes:"'
 pgrep -f "monitor.sh $id" >/dev/null && echo "Auto-pull monitor (may ban): dang chay" || echo "Auto-pull monitor (may ban): KHONG chay"
