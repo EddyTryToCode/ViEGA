@@ -131,6 +131,8 @@ def build_intervention(name: str, item: Item, tool_output: Optional[dict] = None
         if crop is None:
             return Prompt(item.prompt, [item.page_image], "I4-fallback")
         return Prompt(f"{I4_LEAD} {item.instruction}", [item.page_image, crop], "I4")
+    if name.startswith("SC"):  # self-consistency sample k: original prompt, sampled decoding (overrides in runner)
+        return Prompt(item.prompt, [item.page_image], name)
     if name in ("I8", "I9"):  # experience memory: I8 = retrieved similar past escalations, I9 = random ones (control)
         return Prompt(f"{MEMORY_LEAD}\n{(tool_output or {}).get('memory', '')}\n\n{item.prompt}", [item.page_image], name)
     if name == "I5":

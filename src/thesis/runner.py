@@ -32,6 +32,8 @@ from src.thesis.prompts import PROMPT_VERSION, Prompt, build_condition, build_in
 
 # I7: same prompt as C0 with a doubled thinking budget (tests whether budget-exhausted failures are compute-bound).
 I7_OVERRIDES = {"thinking_budget_tokens": 24000, "max_tokens": 28672}
+# Self-consistency (Wang et al., ICLR 2023): k independent samples with stochastic decoding, then majority vote (offline).
+SC_OVERRIDES = {"temperature": 0.6, "top_p": 0.95}
 
 
 def code_hash() -> str:
@@ -307,6 +309,10 @@ async def run_intervention(
                 prompt = build_intervention(name, item)
             if name == "I7":
                 result = await answer_client.chat(prompt, overrides=I7_OVERRIDES)
+            elif name.startswith("SC"):
+                k = int(name[2:])
+                meta.update({"sc_sample": k, "sc_overrides": SC_OVERRIDES | {"seed": 3407 + k}})
+                result = await answer_client.chat(prompt, overrides=SC_OVERRIDES | {"seed": 3407 + k})
             else:
                 result = await call_with_truncation_retry(answer_client, prompt)
             append_jsonl(pred_path, make_record(item, answer_client, prompt, result, meta))
