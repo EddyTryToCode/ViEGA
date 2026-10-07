@@ -130,3 +130,38 @@ class OnlineRouter:
     def frozen(self) -> Dict:
         """Current router as a V1-style dict (for applying it, frozen, to another set)."""
         return {"features": FEATURES, "coef": self.model.coef_[0].tolist(), "intercept": float(self.model.intercept_[0])}
+
+
+# ---------------------------------------------------------------------------
+# Guarantee mode: risk-controlled selective answering (Geifman & El-Yaniv 2017, SGR; cf. Conformal Cascade 2026)
+# ---------------------------------------------------------------------------
+def calibrate_guarantee(risk_cal: np.ndarray, wrong_cal: np.ndarray, max_error: float, delta: float = 0.05) -> Dict:
+    """Largest set of KEPT items (lowest risk first) whose error rate is <= max_error with probability >= 1 - delta.
+
+    Selection with Guaranteed Risk: binary search over thresholds, each tested with a one-sided Clopper-Pearson upper
+    bound at level delta / ceil(log2 n) (union bound over the search steps). Items above the threshold are escalated.
+    Valid when calibration and test items are exchangeable (e.g. VMMU minus T vs T)."""
+    from scipy.stats import beta
+    order = np.argsort(risk_cal, kind="stable")
+    r, w = risk_cal[order], wrong_cal[order].astype(int)
+    n = len(r)
+    steps = int(np.ceil(np.log2(n)))
+    d = delta / steps
+    lo, hi, best = 1, n, 0
+    for _ in range(steps):
+        mid = (lo + hi) // 2
+        k = int(w[:mid].sum())
+        ub = 1.0 if k == mid else float(beta.ppf(1 - d, k + 1, mid - k))
+        if ub <= max_error:
+            best, lo = mid, mid + 1
+        else:
+            hi = mid - 1
+        if lo > hi:
+            break
+    tau = float(r[best - 1]) if best > 0 else -np.inf
+    return {"max_error": max_error, "delta": delta, "tau_keep": tau, "cal_coverage": best / n, "n_cal": n}
+
+
+def keep_mask(guarantee: Dict, risk_scores: np.ndarray) -> np.ndarray:
+    """True = ViEGA keeps its own answer; False = escalate."""
+    return risk_scores <= guarantee["tau_keep"]

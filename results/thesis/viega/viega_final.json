@@ -1,0 +1,73 @@
+{
+ "router": {
+  "features": [
+   "log_tokens",
+   "exhausted",
+   "log_prompt_tokens",
+   "log_answer_chars",
+   "numeric_options",
+   "subj_Biology",
+   "subj_Chemistry",
+   "subj_DrivingTest",
+   "subj_Geography",
+   "subj_IQTest",
+   "subj_Math",
+   "subj_Physics"
+  ],
+  "coef": [
+   0.5629876992771896,
+   0.593102243997066,
+   -0.19809234608329043,
+   0.0008071572477621882,
+   0.5424125410968546,
+   0.32030097364935356,
+   -0.27523442355655847,
+   0.5424125410968546,
+   0.15077113526627067,
+   0.3423073246352533,
+   -0.9707271312294369,
+   -0.1160317166303761
+  ],
+  "intercept": -3.999715233537167,
+  "thresholds": {
+   "0.10": 0.6558331768461874,
+   "0.20": 0.5428670188436734,
+   "0.30": 0.4013205536685675,
+   "0.40": 0.3400854508168546,
+   "0.50": 0.2694576697333792
+  },
+  "n_train": 2314,
+  "train_error_rate": 0.3288677614520311
+ },
+ "guarantees": {
+  "0.10": {
+   "max_error": 0.1,
+   "delta": 0.05,
+   "tau_keep": 0.10392298646694176,
+   "cal_coverage": 0.09031979256698358,
+   "n_cal": 2314
+  },
+  "0.15": {
+   "max_error": 0.15,
+   "delta": 0.05,
+   "tau_keep": 0.23436863026549382,
+   "cal_coverage": 0.44122731201382887,
+   "n_cal": 2314
+  },
+  "0.20": {
+   "max_error": 0.2,
+   "delta": 0.05,
+   "tau_keep": 0.31548741312654216,
+   "cal_coverage": 0.5674157303370787,
+   "n_cal": 2314
+  },
+  "0.25": {
+   "max_error": 0.25,
+   "delta": 0.05,
+   "tau_keep": 0.4211332502957623,
+   "cal_coverage": 0.7178046672428695,
+   "n_cal": 2314
+  }
+ },
+ "note": "risk = router_v1 (fit on VMMU minus T); guarantee thresholds calibrated on 5-fold out-of-fold risks of the same items"
+}
