@@ -9,10 +9,10 @@
 
 ## Tóm tắt (đọc trong 1 phút)
 
-1. **Chẩn đoán:** Qwen đúng 67% đề VMMU. Thí nghiệm thay đổi đầu vào có kiểm soát cho thấy model **cần ảnh nhưng đọc ảnh kém**: thay ảnh bằng mô tả bằng lời → đúng nhiều hơn (+7,6 điểm, p = 0,023). **Mô tả do máy viết cho hiệu ứng tương đương mô tả do người viết** (+8,9 điểm, p = 0,005) → phương pháp mở rộng được mà không cần người.
+1. **Chẩn đoán:** Qwen đúng 67% đề VMMU. Thí nghiệm thay đổi đầu vào có kiểm soát cho thấy model **cần ảnh nhưng đọc ảnh kém**: thay ảnh bằng mô tả bằng lời → đúng nhiều hơn (+7,6 điểm, p = 0,023). Mô tả do máy viết cho hiệu ứng tương đương mô tả người trên H (+8,9 điểm, p = 0,005), nhưng **không lặp lại trên tập giữ riêng T** (67,5% → 66,5%): giúp câu bí và câu số liệu, hại câu đố hình (IQ).
 2. **Phân tích lỗi có người duyệt** (100 ca): lỗi chủ yếu do **thiếu kiến thức** (luật giao thông, quy ước biểu đồ) và **suy nghĩ lặp vòng không ra kết luận**.
 3. **Lỗi của bộ dữ liệu:** khoảng **3,9% câu VMMU có đáp án đáng ngờ**; 34 câu đã được người xác nhận sai đáp án.
-4. **Các cách để model tự sửa đều không hiệu quả** trên quy mô lớn, có nhóm đối chứng: tự mô tả ảnh, nghĩ lâu gấp đôi, suy luận có cấu trúc, tham khảo kinh nghiệm cũ.
+4. **Các cách để model tự sửa đều không đạt ngưỡng** trên quy mô lớn, có nhóm đối chứng: tự mô tả ảnh, nghĩ lâu gấp đôi, suy luận có cấu trúc, tham khảo kinh nghiệm cũ; riêng tự bỏ phiếu 5 lời giải có xu hướng tốt (+5 điểm) nhưng chưa có ý nghĩa thống kê và tốn gấp 9 lần.
 5. **Tác tử ViEGA biết khi nào cần trợ giúp:** chỉ chuyển 20–45% câu khó sang mô hình mạnh (Gemini) → độ chính xác **68% → 81–89%**, luôn hơn chọn ngẫu nhiên 8–10 điểm; có **chế độ cam kết chất lượng** với bảo đảm thống kê; phiên bản V2 **tự học không cần đáp án đúng** và vẫn hoạt động trên MMMU-Pro. Đối chứng cơ chế: với model **không có bước suy nghĩ**, ViEGA mất tác dụng → tín hiệu nằm ở chuỗi suy nghĩ.
 6. **Chi phí đến nay ≈ $15** (thuê GPU $13,0; API Google $2,1).
 
@@ -124,7 +124,9 @@ Giữ nguyên câu hỏi, chỉ thay **cách đưa thông tin** cho model → xe
 | Mô tả **người viết**, không ảnh | 72,4% | +30 / −13 (p = 0,014) |
 | Mô tả **Gemini Flash-Lite viết**, không ảnh | **72,9%** | **+28 / −10 (p = 0,005)** |
 
-→ Máy và người **tương đương** (+21 / −20) → phương pháp chẩn đoán áp được cho **bất kỳ bộ đề nào** mà không cần người viết mô tả. *(Kiểm chứng trên tập giữ riêng T đang chạy.)*
+→ Trên H, máy và người **tương đương** (+21 / −20).
+
+**Kiểm chứng trên tập giữ riêng T (194 câu ngẫu nhiên): không lặp lại** — 67,5% → 66,5% (+19/−21). Hiệu ứng phụ thuộc loại câu: giúp câu bí (21,7% → 30,4%), Địa (71% → 79%), Toán (86% → 92%); **hại IQ** (65% → 45%) vì câu đố hình mất thông tin khi chuyển thành chữ. H không có câu IQ nào — giải thích sự khác biệt.
 
 ### 7. Các cách để model tự sửa (06–07/10) — đều **không hiệu quả**
 | Can thiệp | Quy mô | Kết quả | Giải thích |
@@ -133,6 +135,7 @@ Giữ nguyên câu hỏi, chỉ thay **cách đưa thông tin** cho model → xe
 | **Tự mô tả ảnh khi bí** (I5, luật V0) | Toàn VMMU, 641 câu bí | 67,1% → 67,3% (+117/−112) | Không hơn việc đơn giản là **chạy lại lần hai** (đối chứng 550 câu) |
 | **Suy luận có cấu trúc** (I2) | 65 câu sai | +6 / −4 | |
 | **Tham khảo kinh nghiệm cũ** (I8) | 60 câu rủi ro cao | 30,0% → 26,7%; **không hơn kinh nghiệm ngẫu nhiên** (I9: +6/−6) | Lợi ích nhỏ chỉ ở câu gần trùng đề cũ → không đưa vào ViEGA |
+| **Tự bỏ phiếu 5 lời giải** (SC) | 60 câu rủi ro cao | 30,0% → 35,0% (+9/−6, p = 0,61) | Xu hướng tốt nhưng chưa đạt ngưỡng đăng ký trước; tốn gấp 9 lần |
 
 → Khớp với tài liệu: mô hình **không tự sửa được lập luận khi thiếu phản hồi bên ngoài** (Huang et al., ICLR 2024); và khớp với chẩn đoán: **lỗi chủ yếu là thiếu kiến thức**.
 
@@ -167,8 +170,7 @@ Giữ nguyên câu hỏi, chỉ thay **cách đưa thông tin** cho model → xe
 - [x] **40+ bài báo đã được kiểm chứng tồn tại** trực tiếp trên arXiv, gồm ICLR, NeurIPS, ICML, CVPR, ECCV, EMNLP, COLM (2023–2026); danh mục trích dẫn tự sinh để tránh sai sót.
 
 ### Đang chạy tự động (dự kiến xong 07–08/10)
-- [ ] **Tự bỏ phiếu (self-consistency)** trên 60 câu rủi ro cao — cách tự cải thiện cuối cùng chưa thử đúng; luật giữ/bỏ đã đăng ký trước (giữ nếu tăng ≥ 5 điểm, hoặc tín hiệu đồng thuận tốt hơn ≥ 0,05 AUROC). *Kết quả ~17:00 ngày 07/10.*
-- [ ] Mô tả do máy viết trên **tập giữ riêng T** (kiểm chứng mục 6).
+- [ ] **MMMU-Pro đầy đủ (1.730 câu)** — đăng ký trước tiêu chí (`docs/mmmu_pro_prereg.md`); Qwen chạy trên GPU thuê, Gemini chạy qua đêm. *Kết quả sáng 08/10.*
 - [ ] Thí nghiệm chẩn đoán trên tập **F** (200 câu sai) → tổng **265 câu sai** được chẩn đoán.
 
 ---
@@ -177,8 +179,8 @@ Giữ nguyên câu hỏi, chỉ thay **cách đưa thông tin** cho model → xe
 
 | Ngày | Việc |
 |---|---|
-| **08/10** | Báo cáo tiến độ 14h30. Chốt kết quả self-consistency (giữ/bỏ). |
-| 08–09/10 | **(Chờ quyết định)** MMMU-Pro đầy đủ 1.730 câu: Qwen + Gemini (~$10–13), hiệu chỉnh lại chế độ bảo đảm trên ~300 câu và kiểm tra trên phần còn lại. Phân tích tập F; bổ sung kết quả "VMMU trừ H". |
+| **08/10** | Báo cáo tiến độ 14h30. Phân tích MMMU-Pro đầy đủ theo kế hoạch đã đăng ký. |
+| 08–09/10 | Phân tích tập F (265 câu sai); bổ sung kết quả "VMMU trừ H"; phân tích ViEGA theo từng môn trên toàn VMMU. |
 | 09–10/10 | Đọc toàn văn 5 bài cốt lõi; viết chương Phương pháp và Thí nghiệm. |
 | 10/10 | Nhờ người thứ hai gán nhãn độc lập 30 câu (không xem nhãn của máy) để đo mức đồng thuận. |
 | 11–12/10 | Viết chương Kết quả, Thảo luận; tính mức đồng thuận. |
