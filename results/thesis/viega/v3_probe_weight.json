@@ -1,0 +1,7 @@
+{
+ "w_disagree": 0.2,
+ "base": "router_v1 risk",
+ "chosen_on": "H (dev)",
+ "grid": "0..0.6 step 0.05",
+ "objective": "mean escalation accuracy at 20/30/40%"
+}

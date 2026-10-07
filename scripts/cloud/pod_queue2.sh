@@ -17,11 +17,6 @@ JOBS=(
   "run-condition --exp E1 --set H --condition C1 --source auto --model thinking"
   "run-condition --exp E1 --set H --condition C2 --source auto --model thinking"
   "run-condition --exp E1 --set H --condition C4 --source auto --model thinking"
-  # G-2 moved last on 07/10 (V0-self was null at scale; these are lower priority and can be cancelled).
-  # Router actions I3 (self-OCR, reuses cached OCR) and I4 (self-zoom, ViCrop-style) on dev H and test T.
-  "run-intervention --exp E2 --set H --name I3 --model thinking --tool-model thinking"
-  "run-intervention --exp E2 --set H --name I4 --model thinking --tool-model thinking"
-  "run-intervention --exp E3 --set T --name I3 --model thinking --tool-model thinking"
-  "run-intervention --exp E3 --set T --name I4 --model thinking --tool-model thinking"
+  # G-2 (I3/I4) cancelled on 07/10 to save budget (V0-self null at scale; see docs/viega_policy_v1.md).
 )
 source $W/vmmu/scripts/cloud/queue_lib.sh

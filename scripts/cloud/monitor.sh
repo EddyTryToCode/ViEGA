@@ -11,7 +11,8 @@ while true; do
   credit=$($V show user --raw 2>/dev/null | python3 -c "import json,sys; print(round(json.load(sys.stdin).get('credit',0),2))")
   echo "credit \$$credit"
   python3 -c "import sys; sys.exit(0 if float('${credit:-0}') < 1.5 else 1)" && echo "!! LOW CREDIT (<\$1.5) - top up or the instance will be stopped by Vast"
-  if ssh -p $port -o LogLevel=ERROR root@$host 'grep -q QUEUE_DONE /workspace/queue.log' 2>/dev/null; then
+  # done = last queue line is QUEUE_DONE and no queue (or chained waiter) is alive in tmux
+  if ssh -p $port -o LogLevel=ERROR root@$host 'tail -1 /workspace/queue.log | grep -q QUEUE_DONE && ! tmux ls >/dev/null 2>&1' 2>/dev/null; then
     bash $REPO/scripts/cloud/vast_sync.sh pull $host $port 2>&1 | grep -E "merged|FAIL"
     (cd $REPO && $PY scripts/analyze_viega.py > /dev/null 2>&1)
     $V stop instance $id && echo "QUEUE_DONE -> instance $id stopped at $(date -u +%FT%TZ)"; break
