@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from src.evaluation.scorer import check_answer_correctness, extract_answer_from_text  # noqa: E402
 from src.thesis import data, paths  # noqa: E402
 
-EXPECTED_IMAGES = {"C0": 1, "C1": 1, "C2": 1, "C3": 0, "C4": 0, "C5": 0, "I1": 1, "I2": 1, "I3": 1, "I4": 2, "I5": 0, "I7": 1}
+EXPECTED_IMAGES = {"C0": 1, "C1": 1, "C2": 1, "C3": 0, "C4": 0, "C5": 0, "I1": 1, "I2": 1, "I3": 1, "I4": 2, "I5": 0, "I7": 1, "I8": 1, "I9": 1}
 
 
 def main() -> int:

@@ -245,6 +245,17 @@ async def run_tool(client: ChatClient, tool: str, items: Dict[str, Item], ids: I
     return {r["sample_id"]: r for r in load_jsonl(path)} if path.exists() else {}
 
 
+_MEMORY = None
+
+
+def _memory_blocks() -> Dict[str, Any]:
+    """Experience-memory prompts built by scripts/build_memory.py (results/thesis/viega/memory_blocks.json)."""
+    global _MEMORY
+    if _MEMORY is None:
+        _MEMORY = json.loads((paths.RESULTS_DIR / "viega" / "memory_blocks.json").read_text(encoding="utf-8"))
+    return _MEMORY
+
+
 async def run_intervention(
     answer_client: ChatClient,
     exp: str,
@@ -288,6 +299,10 @@ async def run_intervention(
                 meta.update({"tool_bbox": box, "tool_cost_usd": (tools.get(sid) or {}).get("cost_usd", 0.0)})
             elif name == "I7":
                 prompt = build_intervention("I7", item)
+            elif name in ("I8", "I9"):
+                memory = _memory_blocks()[name][sid]
+                prompt = build_intervention(name, item, tool_output={"memory": memory})
+                meta.update({"memory_ids": _memory_blocks()[f"{name}_ids"][sid]})
             else:
                 prompt = build_intervention(name, item)
             if name == "I7":

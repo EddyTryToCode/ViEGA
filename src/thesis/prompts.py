@@ -49,6 +49,8 @@ BBOX_PROMPT = (
     'Chỉ trả về JSON duy nhất dạng {"bbox_2d": [x1, y1, x2, y2]} với toạ độ chuẩn hoá trong khoảng 0-1000.'
 )
 
+MEMORY_LEAD = ("Kinh nghiệm từ các câu hỏi khác đã được giải trước đây (chỉ để tham khảo, có thể không liên quan "
+               "trực tiếp; hãy tự giải câu hỏi trong hình):")
 I3_TEXT_HEADER = "Văn bản đề bài được trích xuất tự động từ hình (có thể có lỗi):"
 I4_LEAD = "Hình thứ nhất là toàn bộ câu hỏi; hình thứ hai là vùng hình ảnh được phóng to. Trả lời câu hỏi trắc nghiệm trong hình."
 
@@ -129,6 +131,8 @@ def build_intervention(name: str, item: Item, tool_output: Optional[dict] = None
         if crop is None:
             return Prompt(item.prompt, [item.page_image], "I4-fallback")
         return Prompt(f"{I4_LEAD} {item.instruction}", [item.page_image, crop], "I4")
+    if name in ("I8", "I9"):  # experience memory: I8 = retrieved similar past escalations, I9 = random ones (control)
+        return Prompt(f"{MEMORY_LEAD}\n{(tool_output or {}).get('memory', '')}\n\n{item.prompt}", [item.page_image], name)
     if name == "I5":
         out = tool_output or {}
         text = _text_block(out.get("text", ""), C3_LEAD, item.instruction, out.get("description") or "(không có hình)")
