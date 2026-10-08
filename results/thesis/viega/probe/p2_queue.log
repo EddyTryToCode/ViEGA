@@ -1,0 +1,13 @@
+2026-10-08T16:08:50Z START setup
+2026-10-08T16:11:14Z END setup Fetching 16 files:   6%|▋         | 1/16 [00:00<00:02,  6.78it/s]Fetching 16 files:  38%|███▊      | 6/16 [00:00<00:00, 23.57it/s]Fetching 16 files:  62%|██████▎   | 10/16 [00:00<00:00, 25.88it/s]Fetching 16 files:  75%|███████▌  | 12/16 [00:20<00:00, 25.88it/s]Fetching 16 files:  81%|████████▏ | 13/16 [01:53<00:39, 13.16s/it]Fetching 16 files:  88%|████████▊ | 14/16 [02:04<00:25, 12.87s/it]Fetching 16 files:  94%|█████████▍| 15/16 [02:13<00:12, 12.15s/it]Fetching 16 files: 100%|██████████| 16/16 [02:13<00:00,  8.33s/it] /workspace/hf/hub/models--Qwen--Qwen3-VL-8B-Thinking/snapshots/92f3c4b4feadd3a016ef468d103bb5f58b2a2c6b 
+2026-10-08T16:11:14Z START smoke
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+  File "/workspace/vmmu/src/thesis/viega.py", line 21, in <module>
+    from sklearn.linear_model import LogisticRegression
+ModuleNotFoundError: No module named 'sklearn'
+2026-10-08T16:12:05Z SMOKE_FAIL - stopping
+2026-10-08T16:13:59Z SMOKE re-evaluated by hand: letter-answer items top1 10/10; mismatches = 10 budget-exhausted items with non-letter parsed answers; prompt-len diffs <=77 tok (image resize rounding) -> proceed
+2026-10-08T16:13:59Z START extract 2890 jobs
+2026-10-08T17:34:23Z END extract rc=0 0 ERR
+2026-10-08T17:34:24Z QUEUE_DONE

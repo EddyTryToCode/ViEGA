@@ -1,0 +1,24 @@
+created_utc: '2026-10-08T15:55:18.749139+00:00'
+prompt_version: thesis-v1.0
+code_hash: 120d3c4823e73126
+model:
+  key: thinking
+  backend: llama_thinking
+  kind: llama_cpp
+  base_url: http://127.0.0.1:8080/v1,http://127.0.0.1:8081/v1
+  model_id: qwen3-vl-8b-thinking
+  params:
+    temperature: 0.0
+    top_p: 1.0
+    top_k: 40
+    seed: 3407
+    max_tokens: 16384
+    thinking_budget_tokens: 12000
+  price_in_per_m: 0.0
+  price_out_per_m: 0.0
+  fallback_thinking_budget_tokens: 15000
+  max_concurrency: 2
+exp: E7
+intervention: EN
+tool_model: null
+set: LM
