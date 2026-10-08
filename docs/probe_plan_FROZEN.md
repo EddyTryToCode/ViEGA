@@ -74,3 +74,10 @@ logprob token khớp tham chiếu; số token prompt khớp llama.cpp tuyệt đ
 - VAUQ dùng bản rút gọn.
 - `p_after` được đóng băng trên 8.000 ký tự cuối của chuỗi suy nghĩ; probe đọc toàn bộ chuỗi.
 - L1 chỉ đổi lời dặn; ngôn ngữ nội dung trùng với việc đổi bộ đề.
+
+## Phụ lục 08/10 (trước khi chạy; chỉ đổi hạ tầng, không đổi phân tích)
+
+- Không khởi động lại được pod cũ 54418643 (Vast: "Required resources are currently unavailable", GPU đã bị thuê khi pod dừng).
+  P1 thay bằng pod 2×3090 mới (offer 43543256, độ tin cậy 0,9991, $0,70/h), dựng lại bằng `pod_setup.sh` (llama.cpp b11053,
+  cùng file Q4_K_M + mmproj F16) → cùng `THESIS_SERVER_TAG`. Dừng cứng P1 giảm còn 7 h cho vừa credit.
+- P2: A100 SXM4 40 GB (offer 31632916, độ tin cậy 0,9992, $0,67/h).

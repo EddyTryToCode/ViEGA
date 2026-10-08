@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Local orchestrator for the probe night (docs/probe_plan_FROZEN.md). Usage: probe_night.sh <P2 offer id | none>
-#   P1 = existing 2x3090 instance (llama.cpp): black-box signals + L1      -> hard stop after P1_HOURS
+# Local orchestrator for the probe night (docs/probe_plan_FROZEN.md). Usage: probe_night.sh <P1 offer id> <P2 offer id | none>
+#   P1 = new 2x3090 instance (llama.cpp b11053, pod_setup.sh): black-box signals + L1 -> hard stop after P1_HOURS
+#        (the old instance 54418643 could not be restarted on 08/10: its GPUs were rented out while stopped)
 #   P2 = new single big GPU (HF bf16): hidden-state extraction              -> hard stop after P2_HOURS (none = skip)
 #   local: Gemini Flash on the 518 MMMU-Pro items without an answer (spend cap = ledger + GEMINI_EXTRA)
 # Pods are STOPPED (not destroyed) when done or at the deadline; destroying P2 is left to the user.
 set -u
-OFFER=$1; P1_ID=${P1_ID:-54418643}; P1_HOURS=${P1_HOURS:-7.5}; P2_HOURS=${P2_HOURS:-5}; GEMINI_EXTRA=${GEMINI_EXTRA:-3.5}
+P1_OFFER=$1; OFFER=$2; P1_HOURS=${P1_HOURS:-7}; P2_HOURS=${P2_HOURS:-5}; GEMINI_EXTRA=${GEMINI_EXTRA:-3.5}
 REPO=$(cd "$(dirname "$0")/../.." && pwd); cd $REPO; PY=/home/host/miniconda3/envs/vmmu-thesis/bin/python; V=~/.local/bin/vastai
 LOG=$REPO/scripts/cloud/probe_night.log; PD=results/thesis/viega/probe; mkdir -p $PD/states
 say() { echo "$(date -u +%FT%TZ) $*" | tee -a $LOG; }
@@ -22,15 +23,19 @@ wait_ssh() {  # <id> -> echoes "host port"
 T0=$(date +%s)
 
 # ---------- P1 ----------
-say "P1 start $P1_ID"; $V start instance $P1_ID >/dev/null
+P1_ID=$($V create instance $P1_OFFER --image nvidia/cuda:12.4.1-devel-ubuntu22.04 --disk 60 --ssh --direct --label probe-p1 --raw \
+        | $PY -c "import json,sys; print(json.load(sys.stdin)['new_contract'])")
+say "P1 created $P1_ID from offer $P1_OFFER"; echo $P1_ID > scripts/cloud/.instance_id
 read H1 Q1 < <(wait_ssh $P1_ID); say "P1 ssh $H1:$Q1"
 S1="ssh -p $Q1 $SSHO root@$H1"
+$S1 'export DEBIAN_FRONTEND=noninteractive; apt-get update -qq && apt-get install -y -qq rsync tmux git cmake build-essential python3-pip curl >/dev/null 2>&1; mkdir -p /workspace'
+scp -q -P $Q1 $SSHO scripts/cloud/pod_setup.sh root@$H1:/workspace/
+$S1 'cd /workspace && nohup bash pod_setup.sh > setup.log 2>&1 &'
 bash scripts/cloud/vast_sync.sh push $H1 $Q1 2>&1 | grep -E "bundle|error" | tee -a $LOG
 rsync -az -e "ssh -p $Q1 $SSHO" $PD/ root@$H1:/workspace/vmmu/$PD/ --exclude states
 rsync -az -e "ssh -p $Q1 $SSHO" results/thesis/viega/logprob_pilot/ root@$H1:/workspace/vmmu/results/thesis/viega/logprob_pilot/
 rsync -az -e "ssh -p $Q1 $SSHO" scripts/logprob_signal.py root@$H1:/workspace/vmmu/scripts/
-$S1 'mv /workspace/queue.log /workspace/queue_prev.log 2>/dev/null; cd /workspace/vmmu && bash scripts/cloud/pod_servers.sh 2>&1 | tail -3' | tee -a $LOG
-$S1 'tmux new -d -s q "bash /workspace/vmmu/scripts/cloud/pod_queue_probe1.sh"'; say "P1 queue launched"
+say "P1 pushed; setup (llama.cpp build + GGUF download) running"
 
 # ---------- P2 ----------
 P2_ID=""
@@ -47,6 +52,12 @@ if [ "$OFFER" != none ]; then
   rsync -az -e "ssh -p $Q2 $SSHO" scripts/extract_states.py root@$H2:/workspace/vmmu/scripts/
   $S2 'tmux new -d -s q "bash /workspace/vmmu/scripts/cloud/pod_probe2.sh"'; say "P2 queue launched"
 fi
+
+# ---------- P1 queue (after setup) ----------
+for i in $(seq 1 90); do $S1 'grep -q SETUP_OK /workspace/setup.log' 2>/dev/null && break; sleep 20; done
+say "P1 setup: $($S1 'tail -3 /workspace/setup.log; cd /workspace/llama.cpp && git describe --tags' 2>&1 | tr '\n' ' ')"
+$S1 'cd /workspace/vmmu && bash scripts/cloud/pod_servers.sh 2>&1 | tail -3' | tee -a $LOG
+$S1 'tmux new -d -s q "bash /workspace/vmmu/scripts/cloud/pod_queue_probe1.sh"'; say "P1 queue launched"
 
 # ---------- Gemini (local, background) ----------
 CAP=$($PY -c "import json; print(round(sum(json.loads(l).get('usd',0) for l in open('results/thesis/spend_ledger.jsonl') if json.loads(l).get('budget')=='google') + $GEMINI_EXTRA, 2))")
