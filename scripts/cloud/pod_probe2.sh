@@ -6,7 +6,7 @@ W=/workspace; cd $W/vmmu; export VMMU_ROOT=$W/vmmu HF_HOME=$W/hf HF_HUB_ENABLE_H
 log() { echo "$(date -u +%FT%TZ) $*" >> $W/queue.log; }
 P=results/thesis/viega/probe; OUT=$W/states
 log "START setup"
-pip install -q "transformers==5.16.1" accelerate pyarrow pillow numpy pyyaml hf_transfer huggingface_hub >> $W/setup.log 2>&1
+pip install -q --break-system-packages "transformers==5.16.1" accelerate pyarrow pillow numpy pyyaml hf_transfer huggingface_hub >> $W/setup.log 2>&1
 python3 -c "import transformers, torch; print(transformers.__version__, torch.__version__, torch.cuda.get_device_name(0))" >> $W/setup.log 2>&1
 python3 -c "from huggingface_hub import snapshot_download as s; print(s('Qwen/Qwen3-VL-8B-Thinking'))" >> $W/setup.log 2>&1 || { log "SETUP_FAIL download"; exit 1; }
 log "END setup $(tail -2 $W/setup.log | tr '\n' ' ')"
