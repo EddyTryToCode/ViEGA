@@ -1,0 +1,76 @@
+# Đêm 09/10/2026 — so sánh các kỹ thuật tự đánh giá độ tin cậy trên MMMU-Pro (ĐĂNG KÝ TRƯỚC)
+
+Đóng băng bằng commit chứa file này cùng `scripts/analyze_probe.py`, `scripts/extract_states.py`,
+`scripts/logprob_signal.py`, `scripts/build_probe_jobs.py` và `scripts/cloud/{pod_queue_probe1,pod_probe2,probe_night}.sh`,
+**trước khi** chạy bất kỳ phần nào. Kết quả được chấm **một lần** bằng `python scripts/analyze_probe.py`
+→ `results/thesis/tables/viega/probe_night.md`. Mọi thay đổi sau commit sẽ ghi thành phụ lục có ngày.
+
+## 1. Dữ liệu và nguyên tắc
+
+- MMMU-Pro (cấu hình vision) có đúng **1.730 câu**; đã kiểm tra trên HF (3 cấu hình, mỗi cấu hình 1.730 dòng) và đã chạy đủ (run E4/thinking/C0).
+- **Kết luận chính chỉ dựa trên 1.330 câu MMMU-Pro giữ lại** (`logprob_pilot/mmmu_heldout_ids.txt`). Nhãn = câu trả lời của Qwen sai.
+- Học/chọn tham số: MMMU-Pro pilot (400) + VMMU H (210) + X (550). VMMU T (200) là kiểm tra phụ tiếng Việt.
+  VMMU có lỗi đáp án (trong 100 câu sai đã gán nhãn: 6 sai chắc chắn, 9 đáng ngờ/tranh cãi; ước lượng thô toàn bộ ≲ 2–6 %).
+- Nhãn của 1.330 câu chưa được dùng để học hay chọn tham số. (Kết quả `p_after` trên các câu này đã công bố ngày 08/10; nó là đối chứng, không phải thứ được tinh chỉnh.)
+
+## 2. Kỹ thuật đem so (Bảng 1 của `analyze_probe.py`, cùng 1.330 câu, AUROC + CI bootstrap 2.000 lần)
+
+| Họ | Kỹ thuật | Nguồn |
+|---|---|---|
+| Hộp đen | Độ dài suy nghĩ; P(True); model tự chấm tin cậy 0–100 (greedy, không suy nghĩ) | Kadavath et al. 2022; Tian et al., EMNLP 2023 (2305.14975) |
+| Xác suất | `p_after` (ĐÃ ĐÓNG BĂNG), `p_direct`, entropy đáp án khi không suy nghĩ | Kadavath et al. 2022 |
+| Thị giác | Điểm thông tin ảnh IS = H(ảnh trắng) − H(ảnh thật); tổ hợp H − α·IS với α chọn trên pilot. Bản rút gọn, không có core-region masking | VAUQ, Park et al., ACL Findings 2026 (2602.21054) |
+| Chuỗi suy nghĩ | DeepConf: trung bình, đuôi (2.048 token cuối), 10 % nhóm thấp nhất, nhóm thấp nhất (cửa sổ 2.048, top-k = 20); NLL và entropy token trung bình | Fu et al. 2025 (2508.15260); Malinin & Gales 2021 |
+| Nội tại | Probe logistic L2 tại `pre`/`r25`/`r50`/`r75`/`end`, 8 lớp (6…36); lớp và C ∈ {1e-4…1} chọn bằng 5-fold CV trên tập học | Azaria & Mitchell 2023; Lugoloobi et al., COLM 2026 (2602.09924); Di Cicco 2026 (2606.14530) |
+| Nội tại, không nhãn | Probe tại `end` học nhãn giả "`p_after` < trung vị" trên pilot, không dùng đáp án đúng | SEP, Kossen et al. 2024 (2406.15927) |
+
+## 3. Giả thuyết (Holm trên H1, H2; p bootstrap một phía)
+
+| | Giả thuyết | Đạt nếu |
+|---|---|---|
+| **H1** | Probe `end` (tập học chính) phân biệt câu sai tốt hơn `p_after` đã đóng băng | hiệu AUROC > 0 có ý nghĩa sau Holm |
+| **H2** | Biết trước khi sinh: probe `pre` | AUROC ≥ 0,62 **và** hơn cả `p_direct` lẫn baseline bề mặt (log độ dài prompt + môn, học trên pilot), cả hai có ý nghĩa sau Holm (lấy p lớn hơn) |
+
+**Mô tả, không có tiêu chí đạt/trượt:**
+- toàn bộ Bảng 1;
+- đường cong biết sớm `pre` → `end`;
+- probe theo 3 cách học (chính / chỉ VMMU / chỉ pilot), cùng AUROC trên VMMU T;
+- probe không nhãn;
+- định tuyến sang Gemini Flash ở mức gửi 10/20/30/40 %;
+- L1;
+- rủi ro tại `pre` theo họ lỗi trên F.
+
+Đã **hoãn** (vì chi phí): tự nhất quán 5 lời giải (H3/H4 của bản nháp v2).
+
+## 4. L1 — ngôn ngữ lời dặn
+
+VMMU §5.3 dịch **nội dung** đề sang tiếng Anh (210 câu, thiết lập tách chữ, 5 model đóng; trung bình −2,47 điểm). Họ không đổi lời dặn và không thử model mở 8B.
+L1 chạy lại Qwen với lời dặn **tiếng Anh nguyên văn của VMMU** (`en_prompt` trong `full_vqa.json`, đã đối chiếu cả 2.548 câu) trên:
+- LM: 400 câu ngẫu nhiên (thứ tự md5) trong 1.330 câu giữ lại;
+- VMMU H: 210 câu.
+
+Prefill khi đo `p_after` là `Answer: {`. Báo cáo:
+- độ chính xác VN vs EN (McNemar chính xác, ghép cặp);
+- AUROC của `p_after` và độ dài suy nghĩ dưới mỗi lời dặn.
+
+Đây là phân tích mô tả.
+
+## 5. Hạ tầng (chạy không người trông, `scripts/cloud/probe_night.sh`)
+
+| Máy | Việc | Dừng cứng |
+|---|---|---|
+| P1 pod cũ 2×3090 ($0,44/h), llama.cpp b11053 Q4_K_M | thử 5 câu → tín hiệu hộp đen cho 1.730 câu (`bb_mmmu.json`) → L1 (E7/thinking/EN) → `p_after` cho L1 | 7,5 h (≤ $3,3) |
+| P2 thuê mới 1×A100 40 GB (~$0,53/h), HF bf16, transformers 5.16.1 | tải model → thử 20 câu → trích xuất 2.890 job (MMMU-Pro 1.730 → H → X → T → F) | 5 h (≤ $2,7) |
+| Máy local | Gemini Flash cho 518 câu MR, trần = sổ chi + $3,5 | — |
+
+Cổng thử của P2: chữ cái top-1 tại `end` khớp đáp án ≥ 85 %; số token prompt khớp llama.cpp (±8) ≥ 90 %;
+trung vị |p_after bf16 − Q4| < 0,30 (lỏng vì bản Q4 chỉ dùng 8.000 ký tự cuối). Không qua cổng thì dừng.
+Đã kiểm tra trên CPU (model tí hon cùng kiến trúc): hook khớp `output_hidden_states` (sai số ≤ 1,2e-4 do lưu fp16);
+logprob token khớp tham chiếu; số token prompt khớp llama.cpp tuyệt đối trên 3/3 câu thử.
+
+## 6. Hạn chế ghi sẵn
+
+- Câu trả lời sinh bởi Q4_K_M (llama.cpp); trạng thái ẩn và độ tự tin token đọc lại bằng bf16 (HF).
+- VAUQ dùng bản rút gọn.
+- `p_after` được đóng băng trên 8.000 ký tự cuối của chuỗi suy nghĩ; probe đọc toàn bộ chuỗi.
+- L1 chỉ đổi lời dặn; ngôn ngữ nội dung trùng với việc đổi bộ đề.

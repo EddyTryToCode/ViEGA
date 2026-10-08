@@ -98,7 +98,7 @@ def make_record(item: Item, client: ChatClient, prompt: Prompt, result: ChatResu
     rec = VMMUAdapter.create_prediction_record(
         sample_id=item.sample_id,
         model_name=client.spec.key,
-        prompt_language="vn",
+        prompt_language="en" if prompt.condition == "EN" else "vn",
         raw_output=result.content,
         parsed_answer=s["parsed_answer"],
         ground_truth=item.ground_truth,

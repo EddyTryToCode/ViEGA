@@ -49,6 +49,17 @@ BBOX_PROMPT = (
     'Chỉ trả về JSON duy nhất dạng {"bbox_2d": [x1, y1, x2, y2]} với toạ độ chuẩn hoá trong khoảng 0-1000.'
 )
 
+# L1 (prompt-language control): VMMU's own English instruction, verbatim from
+# VMMU/dataset/metadata/full_vqa.json (en_prompt), keyed by the matching vn_prompt.
+EN_PROMPTS = {
+    "Trả lời câu hỏi trắc nghiệm trong hình. Ghi đáp án bạn chọn trong dấu ngoặc nhọn với chữ cái tương ứng, ví dụ: {Z}.":
+        "Answer the multiple-choice question in the image. Put your choice in curly brackets with the option letter, e.g., {Z}",
+    "Trả lời câu hỏi trắc nghiệm trong hình. Ghi đáp án bạn chọn trong dấu ngoặc nhọn với số tương ứng, ví dụ: {9}.":
+        "Answer the multiple-choice question in the image. Put your choice in curly brackets with the option number, e.g., {9}",
+    "Trả lời các câu hỏi trắc nghiệm trong hình. Liệt kê các đáp án bạn chọn trong dấu ngoặc nhọn, sử dụng chữ cái, ví dụ: {Y, Z}.":
+        "Answer the multiple-choice questions in the image. List your choices in curly brackets using option letters, e.g., {Y, Z}.",
+}
+
 MEMORY_LEAD = ("Kinh nghiệm từ các câu hỏi khác đã được giải trước đây (chỉ để tham khảo, có thể không liên quan "
                "trực tiếp; hãy tự giải câu hỏi trong hình):")
 I3_TEXT_HEADER = "Văn bản đề bài được trích xuất tự động từ hình (có thể có lỗi):"
@@ -131,6 +142,8 @@ def build_intervention(name: str, item: Item, tool_output: Optional[dict] = None
         if crop is None:
             return Prompt(item.prompt, [item.page_image], "I4-fallback")
         return Prompt(f"{I4_LEAD} {item.instruction}", [item.page_image, crop], "I4")
+    if name == "EN":  # L1: same page, English instruction
+        return Prompt(EN_PROMPTS[item.prompt], [item.page_image], "EN")
     if name.startswith("SC"):  # self-consistency sample k: original prompt, sampled decoding (overrides in runner)
         return Prompt(item.prompt, [item.page_image], name)
     if name in ("I8", "I9"):  # experience memory: I8 = retrieved similar past escalations, I9 = random ones (control)

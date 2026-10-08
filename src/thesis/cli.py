@@ -176,7 +176,7 @@ def main() -> None:
             r.add_argument("--condition", required=True, choices=["C0", "C1", "C2", "C3", "C4", "C5"])
             r.add_argument("--source", choices=["human", "auto"])
         else:
-            r.add_argument("--name", required=True, choices=["I1", "I2", "I3", "I4", "I5", "I7", "I8", "I9", "SC1", "SC2", "SC3", "SC4", "SC5"])
+            r.add_argument("--name", required=True, choices=["I1", "I2", "I3", "I4", "I5", "I7", "I8", "I9", "SC1", "SC2", "SC3", "SC4", "SC5", "EN"])
             r.add_argument("--tool-model")
             r.add_argument("--budget-exhausted-only", action="store_true", help="baseline used >= 12,000 output tokens (I7)")
 
