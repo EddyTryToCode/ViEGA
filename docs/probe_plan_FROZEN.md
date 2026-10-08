@@ -91,3 +91,17 @@ logprob token khớp tham chiếu; số token prompt khớp llama.cpp tuyệt đ
   → thêm prefill khối suy nghĩ rỗng `<think>\n\n</think>\n\n`. Đã kiểm tra trên 4 câu: P(True) và con số tự chấm đọc được.
   **Hệ quả:** P(True) trên T trong `viega_signal_final_FROZEN.md` (AUROC 0,556, lý do loại P(True)) đo bằng bản lỗi (166/200 giá trị = 0);
   kết luận đó không còn hiệu lực. `p_after`/`p_direct` dùng prefill câu trả lời nên không bị ảnh hưởng.
+
+## Phụ lục 3 — 08/10 23:14 (cổng thử của P2; chưa có kết quả phân tích nào)
+
+- Script chấm cổng thử lỗi lần đầu (thiếu sklearn). Chấm lại bằng tay trên 20 câu thử thì **trượt cổng theo đúng tiêu chí đã ghi**:
+  chữ cái top-1 khớp 10/20; độ dài prompt khớp 12/20.
+- Nguyên nhân là **cổng đặt sai, không phải trích xuất sai**:
+  - 10 câu "dài nhất" đều là câu hết ngân sách suy nghĩ (16.384 token) với đáp án parse ra không phải chữ cái ('Angle', '0.42', …).
+    Trên mọi câu có đáp án chữ cái, top-1 khớp **10/10** (xác suất ≈ 1,0).
+  - Độ dài prompt chỉ lệch ở ảnh rất lớn: 50–77 token trên ~4.000 token ảnh (≤ 2 %), do làm tròn khi thu nhỏ ảnh.
+    Vị trí đọc tính trên chính chuỗi token HF nên vẫn nhất quán.
+  - Trung vị |p_after bf16 − Q4| = 0,000 (n = 15).
+- Quyết định: **chạy tiếp**. Đây là lệch so với cổng đã đăng ký và được báo cáo nguyên văn.
+  - Hạn chế bổ sung: ở câu hết ngân sách, chuỗi suy nghĩ lưu lại dừng ở ~12.000 token (giới hạn ngân sách suy nghĩ của server).
+  - Tốc độ đo được: ~4.200–5.200 token/giây trên A100.
