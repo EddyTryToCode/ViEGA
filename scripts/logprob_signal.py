@@ -37,6 +37,9 @@ recs = {json.loads(l)["sample_id"]: json.loads(l) for l in open(f"/workspace/vmm
 ids = sorted(recs) if IDS is None else [l.strip() for l in open(IDS) if l.strip() in recs]
 items = data.load_items(ids)
 PTRUE_Q = "Is the proposed answer above correct? Answer with Yes or No only."
+# The Thinking model ignores enable_thinking=false and starts reasoning; an empty think block as assistant prefill
+# makes it answer directly (fixed 08/10; the earlier T-pilot P(True) lacked it: 166/200 values were 0).
+NO_THINK = {"role": "assistant", "content": "<think>\n\n</think>\n\n"}
 
 
 def post(port, body):
@@ -101,12 +104,12 @@ def one(a):
             res["dist_blank"] = letter_dist(top(port, [user_msg(blank_like(it.page_image), text),
                                                        {"role": "assistant", "content": FRAME}]))
         if WITH_VERBAL:
-            v = gen(port, [user, {"role": "assistant", "content": r.get("raw_output") or ""}, {"role": "user", "content": VERBAL_Q}])
-            m = re.search(r"\d{1,3}", v)
+            v = gen(port, [user, {"role": "assistant", "content": r.get("raw_output") or ""}, {"role": "user", "content": VERBAL_Q}, NO_THINK])
+            m = re.search(r"\d{1,3}", v.split("</think>")[-1])
             res["verbal_raw"], res["verbal"] = v, (min(100, int(m.group())) / 100 if m else None)
         if WITH_PTRUE:
             dt = top(port, [user, {"role": "assistant", "content": "{" + (r.get("parsed_answer") or "") + "}"},
-                            {"role": "user", "content": PTRUE_Q}])
+                            {"role": "user", "content": PTRUE_Q}, NO_THINK])
             yes = sum(p for t, p in dt.items() if t.lower().startswith("yes"))
             no = sum(p for t, p in dt.items() if t.lower().startswith("no"))
             res["p_true"] = yes / (yes + no) if yes + no > 0 else 0.5

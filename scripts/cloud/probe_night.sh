@@ -43,6 +43,7 @@ $S1 'export DEBIAN_FRONTEND=noninteractive; apt-get update -qq && apt-get instal
 scp -q -P $Q1 $SSHO scripts/cloud/pod_setup.sh root@$H1:/workspace/
 $S1 'cd /workspace && nohup bash pod_setup.sh > setup.log 2>&1 < /dev/null &' < /dev/null
 bash scripts/cloud/vast_sync.sh push $H1 $Q1 2>&1 | grep -E "bundle|error" | tee -a $LOG
+$S1 'mkdir -p /workspace/vmmu/results/thesis/viega/probe /workspace/vmmu/results/thesis/viega/logprob_pilot /workspace/vmmu/scripts'
 rsync -az -e "ssh -p $Q1 $SSHO" $PD/ root@$H1:/workspace/vmmu/$PD/ --exclude states
 rsync -az -e "ssh -p $Q1 $SSHO" results/thesis/viega/logprob_pilot/ root@$H1:/workspace/vmmu/results/thesis/viega/logprob_pilot/
 rsync -az -e "ssh -p $Q1 $SSHO" scripts/logprob_signal.py root@$H1:/workspace/vmmu/scripts/
@@ -56,7 +57,8 @@ if [ "$P2_OFFERS" != none ] && rent "$P2_OFFERS" pytorch/pytorch:2.14.0-cuda12.6
   S2="ssh -p $Q2 $SSHO root@$H2"
   $S2 'export DEBIAN_FRONTEND=noninteractive; apt-get update -qq && apt-get install -y -qq rsync tmux >/dev/null 2>&1; mkdir -p /workspace'
   bash scripts/cloud/vast_sync.sh push $H2 $Q2 2>&1 | grep -E "bundle|error" | tee -a $LOG
-  rsync -az -e "ssh -p $Q2 $SSHO" $PD/ root@$H2:/workspace/vmmu/$PD/ --exclude states
+  $S2 'mkdir -p /workspace/vmmu/results/thesis/viega/probe /workspace/vmmu/results/thesis/viega/logprob_pilot /workspace/vmmu/scripts'
+rsync -az -e "ssh -p $Q2 $SSHO" $PD/ root@$H2:/workspace/vmmu/$PD/ --exclude states
   rsync -az -e "ssh -p $Q2 $SSHO" results/thesis/viega/logprob_pilot/ root@$H2:/workspace/vmmu/results/thesis/viega/logprob_pilot/
   rsync -az -e "ssh -p $Q2 $SSHO" scripts/extract_states.py root@$H2:/workspace/vmmu/scripts/
   $S2 'tmux new -d -s q "bash /workspace/vmmu/scripts/cloud/pod_probe2.sh"'; say "P2 queue launched"

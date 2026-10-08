@@ -81,3 +81,13 @@ logprob token khớp tham chiếu; số token prompt khớp llama.cpp tuyệt đ
   P1 thay bằng pod 2×3090 mới (offer 43543256, độ tin cậy 0,9991, $0,70/h), dựng lại bằng `pod_setup.sh` (llama.cpp b11053,
   cùng file Q4_K_M + mmproj F16) → cùng `THESIS_SERVER_TAG`. Dừng cứng P1 giảm còn 7 h cho vừa credit.
 - P2: A100 SXM4 40 GB (offer 31632916, độ tin cậy 0,9992, $0,67/h).
+
+## Phụ lục 2 — 08/10 ~23:05 (trước khi có bất kỳ số liệu kết quả nào)
+
+- Máy A100 đầu tiên bị hủy oan (đang tải image PyTorch quá 10 phút); thay bằng instance 54873322 (offer 35931772, A100 SXM4 40 GB, $0,54/h).
+- Danh sách id (`logprob_pilot/`) không được đẩy lên P1 (rsync thiếu thư mục cha) → bước thử hộp đen nhận 0 câu và bị bỏ qua;
+  hàng đợi P1 đã chạy L1 trước. Phần hộp đen chạy sau L1 (`pod_queue_probe1b.sh`). Thứ tự đổi, nội dung không đổi.
+- **Sửa P(True) và tự chấm 0–100:** bản Thinking của Qwen bỏ qua `enable_thinking=false` và bắt đầu suy nghĩ, nên chưa trả lời Yes/No hay con số
+  → thêm prefill khối suy nghĩ rỗng `<think>\n\n</think>\n\n`. Đã kiểm tra trên 4 câu: P(True) và con số tự chấm đọc được.
+  **Hệ quả:** P(True) trên T trong `viega_signal_final_FROZEN.md` (AUROC 0,556, lý do loại P(True)) đo bằng bản lỗi (166/200 giá trị = 0);
+  kết luận đó không còn hiệu lực. `p_after`/`p_direct` dùng prefill câu trả lời nên không bị ảnh hưởng.
