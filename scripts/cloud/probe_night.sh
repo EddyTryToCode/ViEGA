@@ -14,10 +14,13 @@ SSHO="-o StrictHostKeyChecking=accept-new -o LogLevel=ERROR -o ConnectTimeout=20
 rent() {  # rent "<offers>" <image> <disk> <label> -> sets RID RH RP; an offer whose box is not reachable by ssh in ~10 min is destroyed
   RID=""
   for off in $1; do
-    id=$($V create instance $off --image $2 --disk $3 --ssh --direct --label $4 --raw 2>>$LOG | $PY -c "import json,sys; print(json.load(sys.stdin)['new_contract'])" 2>/dev/null)
-    [ -z "$id" ] && { say "$4: offer $off unavailable"; continue; }
-    say "$4: created $id from offer $off"
-    for i in $(seq 1 40); do
+    if [[ $off == adopt:* ]]; then id=${off#adopt:}; say "$4: adopting existing instance $id"
+    else
+      id=$($V create instance $off --image $2 --disk $3 --ssh --direct --label $4 --raw 2>>$LOG | $PY -c "import json,sys; print(json.load(sys.stdin)['new_contract'])" 2>/dev/null)
+      [ -z "$id" ] && { say "$4: offer $off unavailable"; continue; }
+      say "$4: created $id from offer $off"
+    fi
+    for i in $(seq 1 120); do  # up to 30 min: big images can take long to pull
       st=$($V show instance $id --raw 2>/dev/null | $PY -c "import json,sys; print(json.load(sys.stdin).get('actual_status'))" 2>/dev/null)
       [ "$st" = running ] && break; sleep 15
     done
@@ -30,18 +33,22 @@ rent() {  # rent "<offers>" <image> <disk> <label> -> sets RID RH RP; an offer w
 T0=$(date +%s)
 
 # ---------- P1 ----------
+if [ -n "${P1_ADOPT:-}" ]; then  # "id host port": already set up and queue launched by hand
+  read P1_ID H1 Q1 <<< "$P1_ADOPT"; S1="ssh -p $Q1 $SSHO root@$H1"; say "P1 adopted $P1_ID $H1:$Q1 (queue already running)"
+else
 rent "$P1_OFFERS" nvidia/cuda:12.4.1-devel-ubuntu22.04 60 probe-p1 || { say "P1: no offer worked - abort"; exit 1; }
 P1_ID=$RID; H1=$RH; Q1=$RP; echo $P1_ID > scripts/cloud/.instance_id; say "P1 ssh $H1:$Q1"
 S1="ssh -p $Q1 $SSHO root@$H1"
 $S1 'export DEBIAN_FRONTEND=noninteractive; apt-get update -qq && apt-get install -y -qq rsync tmux git cmake build-essential python3-pip curl >/dev/null 2>&1; mkdir -p /workspace'
 scp -q -P $Q1 $SSHO scripts/cloud/pod_setup.sh root@$H1:/workspace/
-$S1 'cd /workspace && nohup bash pod_setup.sh > setup.log 2>&1 &'
+$S1 'cd /workspace && nohup bash pod_setup.sh > setup.log 2>&1 < /dev/null &' < /dev/null
 bash scripts/cloud/vast_sync.sh push $H1 $Q1 2>&1 | grep -E "bundle|error" | tee -a $LOG
 rsync -az -e "ssh -p $Q1 $SSHO" $PD/ root@$H1:/workspace/vmmu/$PD/ --exclude states
 rsync -az -e "ssh -p $Q1 $SSHO" results/thesis/viega/logprob_pilot/ root@$H1:/workspace/vmmu/results/thesis/viega/logprob_pilot/
 rsync -az -e "ssh -p $Q1 $SSHO" scripts/logprob_signal.py root@$H1:/workspace/vmmu/scripts/
 say "P1 pushed; setup (llama.cpp build + GGUF download) running"
 
+fi
 # ---------- P2 ----------
 P2_ID=""
 if [ "$P2_OFFERS" != none ] && rent "$P2_OFFERS" pytorch/pytorch:2.14.0-cuda12.6-cudnn9-runtime 80 probe-p2; then
@@ -56,10 +63,12 @@ if [ "$P2_OFFERS" != none ] && rent "$P2_OFFERS" pytorch/pytorch:2.14.0-cuda12.6
 fi
 
 # ---------- P1 queue (after setup) ----------
+if [ -z "${P1_ADOPT:-}" ]; then
 for i in $(seq 1 90); do $S1 'grep -q SETUP_OK /workspace/setup.log' 2>/dev/null && break; sleep 20; done
 say "P1 setup: $($S1 'tail -3 /workspace/setup.log; cd /workspace/llama.cpp && git describe --tags' 2>&1 | tr '\n' ' ')"
-$S1 'cd /workspace/vmmu && bash scripts/cloud/pod_servers.sh 2>&1 | tail -3' | tee -a $LOG
+$S1 'cd /workspace/vmmu && bash scripts/cloud/pod_servers.sh > /workspace/servers_start.log 2>&1 < /dev/null; tail -3 /workspace/servers_start.log' < /dev/null | tee -a $LOG
 $S1 'tmux new -d -s q "bash /workspace/vmmu/scripts/cloud/pod_queue_probe1.sh"'; say "P1 queue launched"
+fi
 
 # ---------- Gemini (local, background) ----------
 CAP=$($PY -c "import json; print(round(sum(json.loads(l).get('usd',0) for l in open('results/thesis/spend_ledger.jsonl') if json.loads(l).get('budget')=='google') + $GEMINI_EXTRA, 2))")
