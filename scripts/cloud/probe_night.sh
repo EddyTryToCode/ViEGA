@@ -1,32 +1,37 @@
 #!/usr/bin/env bash
-# Local orchestrator for the probe night (docs/probe_plan_FROZEN.md). Usage: probe_night.sh <P1 offer id> <P2 offer id | none>
+# Local orchestrator for the probe night (docs/probe_plan_FROZEN.md). Usage: probe_night.sh "<P1 offer ids>" "<P2 offer ids | none>"  (space-separated, tried in order)
 #   P1 = new 2x3090 instance (llama.cpp b11053, pod_setup.sh): black-box signals + L1 -> hard stop after P1_HOURS
 #        (the old instance 54418643 could not be restarted on 08/10: its GPUs were rented out while stopped)
 #   P2 = new single big GPU (HF bf16): hidden-state extraction              -> hard stop after P2_HOURS (none = skip)
 #   local: Gemini Flash on the 518 MMMU-Pro items without an answer (spend cap = ledger + GEMINI_EXTRA)
 # Pods are STOPPED (not destroyed) when done or at the deadline; destroying P2 is left to the user.
 set -u
-P1_OFFER=$1; OFFER=$2; P1_HOURS=${P1_HOURS:-7}; P2_HOURS=${P2_HOURS:-5}; GEMINI_EXTRA=${GEMINI_EXTRA:-3.5}
+P1_OFFERS=$1; P2_OFFERS=$2; P1_HOURS=${P1_HOURS:-7}; P2_HOURS=${P2_HOURS:-5}; GEMINI_EXTRA=${GEMINI_EXTRA:-3.5}
 REPO=$(cd "$(dirname "$0")/../.." && pwd); cd $REPO; PY=/home/host/miniconda3/envs/vmmu-thesis/bin/python; V=~/.local/bin/vastai
 LOG=$REPO/scripts/cloud/probe_night.log; PD=results/thesis/viega/probe; mkdir -p $PD/states
 say() { echo "$(date -u +%FT%TZ) $*" | tee -a $LOG; }
 SSHO="-o StrictHostKeyChecking=accept-new -o LogLevel=ERROR -o ConnectTimeout=20 -o ServerAliveInterval=30"
-wait_ssh() {  # <id> -> echoes "host port"
-  for i in $(seq 1 80); do
-    st=$($V show instance $1 --raw 2>/dev/null | $PY -c "import json,sys; print(json.load(sys.stdin).get('actual_status'))" 2>/dev/null)
-    [ "$st" = running ] && break; sleep 15
+rent() {  # rent "<offers>" <image> <disk> <label> -> sets RID RH RP; an offer whose box is not reachable by ssh in ~10 min is destroyed
+  RID=""
+  for off in $1; do
+    id=$($V create instance $off --image $2 --disk $3 --ssh --direct --label $4 --raw 2>>$LOG | $PY -c "import json,sys; print(json.load(sys.stdin)['new_contract'])" 2>/dev/null)
+    [ -z "$id" ] && { say "$4: offer $off unavailable"; continue; }
+    say "$4: created $id from offer $off"
+    for i in $(seq 1 40); do
+      st=$($V show instance $id --raw 2>/dev/null | $PY -c "import json,sys; print(json.load(sys.stdin).get('actual_status'))" 2>/dev/null)
+      [ "$st" = running ] && break; sleep 15
+    done
+    url=$($V ssh-url $id 2>/dev/null); h=${url#ssh://root@}; p=${h##*:}; h=${h%:*}
+    for i in $(seq 1 30); do ssh -p $p $SSHO -o BatchMode=yes root@$h true 2>/dev/null && { RID=$id; RH=$h; RP=$p; return 0; }; sleep 15; done
+    say "$4: $id not reachable by ssh (status $st) -> destroying"; echo y | $V destroy instance $id >/dev/null 2>&1
   done
-  url=$($V ssh-url $1); h=${url#ssh://root@}; p=${h##*:}; h=${h%:*}
-  for i in $(seq 1 30); do ssh -p $p $SSHO root@$h true 2>/dev/null && break; sleep 10; done
-  echo "$h $p"
+  return 1
 }
 T0=$(date +%s)
 
 # ---------- P1 ----------
-P1_ID=$($V create instance $P1_OFFER --image nvidia/cuda:12.4.1-devel-ubuntu22.04 --disk 60 --ssh --direct --label probe-p1 --raw \
-        | $PY -c "import json,sys; print(json.load(sys.stdin)['new_contract'])")
-say "P1 created $P1_ID from offer $P1_OFFER"; echo $P1_ID > scripts/cloud/.instance_id
-read H1 Q1 < <(wait_ssh $P1_ID); say "P1 ssh $H1:$Q1"
+rent "$P1_OFFERS" nvidia/cuda:12.4.1-devel-ubuntu22.04 60 probe-p1 || { say "P1: no offer worked - abort"; exit 1; }
+P1_ID=$RID; H1=$RH; Q1=$RP; echo $P1_ID > scripts/cloud/.instance_id; say "P1 ssh $H1:$Q1"
 S1="ssh -p $Q1 $SSHO root@$H1"
 $S1 'export DEBIAN_FRONTEND=noninteractive; apt-get update -qq && apt-get install -y -qq rsync tmux git cmake build-essential python3-pip curl >/dev/null 2>&1; mkdir -p /workspace'
 scp -q -P $Q1 $SSHO scripts/cloud/pod_setup.sh root@$H1:/workspace/
@@ -39,11 +44,8 @@ say "P1 pushed; setup (llama.cpp build + GGUF download) running"
 
 # ---------- P2 ----------
 P2_ID=""
-if [ "$OFFER" != none ]; then
-  P2_ID=$($V create instance $OFFER --image pytorch/pytorch:2.14.0-cuda12.6-cudnn9-runtime --disk 80 --ssh --direct --label probe-p2 --raw \
-          | $PY -c "import json,sys; print(json.load(sys.stdin)['new_contract'])")
-  say "P2 created $P2_ID from offer $OFFER"; echo $P2_ID > scripts/cloud/.instance_id_p2
-  read H2 Q2 < <(wait_ssh $P2_ID); say "P2 ssh $H2:$Q2"
+if [ "$P2_OFFERS" != none ] && rent "$P2_OFFERS" pytorch/pytorch:2.14.0-cuda12.6-cudnn9-runtime 80 probe-p2; then
+  P2_ID=$RID; H2=$RH; Q2=$RP; echo $P2_ID > scripts/cloud/.instance_id_p2; say "P2 ssh $H2:$Q2"
   S2="ssh -p $Q2 $SSHO root@$H2"
   $S2 'export DEBIAN_FRONTEND=noninteractive; apt-get update -qq && apt-get install -y -qq rsync tmux >/dev/null 2>&1; mkdir -p /workspace'
   bash scripts/cloud/vast_sync.sh push $H2 $Q2 2>&1 | grep -E "bundle|error" | tee -a $LOG
