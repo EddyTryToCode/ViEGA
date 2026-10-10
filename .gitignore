@@ -44,3 +44,6 @@ scripts/cloud/v3_overnight.log
 results/thesis/viega/probe/states/
 kaggle_bundle_4b/
 kaggle_kernel_4b/
+kaggle_kernel_sc/
+results/thesis/kaggle_out/
+results/thesis/viega/probe/states_4b/
