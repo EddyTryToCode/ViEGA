@@ -10,6 +10,7 @@
 Usage: python3 logprob_signal.py <runs subdir> <out.json> [ids file] [--with-ptrue] [--with-verbal] [--with-blank] [--en]
   --en: English instruction (L1 runs) and "Answer: {" framing
 """
+import os
 import base64
 import concurrent.futures as cf
 import io
@@ -21,7 +22,8 @@ import urllib.request
 
 from PIL import Image
 
-sys.path.insert(0, "/workspace/vmmu")
+ROOT = os.environ.get("VMMU_ROOT", "/workspace/vmmu")
+sys.path.insert(0, ROOT)
 from src.thesis import data, prompts, viega  # noqa: E402
 
 RUN, OUT = sys.argv[1], sys.argv[2]
@@ -33,7 +35,7 @@ EN = "--en" in sys.argv
 FRAME = "Answer: {" if EN else "Đáp án: {"
 VERBAL_Q = ("How confident are you that your final answer above is correct? "
             "Reply with a single integer from 0 to 100 and nothing else.")
-recs = {json.loads(l)["sample_id"]: json.loads(l) for l in open(f"/workspace/vmmu/results/thesis/runs/{RUN}/predictions.jsonl")}
+recs = {json.loads(l)["sample_id"]: json.loads(l) for l in open(f"{ROOT}/results/thesis/runs/{RUN}/predictions.jsonl")}
 ids = sorted(recs) if IDS is None else [l.strip() for l in open(IDS) if l.strip() in recs]
 items = data.load_items(ids)
 PTRUE_Q = "Is the proposed answer above correct? Answer with Yes or No only."

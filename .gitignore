@@ -42,3 +42,5 @@ diagnosis/annotations_v2/review_data.js
 scripts/cloud/mmmu_overnight.log
 scripts/cloud/v3_overnight.log
 results/thesis/viega/probe/states/
+kaggle_bundle_4b/
+kaggle_kernel_4b/
