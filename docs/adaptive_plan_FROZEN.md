@@ -38,3 +38,18 @@ Bộ dò học trên VMMU chuyển sang MMMU-Pro kém (probe@end 0,639 so với 
 
 Mô tả thêm: đường cong AUROC theo n (trung bình, phân vị 2,5–97,5 %); VMMU + đề mới so với chỉ đề mới;
 tỷ lệ giữ của bộ dò so với `p_after` ở cùng n.
+
+## Phụ lục 1 (12/10/2026, sau khi đã chạy bản chính)
+Bản chính cố định lớp theo lần chấm 09/10 (end = 16, pre = 28). Lớp đó được chọn bằng CV trên tập học **chính**
+(pilot MMMU-Pro + VMMU), nên tác tử "đóng băng" đã gián tiếp dùng thông tin MMMU-Pro: AUROC n = 0 là 0,715, không phải
+0,639 như bộ dò chỉ-VMMU ở 09/10 (lớp 12 do CV trên VMMU chọn). Đây là lỗi thiết kế của bản đăng ký, phát hiện sau khi
+thấy kết quả. Phân tích độ nhạy (không đăng ký trước): chạy lại y hệt với lớp do CV trên riêng VMMU chọn
+(end = 12, pre = 28): `python scripts/analyze_adaptive.py --vmmu-layers --out results/thesis/tables/viega/adaptive_vmmu_layers.md`.
+Bản chính vẫn được báo cáo nguyên vẹn.
+
+**Kết quả phụ lục 1** (`adaptive_vmmu_layers.md`): đóng băng (lớp 12) 0,691; thích nghi n = 200: 0,740
+(+0,048 [0,022; 0,069], A1 vẫn KHÔNG ĐẠT, sát ngưỡng); n = 800: 0,757; vượt `p_after` từ n = 25.
+**Vì sao 0,691 chứ không phải 0,639:** cùng lớp 12, chỉ khác C. Ở 09/10 CV chọn (lớp, C) cùng lúc ra C = 0,01 → 0,639;
+ở đây CV chỉ chọn C (max_iter 3000 thay vì 2000) ra C = 0,001 → 0,690 trên cả 1.330 câu. Cả hai đều chỉ dùng VMMU.
+Nghĩa là CV trên VMMU gần như hòa giữa hai giá trị C nhưng khả năng chuyển miền chênh 0,05: bộ dò chỉ-VMMU chuyển miền
+**không ổn định**; vài trăm nhãn của đề mới loại bỏ sự bất ổn đó (n ≥ 200: mọi cấu hình hội tụ 0,74–0,76).

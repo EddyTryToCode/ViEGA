@@ -55,7 +55,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--R", type=int, default=50)
     ap.add_argument("--out", default=str(paths.TABLES_DIR / "viega" / "adaptive.md"))
+    ap.add_argument("--vmmu-layers", action="store_true",
+                    help="addendum 1: layers chosen by CV on VMMU alone (end 12, pre 28; probe_night.md) instead of the primary run's")
     a = ap.parse_args()
+    if a.vmmu_layers:
+        LAYER.update({"end": 12, "pre": 28})
     sd = str(AP.PD / "states")
     heldout = AP.ids_file("mmmu_heldout_ids.txt")
     mm, pH, pX = AP.preds("E4/thinking/C0"), AP.preds("E1/thinking/C0"), AP.preds("E5/thinking/C0")
@@ -103,7 +107,8 @@ def main():
         res[pos] = R
         print(pos, "done", flush=True)
 
-    L = ["# Self-adapting ViEGA: VMMU → MMMU-Pro (EXPLORATORY, pre-specified: docs/adaptive_plan_FROZEN.md)", "",
+    L = ["# Self-adapting ViEGA: VMMU → MMMU-Pro (EXPLORATORY, pre-specified: docs/adaptive_plan_FROZEN.md)"
+         + (" — ADDENDUM 1: VMMU-chosen layers" if a.vmmu_layers else ""), "",
          f"{a.R} random splits of the 1,330 held-out MMMU-Pro items: {N_STREAM} feedback stream / {N_EVAL} fixed evaluation. "
          "Values: mean [2.5 %, 97.5 % over splits]. Held-out labels were already used once (09/10), so this is not an independent test.", ""]
     for pos, R in res.items():
