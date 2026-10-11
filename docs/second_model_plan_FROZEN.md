@@ -41,3 +41,15 @@ Nếu fp16 sinh NaN thì chạy lại bằng fp32 chia trên 2 GPU.
 ## Hạn chế ghi sẵn
 - Cùng họ Qwen; khác kích thước. Chưa phải lặp lại khác họ model.
 - Câu trả lời sinh bởi Q4_K_M; trạng thái ẩn đọc bằng fp16.
+
+## Phụ lục 1 (12/10/2026): sai lệch hạ tầng khi chạy (không đổi thiết kế, không đổi cách chấm)
+Dữ liệu được tạo qua 5 phiên Kaggle T4×2 (10–11/10) thay vì 1–2 phiên:
+- Phiên 1: Kaggle cắt ở 12 giờ (tiến trình sinh lời giải không bị dừng đúng hạn, tranh máy với `p_after`): 706 lời giải, 200 `p_after`.
+- Phiên 2: `kernel_sources` trỏ vào chính notebook không được Kaggle gắn → sinh lại 183 câu trùng (bỏ qua khi gộp, giữ bản đầu);
+  trích trạng thái tràn bộ nhớ (SDPA + GQA trên T4 rơi về kernel math) → kiểm tra trước thất bại, không trích.
+- Phiên 3: kết quả cũ chuyển qua dataset riêng; sửa OOM bằng cách lặp K/V thay cho GQA (`extract_states.py`, cùng phép tính);
+  kiểm tra trước ĐẠT (20/20 tệp, top-1 18/20, độ dài prompt 20/20); trích 706/706.
+- Phiên 4: sinh nốt 94 câu (800/800) và `p_after` 800/800; bước kiểm tra trước bị treo không rõ lý do → người dùng dừng phiên.
+- Phiên 5: trích 94 câu còn lại; bỏ bước kiểm tra riêng (đã đạt ở phiên 3 với cùng code), thay bằng áp cùng tiêu chí lên **toàn bộ**
+  94 tệp mới: 94/94 hữu hạn, top-1 86/92 câu trả lời chữ cái (≥ 85 %), độ dài prompt 89/92 (≥ 90 %). Thêm watchdog bỏ câu treo: không câu nào bị bỏ.
+Chấm một lần ngày 12/10 sau khi đủ 800/800 lời giải, `p_after`, trạng thái.

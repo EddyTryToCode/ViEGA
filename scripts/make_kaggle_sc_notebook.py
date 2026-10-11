@@ -9,6 +9,7 @@ from pathlib import Path
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--session", type=int, default=1)
+ap.add_argument("--hours", type=float, default=11.3)  # session deadline (capped by remaining weekly quota)
 a = ap.parse_args()
 ROOT = Path(__file__).resolve().parent.parent
 base = json.load(open(ROOT / "notebooks/Thesis_Kaggle_Runner.ipynb"))
@@ -28,7 +29,7 @@ PARALLEL = 2
 KV_TYPE = 'f16'
 SNAPSHOT_MIN = 10
 CTX_PER_SLOT = 18432
-DEADLINE_HOURS = 11.3
+DEADLINE_HOURS = {H}
 LLAMA_TAG = 'b11053'
 HF_REPO = 'Qwen/Qwen3-VL-8B-Thinking-GGUF'
 MODEL_FILE, MMPROJ_FILE = 'Qwen3VL-8B-Thinking-Q4_K_M.gguf', 'mmproj-Qwen3VL-8B-Thinking-F16.gguf'
@@ -55,6 +56,7 @@ for c in range(0, len(rows), CHUNK):
 save_outputs(verbose=False)
 """
 
+CONFIG = CONFIG.replace("{H}", f"{a.hours:.2f}")
 cells = [md("# ViEGA — self-consistency (SC1–SC4) on held-out MMMU-Pro, Kaggle T4×2\n\nPre-registered in `docs/sc_plan_FROZEN.md`. Resumes across sessions."),
          code(CONFIG)]
 for i in (2, 3, 4, 5, 6, 7, 8, 9, 10, 11):

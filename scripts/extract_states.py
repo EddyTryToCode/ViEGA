@@ -35,6 +35,10 @@ LETTERS = [chr(65 + i) for i in range(10)] + [str(i) for i in range(1, 10)]
 
 def load(model_path, device, dtype):
     from transformers import AutoProcessor, Qwen3VLForConditionalGeneration
+    import transformers.integrations.sdpa_attention as sdpa
+    # T4 has no flash kernel: SDPA with enable_gqa then falls back to the math kernel (T x T scores per head -> OOM on
+    # long reasoning traces, Kaggle 10/10). Repeating K/V instead keeps the memory-efficient kernel. Same numbers.
+    sdpa.use_gqa_in_sdpa = lambda *a, **k: False
     proc = AutoProcessor.from_pretrained(model_path)
     model = Qwen3VLForConditionalGeneration.from_pretrained(model_path, dtype=dtype, attn_implementation="sdpa").to(device).eval()
     return proc, model
