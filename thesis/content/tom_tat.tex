@@ -1,0 +1,13 @@
+\thispagestyle{empty}
+\begin{center}
+\fontsize{13pt}{1pt}\selectfont
+    \textbf{TÓM TẮT}
+\end{center}
+
+Các mô hình ngôn ngữ--thị giác có bước suy luận (``thinking'') ngày càng được dùng để giải đề thi, nhưng vẫn trả lời sai một tỉ lệ đáng kể và không cho biết khi nào câu trả lời không đáng tin. Khóa luận nghiên cứu mô hình mở Qwen3-VL-8B-Thinking trên bộ đề thi tiếng Việt VMMU theo hai hướng: tìm nguyên nhân của từng câu trả lời sai, và xây dựng tác tử ViEGA tự đánh giá độ tin cậy để quyết định giữ câu trả lời hay chuyển câu hỏi sang một mô hình mạnh hơn.
+
+Để chẩn đoán, khóa luận dùng một thang biến thể đầu vào có kiểm soát (ảnh gốc, văn bản kèm ảnh cắt, mô tả bằng lời, chỉ văn bản), so sánh ghép cặp với một lần chạy lại, kết hợp phân tích lỗi có người duyệt và kiểm tra đáp án chuẩn của bộ dữ liệu. Để tự đánh giá, khóa luận so sánh các tín hiệu độ tin cậy dạng hộp đen, xác suất và chuỗi suy luận với bộ dò tuyến tính trên trạng thái ẩn của mô hình; các giả thuyết chính được đăng ký trước và chấm một lần trên dữ liệu giữ riêng.
+
+Kết quả cho thấy mô hình cần ảnh nhưng đọc ảnh kém: thay ảnh bằng mô tả do người viết làm độ chính xác tăng từ 63,3\% lên 71,0\% ($p = 0{,}023$); khoảng 3,9\% câu của VMMU có đáp án hoặc đề đáng ngờ. Các can thiệp ngay trong mô hình (nghĩ lâu gấp đôi, tự mô tả ảnh, suy luận có cấu trúc, tự đọc chữ, tự phóng to…) không hơn nhóm đối chứng chạy lại một cách có ý nghĩa thống kê, và can thiệp khớp với nhóm lỗi không hồi phục nhiều hơn. Ngược lại, bộ dò trạng thái ẩn phân biệt câu trả lời sai tốt hơn xác suất đáp án của chính mô hình (AUROC 0,756 so với 0,697 trên 1.330 câu MMMU-Pro tiếng Anh giữ riêng) và đạt 0,703 ngay trước khi mô hình bắt đầu suy luận; trên 1.455 câu VMMU chưa dùng, kiểm định đăng ký trước cho bộ dò này AUROC 0,742, hơn đối chứng theo môn và độ dài đề (0,658); kết quả lặp lại trên mô hình thứ hai Qwen3-VL-4B-Thinking (0,792 so với 0,706). Trên tập VMMU giữ riêng, chuyển 20\% câu rủi ro nhất sang Gemini nâng độ chính xác từ 68,0\% lên 81,5\% mà không làm hỏng câu nào đang đúng. Các thí nghiệm không đạt giả thuyết (bỏ phiếu nhiều lời giải, tác tử tự thích nghi) cũng được báo cáo đầy đủ.
+
+\textit{\textbf{Từ khóa:} mô hình ngôn ngữ--thị giác, chẩn đoán lỗi, ước lượng độ tin cậy, bộ dò trạng thái ẩn, dự đoán có chọn lọc, đề thi tiếng Việt}

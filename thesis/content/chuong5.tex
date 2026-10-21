@@ -1,0 +1,490 @@
+\chapter{Thực nghiệm và đánh giá}
+\label{chap:experiments}
+
+Mọi con số trong chương này được tính từ tệp kết quả từng câu trong kho mã của đề tài; Phụ lục~\ref{app:repro} liệt kê tệp nguồn của từng bảng.
+
+\section{Môi trường và công cụ thực nghiệm}
+\label{sec:env}
+
+Mô hình chính là Qwen3-VL-8B-Thinking~\cite{bai2025qwen3vl}, chạy bằng llama.cpp (bản b11053) với trọng số lượng tử hóa Q4\_K\_M. Đây là cùng tệp trọng số và cùng phần mềm với lần chạy gốc trên VMMU. Tham số sinh được giữ giống lần chạy gốc: nhiệt độ 0, top-$k$ 40, hạt giống 3407, ngân sách suy nghĩ 12.000 token. Mô hình thứ hai, Qwen3-VL-4B-Thinking, được dùng để kiểm tra lặp lại. Mô hình mạnh dùng để chuyển tầng là Gemini Flash, gọi qua API. Câu trả lời của Gemini trên VMMU lấy từ lần chạy có sẵn của đề tài; trên MMMU-Pro, tôi chạy bổ sung.
+
+Các lượt sinh lời giải chạy trên Kaggle (2 GPU T4, miễn phí khoảng 30 giờ mỗi tuần) và trên máy thuê ở Vast.ai (2 GPU RTX 3090, cùng loại GPU với lần chạy gốc). Việc trích trạng thái ẩn dùng Hugging Face Transformers ở độ chính xác bf16. Bộ dò, thống kê và phân tích dùng scikit-learn, SciPy và NumPy.
+
+Máy miễn phí bị giới hạn thời gian còn máy thuê có thể bị ngắt bất cứ lúc nào, nên tôi viết bộ chạy thí nghiệm có thể chạy tiếp từ câu đang dở. Bộ chạy lưu đầy đủ chuỗi suy nghĩ, số token và cấu hình của từng lượt. Sau mỗi lần tải kết quả về, một bộ kiểm tra tự chấm lại, đối chiếu đáp án và tìm bản ghi trùng. Các kịch bản khác lo việc dựng máy, chạy hàng đợi, tải kết quả và dừng khi GPU gặp lỗi.
+
+Tổng chi phí tiền mặt của đề tài là \todo{tổng chi phí cuối cùng, USD}. Phần lớn là tiền thuê GPU và tiền gọi API Gemini.
+
+\section{Dữ liệu thực nghiệm}
+\label{sec:data}
+
+Bảng~\ref{tab:datasets} tóm tắt các tập dữ liệu. Tập \TapKT{} được lấy ngẫu nhiên theo từng môn, không trùng tập \TapPT{}, và không chứa các câu có đáp án sai đã được xác nhận. Mọi luật và bộ ước lượng của ViEGA được đóng băng trước khi xem kết quả trên tập \TapKT{}. Với MMMU-Pro, tôi dùng phiên bản \emph{vision}, trong đó toàn bộ đề nằm trong ảnh giống VMMU. Câu lệnh trả lời được giữ đúng như câu lệnh tiếng Việt của VMMU. Kết quả trên MMMU-Pro vì thế dùng để kiểm tra khả năng chuyển giao, không so được với bảng xếp hạng của MMMU-Pro.
+
+\begin{table}[H]
+\centering
+\caption{Các tập dữ liệu dùng trong thực nghiệm}
+\label{tab:datasets}
+\begin{tabular}{p{2.4cm}p{6.4cm}p{5.6cm}}
+\toprule
+\textbf{Tên tập} & \textbf{Thành phần} & \textbf{Vai trò} \\
+\midrule
+VMMU & 2.548 câu, 7 môn, đề tiếng Việt dạng ảnh & Đánh giá toàn bộ; kiểm tra đáp án chuẩn \\
+\TapPT{} & 210 câu VMMU có mô tả hình do người viết & Thang chẩn đoán; xây dựng \VLuat{} \\
+\TapKT{} & 200 câu VMMU ngẫu nhiên, không trùng \TapPT{} & Kiểm tra giữ riêng cho ViEGA \\
+\TapCS{} & 200 câu Qwen làm sai, lấy mẫu phân tầng theo môn và loại hình & Mở rộng chẩn đoán (mô tả do máy) \\
+\TapCN{} & 550 câu VMMU cạn ngân sách, không trùng hai tập trên & Kiểm tra can thiệp quy mô lớn \\
+\TapMP{} & 150 câu MMMU-Pro \emph{vision}, 30 môn & Kiểm tra chuyển giao của \VNhan{}, \VTuHoc{} \\
+MMMU-Pro & 1.730 câu: 400 câu học (pilot) + 1.330 câu giữ riêng & Đánh giá đăng ký trước các tín hiệu \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tập \TapMP{} có 122 câu nằm trong 1.330 câu MMMU-Pro giữ riêng. Các câu này chỉ được dùng để kiểm tra chuyển giao của \VNhan{} và \VTuHoc{}, không dùng để học hay chọn tham số của bộ dò.
+
+\subsection{Vì sao chia thành nhiều tập và vì sao kiểm tra trên đề tiếng Anh}
+\label{sec:data-why}
+
+Một câu hỏi tự nhiên là vì sao không chạy mọi thí nghiệm trên toàn bộ một bộ đề chuẩn, mà lại chia thành nhiều tập nhỏ. Thực tế, mọi phép đo rẻ đều được làm trên toàn bộ VMMU: độ chính xác của Qwen (66,25\%) và Gemini (91,17\%) trên cả 2.548 câu, phân tích cạn ngân sách trên toàn bộ 860 câu sai, kiểm tra đáp án chuẩn trên cả 169 câu mà hai mô hình cùng sai, và \VNhan{} học trên toàn bộ VMMU trừ tập \TapKT{}. Chỉ những thí nghiệm đắt hoặc cần dữ liệu giữ riêng mới dùng tập con, vì các lý do sau.
+
+Thứ nhất, \emph{chi phí tính toán}, và đây là lý do quyết định. Trên 2 GPU T4 của Kaggle, mỗi câu mất trung bình khoảng 4 phút với khoảng 4.600 token đầu ra; chạy song song 4 câu thì trung bình khoảng 1 phút một câu. Một lượt qua toàn bộ VMMU vì vậy tốn khoảng 44 giờ GPU, trong khi hạn mức miễn phí của Kaggle là 30 giờ mỗi tuần. Thang biến thể có 5 điều kiện ngoài lần chạy gốc. Chạy hết trên cả VMMU sẽ tốn hơn 200 giờ, tức khoảng 7 tuần hạn mức, vượt quá thời gian của khóa luận. Các tập con giúp mỗi thí nghiệm hoàn thành trong một hoặc hai phiên chạy.
+
+Thứ hai, \emph{mô tả hình}. Các mô hình đa phương thức hiện nay viết được mô tả hình khá chi tiết. Tôi đã dùng Gemini Flash-Lite để sinh mô tả tự động và dùng chúng để mở rộng thang biến thể sang tập \TapCS{} và tập \TapKT{} (Mục~\ref{sec:res-diag}). Nếu có đủ thời gian GPU, cách này áp dụng được cho toàn bộ VMMU. Tuy vậy, kết luận chính của thang biến thể vẫn dựa trên 210 câu có mô tả do người viết, vì hai lý do. Một là cần một chuẩn để kiểm tra mô tả máy. Trên cùng các câu, hai loại mô tả cho độ chính xác tổng gần như bằng nhau (72,9\% so với 72,4\%), nhưng chỉ khớp từng câu ở mức $\kappa = 0{,}49$, dưới ngưỡng 0,6 đặt trước. Mô tả máy dùng được cho kết luận tổng thể, nhưng chưa đủ tin cậy cho kết luận từng câu. Hai là mô tả của một mô hình mạnh hơn có thể đã ``nhìn hộ'' Qwen. Gemini có thể đọc đúng tỉ lệ trục hay chi tiết hình mà Qwen đọc sai, thậm chí để lộ gợi ý đáp án dù câu lệnh sinh đã cấm và đã lọc theo từ khóa. Khi đó, mức tăng của \MoTaThayAnh{} phản ánh một phần khả năng nhìn của Gemini chứ không chỉ điểm yếu của Qwen. Mô tả do tác giả VMMU viết độc lập với cả hai mô hình nên tránh được nhiễu này.
+
+Thứ ba, \emph{tách dữ liệu xây dựng khỏi dữ liệu kiểm tra}. Luật của \VLuat{} được rút ra sau khi xem kết quả trên tập \TapPT{}. Nếu đánh giá luật trên chính các câu đã dùng để tìm ra nó, kết quả sẽ lạc quan quá mức. Đây là nguyên tắc chia tập học, tập phát triển và tập kiểm tra quen thuộc trong học máy. Vì vậy, tập \TapKT{} được lấy ngẫu nhiên theo môn, không trùng tập \TapPT{}, và mọi luật được đóng băng trước khi xem kết quả trên nó.
+
+Ngoài ra, \emph{mỗi câu hỏi nghiên cứu cần một loại câu khác nhau}. Tập \TapPT{} chỉ có 65 câu sai, quá ít để chẩn đoán lỗi, nên tập \TapCS{} bổ sung 200 câu sai, lấy mẫu phân tầng theo môn và loại hình. Can thiệp nhắm vào câu cạn ngân sách nên được kiểm tra trên tập \TapCN{} gồm 550 câu cạn ngân sách. Nếu dùng câu ngẫu nhiên, hai phần ba số câu là câu mô hình đã làm đúng, và tác dụng của can thiệp bị pha loãng.
+
+Về ngôn ngữ, đề tài lấy tiếng Việt làm đối tượng chính. Toàn bộ chẩn đoán lỗi (RQ1) và can thiệp (RQ2) được làm trên VMMU, và tác tử cũng được kiểm tra trên đề tiếng Việt giữ riêng (tập \TapKT{}). MMMU-Pro được dùng thêm ở RQ3 vì ba lý do. Một là sau nhiều vòng phân tích, gần như mọi quyết định thiết kế đã được đưa ra sau khi nhìn vào VMMU. Tập \TapKT{} chỉ có 200 câu, sai số chuẩn khoảng $\pm$3 điểm, không đủ để so các tín hiệu với nhau một cách chắc chắn. Một bộ đề hoàn toàn mới, chưa từng dùng khi phát triển, cho phép kiểm định đăng ký trước một cách sạch. Hai là phiên bản \emph{vision} của MMMU-Pro~\cite{yue2024mmmupro} có cùng định dạng với VMMU: toàn bộ đề, hình và phương án nằm trong một ảnh. Tôi dùng trọn bộ 1.730 câu của phiên bản này. Ba là MMMU-Pro khác VMMU cả về ngôn ngữ lẫn môn học (30 môn bậc đại học so với 7 môn bậc phổ thông). Đây là phép thử chuyển giao khó, giống tình huống thực tế khi đưa tác tử vào một kỳ thi mới. Nếu tín hiệu vẫn hoạt động trên đề tiếng Anh, nó không phụ thuộc vào đặc thù của đề tiếng Việt.
+
+Chiều ngược lại, phát triển trên tiếng Anh rồi kiểm tra trên tiếng Việt, không phù hợp với mục tiêu của đề tài. Mô tả hình do người viết chỉ có trên VMMU, và câu hỏi chính của đề tài là mô hình sai ở đâu trên đề thi tiếng Việt. Để chắc rằng kết quả trên MMMU-Pro không bị ảnh hưởng bởi việc giữ câu lệnh tiếng Việt, tôi chạy thêm một kiểm tra với câu lệnh tiếng Anh. Độ chính xác không thay đổi có ý nghĩa: 57,0\% so với 55,0\%, $p = 0{,}40$ (Mục~\ref{sec:res-probe}).
+
+\section{Kết quả chẩn đoán lỗi (RQ1)}
+\label{sec:res-diag}
+
+\subsection{Độ ổn định khi chạy lại}
+
+Trên tập \TapPT{}, lần \Goc{} đạt 69,0\%, còn lần \ChayLai{} đạt 63,3\%. Có 32/210 câu (15\%) đổi kết quả: 10 câu từ sai thành đúng và 22 câu từ đúng thành sai (McNemar $p = 0{,}050$). Một lần chạy lại thứ ba trên RTX 3090 cho kết quả gần với \ChayLai{} (64,3\%; +16/$-$14; $p = 0{,}86$). Nói cách khác, dù đặt nhiệt độ 0, khoảng 15\% số câu vẫn đổi kết quả khi chạy lại. Mức nhiễu này ngang hoặc lớn hơn tác dụng của nhiều can thiệp, nên mọi biến thể đều được so với \ChayLai{}.
+
+\subsection{Thang biến thể trên tập \TapPT{}}
+
+Bảng~\ref{tab:ladder-res} và Hình~\ref{fig:ladder} trình bày kết quả của thang biến thể trên tập \TapPT{}.
+
+\begin{table}[H]
+\centering
+\caption{Độ chính xác của các biến thể đầu vào trên tập \TapPT{}, so ghép cặp với \ChayLai{}}
+\label{tab:ladder-res}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Biến thể} & \textbf{Độ chính xác} & \textbf{Sai$\to$đúng / đúng$\to$sai} & \textbf{McNemar $p$} \\
+\midrule
+\ChayLai{} (mốc) & 63,3\% & -- & -- \\
+\TachChu{} -- chữ + ảnh cắt & 66,2\% & 28 / 22 & không có ý nghĩa \\
+\TachChuMoTa{} -- như trên + mô tả & 69,5\% & 30 / 17 & 0,08 \\
+\MoTaThayAnh{} -- chữ + mô tả, không ảnh & \textbf{71,0\%} & 30 / 14 & \textbf{0,023} \\
+\BoHinh{} -- chỉ chữ & 48,6\% & 28 / 59 & 0,001 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, bar width=18pt, width=12cm, height=5.6cm, ymin=40, ymax=78,
+  ylabel={Độ chính xác (\%)}, symbolic x coords={a,b,c,d,e}, xtick=data, xticklabels={\ChayLai{},\TachChu{},\TachChuMoTa{},\MoTaThayAnh{},\BoHinh{}},
+  nodes near coords, nodes near coords style={font=\scriptsize}, every node near coord/.append style={/pgf/number format/use comma},
+  tick label style={font=\small}, label style={font=\small}, enlarge x limits=0.15, axis lines*=left,
+  xticklabel style={font=\footnotesize, rotate=20, anchor=north east}]
+\addplot[fill=gray!55] coordinates {(a,63.3) (b,66.2) (c,69.5) (d,71.0) (e,48.6)};
+\end{axis}
+\end{tikzpicture}
+\caption{Độ chính xác trên tập \TapPT{} theo biến thể đầu vào. Bỏ ảnh (\BoHinh{}) làm giảm mạnh độ chính xác, trong khi thay ảnh bằng mô tả (\MoTaThayAnh{}) làm tăng độ chính xác.}
+\label{fig:ladder}
+\end{figure}
+
+Bỏ hẳn thông tin hình (\BoHinh{}) làm độ chính xác giảm 14,7 điểm ($p = 0{,}001$), vậy phần lớn câu trong VMMU thực sự cần hình. Nhưng khi hình được diễn đạt bằng lời (\MoTaThayAnh{}), mô hình lại làm tốt hơn lúc tự nhìn ảnh, tăng 7,7 điểm ($p = 0{,}023$). Tách riêng phần chữ (\TachChu{}) không giúp có ý nghĩa thống kê. Nút thắt vì vậy nằm ở việc đọc hiểu hình chứ không ở việc đọc chữ trong ảnh, khớp với nhận xét của nhóm tác giả VMMU~\cite{dang2025vmmu} và cùng chiều với Lost in Perception~\cite{jaiswal2026lost}.
+
+\subsection{Mô tả do máy và mở rộng sang tập \TapCS{}}
+
+Trên 203 câu của tập \TapPT{} có đủ cả hai bản mô tả, \MoTaThayAnh{} với mô tả do Gemini Flash-Lite sinh đạt 72,9\%, tương đương bản do người viết (72,4\%; +21/$-$20; $p = 1{,}0$). Tiêu chí về độ chính xác (chênh không quá 5 điểm) đạt, nhưng hệ số $\kappa$ giữa kết quả đúng/sai từng câu ở hai bản chỉ là 0,49, thấp hơn ngưỡng 0,6 đặt trước. Hai bản mô tả cho cùng độ chính xác tổng nhưng khác nhau trên từng câu, nên kết quả quy lỗi từng câu dựa trên mô tả máy chỉ nên coi là gần đúng.
+
+Trên tập \TapCS{} gồm 200 câu mà lần chạy gốc làm sai, chỉ riêng lần \ChayLai{} đã làm đúng 20,0\% số câu. Biến thể \MoTaThayAnh{} dùng mô tả máy làm đúng 30,8\%, hơn hẳn lần chạy lại (+37/$-$17; $p = 0{,}009$). Biến thể \TachChu{} đạt 25,8\%, không khác có ý nghĩa ($p = 0{,}23$). Theo quy tắc quy lỗi ở Mục~\ref{sec:attribution}, 200 câu của tập \TapCS{} phân bố như sau: 40 câu không ổn định, 33 câu tích hợp chữ--hình, 22 câu bằng chứng thị giác, 99 câu suy luận hoặc kiến thức, và 6 câu thiếu biến thể. Khoảng một nửa số lỗi vẫn còn dù hình đã được mô tả bằng lời.
+
+Ngược lại, trên tập \TapKT{} lấy ngẫu nhiên (gồm cả câu đúng lẫn câu sai), \MoTaThayAnh{} với mô tả máy \emph{không} giúp: 67,5\% so với 66,5\% (+19/$-$21; $p = 0{,}87$). Mô tả sửa được một số câu sai nhưng cũng làm hỏng một số câu đang đúng, và trên phân bố tự nhiên hai phần này bù trừ nhau. Áp dụng mô tả cho mọi câu vì vậy không có lợi.
+
+\subsection{Cạn ngân sách suy nghĩ là dấu hiệu lỗi mạnh}
+
+Trong 860 câu lần chạy gốc làm sai, 401 câu (46,6\%) dùng hết đúng ngân sách 12.000 token suy nghĩ. Độ chính xác của các câu cạn ngân sách là 38,1\%, so với 75,8\% ở các câu còn lại. Trên lần \ChayLai{} của tập \TapPT{}, hai con số tương ứng là 29\% và 75\%. Tỉ lệ cạn ngân sách khác nhau rõ giữa các môn: 102/150 câu sai của môn Vật lý cạn ngân sách, trong khi Địa lý chỉ có 13/116. Tín hiệu này có ngay lúc suy luận, và tôi dùng nó làm \VLuat{}.
+
+\subsection{Chất lượng đáp án chuẩn của VMMU}
+
+Trong 169 câu mà cả Qwen lẫn Gemini cùng sai, ít nhất 94 câu (55,6\%) có đáp án hoặc đề đáng ngờ. Các vấn đề gồm: đáp án sai; đề không hợp lệ, ví dụ mất phương án hoặc có hai phương án giống hệt nhau; hai câu trùng nhau nhưng mang đáp án khác nhau; và đáp án lộ ngay trong ảnh. Con số này tương ứng khoảng 3,9\% toàn bộ benchmark và là cận dưới, vì các câu mà mô hình trả lời đúng chưa được kiểm tra. Người nghiên cứu đã đối chiếu và xác nhận 34/34 câu đáp án sai ở mức tin cậy cao. Khi loại các câu đáng ngờ, độ chính xác của Qwen tăng từ 66,25\% lên 68,9\%, còn của Gemini tăng từ 91,17\% lên 94,9\%. Bộ đề đang chấm thấp cả hai mô hình, và khoảng 11\% trong 860 câu Qwen bị chấm sai có thể không phải lỗi của mô hình. Các phân tích lỗi phía sau đều loại những câu này.
+
+\subsection{Phân tích lỗi có người duyệt}
+
+Trong 100 câu sai được phân tích, 79 câu vẫn sai khi chạy lại. Người duyệt đồng ý với 97/100 nhãn đề xuất và đánh dấu không chắc 3 nhãn. 32 câu bị loại khỏi phân tích chính: 12 câu được xác định không phải lỗi của mô hình (đề hoặc đáp án có vấn đề) và 20 câu không đủ căn cứ để gán nhãn. Bảng~\ref{tab:failures} trình bày phân bố lỗi trên 58 câu có đáp án đã được kiểm chứng.
+
+\begin{table}[H]
+\centering
+\caption{Phân bố loại lỗi trên 58 câu có đáp án đã kiểm chứng}
+\label{tab:failures}
+\begin{tabular}{lcp{8.2cm}}
+\toprule
+\textbf{Nhóm lỗi} & \textbf{Số câu} & \textbf{Ví dụ điển hình} \\
+\midrule
+Kiến thức & 24 & Nhầm ý nghĩa biển báo giao thông; chọn sai loại biểu đồ cho yêu cầu ``thể hiện sự thay đổi cơ cấu'' \\
+Bằng chứng thị giác & 19 & Đọc nhầm số liệu giữa hai đường trên cùng một đồ thị \\
+Không hội tụ & 8 & Lặp lại cùng một hướng thử hàng chục lần tới khi cạn ngân sách \\
+Suy luận & 3 & Đủ dữ kiện nhưng tính toán sai \\
+Tích hợp chữ--hình & 1 & Đọc sai chữ của đề trong ảnh \\
+Khác & 3 & Suy ra đúng kết luận nhưng ghi nhầm chữ cái đáp án \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Nhóm lỗi lớn nhất là thiếu hoặc sai kiến thức, tập trung ở Luật giao thông và các quy ước của môn Địa lý. Nhóm thứ hai là đọc sai hình. Hai nhóm này chiếm 43/58 câu (74\%). Kết quả khớp với thang biến thể: phần lỗi sửa được bằng mô tả thuộc nhóm thị giác, còn phần lớn lỗi còn lại cần kiến thức mà mô hình không có.
+
+\section{Kết quả các can thiệp lúc suy luận (RQ2)}
+\label{sec:res-interv}
+
+Bảng~\ref{tab:interventions} trình bày kết quả của các can thiệp đã chạy (danh sách đầy đủ và trạng thái ở Bảng~\ref{tab:all-interventions}).
+
+\begin{table}[H]
+\centering
+\caption{Kết quả các can thiệp lúc suy luận, so ghép cặp trên cùng các câu}
+\label{tab:interventions}
+\begin{tabular}{p{4.6cm}p{3.6cm}p{3.4cm}p{2.6cm}}
+\toprule
+\textbf{Can thiệp} & \textbf{Quy mô} & \textbf{Kết quả} & \textbf{Kết luận} \\
+\midrule
+\NghiGapDoi{} (24.000 token) & 55 câu cạn ngân sách của \TapPT{} & 29,1\% $\to$ 30,9\% (+8/$-$7) & Không hiệu quả \\
+\TuMoTa{}, chỉ cho câu cạn ngân sách & Toàn bộ VMMU (641 câu cạn ngân sách) & 67,1\% $\to$ 67,3\% (+117/$-$112; $p = 0{,}79$) & Không hiệu quả \\
+\TuMoTa{} so với chạy lại & 544 câu cạn ngân sách (tập \TapCN{}) & 39,2\% so với 41,4\% (+90/$-$102; $p = 0{,}43$) & Không hơn chạy lại \\
+\NhacChot{} & 65 câu sai của \TapPT{} & 16,9\% so với 15,4\% (+6/$-$5; $p = 1{,}00$) & Không hơn chạy lại \\
+\KhungLL{} & 65 câu sai của \TapPT{} & 26,2\% so với 15,4\% (+12/$-$5; $p = 0{,}14$) & Chưa có ý nghĩa \\
+\TuDocChu{} & 65 câu sai của \TapPT{} & 30,8\% so với 15,4\% (+15/$-$5; $p = 0{,}04$) & Mất ý nghĩa sau hiệu chỉnh Holm \\
+\TuPhongTo{} & 65 câu sai của \TapPT{} & 29,2\% so với 15,4\% (+14/$-$5; $p = 0{,}06$) & Chưa có ý nghĩa \\
+\TuMoTa{} & 65 câu sai của \TapPT{} & 29,2\% so với 15,4\% (+16/$-$7; $p = 0{,}09$) & Chưa có ý nghĩa \\
+\NhoCauGiong{} (thử nhỏ) & 60 câu rủi ro cao, giữ riêng & 30,0\% $\to$ 26,7\% (+7/$-$9; $p = 0{,}80$); so với \NhoNgauNhien{} +6/$-$6 & Không hiệu quả \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Năm can thiệp cuối trong bảng được chạy trên cùng 65 câu sai của tập \TapPT{}, cùng cấu hình máy chủ, và cùng so với một lần \ChayLai{} (15,4\% số câu thành đúng). Ba can thiệp \NhacChot{}, \TuDocChu{} và \TuPhongTo{} được chạy bổ sung ngày 19/10 (Mục~\ref{sec:interventions}). \NhacChot{}, tức chỉ yêu cầu mô hình kiểm tra lại và chốt đáp án, cho kết quả ngang chạy lại. Bốn can thiệp còn lại, mỗi can thiệp đưa thêm cho mô hình một dạng thông tin hay cấu trúc, đều làm đúng thêm khoảng 11 đến 15 điểm so với chạy lại. Tuy vậy, sau hiệu chỉnh Holm cho năm phép so sánh, không can thiệp nào còn ý nghĩa thống kê ($p_{\text{Holm}} \ge 0{,}21$). Trên 40 câu vốn đúng, \TuDocChu{} (36/40 còn đúng) và \TuPhongTo{} (34/40) không gây hại hơn chạy lại (34/40). \TuMoTa{} thì có gây hại: trên 145 câu vốn đúng, nó làm sai 20 câu mà chạy lại giữ đúng, và chỉ sửa ngược lại 9 câu.
+
+Giả thuyết đăng ký trước rằng can thiệp khớp với nhóm lỗi hồi phục nhiều hơn không được ủng hộ. Trên 30 câu thuộc nhóm tích hợp chữ--hình hoặc nhóm bằng chứng thị giác, các can thiệp khớp nhóm (\TuDocChu{} cho nhóm tích hợp, \TuPhongTo{} cho nhóm thị giác) hồi phục 11/30 câu (36,7\%), các can thiệp không khớp hồi phục 29/90 (32,2\%), chênh $+0{,}044$ [$-0{,}100$; $+0{,}200$]. Kết quả giống nhau khi giữ cả câu có đáp án chuẩn đáng ngờ và khi bỏ \TuMoTa{}. Giả thuyết \KhungLL{} hơn cả \ChayLai{} lẫn \NhacChot{} cũng không đạt: $+12/-5$ và $+9/-3$, $p_{\text{Holm}} = 0{,}29$ cho cả hai. Nói cách khác, có dấu hiệu yếu rằng đưa thêm thông tin giúp được một phần câu sai, nhưng loại thông tin đưa vào không cần khớp với nhóm lỗi đã chẩn đoán. Với cỡ mẫu 65 câu, các chênh lệch cỡ 10 điểm chưa đủ để kết luận.
+
+Ở quy mô lớn hơn, kết quả rõ hơn. Khi được nghĩ gấp đôi, 32/55 câu vẫn dùng hết 24.000 token: các chuỗi suy nghĩ này không hội tụ, không phải thiếu thời gian. Với tự mô tả ảnh, trên 544 câu của tập \TapCN{}, lần chạy lại còn sửa được nhiều câu hơn. Đây là lời nhắc rằng các chênh lệch cỡ 10 điểm trên 65 câu ở trên có thể không lặp lại trên mẫu lớn. Kết quả âm tính này khớp với phân tích lỗi: mô hình không tự bù được kiến thức mà nó không có.
+
+\section{Kết quả của tác tử ViEGA trên VMMU (RQ3)}
+\label{sec:res-viega-vmmu}
+
+\subsection{Chế độ ngân sách}
+
+Trên tập \TapKT{}, Qwen một mình đạt 68,0\% và Gemini một mình đạt 93,5\%. \VLuat{}, chuyển khi cạn ngân sách tương ứng với chuyển 25\% số câu, đạt 83,5\%. Bảng~\ref{tab:v1} so sánh \VNhan{} với chuyển ngẫu nhiên cùng tỉ lệ.
+
+\begin{table}[H]
+\centering
+\caption{\VNhan{} trên tập \TapKT{} (200 câu VMMU giữ riêng)}
+\label{tab:v1}
+\begin{tabular}{ccccc}
+\toprule
+\textbf{Ngân sách} & \textbf{Thực chuyển} & \textbf{\VNhan{}} & \textbf{Ngẫu nhiên} & \textbf{So với Qwen một mình} \\
+\midrule
+10\% & 9,0\% & 74,0\% & 70,3\% & +12/$-$0; $p = 5\cdot10^{-4}$ \\
+20\% & 20,5\% & \textbf{81,5\%} & 73,2\% & +27/$-$0; $p = 1{,}5\cdot10^{-8}$ \\
+30\% & 27,5\% & 84,5\% & 75,0\% & +33/$-$0; $p = 2{,}3\cdot10^{-10}$ \\
+40\% & 34,0\% & 86,5\% & 76,7\% & +38/$-$1; $p = 1{,}5\cdot10^{-10}$ \\
+50\% & 45,5\% & 89,0\% & 79,5\% & +44/$-$2; $p = 3{,}1\cdot10^{-11}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\VNhan{} luôn hơn chuyển ngẫu nhiên cùng tỉ lệ, từ 3,7 đến 9,8 điểm. Đến ngân sách 30\%, \VNhan{} không làm hỏng câu nào mà Qwen đang làm đúng. Trên toàn bộ VMMU (2.514 câu sau khi loại 34 câu đáp án sai), \VLuat{} nâng độ chính xác từ 67,1\% lên 79,4\% khi chuyển khoảng 25\% số câu.
+
+\subsection{Học từ kinh nghiệm không cần đáp án (\VTuHoc{})}
+
+Bảng~\ref{tab:v2} trình bày kết quả của \VTuHoc{}. Trên dòng 2.314 câu VMMU, với 5 thứ tự ngẫu nhiên, \VTuHoc{} ở ngân sách 30\% đạt $79{,}9 \pm 0{,}5$\%, so với 74,4\% của chuyển ngẫu nhiên cùng tỉ lệ. Sau dòng câu đầu tiên, bộ nhớ của tác tử chứa 592 kinh nghiệm, và bộ ước lượng đã được cập nhật qua 23 phiên bản. Khi đóng băng và đem dùng trên các tập khác, \VTuHoc{} đạt gần bằng \VNhan{} dù không dùng đáp án đúng nào.
+
+\begin{table}[H]
+\centering
+\caption{So sánh \VTuHoc{} (không dùng đáp án), \VNhan{} (có đáp án) và chuyển ngẫu nhiên}
+\label{tab:v2}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Tập (ngân sách 30\%)} & \textbf{\VTuHoc{}} & \textbf{\VNhan{}} & \textbf{Chỉ độ dài} & \textbf{Ngẫu nhiên} \\
+\midrule
+\TapKT{} -- VMMU giữ riêng (200 câu) & 83,5\% & 85,0\% & 84,0\% & 75,7\% \\
+\TapMP{} -- MMMU-Pro (150 câu) & 65,3\% & 65,3\% & 64,7\% & 61,6\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Riêng độ dài suy nghĩ đã cho kết quả gần bằng \VNhan{} và \VTuHoc{}, tức phần lớn sức mạnh của các bộ ước lượng hộp đen đến từ tín hiệu cạn ngân sách.
+
+\subsection{Chế độ bảo đảm}
+
+Bảng~\ref{tab:guarantee-T} trình bày chế độ bảo đảm trên tập \TapKT{}, với ngưỡng hiệu chỉnh bằng SGR ($\delta = 0{,}05$) trên phần còn lại của VMMU. Mọi mục tiêu sai số đều được đáp ứng. Ví dụ, với mục tiêu 15\%, tác tử giữ 45\% câu trả lời của Qwen với sai số thực tế 8,9\% và đạt độ chính xác chung 90,5\%.
+
+\begin{table}[H]
+\centering
+\caption{Chế độ bảo đảm trên tập \TapKT{} (tập hiệu chỉnh và tập kiểm tra cùng phân bố)}
+\label{tab:guarantee-T}
+\begin{tabular}{ccccc}
+\toprule
+\textbf{Mục tiêu sai số} & \textbf{Tỉ lệ giữ} & \textbf{Sai số thực tế} & \textbf{Đạt?} & \textbf{Độ chính xác chung} \\
+\midrule
+10\% & 8,0\% & 0,0\% & có & 93,5\% \\
+15\% & 45,0\% & 8,9\% & có & 90,5\% \\
+20\% & 63,0\% & 13,5\% & có & 87,0\% \\
+25\% & 73,5\% & 17,0\% & có & 83,5\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Khi chuyển sang MMMU-Pro mà vẫn dùng ngưỡng hiệu chỉnh trên VMMU, bảo đảm không còn đúng. Trên 1.430 câu, với mục tiêu 25\%, tác tử giữ 76\% câu nhưng sai số thực tế là 36,1\%. Điều này đúng như lý thuyết: SGR chỉ có hiệu lực khi hai tập cùng phân bố. Ở chế độ ngân sách, bộ ước lượng \VNhan{} đóng băng từ VMMU vẫn hơn chuyển ngẫu nhiên trên MMMU-Pro, nhưng mức hơn chỉ từ 2 đến 4 điểm (ví dụ +3,9 điểm [+2,2; +5,6] ở ngân sách 20\%).
+
+\section{So sánh các tín hiệu độ tin cậy trên MMMU-Pro (đăng ký trước)}
+\label{sec:res-probe}
+
+\subsection{Kết quả chính trên mô hình 8B}
+
+Bảng~\ref{tab:signals-res} so sánh tất cả các tín hiệu trên cùng 1.330 câu MMMU-Pro giữ riêng. Trên tập này, Qwen đúng 55,8\%. Bộ dò chính được học trên 400 câu MMMU-Pro (pilot) cộng hai tập \TapPT{} và \TapCN{} của VMMU.
+
+\begin{table}[H]
+\centering
+\caption{AUROC dự đoán câu trả lời sai trên 1.330 câu MMMU-Pro giữ riêng (Qwen3-VL-8B-Thinking)}
+\label{tab:signals-res}
+\begin{tabular}{llc}
+\toprule
+\textbf{Nhóm} & \textbf{Tín hiệu} & \textbf{AUROC [KTC 95\%]} \\
+\midrule
+Hộp đen & Độ dài suy nghĩ & 0,637 [0,607; 0,668] \\
+ & Tự báo tin cậy 0--100 & 0,608 [0,587; 0,629] \\
+ & P(True) & 0,566 [0,534; 0,598] \\
+Xác suất & $\pafter$ & 0,697 [0,668; 0,727] \\
+ & $\pdirect$ & 0,554 [0,525; 0,585] \\
+Thị giác & Điểm thông tin ảnh (VAUQ rút gọn) & 0,577 [0,547; 0,608] \\
+Chuỗi token & DeepConf trung bình & 0,578 [0,547; 0,609] \\
+ & DeepConf nhóm thấp nhất & 0,701 [0,674; 0,728] \\
+ & Entropy token trung bình & 0,522 [0,490; 0,554] \\
+Nội tại & \DoTruoc{} (trước khi suy nghĩ) & 0,703 [0,675; 0,729] \\
+ & \DoGiua{} & 0,680 [0,653; 0,709] \\
+ & \DoSau{} & \textbf{0,756 [0,730; 0,781]} \\
+ & \DoSau{} không nhãn (nhãn giả từ $\pafter$) & 0,672 [0,643; 0,703] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Cả hai giả thuyết chính đều đạt sau hiệu chỉnh Holm. Với Chính-1, \DoSau{} hơn $\pafter$ $+0{,}059$ [$+0{,}035$; $+0{,}082$], $p < 0{,}001$. Với Chính-2, \DoTruoc{} đạt 0,703, vượt ngưỡng 0,62 đặt trước, và hơn $\pdirect$ $+0{,}148$ [$+0{,}109$; $+0{,}189$]. \DoTruoc{} cũng hơn một bộ ước lượng chỉ dùng độ dài đề và môn học (AUROC 0,589) $+0{,}113$. Thông tin mà \DoTruoc{} đọc được vì thế không chỉ là độ dài hay môn học của câu hỏi.
+
+Các tín hiệu dựa trên trung bình toàn chuỗi (NLL, entropy, DeepConf trung bình) gần như đoán ngẫu nhiên trên chuỗi suy nghĩ dài. Chỉ biến thể DeepConf ``nhóm thấp nhất'' đạt mức tương đương $\pafter$. Điều này phù hợp với cách DeepConf~\cite{fu2025deep} dựa vào các đoạn có độ tin cậy thấp thay vì trung bình cả chuỗi. Khi loại các câu cạn ngân sách, kết quả chính vẫn giữ: \DoSau{} đạt 0,747 so với 0,683 của $\pafter$.
+
+Trên tập \TapKT{} của VMMU, bộ dò \DoSau{} cùng cấu hình đạt AUROC 0,824. Nhưng bộ dò học chỉ trên VMMU rồi chuyển sang MMMU-Pro thì kém hẳn, \DoSau{} chỉ đạt 0,639. Bộ dò cần vài trăm câu có nhãn của miền đích: với 200 câu pilot, AUROC của \DoSau{} đạt 0,733 nếu chỉ học trên pilot và 0,746 nếu học cả pilot lẫn VMMU.
+
+Hình~\ref{fig:auroc} so sánh các tín hiệu chính trên hai mô hình.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[xbar, bar width=6pt, width=12.5cm, height=7.2cm, xmin=0.5, xmax=0.82,
+  xlabel={AUROC dự đoán câu sai}, symbolic y coords={pdirect,len,deepconf,pafter,pre,end}, ytick=data,
+  yticklabels={$\pdirect$, Độ dài suy nghĩ, DeepConf nhóm thấp nhất, $\pafter$, \DoTruoc{}, \DoSau{}},
+  legend style={at={(0.98,0.03)}, anchor=south east, font=\small}, tick label style={font=\small}, label style={font=\small},
+  x tick label style={/pgf/number format/use comma, /pgf/number format/fixed, /pgf/number format/precision=2},
+  enlarge y limits=0.12, axis lines*=left]
+\addplot[fill=gray!75] coordinates {(0.554,pdirect) (0.637,len) (0.701,deepconf) (0.697,pafter) (0.703,pre) (0.756,end)};
+\addplot[fill=gray!25] coordinates {(0.534,pdirect) (0.676,len) (0.729,deepconf) (0.706,pafter) (0.771,pre) (0.792,end)};
+\legend{Qwen3-VL-8B (1.330 câu), Qwen3-VL-4B (400 câu)}
+\end{axis}
+\end{tikzpicture}
+\caption{AUROC của các tín hiệu chính trên MMMU-Pro. Bộ dò trạng thái ẩn đứng đầu trên cả hai mô hình.}
+\label{fig:auroc}
+\end{figure}
+
+\subsection{Lặp lại trên mô hình thứ hai}
+
+Trên Qwen3-VL-4B-Thinking, bộ dò học trên 400 câu pilot và được kiểm tra trên 400 câu giữ riêng. Mô hình 4B đúng 51,2\% các câu kiểm tra; trên cùng các câu đó, mô hình 8B đúng 57,0\%. Cả hai giả thuyết lặp lại đều đạt. Với Lặp-1, \DoSau{} đạt 0,792 so với 0,706 của $\pafter$, chênh $+0{,}086$ [$+0{,}044$; $+0{,}126$]. Với Lặp-2, \DoTruoc{} đạt 0,771 và hơn $\pdirect$ $+0{,}236$ [$+0{,}166$; $+0{,}311$]. Trên mô hình nhỏ hơn, bộ dò còn phân biệt tốt hơn, nên kết quả chính không chỉ đúng với riêng mô hình 8B.
+
+\subsection{So với bỏ phiếu nhiều lời giải}
+
+Trên 120 câu có đủ 5 lời giải (giải tham lam một lần cộng 4 lần lấy mẫu), mức bất đồng giữa các lời giải đạt AUROC 0,648. Con số này thấp hơn \DoSau{} (0,714) và $\pafter$ (0,663), dù chi phí gấp khoảng 5,5 lần số token. Dù vậy, cả Phiếu-1 và Phiếu-2 đều không đạt. Với Phiếu-1, chênh lệch $+0{,}066$ [$-0{,}040$; $+0{,}165$] có $p = 0{,}040$, không đủ nhỏ sau hiệu chỉnh Holm. Với Phiếu-2, bỏ phiếu 5 lời giải đạt 62,5\% so với 55,8\% của giải một lần (+14/$-$6), nhưng $p = 0{,}058$. Với 120 câu, thí nghiệm không đủ lực thống kê để kết luận. Ở mức mô tả, nếu chỉ bỏ phiếu cho một phần ba số câu rủi ro nhất theo \DoSau{}, độ chính xác đạt 61,7\% với chi phí 2,33 lần, gần bằng bỏ phiếu cho mọi câu.
+
+Một kiểm tra phụ cho thấy đổi câu lệnh từ tiếng Việt sang tiếng Anh không làm độ chính xác thay đổi có ý nghĩa (MMMU-Pro: 57,0\% so với 55,0\%, $p = 0{,}40$; VMMU, tập \TapPT{}: 63,3\% so với 65,7\%, $p = 0{,}51$).
+
+\subsection{Thử nâng cấp bộ dò (thăm dò)}
+\label{sec:probe-upgrade}
+
+Bộ dò chính là một hồi quy logistic trên một lớp. Để kiểm tra lựa chọn này, tôi thử sáu biến thể trên chính các trạng thái ẩn đã trích xuất, không cần chạy lại mô hình. Kế hoạch được ghi lại trước khi chạy: mọi siêu tham số và việc chọn biến thể tốt nhất đều làm bằng kiểm định chéo trên tập học, và mọi biến thể đều được báo cáo. Một biến thể chỉ được coi là nâng cấp khi nó thắng bản chính trong kiểm định chéo và chênh lệch AUROC trên tập kiểm tra có khoảng tin cậy không chứa 0. Vì 1.330 câu giữ riêng đã được dùng để chấm Chính-1 và Chính-2, phần này chỉ là thăm dò. Bảng~\ref{tab:probe-upgrade} trình bày kết quả.
+
+\begin{table}[H]
+\centering
+\caption{Các biến thể của bộ dò \DoSau{} trên 1.330 câu MMMU-Pro giữ riêng (thăm dò)}
+\label{tab:probe-upgrade}
+\small
+\begin{tabular}{p{6.2cm}ccc}
+\toprule
+\textbf{Biến thể} & \textbf{AUROC} & \textbf{Chênh với bản chính [KTC 95\%]} & \textbf{Chuyển 20\%} \\
+\midrule
+Bản chính: logistic, một lớp & 0,756 & -- & 63,8\% \\
+Ghép 8 lớp (PCA 256 chiều) & 0,768 & $+0{,}013$ [$+0{,}001$; $+0{,}025$] & 64,5\% \\
+Ghép 5 vị trí dọc chuỗi suy nghĩ & 0,763 & $+0{,}007$ [$-0{,}005$; $+0{,}020$] & 64,4\% \\
+Mạng MLP một lớp ẩn & 0,700 & $-0{,}055$ [$-0{,}075$; $-0{,}037$] & 64,1\% \\
+Xếp chồng: bộ dò, $\pafter$, DeepConf, độ dài & \textbf{0,773} & $+0{,}017$ [$+0{,}008$; $+0{,}026$] & 64,5\% \\
+Thêm 400 câu VMMU vào tập học & 0,772 & $+0{,}016$ [$+0{,}004$; $+0{,}028$] & 63,9\% \\
+Nhãn định tuyến: Qwen sai và Gemini đúng & -- & -- & 64,4\% \\
+\midrule
+Chuyển ngẫu nhiên / lý tưởng & -- & -- & 61,0\% / 75,8\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Có ba nhận xét. Thứ nhất, mạng phi tuyến kém hơn hẳn hồi quy logistic ($-0{,}055$): với khoảng 1.160 câu học và vectơ 4.096 chiều, mô hình phức tạp hơn nhiều khả năng bị quá khớp (điểm kiểm định chéo trên tập học cũng thấp nhất, 0,686). Kết quả này ủng hộ lựa chọn bộ dò tuyến tính, phù hợp với khuyến nghị dùng bộ dò đơn giản của Hewitt và Liang~\cite{hewitt2019designing}. Thứ hai, ghép nhiều lớp, thêm dữ liệu và kết hợp bộ dò với các tín hiệu khác đều cải thiện thật nhưng nhỏ, khoảng $+0{,}01$ đến $+0{,}02$ AUROC. Khi chuyển 20\% câu sang Gemini, mức cải thiện chưa tới 1 điểm. Thứ ba, khoảng cách giữa bộ dò tốt nhất (64,5\%) và cách chuyển lý tưởng (75,8\%) còn hơn 11 điểm. Tối ưu bộ phân loại trên cùng một vectơ không lấp được khoảng cách này; muốn tiến xa hơn cần thông tin mới, chẳng hạn nhiều câu có nhãn của đề đích hơn (Mục~\ref{sec:res-adaptive}) hoặc trạng thái ẩn của từng token.
+
+Hai tính chất khác của bộ dò quan trọng khi dùng làm cổng quyết định trong tác tử. Thứ nhất, trên 1.330 câu MMMU-Pro giữ riêng, đầu ra của bộ dò đã được hiệu chỉnh tốt mà không cần bước hiệu chỉnh riêng: sai số hiệu chỉnh kỳ vọng (ECE) là 0,046 với \DoSau{} và 0,040 với \DoTruoc{}. Chẳng hạn, trong nhóm câu được dự báo rủi ro 0,2--0,3, tỉ lệ sai thực tế là 27,9\%. Hiệu chỉnh Platt thêm vào lại làm kết quả kém đi. Thứ hai, \DoTruoc{} cho phép quyết định trước khi mô hình suy nghĩ. Nếu chuyển ngay 20\% câu rủi ro nhất sang Gemini, độ chính xác tăng từ 55,8\% lên 62,9\% (chuyển ngẫu nhiên: 61,0\%), và Qwen không phải sinh 22,8\% tổng số token suy nghĩ, vì các câu rủi ro cũng là các câu có chuỗi suy nghĩ dài. Trên đề tiếng Việt, với 200 câu tập \TapKT{} không có trong tập học, cùng bộ dò đạt AUROC 0,742; chuyển sớm 20\% câu nâng độ chính xác từ 68,0\% lên 78,0\% (chuyển ngẫu nhiên: 73,1\%) và bớt 35,6\% token suy nghĩ. Tuy vậy, xác suất trên đề tiếng Việt lệch hơn (ECE 0,130), nên nếu dùng ngưỡng xác suất cố định trên một bộ đề mới thì cần hiệu chỉnh lại ngưỡng trên dữ liệu của bộ đề đó. Chi phí của \DoTruoc{} chỉ là một lượt đọc đề và ảnh: trên MMMU-Pro, bước đọc đề mất trung bình 2,6 giây, so với 58,5 giây cho bước sinh lời giải. Bản thân phép chấm là một tích vô hướng, mất vài micro giây trên CPU. Bộ dò được xuất thành tệp trọng số nhỏ để gọi trực tiếp từ tác tử, không cần huấn luyện lại mô hình.
+
+\subsection{Đánh giá tổng hợp bằng các thước đo chuẩn}
+\label{sec:final-eval}
+
+Để so sánh với các công trình khác, tôi đánh giá lại các tín hiệu trên cả hai tập kiểm tra bằng ba nhóm thước đo chuẩn. Nhóm thứ nhất là các thước đo phát hiện câu sai và dự đoán có chọn lọc: AUROC, AURC và E-AURC~\cite{geifman2017selective}. AURC là diện tích dưới đường rủi ro--độ phủ khi giữ lại các câu ít rủi ro nhất trước; E-AURC là phần vượt so với thứ tự lý tưởng; cả hai càng nhỏ càng tốt. Nhóm thứ hai đo chất lượng xác suất: Brier, NLL và ECE. Nhóm thứ ba là các thước đo định tuyến của RouteLLM~\cite{ong2024routellm}: PGR là phần khoảng cách giữa mô hình yếu (Qwen) và mô hình mạnh (Gemini) được lấy lại, APGR là PGR trung bình trên các tỉ lệ gọi mô hình mạnh từ 10\% đến 100\%, và CPT(80\%) là tỉ lệ gọi mô hình mạnh tối thiểu để lấy lại 80\% khoảng cách. Chọn ngẫu nhiên cho APGR kỳ vọng 0,55 và CPT(80\%) bằng 80\%. Bảng~\ref{tab:final-eval} tóm tắt kết quả; đây là phân tích lại trên các tập đã chấm, không phải kiểm định mới.
+
+\begin{table}[H]
+\centering
+\caption{Các tín hiệu độ tin cậy theo thước đo chuẩn. VMMU: 200 câu tập \TapKT{}; MMMU-Pro: 1.330 câu giữ riêng. AURC, ECE, CPT càng nhỏ càng tốt}
+\label{tab:final-eval}
+\small
+\begin{tabular}{lcccc|cccc}
+\toprule
+& \multicolumn{4}{c|}{\textbf{VMMU (tiếng Việt)}} & \multicolumn{4}{c}{\textbf{MMMU-Pro (tiếng Anh)}} \\
+\textbf{Tín hiệu} & AUROC & AURC & ECE & APGR / CPT80 & AUROC & AURC & ECE & APGR / CPT80 \\
+\midrule
+Ngẫu nhiên & 0,500 & 0,320 & -- & 0,55 / 80\% & 0,500 & 0,442 & -- & 0,55 / 80\% \\
+Độ dài suy nghĩ & 0,777 & 0,175 & -- & 0,72 / 58\% & 0,637 & 0,340 & -- & 0,66 / 70\% \\
+$\pafter$ & 0,784 & 0,167 & 0,223 & 0,75 / 59\% & 0,697 & 0,300 & 0,352 & 0,69 / 65\% \\
+DeepConf thấp nhất & 0,657 & 0,231 & -- & 0,63 / 65\% & 0,701 & 0,272 & -- & 0,68 / 61\% \\
+\DoTruoc{} & 0,742 & 0,190 & 0,130 & 0,71 / 58\% & 0,703 & 0,281 & 0,040 & 0,64 / 67\% \\
+\DoSau{} & \textbf{0,824} & \textbf{0,136} & \textbf{0,113} & \textbf{0,80 / 35\%} & \textbf{0,756} & \textbf{0,243} & 0,046 & \textbf{0,70 / 58\%} \\
+Lý tưởng & 1,000 & 0,059 & -- & 0,95 / 21\% & 1,000 & 0,117 & -- & 0,99 / 21\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\DoSau{} tốt nhất về AUROC, AURC, APGR và CPT(80\%) ở cả hai tập. Ở các thước đo tại một điểm cắt, lợi thế không còn: chẳng hạn độ chính xác khi giữ 80\% câu ít rủi ro nhất là 78,1\% với \DoSau{}, so với 79,4\% với $\pafter$ trên VMMU. Trên đề tiếng Việt, \DoSau{} chỉ cần gọi Gemini cho 35\% số câu để lấy lại 80\% khoảng cách giữa hai mô hình, so với 59\% khi dùng $\pafter$. Trên MMMU-Pro, lợi thế khi định tuyến nhỏ hơn nhiều: APGR 0,70 so với 0,69 của $\pafter$, và hai khoảng tin cậy chồng lên nhau. Về xác suất, $\pafter$ tự tin quá mức (NLL 1,59 trên VMMU và 3,07 trên MMMU-Pro, so với 0,49 và 0,58 của \DoSau{}). Đầu ra của bộ dò hiệu chỉnh tốt trên MMMU-Pro (ECE 0,046) nhưng lệch hơn trên đề tiếng Việt (0,113); hiệu chỉnh lại bằng 100 câu tiếng Việt có nhãn chỉ giảm ECE xuống 0,092. Khoảng cách tới định tuyến lý tưởng vẫn lớn: APGR 0,80 so với 0,95 trên VMMU, và 0,70 so với 0,99 trên MMMU-Pro.
+
+Cuối cùng, tôi thử định tuyến hai tầng ở cùng ngân sách gọi Gemini: tầng một dùng \DoTruoc{} chuyển một nửa ngân sách ngay khi đọc đề, tầng hai dùng \DoSau{} chuyển nửa còn lại sau khi Qwen trả lời. Với ngân sách 30\% trên MMMU-Pro, độ chính xác giữ nguyên 67,7\% so với chỉ dùng \DoSau{}, nhưng Qwen bớt sinh 16,2\% token suy nghĩ. Trên VMMU, cách này đổi 1 điểm độ chính xác (85,5\% so với 86,5\%) lấy 26,7\% token. Đây là cấu hình nên dùng khi chi phí tính toán của mô hình nhỏ đáng kể.
+
+\subsection{Kiểm định \DoTruoc{} trên phần VMMU chưa dùng (đăng ký trước)}
+\label{sec:vmmu-pre}
+
+Tập \TapKT{} chỉ có 200 câu. VMMU còn 1.497 câu chưa từng dùng để học hay chọn bộ dò, và \DoTruoc{} chỉ cần một lượt đọc đề, không cần Qwen sinh lời giải. Vì vậy tôi dùng phần này làm một kiểm định mới, viết kế hoạch và mã phân tích trước khi trích trạng thái, và chấm đúng một lần. Bộ dò được giữ đóng băng. Đối chứng là hồi quy logistic trên môn học và độ dài câu lệnh, học trên các tập \TapPT{}, \TapCN{}, \TapKT{}, \TapCS{}. Hai giả thuyết là: (V1) AUROC của \DoTruoc{} cao hơn đối chứng; (V2) chuyển sớm 20\% câu rủi ro nhất sang Gemini cho độ chính xác cao hơn chuyển ngẫu nhiên cùng tỉ lệ. Hai giả thuyết được hiệu chỉnh Holm, khoảng tin cậy lấy bằng 2.000 lần bootstrap trên câu.
+
+Phần này \textbf{không phải mẫu ngẫu nhiên} của VMMU: tập \TapCS{} và \TapCN{} đã lấy đi nhiều câu Qwen sai, nên Qwen đúng 81,5\% trên phần còn lại. Phân tích chính loại 16 câu từng chạy qua hệ thống khác và 26 câu có đáp án chuẩn sai hoặc mơ hồ, còn 1.455 câu.
+
+Trước khi chạy hết, một cổng kiểm tra so điểm rủi ro trên 30 câu tập \TapKT{} với bản gốc. Hai lần đầu không đạt cổng. Nguyên nhân là một lỗi trong mã: khi chỉ đọc đề, phần đuôi bị ghép vào câu lệnh, nên token tại vị trí đọc khác với lúc học bộ dò. Sau khi sửa, cổng đạt (tương quan 0,999; chênh trung bình 0,006). Cả hai lần sửa đổi đều được ghi vào kế hoạch trước khi có dữ liệu kiểm tra.
+
+\begin{table}[H]
+\centering
+\caption{\DoTruoc{} trên 1.455 câu VMMU chưa dùng (đăng ký trước, chấm một lần). Ngoặc vuông là KTC 95\% bootstrap}
+\label{tab:vmmu-pre}
+\small
+\begin{tabular}{lccc}
+\toprule
+& \textbf{\DoTruoc{}} & \textbf{Đối chứng môn + độ dài} & \textbf{Chênh lệch} \\
+\midrule
+AUROC (V1) & \textbf{0,742} & 0,658 & $+0{,}084$ [$+0{,}052$; $+0{,}117$] \\
+AURC (lý tưởng 0,018) & \textbf{0,089} & 0,113 & \\
+ECE & 0,206 & 0,327 & \\
+APGR / CPT(80\%) & \textbf{0,74 / 50\%} & 0,67 / 65\% & \\
+\midrule
+Chuyển sớm 20\%: độ chính xác (V2) & \textbf{86,9\%} & ngẫu nhiên 84,3\% & $+0{,}026$ [$+0{,}016$; $+0{,}038$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Cả hai giả thuyết đều đạt ($p_{\text{Holm}} < 0{,}001$). AUROC 0,742 trùng với con số trên 200 câu tập \TapKT{} (Bảng~\ref{tab:final-eval}), nay với khoảng tin cậy hẹp hơn nhiều. Chuyển sớm 10\%, 20\%, 30\% câu nâng độ chính xác từ 81,5\% lên 84,5\%, 86,9\%, 89,1\% (ngẫu nhiên: 82,9\%, 84,3\%, 85,7\%), đồng thời Qwen không phải sinh 14,8\%, 28,8\%, 40,2\% số token suy nghĩ. Khi giữ lại cả 1.497 câu, kết luận không đổi (AUROC 0,723 so với 0,634). Hai điểm yếu cần nói rõ. Thứ nhất, xác suất của bộ dò lệch nhiều trên phần đề dễ này (ECE 0,206): bộ dò xếp thứ tự tốt nhưng đánh giá rủi ro cao hơn thực tế, nên ngưỡng định tuyến phải chọn theo tỉ lệ ngân sách chứ không theo xác suất tuyệt đối. Thứ hai, AUROC khác nhau theo môn, từ 0,607 (Vật lý) đến 0,842 (IQ).
+
+\subsection{Trên trọn hai benchmark (thăm dò)}
+\label{sec:full-benchmark}
+
+Các kết quả trên được chấm trên những phần riêng của benchmark, vì bộ dò phải học từ câu có nhãn và không được chấm lại trên chính câu đó. Để có một con số cho trọn benchmark, tôi dùng kiểm định chéo 5 phần: chia benchmark thành 5 phần, học bộ dò (cùng công thức, cùng lớp) trên 4 phần và chấm phần còn lại, lặp lại 5 lần. Như vậy mỗi câu đều được chấm đúng một lần, bởi một bộ dò chưa thấy câu đó. \DoTruoc{} chỉ cần một lượt đọc đề nên có cho toàn bộ 2.548 câu VMMU và 1.730 câu MMMU-Pro. \DoSau{} cần lời giải đầy đủ, nên chỉ có cho trọn MMMU-Pro và 1.051 câu VMMU của các tập đã chạy lại, vốn thiên về câu khó. Đây là phân tích thăm dò, không đăng ký trước. Bảng~\ref{tab:full-benchmark} tóm tắt kết quả.
+
+\begin{table}[H]
+\centering
+\caption{\DoTruoc{} và \DoSau{} trên trọn benchmark, kiểm định chéo 5 phần (thăm dò). Đối chứng: môn học + độ dài đề. Ngẫu nhiên: APGR $\approx$ 0,55, CPT(80\%) = 80\%}
+\label{tab:full-benchmark}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+& & \multicolumn{2}{c}{\textbf{AUROC}} & & & \multicolumn{2}{c}{\textbf{Chuyển 20\%}} \\
+\cmidrule(lr){3-4}\cmidrule(lr){7-8}
+\textbf{Bộ dò} & \textbf{Dữ liệu} & bộ dò [KTC 95\%] & đối chứng & APGR & CPT(80\%) & bộ dò & ngẫu nhiên \\
+\midrule
+\DoTruoc{} & VMMU, 2.548 câu & 0,752 [0,733; 0,771] & 0,638 & 0,71 & 53\% & 74,4\% & 71,2\% \\
+\DoTruoc{} & MMMU-Pro, 1.730 câu & 0,721 [0,698; 0,743] & 0,622 & 0,65 & 65\% & 63,1\% & 61,1\% \\
+\DoSau{} & MMMU-Pro, 1.730 câu & 0,777 [0,756; 0,799] & 0,622 & 0,71 & 55\% & 65,2\% & 61,1\% \\
+\DoSau{} & VMMU, 1.051 câu & 0,721 [0,691; 0,753] & 0,571 & 0,66 & 63\% & 59,5\% & 56,0\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Kết quả trên trọn benchmark khớp với các phần riêng: \DoTruoc{} đạt 0,752 trên trọn VMMU, so với 0,742 trên 1.455 câu chưa dùng và 0,742 trên tập \TapKT{}. Trên MMMU-Pro, \DoSau{} đạt 0,777 và \DoTruoc{} đạt 0,721, cao hơn bản học chủ yếu trên VMMU (0,756 và 0,703), vì ở đây bộ dò học trên chính đề tiếng Anh. Chuyển 20\% câu ngay khi đọc đề giúp Qwen bớt 35,8\% token suy nghĩ trên VMMU và 24,3\% trên MMMU-Pro. Có một điểm cần nói rõ: ở điểm cắt 20\% trên MMMU-Pro, độ dài suy nghĩ cho độ chính xác 66,0\%, nhỉnh hơn \DoSau{} (65,2\%), dù AUROC của độ dài suy nghĩ thấp hơn nhiều (0,649). Lợi thế của bộ dò nằm ở thứ hạng trên toàn dải (AUROC, APGR), không phải ở mọi điểm cắt.
+
+\section{Tác tử tự thích nghi khi sang đề mới (thăm dò)}
+\label{sec:res-adaptive}
+
+Phần này là phân tích thăm dò, vì nhãn của 1.330 câu giữ riêng đã được dùng một lần để chấm Chính-1 và Chính-2. Hình~\ref{fig:adaptive} cho thấy AUROC của bộ dò tăng dần theo số câu có nhãn của đề mới.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=12cm, height=6cm, xmode=log, log basis x=2, xmin=20, xmax=900,
+  xtick={25,50,100,200,400,800}, xticklabels={25,50,100,200,400,800},
+  ymin=0.66, ymax=0.78, xlabel={Số câu có nhãn của đề mới $n$ (thang log)}, ylabel={AUROC},
+  y tick label style={/pgf/number format/use comma, /pgf/number format/fixed, /pgf/number format/precision=2},
+  legend style={at={(0.5,-0.28)}, anchor=north, font=\small, legend columns=2, /tikz/every even column/.append style={column sep=0.4cm}}, tick label style={font=\small}, label style={font=\small}, axis lines*=left]
+\addplot[thick, mark=*] coordinates {(25,0.717) (50,0.723) (100,0.732) (200,0.741) (400,0.751) (800,0.761)};
+\addplot[thick, dashed, mark=square*] coordinates {(25,0.707) (50,0.713) (100,0.726) (200,0.740) (400,0.748) (800,0.757)};
+\addplot[thick, dotted] coordinates {(20,0.700) (900,0.700)};
+\addplot[thin, mark=none, gray] coordinates {(20,0.715) (900,0.715)};
+\legend{{Thích nghi (lớp 16, bản chính)}, {Thích nghi (lớp 12, phụ lục)}, {$\pafter$ (không học)}, {Đóng băng lớp 16 ($n=0$)}}
+\end{axis}
+\end{tikzpicture}
+\caption{AUROC của bộ dò \DoSau{} khi học thêm $n$ câu có nhãn của MMMU-Pro, trung bình trên 50 hoán vị. Bộ dò đóng băng ở lớp 12 có AUROC 0,691.}
+\label{fig:adaptive}
+\end{figure}
+
+Theo tiêu chí đặt trước, Thích nghi-1 không đạt: ở $n = 200$, mức tăng so với tác tử đóng băng chỉ là $+0{,}026$, nhỏ hơn ngưỡng $+0{,}05$. Thích nghi-2 đạt ngay tại $n = 0$, vì tác tử đóng băng (0,715) đã hơn $\pafter$ (0,700). Thích nghi-3 không đạt vì ngưỡng hiệu chỉnh trên VMMU tỏ ra quá thận trọng: tác tử chỉ giữ 18\% câu với sai số 17,5\%, và không hoán vị nào vượt mục tiêu.
+
+Sau khi chạy, tôi phát hiện một lỗi thiết kế trong bản đăng ký. Lớp 16 của bản chính được chọn bằng kiểm định chéo trên tập học có chứa câu pilot của MMMU-Pro. Tác tử gọi là ``đóng băng'' vì thế đã gián tiếp dùng thông tin của đề mới. Tôi chạy lại một phân tích độ nhạy với lớp 12, là lớp do kiểm định chéo chỉ trên VMMU chọn, và báo cáo cả hai bản. Ở bản phụ lục, AUROC tăng từ 0,691 (đóng băng) lên 0,740 ở $n = 200$, tức $+0{,}048$ [$+0{,}022$; $+0{,}069$]. Thích nghi-1 vẫn không đạt, dù rất sát ngưỡng. Bộ dò thích nghi vượt $\pafter$ từ $n = 25$. Ở $n \ge 200$, mọi cấu hình đều hội tụ về khoảng 0,74--0,76. Ở chế độ bảo đảm với $n = 800$, bộ dò giữ được 48\% số câu với sai số 23,4\%, trong khi $\pafter$ chỉ giữ được 13\%. Bộ dò chỉ học trên VMMU cũng nhạy với hệ số điều chuẩn. Hai giá trị $C$ gần như hòa nhau trong kiểm định chéo trên VMMU lại cho AUROC chuyển miền chênh nhau 0,05 (0,639 so với 0,690). Vài trăm câu có nhãn của đề mới loại bỏ được sự bất ổn này.
+
+\section{Thảo luận}
+\label{sec:discussion}
+
+Với RQ1, câu trả lời ngắn gọn là mô hình cần hình nhưng đọc hình kém. Thay hình bằng mô tả bằng lời cải thiện độ chính xác trên tập \TapPT{} và trên các câu sai của tập \TapCS{}. Kết quả này cùng chiều với MMVP~\cite{tong2024eyes} và BlindTest~\cite{rahmanzadehgervi2024vision}: thông tin thị giác có trong ảnh, nhưng mô hình không chuyển đúng được thành dữ kiện để suy luận. Ví dụ ở câu sóng (Mục~\ref{sec:diag-problem}), mô hình không đọc đúng tỉ lệ trục. Dù vậy, khoảng một nửa số lỗi còn lại sau khi hình đã được mô tả, và theo phân tích chuỗi suy nghĩ, phần này chủ yếu do thiếu kiến thức. Các lỗi kiến thức tập trung ở Luật giao thông Việt Nam và quy ước chọn biểu đồ của môn Địa lý, là loại kiến thức đặc thù và có lẽ hiếm trong dữ liệu huấn luyện. Theo Kandpal và cộng sự~\cite{kandpal2023large}, đây đúng là loại kiến thức mô hình học kém. Tần suất này không đo trực tiếp được, vì báo cáo kỹ thuật của Qwen3-VL~\cite{bai2025qwen3vl} chỉ công bố trọng số, không công bố kho dữ liệu huấn luyện. Tôi thử một phép đo gián tiếp: đếm số lần xuất hiện của các cụm từ trong kho dữ liệu mở Dolma~\cite{soldaini2024dolma} bằng công cụ infini-gram~\cite{liu2024infinigram} (Bảng~\ref{tab:freq}).
+
+\begin{table}[H]
+\centering
+\caption{Số lần xuất hiện của một số cụm từ trong kho Dolma v1.7 (đếm bằng infini-gram ngày 19/10/2026)}
+\label{tab:freq}
+\small
+\begin{tabular}{lrlrl}
+\toprule
+\textbf{Tiếng Việt} & \textbf{Số lần} & \textbf{Tiếng Anh} & \textbf{Số lần} & \textbf{Nhóm} \\
+\midrule
+biển báo & 224 & traffic sign & 157.297 & mô hình hay sai \\
+luật giao thông & 65 & traffic law & 138.186 & mô hình hay sai \\
+vạch kẻ đường & 46 & road marking & 49.232 & mô hình hay sai \\
+biểu đồ miền & 1 & area chart & 37.477 & mô hình hay sai \\
+cơ cấu kinh tế & 46 & economic structure & 248.802 & mô hình hay sai \\
+quang hợp & 63 & photosynthesis & 2.544.426 & đối chiếu \\
+bước sóng & 135 & wavelength & 12.332.447 & đối chiếu \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Kết quả cho thấy hai điều. Thứ nhất, kho dữ liệu mở gần như không có tiếng Việt: mọi cụm tiếng Việt, kể cả thuật ngữ phổ thông như ``quang hợp'', chỉ xuất hiện từ 1 đến 224 lần. Vì vậy phép đo này không phân biệt được kiến thức hiếm với kiến thức phổ biến \emph{trong tiếng Việt}; Qwen chắc chắn đã được huấn luyện trên nhiều tiếng Việt hơn Dolma. Thứ hai, ở các cụm tiếng Anh tương ứng, nhóm kiến thức mà mô hình hay sai xuất hiện ít hơn nhóm đối chiếu từ 10 đến hơn 300 lần. Kết quả này cùng chiều với giả thuyết kiến thức hiếm, nhưng chỉ là gợi ý: luật giao thông Việt Nam khác luật giao thông nói chung, và bảng chỉ có vài cặp từ do tôi chọn. Một phần không nhỏ số câu bị chấm sai lại là lỗi của bộ dữ liệu, nên độ chính xác trên VMMU cần được đọc kèm danh sách câu có đáp án đáng ngờ.
+
+Với RQ2, không can thiệp nào dùng chính mô hình hơn được lần chạy lại một cách có ý nghĩa thống kê. Các can thiệp đưa thêm thông tin nhỉnh hơn chạy lại trên 65 câu sai, nhưng mức hơn không vững sau hiệu chỉnh, không phụ thuộc nhóm lỗi, và không lặp lại ở quy mô lớn (\TuMoTa{} trên 544 câu). Kết quả này khớp với các công trình về tự sửa lỗi. Huang và cộng sự~\cite{huang2024cannot} và khảo sát của Kamoi và cộng sự~\cite{kamoi2024when} đều thấy mô hình khó tự sửa lỗi suy luận khi không có phản hồi từ bên ngoài. Zhang và cộng sự~\cite{zhang2024small} cho thấy mô hình cỡ nhỏ chỉ tự sửa được khi có bộ kiểm định mạnh hơn hẳn. Qwen3-VL-8B thuộc đúng nhóm mô hình nhỏ đó, và mọi can thiệp ở đây đều chỉ dùng thông tin của chính nó. Kết quả của \NghiGapDoi{} cũng phù hợp với nhận xét rằng thêm tính toán lúc suy luận không giúp đều nhau ở mọi câu~\cite{snell2024scaling,chen2024overthinking}: ở những câu thiếu dữ kiện đọc từ hình, thêm 12.000 token chỉ làm vòng lặp dài thêm. Điều duy nhất cải thiện rõ độ chính xác là một nguồn bên ngoài, tức câu trả lời của Gemini cho những câu được chuyển. Bài học về phương pháp là: trên một tập toàn câu sai, chỉ chạy lại đã làm đúng 15--20\% số câu, nên thiếu đối chứng thì can thiệp nào cũng có thể trông như có hiệu quả. Chính tôi đã gặp điều này. Một thử nghiệm ban đầu, chạy qua API với cấu hình khác lần chạy gốc, sửa được 15/50 câu sai (30\%) bằng suy luận có cấu trúc. Khi chạy lại cùng cấu hình với lần gốc trên 65 câu sai của tập \TapPT{}, \KhungLL{} đúng 26,2\%, so với 15,4\% của chạy lại (+12/$-$5; $p = 0{,}14$), tức hơn khoảng 11 điểm và chưa có ý nghĩa thống kê.
+
+Với RQ3, trạng thái ẩn chứa nhiều thông tin về khả năng trả lời đúng hơn những gì mô hình bộc lộ ở đầu ra, tương tự quan sát của Burns và cộng sự~\cite{burns2023discovering} trên mô hình văn bản. Cần lưu ý rằng bộ dò chỉ cho thấy thông tin này giải mã được, không chứng minh mô hình dùng nó~\cite{belinkov2022probing}. Bộ dò hơn $\pafter$ trên hai mô hình, theo đúng giả thuyết đăng ký trước. Ngay trước khi suy nghĩ, bộ dò đã đạt mức tương đương $\pafter$, là tín hiệu chỉ có được sau khi mô hình đã suy nghĩ xong. Kết quả này cùng chiều với các quan sát trên mô hình văn bản~\cite{lugoloobi2026llms,dicicco2026code} và cho thấy điều tương tự trên VLM có chuỗi suy nghĩ dài. Trong ứng dụng, một tác tử chuyển tầng đơn giản đã nâng độ chính xác từ 68\% lên 81,5\% khi chỉ chuyển 20\% số câu. Điểm yếu chính của bộ dò là khả năng chuyển miền: cần vài trăm câu có nhãn của miền mới để bộ dò ổn định và để bảo đảm sai số còn hiệu lực.
+
+Kết quả cần được đọc cùng một số giới hạn về tính hợp lệ. Về hiệu lực nội tại, các phân tích ở Mục~\ref{sec:res-viega-vmmu} được xây dựng trước khi có quy trình đăng ký trước đầy đủ. Chúng được bảo vệ bằng việc đóng băng luật trước khi xem tập \TapKT{}, nhưng tập \TapKT{} chỉ có 200 câu, nên sai số chuẩn khoảng $\pm$3 điểm. Về hiệu lực ngoại tại, tôi chỉ kiểm tra hai mô hình cùng họ Qwen3-VL và hai bộ đề trắc nghiệm. Về đo lường, nhãn lỗi do một mô hình ngôn ngữ đề xuất và một người duyệt không mù, nên mức đồng ý cao chưa chứng minh được độ tin cậy liên người gán.

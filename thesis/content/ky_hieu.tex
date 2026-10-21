@@ -1,0 +1,42 @@
+% Tên gọi chuẩn, dùng chung cho khóa luận (main.tex) và slide (slides/slides.tex).
+% Đổi tên ở đây là đổi ở mọi nơi. Cột "mã cũ" chỉ để tra tệp kết quả trong kho mã.
+\providecommand{\ten}[1]{\textsf{#1}}
+
+% Thang biến thể đầu vào                                   % mã cũ
+\newcommand{\Goc}{\ten{Gốc}}                               % C0
+\newcommand{\ChayLai}{\ten{Chạy lại}}                      % C0' (= can thiệp I0)
+\newcommand{\TachChu}{\ten{Tách chữ}}                      % C1
+\newcommand{\TachChuMoTa}{\ten{Tách chữ + mô tả}}          % C2
+\newcommand{\MoTaThayAnh}{\ten{Mô tả thay ảnh}}            % C3
+\newcommand{\BoHinh}{\ten{Bỏ hình}}                        % C4
+
+% Tập dữ liệu (viết "tập \TapPT")
+\newcommand{\TapPT}{\ten{Phát triển}}                      % H, 210 câu
+\newcommand{\TapKT}{\ten{Kiểm tra}}                        % T, 200 câu
+\newcommand{\TapCS}{\ten{Câu sai}}                         % F, 200 câu
+\newcommand{\TapCN}{\ten{Cạn ngân sách}}                   % X, 550 câu
+\newcommand{\TapMP}{\ten{MMMU-150}}                        % M, 150 câu
+
+% Can thiệp lúc suy luận (kế hoạch có 10 mã I0--I9; xem Bảng tab:all-interventions)
+\newcommand{\NhacChot}{\ten{Nhắc chốt đáp án}}            % I1 (chạy bổ sung 19/10)
+\newcommand{\KhungLL}{\ten{Khung lập luận}}                % I2 (thử nghiệm đầu: P2)
+\newcommand{\TuDocChu}{\ten{Tự đọc chữ}}                  % I3 (hủy 07/10, chạy bổ sung 19/10)
+\newcommand{\TuPhongTo}{\ten{Tự phóng to}}                % I4 (hủy 07/10, chạy bổ sung 19/10)
+\newcommand{\TuMoTa}{\ten{Tự mô tả ảnh}}                   % I5
+\newcommand{\HoiGemini}{\ten{Hỏi Gemini}}                 % I6 (có sẵn, làm tham chiếu)
+\newcommand{\NghiGapDoi}{\ten{Nghĩ gấp đôi}}               % I7
+\newcommand{\NhoCauGiong}{\ten{Nhớ câu giống}}            % I8
+\newcommand{\NhoNgauNhien}{\ten{Nhớ ngẫu nhiên}}          % I9 (đối chứng của I8)
+
+% Phiên bản tác tử
+\newcommand{\VLuat}{\ten{ViEGA-Luật}}                      % V0
+\newcommand{\VNhan}{\ten{ViEGA-Nhãn}}                      % V1
+\newcommand{\VTuHoc}{\ten{ViEGA-Tự học}}                   % V2
+\newcommand{\VDo}{\ten{ViEGA-Dò}}                          % ViEGA-probe
+
+% Bộ dò trạng thái ẩn và hai tín hiệu xác suất đi cặp với nó
+\newcommand{\DoTruoc}{\ten{Dò-trước}}                      % probe@pre
+\newcommand{\DoGiua}{\ten{Dò-giữa}}                        % probe@r50
+\newcommand{\DoSau}{\ten{Dò-sau}}                          % probe@end
+\newcommand{\pafter}{p_{\text{sau}}}                       % p_after
+\newcommand{\pdirect}{p_{\text{trước}}}                    % p_direct

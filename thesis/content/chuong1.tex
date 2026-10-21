@@ -1,0 +1,35 @@
+\chapter{Mở đầu}
+\label{chap:intro}
+
+\section{Bối cảnh nghiên cứu}
+
+Một mô hình ngôn ngữ--thị giác (VLM) ngày nay có thể nhận ảnh chụp một câu trong đề thi, trong đó có cả phần dẫn, hình vẽ và bốn phương án, rồi chọn đáp án. Các phiên bản ``thinking'' còn viết ra một đoạn suy nghĩ dài hàng nghìn token trước khi trả lời. Qwen3-VL~\cite{bai2025qwen3vl} là một họ mô hình mở như vậy, đủ nhỏ để chạy trên một hoặc hai GPU phổ thông. Năng lực của các mô hình này thường được đo trên các bộ đề trắc nghiệm có hình, ví dụ MMMU-Pro~\cite{yue2024mmmupro} cho tiếng Anh và VMMU~\cite{dang2025vmmu} cho đề thi Việt Nam.
+
+Trên VMMU, các mô hình thương mại mạnh nhất cũng chỉ đúng khoảng 66\% theo báo cáo gốc~\cite{dang2025vmmu}. Nhóm tác giả cho rằng nguyên nhân chính không nằm ở khâu đọc chữ tiếng Việt mà ở khâu kết nối chữ với hình và suy luận. Đây là nhận xét ở mức cả bộ đề. Khi dùng mô hình trong thực tế, người dùng cần biết hai điều cụ thể hơn: một câu sai thì sai vì đâu, và câu trả lời đang có trong tay có đáng tin hay không. Nếu trả lời được câu hỏi thứ nhất, ta biết nên sửa mô hình theo hướng nào. Nếu trả lời được câu hỏi thứ hai, ta chỉ cần gửi những câu đáng ngờ cho một mô hình đắt hơn.
+
+Đã có một số công trình tách lỗi nhận thức thị giác khỏi lỗi suy luận. Prism~\cite{qiao2024prism} cho một VLM mô tả ảnh bằng văn bản rồi để một mô hình ngôn ngữ suy luận trên mô tả đó. Lost in Perception~\cite{jaiswal2026lost} so sánh kết quả khi mô hình nhận ảnh thô và khi nhận mô tả do người viết trên đề Vật lý và Hình học. CADET~\cite{hu2026where} cung cấp có kiểm soát các tiền đề trung gian để biết lỗi nằm ở năng lực nào. Các công trình này làm việc trên đề tiếng Anh, nơi chữ và hình thường tách rời. Trong VMMU, cả câu hỏi nằm trong một ảnh, nên cần kiểm tra lại các kết luận đó.
+
+Về việc tự đánh giá độ tin cậy, Kadavath và cộng sự~\cite{kadavath2022language} cho thấy mô hình ngôn ngữ lớn ``phần lớn biết điều mình biết'': xác suất gán cho đáp án có liên hệ với khả năng đáp án đúng. Gần đây, Lugoloobi và cộng sự~\cite{lugoloobi2026llms} còn dự báo được mô hình sẽ làm đúng hay sai chỉ từ trạng thái ẩn \emph{trước khi} mô hình sinh lời giải, trên các bài toán và bài lập trình. Khi đã có một điểm rủi ro, có thể dùng nó để từ chối trả lời~\cite{geifman2017selective} hoặc chuyển câu khó sang mô hình mạnh hơn~\cite{chen2023frugalgpt}. Phần lớn các kết quả này được kiểm tra trên mô hình chỉ có văn bản, nên vẫn chưa rõ chúng còn đúng với VLM có chuỗi suy nghĩ dài hay không.
+
+\section{Mục tiêu và nội dung nghiên cứu}
+
+Khóa luận nghiên cứu Qwen3-VL-8B-Thinking, mô hình 8 tỉ tham số, trên toàn bộ 2.548 câu của VMMU (bảy môn: Toán, Vật lý, Hóa học, Sinh học, Địa lý, IQ và Luật giao thông). Bộ đề tiếng Anh MMMU-Pro được dùng để kiểm tra kết quả ở ngôn ngữ và phân bố đề khác. Khóa luận trả lời ba câu hỏi:
+\begin{enumerate}[label=\textbf{RQ\arabic*.}, leftmargin=1.6cm]
+  \item Khi mô hình trả lời sai, lỗi nằm ở khâu nào, và bao nhiêu ``lỗi'' thực ra do đáp án của bộ dữ liệu sai?
+  \item Các can thiệp không cần huấn luyện, như cho mô hình nghĩ lâu hơn hoặc tự mô tả ảnh, có sửa được lỗi không khi so với một lần chạy lại?
+  \item Tín hiệu nào dự báo câu trả lời sai tốt nhất, và một tác tử dựa trên tín hiệu đó cải thiện độ chính xác đến đâu với chi phí bao nhiêu?
+\end{enumerate}
+
+Với RQ1, tôi so sánh kết quả của cùng một câu khi thay đổi cách đưa thông tin cho mô hình, có đối chứng chạy lại, rồi phân tích chuỗi suy nghĩ và kiểm tra đáp án chuẩn. Với RQ2, tôi thử các can thiệp không cần huấn luyện trên từ 55 đến vài trăm câu, mỗi can thiệp đều so với một lần chạy lại trên cùng các câu. Với RQ3, tôi so sánh các tín hiệu độ tin cậy trên cùng một tập câu MMMU-Pro chưa dùng đến. Giả thuyết chính của RQ3 được ghi lại trước khi chạy và chỉ chấm một lần.
+
+\section{Đóng góp của khóa luận}
+
+\begin{enumerate}[leftmargin=1.2cm]
+  \item Một quy trình chẩn đoán lỗi theo từng câu cho VLM trên đề thi tiếng Việt, có đối chứng chạy lại. Đi kèm là kết quả kiểm tra đáp án của VMMU: khoảng 3,9\% số câu có đáp án hoặc đề đáng ngờ, trong đó 34 câu đáp án sai đã được người xác nhận.
+  \item Kết quả âm tính có đối chứng: các can thiệp không cần huấn luyện không sửa được lỗi của mô hình. Kết quả này khớp với phân tích lỗi, theo đó phần lớn lỗi do thiếu kiến thức hoặc đọc sai hình.
+  \item Tác tử ViEGA dùng bộ dò tuyến tính trên trạng thái ẩn để đánh giá độ tin cậy. Theo kết quả đã đăng ký trước, bộ dò dự báo câu sai tốt hơn xác suất đáp án của chính mô hình, dùng được ngay trước khi mô hình suy nghĩ, và cho kết quả tương tự trên mô hình thứ hai.
+\end{enumerate}
+
+\section{Bố cục của khóa luận}
+
+Chương~\ref{chap:background} trình bày kiến thức nền và các công trình liên quan. Chương~\ref{chap:diagnosis} mô tả phương pháp chẩn đoán lỗi. Chương~\ref{chap:viega} mô tả tác tử ViEGA và giao thức đăng ký trước. Chương~\ref{chap:experiments} trình bày thực nghiệm, kết quả và thảo luận. Chương~\ref{chap:conclusion} tóm tắt kết quả, nêu hạn chế và hướng phát triển.

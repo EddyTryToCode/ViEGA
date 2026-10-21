@@ -1,0 +1,22 @@
+\chapter{Kết luận}
+\label{chap:conclusion}
+
+\section{Kết quả đạt được}
+
+Khóa luận đã nghiên cứu lỗi của mô hình suy luận đa phương thức mở Qwen3-VL-8B-Thinking trên đề thi tiếng Việt VMMU, và xây dựng tác tử ViEGA tự đánh giá độ tin cậy, có kiểm tra thêm trên bộ đề tiếng Anh MMMU-Pro.
+
+Về chẩn đoán lỗi, tôi đã xây dựng một thang biến thể đầu vào với đối chứng chạy lại. Mô hình cần hình nhưng đọc hình kém: thay hình bằng mô tả do người viết nâng độ chính xác từ 63,3\% lên 71,0\%. Dù đặt nhiệt độ 0, khoảng 15\% số câu vẫn đổi kết quả khi chạy lại. Kiểm tra chất lượng bộ dữ liệu cho thấy khoảng 3,9\% câu của VMMU có đáp án hoặc đề đáng ngờ; 34 câu đáp án sai đã được người xác nhận. Phân tích chuỗi suy nghĩ trên các câu đã kiểm chứng đáp án cho thấy thiếu kiến thức và đọc sai hình chiếm 74\% số lỗi. Bảy can thiệp ngay trong mô hình (nghĩ lâu gấp đôi, tự mô tả ảnh, suy luận có cấu trúc, nhắc chốt đáp án, tự đọc chữ, tự phóng to, nhớ câu giống) không can thiệp nào hơn nhóm đối chứng chạy lại một cách có ý nghĩa thống kê. Can thiệp khớp với nhóm lỗi đã chẩn đoán cũng không hồi phục nhiều hơn can thiệp không khớp.
+
+Về tự đánh giá độ tin cậy, tôi đã so sánh hơn mười tín hiệu trên cùng một tập câu giữ riêng, với các giả thuyết chính được đăng ký trước. Bộ dò tuyến tính trên trạng thái ẩn dự báo câu trả lời sai tốt hơn xác suất đáp án của chính mô hình: AUROC 0,756 so với 0,697 trên mô hình 8B, và 0,792 so với 0,706 trên mô hình 4B. Bộ dò đạt 0,703 trên mô hình 8B và 0,771 trên mô hình 4B ngay trước khi mô hình bắt đầu suy nghĩ. Trên 1.455 câu VMMU chưa dùng, kiểm định đăng ký trước xác nhận \DoTruoc{} (AUROC 0,742 so với 0,658 của đối chứng theo môn và độ dài đề); chuyển sớm 20\% câu rủi ro nhất nâng độ chính xác từ 81,5\% lên 86,9\% và bớt 28,8\% token suy nghĩ. Tác tử ViEGA dùng tín hiệu độ tin cậy để chuyển 20\% câu rủi ro nhất sang Gemini, nâng độ chính xác trên tập VMMU giữ riêng từ 68,0\% lên 81,5\% mà không làm hỏng câu nào đang đúng. Chế độ bảo đảm giữ đúng mọi mục tiêu sai số khi dữ liệu cùng phân bố. Phiên bản \VTuHoc{} học từ kinh nghiệm mà không cần đáp án đúng vẫn đạt gần bằng phiên bản có giám sát.
+
+\section{Ý nghĩa và khả năng ứng dụng}
+
+Với một hệ thống hỗ trợ giải đề, chạy mô hình mở trên máy riêng và chỉ gửi khoảng một phần năm số câu cho mô hình thương mại là một cách cân bằng chi phí và độ chính xác dùng được trong thực tế. Bộ dò ở vị trí \emph{pre} còn cho phép quyết định trước khi tốn công suy nghĩ. Về phương pháp, có hai bài học tôi rút ra trong quá trình làm: đánh giá can thiệp trên câu sai phải có đối chứng chạy lại, và độ chính xác trên một bộ đề phải được đọc cùng chất lượng đáp án của bộ đề đó.
+
+\section{Hạn chế}
+
+Hạn chế lớn nhất nằm ở nhãn lỗi: nhãn do một mô hình ngôn ngữ lớn đề xuất và một người duyệt khi đã thấy đề xuất, nên chưa có số đo đồng thuận giữa hai người gán độc lập. Mô tả hình do máy sinh cho độ chính xác tổng ngang mô tả của người, nhưng kết quả từng câu chỉ đồng thuận ở mức $\kappa = 0{,}49$. Ba can thiệp \NhacChot{}, \TuDocChu{} và \TuPhongTo{} được chạy bổ sung sau khi đã có kết quả của các can thiệp khác, và mọi phép so can thiệp chỉ dựa trên 65 câu sai, nên chỉ phát hiện được chênh lệch lớn; các mức hơn chạy lại khoảng 10 điểm cần mẫu lớn hơn để khẳng định hay bác bỏ. Thí nghiệm bỏ phiếu nhiều lời giải chỉ có 120 câu, không đủ lực thống kê. Phân tích tác tử tự thích nghi chỉ là thăm dò, dùng lại dữ liệu đã chấm, và bản đăng ký của nó có một lỗi thiết kế mà tôi đã ghi nhận. Kết quả mới được kiểm tra trên hai mô hình cùng họ Qwen3-VL và trên đề trắc nghiệm. Bộ dò cần truy cập trạng thái ẩn, nên không dùng được với mô hình chỉ có API, và cần dữ liệu có nhãn của miền mới để chuyển miền ổn định.
+
+\section{Hướng phát triển}
+
+Việc nên làm trước tiên là bổ sung người gán nhãn độc lập và mở rộng kiểm tra đáp án sang các câu mà mô hình làm đúng, để hoàn thiện một phiên bản VMMU đã kiểm chứng. Tiếp theo là kiểm tra bộ dò trên các họ mô hình khác và trên dạng câu hỏi tự luận. Một hướng khác là thay việc chuyển sang mô hình đắt tiền bằng một công cụ cung cấp kiến thức, ví dụ truy xuất tài liệu Luật giao thông hoặc sách giáo khoa, vì thiếu kiến thức là nhóm lỗi lớn nhất. Cuối cùng, cần tìm cách hiệu chỉnh lại ngưỡng của chế độ bảo đảm với ít nhãn hơn khi phân bố đề thay đổi.

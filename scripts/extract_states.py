@@ -9,7 +9,9 @@ and saves out/<run-tag>/<sid>.npz with
          (DeepConf token confidence, Fu et al. 2025)
   letters  P(letter) at `end` for A..J and 1..9 (p_after under bf16)
   meta   json: n_image_tokens (HF) vs llama.cpp prompt tokens, n_reason, positions
-Usage: python3 extract_states.py <jobs.jsonl> <out_dir> <shard> <n_shards> [--model PATH] [--limit N]
+Usage: python3 extract_states.py <jobs.jsonl> <out_dir> <shard> <n_shards> [--model PATH] [--limit N] [--pre-only] [--device auto]
+  --pre-only : read only the prompt (no trace); saves H[pre] only ([1 x L x 4096]) - enough for Dò-trước
+  --device auto : spread the model over all visible GPUs (8B fp16 does not fit one 15 GB T4)
   jobs.jsonl lines: {"run": "E4/thinking/C0", "sid": "...", "frame": "Đáp án: {"}
 """
 import argparse
@@ -33,14 +35,19 @@ KS = [2, 5, 20]
 LETTERS = [chr(65 + i) for i in range(10)] + [str(i) for i in range(1, 10)]
 
 
-def load(model_path, device, dtype):
+def load(model_path, device, dtype):  # device "auto" -> device_map over all visible GPUs
     from transformers import AutoProcessor, Qwen3VLForConditionalGeneration
     import transformers.integrations.sdpa_attention as sdpa
     # T4 has no flash kernel: SDPA with enable_gqa then falls back to the math kernel (T x T scores per head -> OOM on
     # long reasoning traces, Kaggle 10/10). Repeating K/V instead keeps the memory-efficient kernel. Same numbers.
     sdpa.use_gqa_in_sdpa = lambda *a, **k: False
     proc = AutoProcessor.from_pretrained(model_path)
-    model = Qwen3VLForConditionalGeneration.from_pretrained(model_path, dtype=dtype, attn_implementation="sdpa").to(device).eval()
+    if device == "auto":
+        n = torch.cuda.device_count()
+        model = Qwen3VLForConditionalGeneration.from_pretrained(model_path, dtype=dtype, attn_implementation="sdpa", device_map="auto",
+                                                                max_memory={i: "13GiB" for i in range(n)}).eval()
+    else:
+        model = Qwen3VLForConditionalGeneration.from_pretrained(model_path, dtype=dtype, attn_implementation="sdpa").to(device).eval()
     return proc, model
 
 
@@ -49,11 +56,13 @@ def text_layers(model):
     return lm.layers
 
 
-def build_inputs(proc, item, reasoning, frame, llama_prompt_tokens):
+def build_inputs(proc, item, reasoning, frame, llama_prompt_tokens, pre_only=False):
     img = Image.open(io.BytesIO(item.page_image)).convert("RGB")
     msgs = [{"role": "user", "content": [{"type": "image"}, {"type": "text", "text": item.prompt}]}]
     prefix = proc.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)  # ends with "<think>\n"
-    suffix = "\n</think>\n\n" + frame
+    # pre_only: the prompt alone. Appending the suffix to an empty trace would merge "<think>\n" + "\n</think>" into a
+    # "\n\n" token, so `pre` would sit on a different token than in the full trace (gate failures 20/10)
+    suffix = "" if pre_only else "\n</think>\n\n" + frame
     kw = {}
     if llama_prompt_tokens:  # match the image-token budget llama.cpp used (32x32 px per merged token)
         n_text = len(proc.tokenizer(prefix.replace("<|image_pad|>", ""))["input_ids"]) - 2  # -"<think>\n"-ish slack
@@ -75,26 +84,27 @@ def build_inputs(proc, item, reasoning, frame, llama_prompt_tokens):
 @torch.no_grad()
 def extract(model, proc, enc, pos, n_pre, n_reason, device, chunk=1024):
     layers = text_layers(model)
-    want = torch.tensor([pos[p] for p in POS], device=device)
+    in_dev = "cuda:0" if device == "auto" else device
+    want = torch.tensor([pos[p] for p in POS], device=in_dev)
     grabbed = {}
 
     def hook(idx):
         def f(_m, _inp, out):
             h = out[0] if isinstance(out, (tuple, list)) else out
-            grabbed[idx] = h[0, want].float().cpu()
+            grabbed[idx] = h[0, want.to(h.device)].float().cpu()
         return f
 
     hs = [layers[L - 1].register_forward_hook(hook(L)) for L in LAYERS]
     try:
-        enc = {k: v.to(device) for k, v in enc.items()}
+        enc = {k: v.to(in_dev) for k, v in enc.items()}
         out = model.model(**enc, use_cache=False)
         last = out.last_hidden_state[0]  # final-norm hidden states, [T, d]
     finally:
         for h in hs:
             h.remove()
     H = torch.stack([grabbed[L] for L in LAYERS], 1)  # [5, L, d]
-    ids = enc["input_ids"][0]
-    W = model.lm_head.weight
+    ids = enc["input_ids"][0].to(last.device)
+    W = model.lm_head.weight.to(last.device)
     # per reasoning token t (positions n_pre .. n_pre+n_reason-1) the prediction comes from position t-1
     rows = []
     for s in range(n_pre, n_pre + n_reason, chunk):
@@ -119,6 +129,7 @@ def main():
     ap.add_argument("jobs"); ap.add_argument("out"); ap.add_argument("shard", type=int); ap.add_argument("n_shards", type=int)
     ap.add_argument("--model", default="Qwen/Qwen3-VL-8B-Thinking"); ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--device", default="cuda"); ap.add_argument("--dtype", default="bfloat16")
+    ap.add_argument("--pre-only", action="store_true")
     a = ap.parse_args()
     jobs = [json.loads(l) for l in open(a.jobs) if l.strip()]
     jobs = [j for i, j in enumerate(jobs) if i % a.n_shards == a.shard]
@@ -139,8 +150,11 @@ def main():
         r = recs[j["run"]][j["sid"]]
         item = data.load_items([j["sid"]])[j["sid"]]
         try:
-            enc, pos, n_pre, n_reason, n_img = build_inputs(proc, item, r.get("reasoning_content") or "", j["frame"], r.get("prompt_tokens"))
+            reasoning = "" if a.pre_only else (r.get("reasoning_content") or "")
+            enc, pos, n_pre, n_reason, n_img = build_inputs(proc, item, reasoning, j["frame"], r.get("prompt_tokens"), a.pre_only)
             H, tok, letters = extract(model, proc, enc, pos, n_pre, n_reason, a.device)
+            if a.pre_only:  # causal model: H at `pre` does not depend on anything after it
+                H, tok, letters = H[:1], tok[:0], {}
         except Exception as e:  # OOM or a bad item: log, skip, keep going (the night runs unattended)
             torch.cuda.empty_cache() if torch.cuda.is_available() else None
             kind = "OOM" if isinstance(e, torch.cuda.OutOfMemoryError) else "ERR"

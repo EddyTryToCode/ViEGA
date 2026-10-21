@@ -79,7 +79,8 @@ Phân bố họ theo cờ BUDGET_EXHAUSTED · độ dài reasoning theo điều 
 
 | Ngày | Thay đổi | Lý do | Ảnh hưởng |
 |---|---|---|---|
-| | | | |
+| 07/10 (ghi lại ngày 12/10) | Hủy I3, I4; I1 không chạy; C5 không chạy | Giữ ngân sách sau khi I5 âm tính trên toàn VMMU (`scripts/cloud/pod_queue2.sh`) | H2 (can thiệp khớp họ lỗi) không kiểm định được; H2b chỉ còn I2 so với I0; quy tắc quy lỗi dùng nhánh "C5 chưa chạy" |
+| 19/10 | Chạy bổ sung I1, I3, I4 trên 65 ca lỗi của H (+ I3, I4 trên 40 ca đúng làm đối chứng gây hại), Kaggle 2×T4, cùng `server_tag` với I2 | Hạn mức Kaggle được làm mới | Chạy **sau** khi đã thấy kết quả I2/I5/I7 → H2, H2b được kiểm định nhưng ghi là đã lệch thời điểm; quy tắc phân tích không đổi (`scripts/analyze_i134.py`). I3/I4 dùng chính Thinking làm mô hình công cụ; I5 đã chạy cũng dùng Thinking (không phải "model text mạnh" như mục 3) → báo cáo thêm phân tích bỏ I5. Kết quả: H2 không đạt (Δ = +0,044 [−0,100; +0,200]); H2b không đạt (p_Holm = 0,29). Số I2 cũ "+6/−4" trong báo cáo tiến độ chỉ tính 42/65 ca; đủ 65 ca là +12/−5 |
 
 ## 8. Xử lý lỗi đáp án chuẩn (bổ sung 01/10, trước khi có dữ liệu E1/E2)
 - **Tập kiểm chứng GT:** toàn bộ 169 câu Qwen và Gemini cùng sai (41 đã audit ở v1 + 128 audit mới) + mọi ca được người gán v2 đánh dấu khác VALID.

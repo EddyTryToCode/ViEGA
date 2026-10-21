@@ -1,0 +1,153 @@
+\chapter{Tác tử ViEGA tự đánh giá độ tin cậy bằng tín hiệu nội tại}
+\label{chap:viega}
+
+Chương này mô tả tác tử ViEGA, dùng để trả lời RQ3. Tác tử để mô hình mở trả lời trước, ước lượng rủi ro của câu trả lời đó, rồi quyết định giữ lại hay chuyển câu hỏi sang mô hình mạnh hơn. Khung dự đoán có chọn lọc, thuật toán SGR, các tín hiệu độ tin cậy và ý tưởng bộ dò tuyến tính đều kế thừa từ các công trình ở Chương~\ref{chap:background}. Phần tôi xây dựng là cách đọc trạng thái ẩn ở nhiều vị trí trong chuỗi suy nghĩ của một VLM, phép so sánh có đăng ký trước giữa bộ dò và các tín hiệu khác, hai chế độ ra quyết định, và các phiên bản tác tử học từ kinh nghiệm.
+
+\section{Định nghĩa bài toán}
+\label{sec:viega-problem}
+
+Có hai mô hình: mô hình mở $f$ (Qwen3-VL-8B-Thinking) chạy trên máy tự triển khai với chi phí biên gần bằng không, và mô hình mạnh $g$ (Gemini Flash) tính tiền theo lượt gọi. Với mỗi câu hỏi $x$, tác tử tính điểm rủi ro $r(x)$ từ thông tin của $f$, rồi chọn một trong hai hành động: \textsc{Giữ} (trả lời $f(x)$) hoặc \textsc{Chuyển} (trả lời $g(x)$). Độ chính xác của tác tử với ngưỡng $\tau$ là
+\begin{equation}
+\mathrm{Acc}(\tau) = \frac{1}{n}\sum_{i=1}^n \Big( \mathbb{1}[r_i \le \tau]\,\mathbb{1}[f(x_i) = y_i] + \mathbb{1}[r_i > \tau]\,\mathbb{1}[g(x_i) = y_i] \Big),
+\end{equation}
+còn chi phí tỉ lệ với số câu bị chuyển $1 - \phi(\tau)$. Tác tử chạy ở một trong hai chế độ. Ở \emph{chế độ ngân sách}, người dùng cho trước tỉ lệ chuyển tối đa $b$, ví dụ 20\%, và tác tử chuyển $b$ câu có rủi ro cao nhất. Ở \emph{chế độ bảo đảm}, người dùng cho trước mục tiêu sai số $r^*$ trên các câu được giữ; tác tử chọn $\tau$ bằng SGR (Mục~\ref{sec:selective}) trên một tập hiệu chỉnh có nhãn, sao cho với xác suất ít nhất $1 - \delta$ sai số này không vượt $r^*$. Cả hai chế độ đều cần một điểm rủi ro xếp câu sai lên trước câu đúng, nên AUROC là thước đo chính khi so các tín hiệu.
+
+Lấy ví dụ trên 200 câu VMMU giữ riêng, Qwen đúng 68\% và Gemini đúng 93,5\%. Nếu chọn ngẫu nhiên 20\% câu để chuyển, kỳ vọng độ chính xác chỉ tăng khoảng 5 điểm, vì phần lớn câu bị chuyển là câu Qwen đã làm đúng. Nếu điểm rủi ro xếp đúng các câu Qwen sai lên đầu, cùng tỉ lệ chuyển 20\% có thể sửa gần như toàn bộ số câu sai mà Gemini làm đúng.
+
+\section{Kiến trúc tác tử}
+\label{sec:viega-arch}
+
+Hình~\ref{fig:viega} mô tả luồng xử lý của ViEGA. Bộ dò \DoTruoc{} cho phép quyết định ngay sau khi mô hình đọc đề, trước khi sinh hàng nghìn token suy nghĩ. Câu nào bị chuyển ở bước này thì mô hình mở không phải suy nghĩ cho câu đó nữa.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.55cm and 0.7cm, every node/.style={font=\small},
+  box/.style={draw, rounded corners, align=center, minimum height=0.9cm, text width=2.6cm, fill=gray!8},
+  dec/.style={draw, diamond, aspect=2.2, align=center, inner sep=1pt, fill=gray!15, font=\footnotesize},
+  arr/.style={-{Stealth[length=2.2mm]}, thick}, lab/.style={font=\footnotesize, fill=white, inner sep=1pt}]
+\node[box] (in) {Ảnh trang đề\\+ câu lệnh};
+\node[box, right=of in] (read) {Qwen đọc đề\\(prefill)};
+\node[dec, right=of read] (d1) {rủi ro trước\\$> \tau_{\text{trước}}$?};
+\node[box, right=1.2cm of d1] (esc) {\textsc{Chuyển}\\sang Gemini};
+\node[box, below=1.1cm of d1] (think) {Qwen suy nghĩ\\và trả lời};
+\node[dec, right=1.2cm of think] (d2) {rủi ro sau\\$> \tau$?};
+\node[box, below=0.9cm of d2] (keep) {\textsc{Giữ}\\đáp án Qwen};
+\node[box, below=0.9cm of think] (mem) {Bộ nhớ kinh nghiệm (\VTuHoc{})};
+\draw[arr] (in) -- (read);
+\draw[arr] (read) -- (d1);
+\draw[arr] (d1) -- node[lab, above]{có} (esc);
+\draw[arr] (d1) -- node[lab, right]{không} (think);
+\draw[arr] (think) -- (d2);
+\draw[arr] (d2) -- node[lab, right]{có} (esc);
+\draw[arr] (d2) -- node[lab, right]{không} (keep);
+\draw[arr, dashed] (esc.east) -- ++(0.5,0) |- ($(keep.south)+(0,-0.5)$) -| (mem.south);
+\draw[arr, dashed] (mem) -- (think);
+\end{tikzpicture}
+\caption{Luồng quyết định của tác tử ViEGA. Đường nét đứt chỉ có ở phiên bản \VTuHoc{}: mỗi lần chuyển, tác tử ghi lại việc đáp án Qwen có khớp với Gemini không và dùng các kinh nghiệm này để cập nhật bộ ước lượng rủi ro.}
+\label{fig:viega}
+\end{figure}
+
+\section{Các tín hiệu độ tin cậy được so sánh}
+\label{sec:signals}
+
+Bảng~\ref{tab:signals} liệt kê các tín hiệu được so sánh trên cùng một tập câu. Mọi tín hiệu chỉ dùng thông tin có được lúc suy luận.
+
+\begin{table}[H]
+\centering
+\caption{Các tín hiệu độ tin cậy được so sánh}
+\label{tab:signals}
+\begin{tabular}{p{2.6cm}p{7.4cm}p{4.4cm}}
+\toprule
+\textbf{Nhóm} & \textbf{Tín hiệu} & \textbf{Chi phí thêm} \\
+\midrule
+Hộp đen & Độ dài suy nghĩ; tự báo tin cậy 0--100~\cite{tian2023just}; P(True)~\cite{kadavath2022language} & Không / 1 lượt ngắn \\
+Xác suất & $\pafter$, $\pdirect$ (Công thức~\ref{eq:pafter}); entropy đáp án khi không suy nghĩ & 1 lượt đọc, không sinh \\
+Thị giác & Điểm thông tin ảnh: chênh entropy đáp án giữa ảnh trắng và ảnh thật (bản rút gọn của VAUQ~\cite{park2026vauq}) & 2 lượt đọc \\
+Chuỗi token & DeepConf: trung bình, đuôi, 10\% nhóm thấp nhất, nhóm thấp nhất~\cite{fu2025deep}; NLL và entropy trung bình~\cite{malinin2021uncertainty} & Đọc lại chuỗi suy nghĩ \\
+Nhiều lời giải & Mức bất đồng và entropy đáp án giữa 5 lời giải~\cite{wang2022selfconsistency} & $\times$5 lượt sinh \\
+Nội tại & Bộ dò tuyến tính tại 5 vị trí (Mục~\ref{sec:probe}) & 1 lượt đọc \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Tín hiệu $\pafter$ được tính bằng cách đưa lại cho mô hình ảnh, câu hỏi, chuỗi suy nghĩ của chính nó và phần mở đầu ``\texttt{Đáp án: \{}''. Sau đó, tôi đọc xác suất của chữ cái mà mô hình đã chọn. Tín hiệu $\pdirect$ làm tương tự nhưng chèn một chuỗi suy nghĩ rỗng, để đo độ tin cậy khi mô hình chưa suy luận. Phiên bản Thinking bỏ qua tùy chọn tắt suy nghĩ của mẫu hội thoại; tôi chỉ phát hiện điều này sau một lần thử sai, và cách làm đúng là điền sẵn cặp thẻ \texttt{<think></think>} rỗng.
+
+\section{Bộ dò trạng thái ẩn}
+\label{sec:probe}
+
+Mô hình sinh lời giải bằng llama.cpp với trọng số lượng tử hóa 4 bit, nên không đọc được trạng thái ẩn trong lúc sinh. Tôi cho phiên bản gốc bf16 của mô hình (thư viện Hugging Face Transformers) \emph{đọc lại} đúng chuỗi mà nó đã sinh, gồm ảnh, câu lệnh, chuỗi suy nghĩ và phần mở đầu ``\texttt{Đáp án: \{}''. Việc đọc lại chỉ cần một lượt tính xuôi, không sinh token mới. Tôi lấy vectơ trạng thái ẩn tại 8 lớp (6, 12, \dots, 36) và 5 vị trí. Vị trí \emph{trước} là token cuối của câu lệnh, ngay trước khi suy nghĩ; bộ dò ở đây gọi là \DoTruoc{}. Ba vị trí giữa nằm ở 25\%, 50\% và 75\% chuỗi suy nghĩ; bộ dò ở mốc 50\% gọi là \DoGiua{}. Vị trí \emph{sau} là ngay trước chữ cái đáp án, tức sau khi đã suy nghĩ xong; bộ dò ở đây gọi là \DoSau{}. Hai tên \DoTruoc{} và \DoSau{} được đặt song song với $\pdirect$ và $\pafter$ ở Mục~\ref{sec:signals}: mỗi bộ dò được so với tín hiệu xác suất có ở cùng thời điểm. Để chắc rằng việc đọc lại khớp với lần sinh, tôi đặt một cổng kiểm tra cho từng câu: chữ cái có xác suất cao nhất ở vị trí \emph{sau} phải trùng với đáp án đã sinh, và số token của câu lệnh phải lệch không quá 2\% so với llama.cpp.
+
+Hình~\ref{fig:probe-build} tóm tắt cách dựng bộ dò.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.45cm and 0.45cm, every node/.style={font=\small},
+  box/.style={draw, rounded corners, align=center, minimum height=1cm, text width=3.1cm, fill=gray!8},
+  arr/.style={-{Stealth[length=2.2mm]}, thick}]
+\node[box] (gen) {\textbf{1. Sinh lời giải}\\llama.cpp, 4 bit\\ảnh + câu lệnh $\to$ suy nghĩ $\to$ đáp án};
+\node[box, right=of gen] (read) {\textbf{2. Đọc lại}\\bản bf16 đọc đúng chuỗi đã sinh (1 lượt tính xuôi)};
+\node[box, right=of read] (vec) {\textbf{3. Lấy vectơ}\\8 lớp $\times$ 5 vị trí\\mỗi vectơ $d = 4096$};
+\node[box, below=0.8cm of vec] (std) {\textbf{4. Chuẩn hóa}\\trừ trung bình, chia độ lệch chuẩn từng chiều};
+\node[box, left=of std] (lr) {\textbf{5. Hồi quy logistic}\\nhãn ``Qwen sai''\\điều chuẩn L2 mạnh};
+\node[box, left=of lr] (out) {\textbf{6. Điểm rủi ro}\\$r(x) \in [0,1]$\\một tích vô hướng};
+\draw[arr] (gen) -- (read); \draw[arr] (read) -- (vec); \draw[arr] (vec) -- (std);
+\draw[arr] (std) -- (lr); \draw[arr] (lr) -- (out);
+\end{tikzpicture}
+\caption{Các bước dựng bộ dò. Bước 2 cần thiết vì phần mềm sinh lời giải không trả ra trạng thái ẩn. Lớp và hệ số điều chuẩn được chọn bằng kiểm định chéo 5 phần trên tập học.}
+\label{fig:probe-build}
+\end{figure}
+
+Với mỗi vị trí, bộ dò là hồi quy logistic có chuẩn hóa và điều chuẩn L2 (Công thức~\ref{eq:probe}), với nhãn là ``đáp án sai''. Lớp $\ell$ và hệ số $C \in \{10^{-4}, \dots, 1\}$ được chọn bằng kiểm định chéo 5 phần trên tập học, theo AUROC. Tập học chính gồm 1.160 câu: 400 câu MMMU-Pro dùng để thử, 210 câu tập \TapPT{} và 550 câu tập \TapCN{} của VMMU. Tập học không bao giờ chứa câu của tập kiểm tra. Kiểm định chéo chọn lớp 28 cho \DoTruoc{} và lớp 16 cho \DoSau{}, cả hai với $C = 10^{-3}$, tức điều chuẩn rất mạnh so với số chiều 4.096.
+
+Các lựa chọn thiết kế bám theo khuyến nghị của các công trình về bộ dò ở Mục~\ref{sec:uq}. Bộ dò là tuyến tính và được điều chuẩn mạnh để nó không tự học tác vụ~\cite{hewitt2019designing}. Thay cho tác vụ đối chứng, tôi so \DoTruoc{} với một bộ ước lượng chỉ dùng độ dài câu lệnh và môn học: nếu bộ dò chỉ học lại những đặc điểm bề mặt này thì hai bên sẽ ngang nhau. Bộ dò chỉ được dùng để \emph{dự báo}; khóa luận không kết luận rằng mô hình dùng thông tin này khi trả lời~\cite{belinkov2022probing}.
+
+Để xem bộ dò có dùng được khi không có đáp án đúng hay không, tôi huấn luyện thêm một bộ dò \DoSau{} với nhãn giả ``$\pafter$ thấp hơn trung vị'', theo ý tưởng của SEP~\cite{kossen2024semantic}.
+
+Khi đã có trạng thái ẩn, việc tính điểm rủi ro chỉ là một tích vô hướng $O(d)$ với $d = 4096$. Chi phí chính là lượt đọc lại. Với \DoTruoc{}, lượt đọc này trùng với bước đọc đề mà mô hình vẫn phải làm, nên gần như không tốn thêm.
+
+\section{Các phiên bản của tác tử}
+\label{sec:versions}
+
+Tác tử được xây dựng dần qua bốn phiên bản. Tên mỗi phiên bản cho biết nó dựa vào đâu để đánh giá rủi ro: một luật, một bộ học có nhãn, kinh nghiệm tự thu thập, hoặc bộ dò trạng thái ẩn. Phiên bản nào cũng được đóng băng trước khi chấm trên tập kiểm tra.
+
+Phiên bản \VLuat{} là một luật: chuyển câu khi mô hình cạn ngân sách suy nghĩ. Luật này được rút ra từ phân tích trên tập \TapPT{} và không có tham số học.
+
+Phiên bản \VNhan{} là hồi quy logistic trên các tín hiệu hộp đen có sẵn lúc suy luận: logarit số token suy nghĩ, cờ cạn ngân sách, logarit độ dài câu lệnh, logarit độ dài đầu ra, cờ đáp án dạng số và môn học. \VNhan{} học trên VMMU (trừ tập \TapKT{} và các câu có đáp án sai), có dùng đáp án đúng.
+
+Phiên bản \VTuHoc{} học từ kinh nghiệm mà không cần đáp án đúng. Các câu đến lần lượt theo dòng. Với mỗi câu, tác tử quyết định \emph{trước}, rồi mới học. Mỗi lần chuyển sang Gemini, tác tử ghi vào bộ nhớ kinh nghiệm các tín hiệu của câu, quyết định, đáp án của hai mô hình và việc hai đáp án có khớp nhau không. Nhãn ``không khớp với Gemini'' được dùng thay cho nhãn ``sai''. Cứ sau 100 câu, tác tử học lại bộ ước lượng rủi ro trên 500 kinh nghiệm gần nhất. Tác tử cũng chuyển ngẫu nhiên 5\% số câu để thăm dò, tránh trường hợp chỉ học từ những câu nó đã chọn chuyển.
+
+Phiên bản cuối, \VDo{}, dùng bộ dò trạng thái ẩn (Mục~\ref{sec:probe}) làm điểm rủi ro: \DoTruoc{} để quyết định sớm, hoặc \DoSau{} để quyết định sau khi mô hình đã trả lời.
+
+\section{Tự thích nghi khi sang đề thi mới}
+\label{sec:adaptive}
+
+Một bộ dò học trên đề tiếng Việt có thể kém đi khi dùng trên đề tiếng Anh. Tôi mô phỏng tình huống tác tử nhận dần đáp án đúng của đề mới, ví dụ sau mỗi kỳ chấm, và tự học lại. Tôi hoán vị ngẫu nhiên 1.330 câu MMMU-Pro giữ riêng 50 lần. Trong mỗi hoán vị, 830 câu đầu là dòng câu có phản hồi và 500 câu cuối là tập đánh giá cố định. Với $n \in \{0, 25, 50, 100, 200, 400, 800\}$, tác tử học lại trên VMMU cộng $n$ câu đầu của dòng. Tôi so sánh ba phiên bản: tác tử đóng băng ($n = 0$), tác tử chỉ học trên đề mới và tín hiệu $\pafter$ không học. Ở chế độ bảo đảm, ngưỡng được hiệu chỉnh lại trên chính $n$ câu đã có nhãn.
+
+\section{Giao thức đăng ký trước và các giả thuyết}
+\label{sec:prereg}
+
+Các giả thuyết trong Bảng~\ref{tab:hypotheses} được ghi vào tệp kế hoạch và lưu bằng commit trước khi chạy. Tên giả thuyết cho biết họ của nó: \emph{Chính} là hai giả thuyết chính, \emph{Lặp} là phần lặp lại trên mô hình thứ hai, \emph{Phiếu} là so sánh với bỏ phiếu nhiều lời giải, \emph{Thích nghi} là phần thăm dò về tự thích nghi. Mỗi giả thuyết có tiêu chí đạt rõ ràng và được chấm đúng một lần. Kiểm định một phía dùng bootstrap ghép cặp, và các giả thuyết trong cùng một họ được hiệu chỉnh Holm.
+
+\begin{table}[H]
+\centering
+\caption{Các giả thuyết đăng ký trước}
+\label{tab:hypotheses}
+\begin{tabular}{p{2.2cm}p{7.9cm}p{4.4cm}}
+\toprule
+\textbf{Tên} & \textbf{Phát biểu} & \textbf{Dữ liệu} \\
+\midrule
+Chính-1 & AUROC của \DoSau{} lớn hơn của $\pafter$ & 1.330 câu MMMU-Pro, mô hình 8B \\
+Chính-2 & \DoTruoc{} đạt AUROC $\ge 0{,}62$ và lớn hơn $\pdirect$ & như trên \\
+Lặp-1, Lặp-2 & Lặp lại Chính-1, Chính-2 trên mô hình thứ hai & 400 câu MMMU-Pro, mô hình 4B \\
+Phiếu-1 & \DoSau{} không kém mức bất đồng của 5 lời giải (lề $-0{,}03$) & 120 câu MMMU-Pro \\
+Phiếu-2 & Bỏ phiếu 5 lời giải chính xác hơn giải một lần & như trên \\
+Thích nghi-1--3 & Tự thích nghi có ích ở $n = 200$; bắt kịp $\pafter$ với $n \le 400$; giữ bảo đảm khi lệch miền (thăm dò) & 50 hoán vị của 1.330 câu \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Phân tích, đánh giá phương pháp}
+
+ViEGA không huấn luyện lại mô hình, và bộ dò chỉ là một vectơ trọng số nên dễ triển khai, dễ kiểm tra. Khi tập hiệu chỉnh và dữ liệu mới cùng phân bố, chế độ bảo đảm cho một cam kết có số liệu về sai số.
+
+Bộ dò cần truy cập trạng thái ẩn, nên với mô hình đóng chỉ có API thì chỉ dùng được các tín hiệu hộp đen như ở \VNhan{} và \VTuHoc{}. Bộ dò cũng cần dữ liệu có nhãn, và như Chương~\ref{chap:experiments} sẽ cho thấy, bộ dò học trên đề tiếng Việt chuyển sang đề tiếng Anh không ổn định. Khi phân bố đề thay đổi, bảo đảm của SGR mất hiệu lực và phải hiệu chỉnh lại ngưỡng trên dữ liệu mới.

@@ -1,0 +1,89 @@
+\chapter{Cơ sở lý thuyết và các nghiên cứu liên quan}
+\label{chap:background}
+
+Chương này trình bày những kiến thức được dùng ở các chương sau. Ở mỗi mục, tôi nêu phần khóa luận kế thừa và chỗ khóa luận khác với công trình trước.
+
+\section{Mô hình ngôn ngữ--thị giác có bước suy luận}
+\label{sec:vlm}
+
+Một VLM như Qwen3-VL~\cite{bai2025qwen3vl} gồm bộ mã hóa ảnh, lớp chiếu và mô hình ngôn ngữ. Bộ mã hóa chia ảnh thành các ô nhỏ và biến mỗi ô thành một vectơ. Lớp chiếu đưa các vectơ này về cùng không gian với token văn bản. Mô hình ngôn ngữ đọc chuỗi gộp gồm token ảnh và token chữ, rồi sinh câu trả lời lần lượt từng token. Tại lớp $\ell$ và vị trí $t$, mô hình giữ một vectơ trạng thái ẩn $\mathbf{h}^{(\ell)}_t \in \mathbb{R}^d$. Bộ dò ở Chương~\ref{chap:viega} đọc chính các vectơ này.
+
+Phiên bản Thinking được huấn luyện để viết một đoạn suy nghĩ giữa hai thẻ \texttt{<think>} và \texttt{</think>} rồi mới trả lời. Khi triển khai, người ta thường giới hạn độ dài đoạn này bằng một \emph{ngân sách suy nghĩ}. Khi chạm giới hạn, hệ thống chèn thẻ đóng và buộc mô hình trả lời ngay. Khóa luận dùng ngân sách 12.000 token, giống lần chạy gốc trên VMMU, và gọi một câu là \emph{cạn ngân sách} khi đoạn suy nghĩ dùng hết số token này. Oladri và cộng sự~\cite{oladri2026token} ghi nhận ở một mô hình suy luận chỉ có văn bản rằng các lời giải chia làm hai nhóm rõ rệt: nhóm kết thúc trong ngân sách đúng 90,3\% trên đề AIME, còn nhóm cạn ngân sách chỉ đúng 6,6\%. Với VLM, Tian và cộng sự~\cite{tian2025more} cho thấy suy nghĩ càng dài thì mô hình càng ít dựa vào ảnh. Chương~\ref{chap:experiments} kiểm tra hiện tượng cạn ngân sách trên VMMU.
+
+\section{Bộ đề đánh giá đa phương thức}
+\label{sec:benchmarks}
+
+MMMU~\cite{yue2023mmmu} gồm các câu hỏi trình độ đại học có hình, thuộc nhiều ngành. MMMU-Pro~\cite{yue2024mmmupro} làm khó MMMU hơn: tăng số phương án, loại các câu giải được không cần ảnh, và thêm bản \emph{vision}, trong đó cả đề được chụp thành một ảnh. VMMU~\cite{dang2025vmmu} gồm 2.548 câu trắc nghiệm từ đề thi Việt Nam thuộc bảy môn. Mỗi câu là một ảnh chứa cả chữ lẫn hình, nên về hình thức giống bản \emph{vision} của MMMU-Pro.
+
+Kết luận về lỗi của mô hình chỉ đáng tin khi bộ đề đáng tin. MMStar~\cite{chen2024are} chỉ ra rằng nhiều câu trong các bộ đề đa phương thức giải được mà không cần nhìn ảnh, ví dụ Gemini Pro đạt 42,9\% trên MMMU khi không có ảnh. Một vấn đề khác là đáp án chuẩn có thể sai; khi đó câu mô hình ``trả lời sai'' có thể lại đúng. Vì lý do này, quy trình ở Chương~\ref{chap:diagnosis} kiểm tra đáp án chuẩn trước khi quy lỗi cho mô hình.
+
+\section{Chẩn đoán lỗi: tách nhận thức và suy luận}
+\label{sec:diag-related}
+
+Các công trình chẩn đoán thường giữ nguyên câu hỏi và chỉ thay đổi cách đưa thông tin cho mô hình. Prism~\cite{qiao2024prism} tách hai giai đoạn: một VLM chuyển ảnh thành văn bản, sau đó một mô hình ngôn ngữ suy luận trên văn bản đó. Nhờ vậy có thể đánh giá riêng năng lực nhìn và năng lực suy luận. Lost in Perception~\cite{jaiswal2026lost} cho mô hình giải cùng một bài khi nhận ảnh thô và khi nhận mô tả do người viết. Trên đề Vật lý và Hình học, độ chính xác nhìn chung tăng khi chuyển từ ảnh sang mô tả. CADET~\cite{hu2026where} chia mỗi tác vụ thành các tác vụ con và cung cấp tiền đề đúng hoặc sai cho từng tác vụ con, để phân biệt lỗi do chính năng lực được kiểm tra với lỗi lan từ bước trước.
+
+Một số công trình đi tìm nguyên nhân của lỗi nhận thức. Tong và cộng sự~\cite{tong2024eyes} cho thấy các VLM mạnh, kể cả GPT-4V, vẫn sai những câu hỏi thị giác đơn giản trên bộ MMVP. Nhóm tác giả truy nguyên lỗi về bộ mã hóa ảnh CLIP: có những cặp ảnh khác nhau rõ ràng mà CLIP lại coi là giống nhau. Với bộ BlindTest gồm bảy tác vụ rất đơn giản như đếm số giao điểm của hai đường, Rahmanzadehgervi và cộng sự~\cite{rahmanzadehgervi2024vision} đo được độ chính xác trung bình chỉ 58,07\% ở bốn VLM hàng đầu. Thí nghiệm bộ dò tuyến tính của họ cho thấy bộ mã hóa ảnh vẫn chứa đủ thông tin để giải các tác vụ này; thông tin chỉ bị mất ở khâu chuyển thành lời. Về kiến thức, Kandpal và cộng sự~\cite{kandpal2023large} chỉ ra rằng khả năng trả lời một câu hỏi kiến thức của mô hình ngôn ngữ phụ thuộc vào số tài liệu liên quan mà nó đã thấy khi huấn luyện. Kiến thức hiếm gặp vì vậy được học kém, kể cả ở mô hình lớn.
+
+Thang biến thể ở Chương~\ref{chap:diagnosis} kế thừa ý tưởng thay ảnh bằng mô tả. Điểm khác là tôi áp dụng nó cho ảnh trang đề tiếng Việt, so sánh với một lần chạy lại thay vì lần chạy gốc, và loại các câu có đáp án sai trước khi kết luận.
+
+\section{Tự sửa lỗi và tăng tính toán lúc suy luận}
+\label{sec:selfcorrect}
+
+Một cách phổ biến để cải thiện mô hình mà không huấn luyện là để mô hình tự xem lại và sửa câu trả lời. Huang và cộng sự~\cite{huang2024cannot} phân biệt \emph{tự sửa lỗi nội tại}, tức mô hình chỉ dựa vào chính nó, với tự sửa lỗi có phản hồi từ bên ngoài. Trên các bài toán suy luận, họ thấy mô hình khó tự sửa khi không có phản hồi bên ngoài, và đôi khi còn làm kém đi sau khi sửa. Khảo sát của Kamoi và cộng sự~\cite{kamoi2024when} cũng kết luận rằng chưa có công trình nào cho thấy tự sửa lỗi thành công với phản hồi do chính mô hình được nhắc đưa ra, trừ một số tác vụ đặc biệt. Theo khảo sát này, nhiều kết quả tích cực trước đó đến từ thiết kế thí nghiệm chưa công bằng, khiến tự sửa lỗi bị đánh giá quá cao. Với mô hình nhỏ, từ 13 tỉ tham số trở xuống, Zhang và cộng sự~\cite{zhang2024small} cho thấy khả năng tự sửa chỉ phát huy khi có một bộ kiểm định mạnh như GPT-4 quyết định khi nào cần sửa. Khi mô hình nhỏ tự quyết định việc này, kết quả bị hạn chế.
+
+Một cách khác là cho mô hình dùng nhiều tính toán hơn lúc suy luận, ví dụ suy nghĩ dài hơn hoặc giải nhiều lần. Snell và cộng sự~\cite{snell2024scaling} cho thấy hiệu quả của việc tăng tính toán lúc suy luận thay đổi mạnh theo độ khó của câu hỏi. Chen và cộng sự~\cite{chen2024overthinking} mô tả hiện tượng \emph{nghĩ quá mức} ở các mô hình suy luận kiểu o1: mô hình dùng rất nhiều tính toán cho những câu dễ mà lợi ích thu được rất ít.
+
+Các kết quả này là lý do khóa luận luôn so mỗi can thiệp với một lần chạy lại trên cùng các câu (Mục~\ref{sec:interventions}), thay vì chỉ báo cáo số câu được sửa.
+
+\section{Ước lượng độ tin cậy của câu trả lời}
+\label{sec:uq}
+
+Với câu hỏi $x$, mô hình trả lời $\hat{y}$. Một \emph{điểm rủi ro} $r(x)$ là một số thực tính từ những gì có được lúc suy luận, không dùng đáp án đúng $y$. Điểm rủi ro tốt khi câu sai ($\hat{y} \neq y$) thường có $r$ cao hơn câu đúng. Dưới đây là các loại tín hiệu được so sánh trong khóa luận, xếp theo lượng thông tin cần truy cập.
+
+Loại đơn giản nhất chỉ cần đầu ra văn bản, như độ dài đoạn suy nghĩ hay mức tin cậy do mô hình tự nói ra trên thang 0--100. Tian và cộng sự~\cite{tian2023just} thấy rằng với các mô hình đã tinh chỉnh bằng phản hồi người dùng, mức tin cậy nói bằng lời thường hiệu chỉnh tốt hơn xác suất của mô hình.
+
+Nếu đọc được phân phối xác suất trên các chữ cái đáp án, ta có tín hiệu xác suất. Kadavath và cộng sự~\cite{kadavath2022language} đề xuất thêm P(True): hỏi lại mô hình xem đáp án của chính nó có đúng không, rồi đọc xác suất mô hình trả lời ``đúng''. Khóa luận dùng hai biến thể của xác suất đáp án:
+\begin{equation}
+\pafter(x) = P_\theta\big(\hat{y} \mid x, z\big), \qquad \pdirect(x) = P_\theta\big(\hat{y} \mid x\big),
+\label{eq:pafter}
+\end{equation}
+trong đó $z$ là đoạn suy nghĩ của chính mô hình. Chỉ số ``sau'' và ``trước'' cho biết xác suất được đọc sau hay trước khi mô hình suy nghĩ. Điểm rủi ro tương ứng là $1 - \pafter$ và $1 - \pdirect$.
+
+Có thể đi sâu hơn bằng cách đo độ bất định của từng token trong đoạn suy nghĩ, chẳng hạn entropy hay log-xác suất trung bình~\cite{malinin2021uncertainty}. DeepConf~\cite{fu2025deep} tính độ tin cậy của mỗi token từ các log-xác suất lớn nhất, lấy trung bình theo cửa sổ trượt, rồi dùng nó để lọc bỏ các lời giải kém. Với VLM, VAUQ~\cite{park2026vauq} đo thêm mức câu trả lời thực sự phụ thuộc vào ảnh.
+
+Một cách khác là cho mô hình giải nhiều lần với nhiệt độ lấy mẫu dương. Self-consistency~\cite{wang2022selfconsistency} chọn đáp án xuất hiện nhiều nhất; mức bất đồng giữa các lời giải có thể dùng làm điểm rủi ro. Cái giá phải trả là chi phí tăng theo số lần giải.
+
+Cuối cùng là bộ dò trạng thái ẩn: một bộ phân loại đơn giản học trên vectơ $\mathbf{h}$ để dự đoán một thuộc tính nào đó~\cite{alain2016understanding}. Azaria và Mitchell~\cite{azaria2023internal} dùng bộ dò để phát hiện câu sai sự thật mà mô hình đọc hoặc tự sinh ra. SEP~\cite{kossen2024semantic} học bộ dò thay cho việc lấy mẫu nhiều lần. Lugoloobi và cộng sự~\cite{lugoloobi2026llms} cùng Di Cicco~\cite{dicicco2026code} dự báo được khả năng làm đúng từ trạng thái ẩn ở token cuối của câu lệnh, trước khi mô hình sinh token nào. Với $\mathbf{h} = \mathbf{h}^{(\ell)}_t$, bộ dò logistic có dạng
+\begin{equation}
+r(x) = \sigma\!\left(\mathbf{w}^\top \frac{\mathbf{h} - \boldsymbol{\mu}}{\boldsymbol{s}} + b\right),
+\qquad
+\min_{\mathbf{w}, b} \; \sum_i \log\!\big(1 + e^{-\tilde{y}_i (\mathbf{w}^\top \tilde{\mathbf{h}}_i + b)}\big) + \frac{1}{2C}\lVert \mathbf{w} \rVert_2^2,
+\label{eq:probe}
+\end{equation}
+trong đó $\boldsymbol{\mu}, \boldsymbol{s}$ là trung bình và độ lệch chuẩn từng chiều trên tập học, $\tilde{\mathbf{h}}_i$ là vectơ đã chuẩn hóa, $\tilde{y}_i = +1$ nếu câu $i$ sai và $-1$ nếu đúng, còn $C$ là hệ số điều chuẩn.
+
+Có ba lý do để dùng bộ dò tuyến tính thay vì một mạng phức tạp hơn. Thứ nhất, Marks và Tegmark~\cite{marks2024geometry} tìm thấy cấu trúc tuyến tính rõ rệt trong cách mô hình đủ lớn biểu diễn tính đúng sai của một mệnh đề, kèm bằng chứng nhân quả: can thiệp vào hướng đó làm mô hình coi mệnh đề sai là đúng. Thứ hai, Burns và cộng sự~\cite{burns2023discovering} tìm được tri thức tiềm ẩn trong trạng thái ẩn mà không cần nhãn, và cách làm này trả lời đúng hơn chính mô hình khi được hỏi trực tiếp (trung bình hơn 4\% trên 6 mô hình và 10 bộ dữ liệu). Điều này gợi ý rằng trạng thái ẩn có thể chứa nhiều thông tin hơn những gì mô hình nói ra. Thứ ba, Hewitt và Liang~\cite{hewitt2019designing} cảnh báo rằng một bộ dò đủ mạnh có thể tự học tác vụ thay vì đọc thông tin có sẵn trong biểu diễn. Họ đề xuất so với một \emph{tác vụ đối chứng} và ưu tiên bộ dò đơn giản, có điều chuẩn. Belinkov~\cite{belinkov2022probing} nhấn mạnh thêm một giới hạn: bộ dò chỉ cho biết thông tin \emph{giải mã được} từ trạng thái ẩn, không chứng minh mô hình thực sự dùng thông tin đó.
+
+Các công trình kể trên chủ yếu thử nghiệm trên mô hình chỉ có văn bản, mỗi công trình so với một vài tín hiệu khác. Khóa luận đặt tất cả các loại tín hiệu này lên cùng một tập câu, trên VLM có đoạn suy nghĩ dài.
+
+\section{Dự đoán có chọn lọc và chuyển tầng mô hình}
+\label{sec:selective}
+
+Trong dự đoán có chọn lọc~\cite{geifman2017selective}, hệ thống chỉ giữ câu trả lời khi điểm rủi ro không vượt ngưỡng $\tau$. Câu còn lại bị từ chối hoặc chuyển cho bên khác. Hai đại lượng cần cân bằng là \emph{độ phủ} và \emph{sai số chọn lọc}:
+\begin{equation}
+\phi(\tau) = \frac{1}{n}\sum_{i=1}^{n} \mathbb{1}[r_i \le \tau],
+\qquad
+R(\tau) = \frac{\sum_i \mathbb{1}[r_i \le \tau]\,\mathbb{1}[\hat{y}_i \neq y_i]}{\sum_i \mathbb{1}[r_i \le \tau]}.
+\end{equation}
+Thuật toán SGR (Selection with Guaranteed Risk)~\cite{geifman2017selective} chọn ngưỡng trên một tập hiệu chỉnh có nhãn, sao cho với xác suất ít nhất $1-\delta$, sai số chọn lọc trên dữ liệu mới không vượt mục tiêu $r^*$. SGR tìm kiếm nhị phân trên các ngưỡng. Ở mỗi bước, thuật toán so cận trên Clopper--Pearson một phía của sai số, tính ở mức $\delta / \lceil \log_2 n \rceil$ để bù cho việc thử nhiều lần. Bảo đảm này chỉ đúng khi tập hiệu chỉnh và dữ liệu mới cùng phân bố.
+
+Chuyển tầng mở rộng ý tưởng trên cho nhiều mô hình: mô hình rẻ trả lời trước, câu nào rủi ro thì chuyển lên mô hình đắt hơn. FrugalGPT~\cite{chen2023frugalgpt} xây dựng chuỗi mô hình như vậy; RouteLLM~\cite{ong2024routellm} học bộ định tuyến giữa một mô hình mạnh và một mô hình yếu từ dữ liệu so sánh của người dùng. ViEGA là một hệ chuyển tầng hai mô hình, không huấn luyện lại mô hình nào, và dùng điểm rủi ro ở Mục~\ref{sec:uq}.
+
+\section{Đo lường và kiểm định thống kê}
+\label{sec:stats}
+
+Khả năng phân biệt câu sai với câu đúng của một điểm rủi ro được đo bằng AUROC, tức diện tích dưới đường cong ROC. AUROC bằng xác suất một câu sai lấy ngẫu nhiên có điểm rủi ro cao hơn một câu đúng lấy ngẫu nhiên. Giá trị 0,5 ứng với đoán mò. Vì không phụ thuộc ngưỡng, AUROC dùng được để so các tín hiệu có thang đo khác nhau. Khoảng tin cậy 95\% của AUROC, và của hiệu hai AUROC, được ước lượng bằng bootstrap theo câu: lấy mẫu lại có hoàn lại các câu, tính lại chỉ số, rồi lấy phân vị 2,5\% và 97,5\%. Khi hai tín hiệu được đo trên cùng các câu, hai tín hiệu được lấy mẫu lại cùng nhau.
+
+Để so độ chính xác của hai cấu hình trên cùng một tập câu, tôi dùng kiểm định McNemar chính xác. Chỉ các câu đổi kết quả mới mang thông tin. Gọi $b$ là số câu sai$\to$đúng và $c$ là số câu đúng$\to$sai; dưới giả thuyết không, $b \sim \mathrm{Binomial}(b+c, 1/2)$. Khi kiểm định nhiều giả thuyết trong một họ, thủ tục Holm sắp các giá trị $p$ tăng dần và so $p_{(k)}$ với $\alpha / (m-k+1)$, nhờ đó xác suất mắc ít nhất một lỗi loại I không vượt $\alpha$. Khoảng tin cậy chính xác cho một tỉ lệ được tính bằng phương pháp Clopper--Pearson. Mức đồng thuận giữa hai người gán nhãn, hoặc giữa hai cấu hình trên cùng các câu, được đo bằng hệ số Cohen's $\kappa$.
+
+Các giả thuyết chính được \emph{đăng ký trước}: trước khi chạy, tôi ghi dữ liệu, phép đo, ngưỡng đạt và phép kiểm định vào một tệp kế hoạch và lưu bằng commit có thời điểm. Mọi thay đổi sau đó được ghi thành phụ lục có ngày, và kết quả chỉ được chấm một lần. Những phân tích không có trong kế hoạch được ghi rõ là phân tích thăm dò.

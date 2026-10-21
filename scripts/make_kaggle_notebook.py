@@ -6,9 +6,13 @@ Design for Kaggle (2x T4, 16 GB each, sessions <= 12 h, /kaggle/working kept onl
 - job queue with a global deadline; every job is resume-safe (append-only JSONL), so a killed job loses nothing
 - results copied to /kaggle/working/thesis_runs (+ zip) so they survive as the notebook's Output
 """
+import sys
 from pathlib import Path
 
 import nbformat as nbf
+
+# optional: python scripts/make_kaggle_notebook.py <QUEUE_NAME> <out.ipynb>
+QUEUE = sys.argv[1] if len(sys.argv) > 1 else "P5"
 
 md, code = nbf.v4.new_markdown_cell, nbf.v4.new_code_cell
 cells = [
@@ -24,7 +28,7 @@ Chạy các thí nghiệm E1/E2 bằng **llama.cpp + Qwen3-VL-8B-Thinking Q4_K_M
 
 Kết quả nằm ở tab Output: `thesis_runs/` và `thesis_runs.zip`. Mọi job đều chạy tiếp được từ chỗ dừng."""),
     code("""# ===== CONFIG (chỉ sửa ở đây) =====
-QUEUE_NAME = 'P5'          # 'P5' = can thiệp ViEGA (I5 tự-mô tả, I2, I7) trên H; 'P1' = E1 trên H; 'P2'; 'P3' = H auto; 'P4' = F; 'I7'
+QUEUE_NAME = '""" + QUEUE + """'          # 'P5' = can thiệp ViEGA (I5 tự-mô tả, I2, I7) trên H; 'P1' = E1 trên H; 'P2'; 'P3' = H auto; 'P4' = F; 'I7'
 # QUAN TRỌNG: mọi điều kiện của CÙNG một thí nghiệm phải chạy CÙNG cấu hình server (so sánh ghép cặp).
 # P1 đã chạy một phần với f16 x 2 slot -> giữ nguyên cho toàn bộ E1/E2. Chỉ đổi cấu hình khi bắt đầu thí nghiệm mới.
 PARALLEL = 2               # số slot mỗi GPU (f16: 2 là tối đa an toàn trên T4 15 GB)
@@ -222,8 +226,13 @@ def cli(args, timeout=None):
     md("## Smoke + đo throughput (dữ liệu thật của E1, không lãng phí)"),
     code("""from datetime import datetime, timezone
 since = datetime.now(timezone.utc).isoformat()
-dt = cli(f'run-condition --exp E1 --set H --condition C0 --model thinking --limit {SMOKE_LIMIT}')
-f = 'results/thesis/runs/E1/thinking/C0/predictions.jsonl'
+# P6 has no E1 data in its bundle -> smoke on the first P6 job instead (real data, resumed by the queue)
+if QUEUE_NAME == 'P6':
+    dt = cli(f'run-intervention --exp E2 --set H --name I1 --model thinking --failures-only --limit {SMOKE_LIMIT}')
+    f = 'results/thesis/runs/E2/thinking/I1/predictions.jsonl'
+else:
+    dt = cli(f'run-condition --exp E1 --set H --condition C0 --model thinking --limit {SMOKE_LIMIT}')
+    f = 'results/thesis/runs/E1/thinking/C0/predictions.jsonl'
 recs = [json.loads(l) for l in open(f)] if os.path.exists(f) else []
 new = [r for r in recs if r['created_utc'] >= since]
 if not new: print('Smoke: các câu này đã có kết quả từ phiên trước -> bỏ qua đo tốc độ')
@@ -257,6 +266,14 @@ save_outputs()"""),
          'run-intervention --exp E2 --set H --name I5 --model thinking --tool-model thinking --correct-only --limit 40',
          'run-intervention --exp E2 --set H --name I2 --model thinking --failures-only',
          'run-intervention --exp E2 --set H --name I7 --model thinking --failures-only --budget-exhausted-only'],
+  # P6 (19/10): the 3 planned interventions never run (I1 answer-commitment control, I3 self-OCR, I4 self-zoom)
+  # on the same 65 baseline failures as I2/I5/I7, same server config. I3 reuses the cached OCR of I5.
+  # Then the 40-item harm control for I3/I4 if time is left.
+  'P6': ['run-intervention --exp E2 --set H --name I1 --model thinking --failures-only',
+         'run-intervention --exp E2 --set H --name I3 --model thinking --tool-model thinking --failures-only',
+         'run-intervention --exp E2 --set H --name I4 --model thinking --tool-model thinking --failures-only',
+         'run-intervention --exp E2 --set H --name I3 --model thinking --tool-model thinking --correct-only --limit 40',
+         'run-intervention --exp E2 --set H --name I4 --model thinking --tool-model thinking --correct-only --limit 40'],
 }
 def start_i7_servers():
     # I7: thinking budget 24k + max_tokens 28.672 -> mỗi slot cần ~31k context và -n 28672
@@ -282,6 +299,6 @@ save_outputs()"""),
 nb = nbf.v4.new_notebook()
 nb.cells = cells
 nb.metadata["kernelspec"] = {"name": "python3", "display_name": "Python 3", "language": "python"}
-out = Path(__file__).resolve().parent.parent / "notebooks" / "Thesis_Kaggle_Runner.ipynb"
+out = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).resolve().parent.parent / "notebooks" / "Thesis_Kaggle_Runner.ipynb"
 nbf.write(nb, out)
 print("wrote", out)
