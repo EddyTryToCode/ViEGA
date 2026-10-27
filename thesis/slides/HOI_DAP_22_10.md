@@ -2,7 +2,7 @@
 
 Mỗi câu: trả lời ngắn trước (1–2 câu), số liệu để đỡ sau. Mọi con số dưới đây có trong slide hoặc `results/thesis/tables/viega/`.
 
-## 0g. "Kết quả chỉ hơn vài %, vậy làm ra để làm gì, ai cần?"  ← câu trăn trở nhất, slide 47
+## 0g. "Kết quả chỉ hơn vài %, vậy làm ra để làm gì, ai cần?"  ← câu trăn trở nhất, slide 49
 **Trả lời ngắn:** "Nếu mục tiêu là tăng độ chính xác thật nhiều thì đây không phải giải pháp đó; em cũng đã chứng minh
 tự sửa lỗi không hiệu quả. Bài toán em giải là **biết sớm khi nào mô hình nhỏ chạy tại chỗ không đáng tin**, để chỉ gửi những
 câu đó cho nguồn đắt hơn."
@@ -25,7 +25,7 @@ lặp lại trên 2 mô hình và 2 ngôn ngữ. Còn kết quả âm (tự sử
 
 **Đừng nói** "hệ thống tăng độ chính xác vượt trội". Hãy nói: "**cùng độ chính xác với chi phí thấp hơn, và quyết định sớm hơn**".
 
-## 0h. "Đã chẩn đoán rồi dùng đúng tool cho câu sai, sao kết quả không dương?"  ← slide 25
+## 0h. "Đã chẩn đoán rồi dùng đúng tool cho câu sai, sao kết quả không dương?"  ← slide 24
 **Trả lời ngắn:** "Có dương, nhưng (1) phải trừ phần may, (2) chọn được câu sai là nhờ đã có đáp án, và (3) kể cả chẩn
 đoán đúng nhất thì thuốc khớp lỗi vẫn không hơn."
 
@@ -41,6 +41,18 @@ lặp lại trên 2 mô hình và 2 ngôn ngữ. Còn kết quả âm (tự sử
    - thuốc do chính Qwen tự làm. Chỉ nguồn bên ngoài mới sửa chắc: mô tả do người viết 63,3% → 71,0%.
 
 **Câu chốt:** "Mảnh còn thiếu không phải thuốc, mà là *biết câu nào đang bệnh khi không có đáp án*. Hướng mới giải đúng mảnh đó."
+
+## 0i. "Sao chỉ chạy 65 câu? Đủ để bác bỏ không? Câu nào được chọn?"  ← slide 23
+**Trả lời ngắn:** "65 câu **không đủ để bác bỏ**, và em không nói là đã bác bỏ. Em chỉ nói là **không được ủng hộ**."
+- **65 câu là gì:** toàn bộ câu Qwen sai (lần gốc) trong tập Phát triển, không chọn lọc. Tập Phát triển là tập con ngẫu nhiên
+  do tác giả VMMU công bố, và là tập duy nhất có mô tả hình do người viết cùng nhãn loại lỗi do người gán.
+- **Vì sao không chạy 190 câu:** chỉ khoảng 100 câu sai có nhãn loại lỗi; muốn lên 190 câu phải gán nhãn tay thêm khoảng 100 câu,
+  và tốn hơn 20 giờ GPU (gần hết quota một tuần).
+- **Bằng chứng không chỉ từ 65 câu:** Tự mô tả ảnh trên 544 câu thua chạy lại (39,2% so với 41,4%); áp cho mọi 641 câu cạn ngân sách
+  67,1% → 67,3% (p = 0,79).
+- **65 câu cho biết gì:** không có hiệu quả lớn (đã loại mức hơn khoảng 28 điểm trở lên); mức 10–15 điểm thì chưa kết luận được.
+- **Nếu thầy cô thấy cần:** chạy kiểm khẳng định Tự đọc chữ trên 200 câu Câu sai (khoảng 5 giờ GPU, đăng ký trước). Mục này
+  đã có trong slide "Xin thầy cô góp ý".
 
 ## 0. "Làm sao em biết câu nào nên chuyển khi mô hình chưa đọc / chưa giải?"  ← câu dễ bị hỏi nhất
 **Trả lời ngắn:** mô hình *đã đọc* đề rồi, chỉ *chưa suy nghĩ*. Em đọc trạng thái bên trong mô hình ngay sau khi
@@ -135,8 +147,8 @@ VMMU), nhưng đó là tác tử dùng tín hiệu hộp đen, không phải b�
 **Đừng nói** "bộ dò không cần học" hay "dùng ngay trên đề mới". Hãy nói: "không huấn luyện lại mô hình; bộ dò nhỏ
 cần khoảng 200 câu có nhãn của đề mới".
 
-## 0e. "Ở 20%, độ dài suy nghĩ cũng được 81%, vậy bộ dò để làm gì?"
-**Trả lời ngắn:** đúng, ở *một* điểm cắt thì tín hiệu hộp đen ngang bộ dò. Bộ dò hơn ở ba chỗ mà hộp đen không có.
+## 0e. "Ở 20%, độ dài suy nghĩ cũng được 81%, vậy bộ dò để làm gì?"  ← slide 39–40
+**Trả lời ngắn:** "Đúng, ở *một* điểm cắt bộ dò ngang hoặc thua tín hiệu hộp đen. Nếu chấp nhận chờ Qwen nghĩ xong thì độ dài suy nghĩ là lựa chọn rẻ và đủ tốt. Bộ dò chỉ đáng dùng ở chỗ hộp đen không làm được."
 
 | Chuyển 20% | Kiểm tra (200 câu VMMU) | MMMU-Pro (1.330 câu) |
 |---|---|---|
@@ -151,8 +163,11 @@ cần khoảng 200 câu có nhãn của đề mới".
    cách, còn xác suất đáp án cần 59%.
 3. **Xác suất đáng tin:** ECE 0,046 so với 0,352. Có thể đặt ngưỡng theo xác suất thay vì chỉ theo tỉ lệ.
 
+**Trọng số và ngưỡng không chỉnh tay** (slide 40): trọng số học từ khoảng 200 câu có nhãn của đề mới, vài giây trên CPU; ngưỡng
+lấy theo ngân sách từ phân bố điểm rủi ro, không cần nhãn (chuyển 20% trên 1.455 câu thì ngưỡng là 0,57).
+
 ## 0f. "Sao chỗ thì Qwen 66,25%, chỗ 68%, chỗ 81,5%?"
-**Trả lời ngắn:** khác tập nên khác mẫu số (slide 11). Trọn VMMU là 66,25% (68,9% khi loại câu đáp án đáng ngờ);
+**Trả lời ngắn:** khác tập nên khác mẫu số (slide 9 và 34). Trọn VMMU là 66,25% (68,9% khi loại câu đáp án đáng ngờ);
 tập Kiểm tra 68,0%; phần 1.455 câu chưa dùng 81,5%, vì câu khó đã được lấy vào tập Câu sai và Cạn ngân sách.
 Mọi so sánh tác tử với Qwen đều làm **trên cùng một tập**.
 

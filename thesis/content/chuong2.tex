@@ -79,6 +79,15 @@ Thuật toán SGR (Selection with Guaranteed Risk)~\cite{geifman2017selective} c
 
 Chuyển tầng mở rộng ý tưởng trên cho nhiều mô hình: mô hình rẻ trả lời trước, câu nào rủi ro thì chuyển lên mô hình đắt hơn. FrugalGPT~\cite{chen2023frugalgpt} xây dựng chuỗi mô hình như vậy; RouteLLM~\cite{ong2024routellm} học bộ định tuyến giữa một mô hình mạnh và một mô hình yếu từ dữ liệu so sánh của người dùng. ViEGA là một hệ chuyển tầng hai mô hình, không huấn luyện lại mô hình nào, và dùng điểm rủi ro ở Mục~\ref{sec:uq}.
 
+\section{Suy nghĩ không hội tụ và giới hạn ngân sách suy nghĩ}
+\label{sec:runaway-rw}
+
+Mô hình có bước suy luận đôi khi nghĩ rất lâu mà không đi đến kết luận. Chen và cộng sự~\cite{chen2024overthinking} gọi hiện tượng nghĩ quá mức cần thiết là \emph{overthinking}. Duan và cộng sự~\cite{duan2026circular} phân tích các vòng lặp tự củng cố trên Qwen3-8B và DeepSeek-R1-Distill. Khi vòng lặp bắt đầu, entropy của token giảm đột ngột và trạng thái ẩn trở nên cứng nhắc. Từ đó họ đề xuất phát hiện sớm vòng lặp \emph{trong lúc} mô hình đang nghĩ. Zhang, Zhang và Shmatikov~\cite{zhang2026speculative} dùng bộ dò trên trạng thái ẩn để phát hiện đoạn lặp bên trong chuỗi suy nghĩ với chi phí thấp.
+
+Cách đơn giản nhất để chặn lời giải kéo dài là đặt \emph{hạn token}: dừng suy nghĩ sau $X$ token, hoặc ép mô hình chốt đáp án, như kỹ thuật \emph{budget forcing} của s1~\cite{muennighoff2025s1}. Trong hệ chuyển tầng, hạn token tự nhiên trở thành luật ``nghĩ tối đa $X$ token, chưa xong thì chuyển lên mô hình mạnh hơn''. Cách này không cần học gì, nhưng vẫn đốt đủ $X$ token cho mỗi câu không hội tụ trước khi chuyển. Zhang và cộng sự~\cite{zhang2025stop} đi theo hướng ngược lại: dùng tín hiệu trong cách diễn đạt và trạng thái ẩn ở token cuối của đề để dự báo câu nằm ngoài khả năng của mô hình, rồi dừng sớm các lời giải không có kết quả. Họ báo cáo giảm 62,7--93,6\% token so với để mô hình nghĩ hết.
+
+So với các công trình trên, khóa luận khác ở bốn điểm. Thứ nhất, đối tượng là VLM đọc đề thi dạng ảnh, trong đó có đề tiếng Việt; các công trình kể trên chỉ dùng văn bản, chủ yếu là toán và lập trình. Thứ hai, khóa luận dự báo lời giải \emph{không hội tụ} ngay trước khi mô hình sinh token suy nghĩ đầu tiên, không phải phát hiện vòng lặp khi nó đã xảy ra. Thứ ba, đối chứng chính là hạn token có cùng số lượt gọi mô hình mạnh, một đối chứng mạnh hơn nhiều so với việc để mô hình nghĩ hết. Thứ tư, các giả thuyết được đăng ký trước, kiểm định lặp lại trên nhiều bối cảnh, và các kết quả không đạt đều được báo cáo.
+
 \section{Đo lường và kiểm định thống kê}
 \label{sec:stats}
 

@@ -56,7 +56,8 @@
 \end{tikzpicture}
 \end{center}}
 
-\title[Báo cáo tiến độ 22/10/2026]{Báo cáo tiến độ khóa luận\\[1mm]\large Từ ``chẩn đoán và sửa lỗi'' đến ``tự đánh giá độ tin cậy'':\\ từng giả định đã được kiểm như thế nào}
+\title[Báo cáo tiến độ 22/10/2026]{Nghiên cứu chẩn đoán lỗi và xây dựng tác tử tự đánh giá độ tin cậy cho mô hình suy luận đa phương thức trên đề thi tiếng Việt và tiếng Anh}
+\subtitle{Báo cáo tiến độ khóa luận: từ ``chẩn đoán và sửa lỗi'' đến ``tự đánh giá độ tin cậy''}
 \author[Hoàng Minh Quyền]{Hoàng Minh Quyền}
 \institute[UET--VNU]{Cán bộ hướng dẫn: TS. Nguyễn Việt Hà\\Cán bộ đồng hướng dẫn: ThS. Nguyễn Thị Thùy Linh\\[2mm]Trường Đại học Công nghệ, ĐHQGHN}
 \date{22/10/2026}
@@ -82,14 +83,14 @@
 \item \textbf{Vì sao đổi sang hướng mới, và hướng mới có vững không?}\\{\small Không sửa được thì \emph{biết trước câu nào sẽ sai}; các giả thuyết chính được đăng ký trước và đạt, lặp lại trên mô hình thứ hai.}
 \end{enumerate}
 \column{0.46\textwidth}
-\begin{block}{Tóm tắt một dòng cho mỗi phần}
+\begin{block}{Câu chuyện theo thời gian}
 \small
-\begin{itemize}
-\item Mô hình \textbf{cần hình nhưng đọc hình kém}; nhóm lỗi lớn nhất là \textbf{thiếu kiến thức}.
-\item 7 can thiệp không cần huấn luyện: \textbf{không cái nào hơn chạy lại} một cách có ý nghĩa; chọn can thiệp ``khớp lỗi'' \textbf{không giúp}.
-\item Bộ dò trạng thái ẩn báo câu sai tốt nhất (AUROC 0,756), \textbf{ngay cả trước khi mô hình suy nghĩ} (0,703).
-\item Chuyển 20\% câu rủi ro nhất sang Gemini: \textbf{68,0\% $\to$ 81,5\%}.
-\end{itemize}
+\begin{enumerate}
+\item \textbf{Kế hoạch} (23/09): tìm xem mô hình sai vì sao, rồi chọn cách sửa hợp với từng loại lỗi.
+\item \textbf{Chẩn đoán} (02--04/10): mô hình \textbf{cần hình nhưng đọc hình kém}; lỗi lớn nhất là \textbf{thiếu kiến thức}.
+\item \textbf{Sửa} (06/10, 19/10): 7 cách sửa, \textbf{không cách nào hơn chạy lại}.
+\item \textbf{Đổi hướng} (từ 06/10): không sửa được thì \textbf{biết trước câu nào sẽ sai} và chuyển câu đó cho mô hình mạnh hơn.
+\end{enumerate}
 \end{block}
 \end{columns}
 \end{frame}
@@ -225,124 +226,60 @@ Không hội tụ & lặp vòng tới khi hết ngân sách & \NghiGapDoi{} \\
 \src{runs/E1 (C0), E1R; results/w3\_qwen3vl\_baseline\_thinking}
 \end{frame}
 
-\begin{frame}{Nguyên tắc 2: tách dữ liệu xây dựng và dữ liệu kiểm tra; đăng ký trước}
+\begin{frame}{Nguyên tắc 2: tách phần xây dựng và phần kiểm tra}
 \moc{Phương pháp · đăng ký trước từ 01/10}
-\centering
-\begin{tikzpicture}[font=\scriptsize,
-  big/.style={draw=uet, very thick, rounded corners, fill=uet!8, align=center, inner sep=4pt},
-  sub/.style={draw=uet, rounded corners, fill=white, align=left, text width=3.05cm, inner sep=2.5pt, minimum height=1.1cm},
-  test/.style={sub, draw=ok, fill=ok!8},
-  arr/.style={-{Stealth}, uet, thick}]
-\node[big, text width=10.6cm] (vmmu) {\textbf{VMMU: 2.548 câu tiếng Việt}. Phép đo rẻ chạy trên \emph{toàn bộ}: độ chính xác, 860 câu sai, rà đáp án};
-\node[sub, below=5mm of vmmu.south west, anchor=north west] (pt) {\textbf{\TapPT{} (210)}\\ có mô tả hình do người viết $\to$ chẩn đoán, rút luật};
-\node[sub, right=2mm of pt] (cs) {\textbf{\TapCS{} (200)}\\ thêm câu sai, mô tả do máy};
-\node[sub, right=2mm of cs] (cn) {\textbf{\TapCN{} (550)}\\ câu cạn ngân sách: thử can thiệp ở quy mô lớn};
-\node[test, below=2mm of cs] (kt) {\textbf{\TapKT{} (200)}\\ không trùng; luật \emph{đóng băng} trước khi xem};
-\node[big, draw=ok, fill=ok!8, text width=10.6cm, below=3mm of kt] (mp) {\textbf{MMMU-Pro \emph{vision}: 1.730 câu tiếng Anh, chưa từng dùng khi phát triển}\\ 400 câu học + \textbf{1.330 câu giữ riêng}: chấm giả thuyết đăng ký trước đúng \textbf{một lần}};
-\foreach \n in {pt,cs,cn} \draw[arr] (vmmu.south -| \n.north) -- (\n.north);
-\draw[arr] (pt.south) |- node[pos=0.75, above, font=\tiny, text=uet] {luật} (kt.west);
-\node[font=\tiny, text=ok, align=left, anchor=west] at ([xshift=1mm]kt.east) {khung xanh lá:\\ chỉ dùng để kiểm tra};
-\end{tikzpicture}
-
-\vspace{1mm}
-\footnotesize Thêm: hiệu chỉnh Holm khi có nhiều phép so sánh; báo cáo cả kết quả âm tính; mọi điểm lệch kế hoạch được ghi kèm ngày và lý do.
-\end{frame}
-
-\begin{frame}{Bản đồ dữ liệu: mỗi phần được chọn thế nào và dùng cho thí nghiệm nào}
-\moc{Dữ liệu · chia từ 01/10}
 \begin{center}
-\begin{tikzpicture}[x=0.0042cm, seg/.style={draw=white, line width=0.6pt, minimum height=0.55cm, anchor=west, inner sep=0, font=\tiny, align=center}]
-\node[font=\scriptsize\bfseries, anchor=east] at (-20,0) {VMMU 2.548};
-\node[seg, fill=uet!70, text=white, minimum width=0.88cm] at (0,0) {PT 210};
-\node[seg, fill=warn!80, minimum width=2.31cm] at (210,0) {Cạn ngân sách 550};
-\node[seg, fill=bad!55, minimum width=0.38cm] at (760,0) {CS};
-\node[seg, fill=ok!65, minimum width=0.84cm] at (851,0) {KT 200};
-\node[seg, fill=gray!25, minimum width=6.29cm] at (1051,0) {Chưa dùng 1.497 (kiểm định \DoTruoc{} 20/10)};
-\node[font=\scriptsize\bfseries, anchor=east] at (-20,-0.75) {MMMU-Pro 1.730};
-\node[seg, fill=uet!35, minimum width=1.68cm] at (0,-0.75) {pilot 400 (học)};
-\node[seg, fill=ok!35, minimum width=5.59cm] at (400,-0.75) {giữ riêng 1.330 (chấm đăng ký trước, một lần)};
+\begin{tikzpicture}[box/.style={draw, rounded corners, align=left, font=\footnotesize, text width=5.0cm, minimum height=2.6cm, inner sep=5pt},
+  arr/.style={-{Stealth[length=2.5mm]}, very thick}]
+\node[box, draw=uet, fill=uet!8] (a) {\textbf{\color{uet}Phần xây dựng} = \emph{đề luyện}\\[1mm]
+\textbullet\ xem câu nào sai, vì sao sai\\
+\textbullet\ chọn cách sửa nào đem thử\\
+\textbullet\ rút luật từ các lỗi đã thấy};
+\node[box, draw=ok, fill=ok!8, right=2.2cm of a] (b) {\textbf{\color{ok}Phần kiểm tra} = \emph{đề thi}\\[1mm]
+\textbullet\ chỉ mở ra \textbf{sau} khi mọi thứ đã đóng băng\\
+\textbullet\ chấm \textbf{đúng một lần}\\
+\textbullet\ không trùng câu nào với phần xây dựng};
+\draw[arr] (a.east) -- node[above, font=\scriptsize, align=center]{đóng băng\\mọi lựa chọn} (b.west);
 \end{tikzpicture}
 \end{center}
-\vspace{-2mm}
-\scriptsize
-\begin{tabular}{@{}p{2.5cm}p{5.2cm}p{4.9cm}@{}}
-\toprule
-\textbf{Phần} & \textbf{Cách chọn} & \textbf{Dùng cho} \\
-\midrule
-\TapPT{} (PT) 210 & tập con \textbf{ngẫu nhiên} do tác giả VMMU công bố, kèm \textbf{mô tả hình do người viết} & thang biến thể, phân tích lỗi, 7 can thiệp (65 câu sai), học \VLuat{} và bộ dò \\
-\TapCN{} 550 & lần gốc \textbf{dùng hết 12.000 token} suy nghĩ; không trùng PT, KT & can thiệp quy mô lớn; học bộ dò \\
-\TapCS{} (CS) 200 & lần gốc \textbf{làm sai}; phân tầng theo môn và loại hình (91 trùng \TapCN{}, 18 trùng KT) & mở rộng chẩn đoán bằng mô tả máy \\
-\TapKT{} (KT) 200 & \textbf{ngẫu nhiên}, tỉ lệ theo môn, không trùng PT & kiểm tra giữ riêng: ViEGA, bộ dò (đóng băng trước) \\
-Chưa dùng 1.497 & phần còn lại; dễ hơn (Qwen đúng 80\%) & kiểm định \DoTruoc{} đăng ký trước \\
-MMMU-Pro & 400 câu pilot + 1.330 câu giữ riêng (chia trước khi chấm) & học bộ dò + chấm giả thuyết chính một lần \\
-\bottomrule
-\end{tabular}
+\vspace{2mm}
+\small
+\begin{itemize}
+\item \textbf{Vì sao?} Thử nhiều cách ngay trên đề thi rồi chọn cách đẹp nhất thì con số đẹp giả tạo. Đề luyện xem thoải mái; đề thi chỉ làm \textbf{một lần}, kết quả nào cũng báo.
+\item \textbf{Ví dụ}: từ đề luyện thấy ``câu nghĩ hết 12.000 token thường sai'' $\Rightarrow$ ghi luật lại $\Rightarrow$ áp lên tập \TapKT{} một lần.
+\item \textbf{Đăng ký trước}: giả thuyết, ngưỡng đạt và mã phân tích được ghi vào kho mã \emph{trước} khi chạy; thay đổi nào cũng ghi kèm ngày và lý do.
+\item So nhiều thứ cùng lúc thì hiệu chỉnh Holm; kết quả âm tính cũng báo cáo đầy đủ.
+\end{itemize}
+\end{frame}
 
-\vspace{1mm}
-\tiny Qwen và Gemini đã làm \textbf{trọn} cả hai bộ. \TapMP{} (150 câu MMMU-Pro, có 122 câu nằm trong phần giữ riêng) chỉ dùng thử chuyển giao \VNhan{}, không dùng để học hay chọn bộ dò. Độ dài thanh tỉ lệ với số câu.
+\begin{frame}{Dữ liệu của kế hoạch ban đầu: VMMU chia thành những phần nào}
+\moc{Dữ liệu · chia ngày 01/10}
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{5.4cm}c>{\raggedright\arraybackslash}p{4.5cm}@{}}
+\toprule
+\textbf{Phần} & \textbf{Lấy từ đâu} & \textbf{Qwen đúng}$^*$ & \textbf{Dùng để} \\
+\midrule
+\textbf{VMMU, trọn bộ} 2.548 & cả bộ đề; Qwen chạy một lượt trên mọi câu (\emph{lần gốc}) & 66,25\% & đo độ chính xác; rà đáp án; ra \textbf{860 câu sai} \\
+\midrule
+\TapPT{} 210 & tập con ngẫu nhiên do tác giả VMMU công bố, \textbf{kèm mô tả hình do người viết} & 69,0 / 63,3\% & chẩn đoán (thay từng phần đầu vào); \textbf{65 câu sai} (lần gốc) dùng thử các cách sửa \\
+\TapCS{} 200 & \textbf{lấy mẫu từ 860 câu sai} (ngoài \TapPT{}), chia theo môn và loại hình & 0 / 20,0\% & thêm câu sai cho chẩn đoán \\
+\TapCN{} 550 & câu Qwen \textbf{nghĩ hết 12.000 token}, không trùng \TapPT{}, \TapKT{} & 40,9\% & thử cách sửa ở quy mô lớn \\
+\TapKT{} 200 & \textbf{ngẫu nhiên}, tỉ lệ theo môn, không trùng \TapPT{} & 68,0\% & \textbf{để dành}: chỉ mở ra khi đã chốt phương pháp \\
+Còn lại 1.497 & phần chưa dùng & -- & chưa dùng \\
+\bottomrule
+\end{tabular}}
+
+\vspace{2mm}
+\footnotesize
+$^*$Hai số = lần gốc / lần chạy lại (chạy lại để mọi điều kiện cùng một cấu hình máy).\\[1mm]
+\textbf{Ba con số ``câu sai''}: \textbf{860} = mọi câu sai của lần gốc trên trọn VMMU; \TapCS{} = \textbf{200} câu lấy mẫu từ 860 câu đó; \textbf{65} = câu sai của \TapPT{} ở lần gốc.\\[1mm]
+{\scriptsize Vì sao chia nhỏ: mô tả do người viết chỉ có 210 câu; thử cách sửa chỉ có nghĩa trên câu sai; một lượt trọn VMMU $\approx$44 giờ GPU.}
 \end{frame}
 
 %=====================================================
 \section{Kiểm từng giả định của kế hoạch ban đầu}
-
-\begin{frame}{Đối chứng (baseline): mỗi câu hỏi so với cái gì}
-\moc{Phương pháp · đối chứng}
-\begin{center}
-\begin{tikzpicture}[q/.style={draw=uet, fill=uet!8, rounded corners, align=center, font=\scriptsize\bfseries, text width=3.0cm, minimum height=1.0cm},
-  b/.style={draw=gray, fill=gray!8, rounded corners, align=left, font=\scriptsize, text width=4.6cm, minimum height=1.0cm},
-  c/.style={draw=ok, fill=ok!8, rounded corners, align=left, font=\scriptsize, text width=3.6cm, minimum height=1.0cm}, arr/.style={-{Stealth[length=2mm]}, thick, gray}]
-\node[font=\scriptsize\bfseries, text=uet] at (0,0.85) {Câu hỏi};
-\node[font=\scriptsize\bfseries] at (4.25,0.85) {Đối chứng (phải hơn)};
-\node[font=\scriptsize\bfseries, text=ok] at (8.75,0.85) {Mốc tham chiếu (trần)};
-\node[q] (q1) at (0,0) {RQ2: can thiệp có sửa được lỗi?};
-\node[b] (b1) at (4.25,0) {\textbf{Chạy lại} cùng cấu hình, cùng câu (tự sửa 15,4\% câu sai)};
-\node[c] (c1) at (8.75,0) {--};
-\node[q] (q2) at (0,-1.25) {Tác tử: có nâng độ chính xác?};
-\node[b] (b2) at (4.25,-1.25) {\textbf{Qwen một mình}; \textbf{chuyển ngẫu nhiên} cùng tỉ lệ câu sang Gemini};
-\node[c] (c2) at (8.75,-1.25) {Định tuyến \textbf{lý tưởng} (biết trước câu sai); \textbf{Gemini một mình}};
-\node[q] (q3) at (0,-2.5) {RQ3: tín hiệu nào báo câu sai tốt nhất?};
-\node[b] (b3) at (4.25,-2.5) {\textbf{Xác suất đáp án} của chính Qwen ($\pafter$, $\pdirect$); \textbf{môn + độ dài đề}; độ dài suy nghĩ};
-\node[c] (c3) at (8.75,-2.5) {AUROC = 1 (hoàn hảo); 0,5 = đoán bừa};
-\foreach \i in {1,2,3} {\draw[arr] (q\i)--(b\i); \draw[arr] (b\i)--(c\i);}
-\end{tikzpicture}
-\end{center}
-\vspace{-1mm}
-\scriptsize
-\begin{itemize}
-\item \textbf{Vì sao chạy lại?} Chỉ chạy lại đã đổi 15\% kết quả; hơn lần đầu chưa chắc là nhờ can thiệp.
-\item \textbf{Vì sao chuyển ngẫu nhiên?} Gọi Gemini cho 20\% câu bất kỳ cũng tăng độ chính xác; tác tử phải hơn \emph{cùng ngân sách}.
-\item \textbf{Vì sao xác suất đáp án và môn + độ dài?} Là tín hiệu có sẵn, không cần mở mô hình; bộ dò phải hơn chúng mới đáng dùng.
-\end{itemize}
-\end{frame}
-
-\begin{frame}{Qwen đúng bao nhiêu trên từng tập, và vì sao các con số khác nhau}
-\moc{Dữ liệu · mẫu số của từng con số}
-\scriptsize
-\renewcommand{\arraystretch}{1.1}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{2.0cm}cc>{\raggedright\arraybackslash}p{4.6cm}@{}}
-\toprule
-\textbf{Tập} & \textbf{Lần chạy Qwen} & \textbf{Qwen} & \textbf{Gemini} & \textbf{Vai trò với bộ dò} \\
-\midrule
-\textbf{VMMU trọn 2.548 câu} & lần gốc & \textbf{66,25\%} & 91,17\% & chấm bằng kiểm định chéo (thăm dò) \\
-\TapPT{} 210 & chạy lại & 63,3\% & -- & \textcolor{uet}{\textbf{học}} \\
-\TapCN{} 550 & chạy lại & 40,9\% & -- & \textcolor{uet}{\textbf{học}} \\
-\TapCS{} 200 & chạy lại & 20,0\% & -- & -- (chỉ dùng cho chẩn đoán) \\
-\TapKT{} 200 & chạy lại & 68,0\% & 93,5\% & \textcolor{ok}{\textbf{chấm}} (ViEGA, bộ dò) \\
-VMMU chưa dùng 1.455 & lần gốc & 81,5\% & 95,3\% & \textcolor{ok}{\textbf{chấm}}, đăng ký trước \\
-\midrule
-MMMU-Pro pilot 400 & -- & -- & -- & \textcolor{uet}{\textbf{học}} \\
-MMMU-Pro giữ riêng 1.330 & -- & 55,8\% & 81,8\% & \textcolor{ok}{\textbf{chấm}}, đăng ký trước \\
-\bottomrule
-\end{tabular}
-
-\vspace{1mm}
-\scriptsize
-\begin{itemize}
-\item \textbf{Khác nhau vì cách chọn}: \TapCN{}, \TapCS{} gom câu khó $\Rightarrow$ phần \emph{chưa dùng} dễ hơn (81,5\%). Loại câu đáp án đáng ngờ: VMMU 66,25\% $\to$ 68,9\%.
-\item \textbf{``Chạy lại''}: mỗi tập chạy lại trên máy cố định; nhãn đúng/sai theo đúng lần chạy sinh ra trạng thái ẩn.
-\item \textbf{Học và chấm không trùng câu}; mọi so sánh trên \emph{cùng} một tập (tác tử vs Qwen một mình vs ngẫu nhiên).
-\end{itemize}
-\end{frame}
 
 \begin{frame}{Giả định 1: đề và đáp án đáng tin}
 \moc{Giả định 1 · 02/10}
@@ -420,7 +357,8 @@ MMMU-Pro giữ riêng 1.330 & -- & 55,8\% & 81,8\% & \textcolor{ok}{\textbf{ch�
 \MoTaThayAnh{} & 30/14 & \textbf{0,023} \\
 \BoHinh{} & 28/59 & 0,001 \\
 \bottomrule
-\end{tabular}
+\end{tabular}\par\vspace{0.5mm}
+{\raggedright\tiny +: số câu \textbf{chỉ biến thể này} làm đúng (chạy lại sai); $-$: số câu \textbf{chỉ chạy lại} làm đúng. Câu cả hai cùng đúng/sai không tính.\par}
 \vspace{2mm}
 
 \begin{itemize}
@@ -521,6 +459,31 @@ MMMU-Pro giữ riêng 1.330 & -- & 55,8\% & 81,8\% & \textcolor{ok}{\textbf{ch�
 \end{frame}
 
 %-----------------------------------------------------
+\begin{frame}{Nối loại lỗi với cách sửa: ``thuốc'' nhắm vào đâu?}
+\moc{Giả định 3 · thiết kế can thiệp}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.2cm}c>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{4.3cm}@{}}
+\toprule
+\textbf{Loại lỗi} & \textbf{Số câu} & \textbf{Cách sửa nhắm vào} & \textbf{Kết quả so với chạy lại} \\
+\midrule
+\textbf{Kiến thức} & \textbf{24} & \textcolor{bad}{\textbf{không có}} cách sửa trong mô hình (\NhoCauGiong{} thử nhỏ) & không hiệu quả \\
+Đọc hình & 19 & \TuMoTa{}, \TuPhongTo{} & 29,2\% vs 15,4\%; mất ý nghĩa sau Holm; thua ở 544 câu \\
+Không hội tụ & 8 & \NghiGapDoi{} & 29,1\% $\to$ 30,9\% (55 câu) \\
+Suy luận & 3 & \KhungLL{} (đối chứng: \NhacChot{}) & 26,2\%, $p_{\text{Holm}} = 0{,}29$ \\
+Tích hợp chữ--hình & 1 & \TuDocChu{} & 30,8\%, $p_{\text{Holm}} = 0{,}21$ \\
+Khác & 3 & -- & -- \\
+\bottomrule
+\end{tabular}
+
+\vspace{3mm}
+\footnotesize
+\begin{itemize}
+\item \textbf{6 nhóm lỗi} (từ chẩn đoán 58 câu) và \textbf{7 cách sửa}: 5 cách chạy trên 65 câu sai; \NghiGapDoi{} trên 55 câu; \NhoCauGiong{} trên 60 câu.
+\item \textcolor{bad}{\textbf{Lệch ngay từ thiết kế}}: nhóm lớn nhất (kiến thức) không có thuốc; hai cách sửa ``tốt nhất'' lại nhắm vào nhóm chỉ có \textbf{1 và 3 câu}.
+\end{itemize}
+\end{frame}
+
 \begin{frame}{Giả định 3: có ``thuốc'' --- 7 can thiệp, cùng 65 câu sai, cùng đối chứng}
 \moc{Giả định 3 · 06/10 và 19/10}
 \begin{columns}[c]
@@ -549,7 +512,8 @@ MMMU-Pro giữ riêng 1.330 & -- & 55,8\% & 81,8\% & \textcolor{ok}{\textbf{ch�
 \TuPhongTo{} & 14/5 & 0,06 (0,25) \\
 \TuMoTa{} & 16/7 & 0,09 (0,28) \\
 \bottomrule
-\end{tabular}
+\end{tabular}\par\vspace{0.5mm}
+{\raggedright\tiny +: số câu \textbf{chỉ can thiệp} làm đúng (chạy lại sai); $-$: số câu \textbf{chỉ chạy lại} làm đúng. Câu cả hai cùng đúng/sai không tính.\par}
 \vspace{2mm}
 
 \begin{itemize}
@@ -565,33 +529,33 @@ MMMU-Pro giữ riêng 1.330 & -- & 55,8\% & 81,8\% & \textcolor{ok}{\textbf{ch�
 \moc{Giả định 3 · 06--07/10}
 \begin{columns}[T]
 \column{0.5\textwidth}
-\centering\textbf{Ảo giác mẫu nhỏ: \KhungLL{}}\\[1mm]
+\centering\textbf{\KhungLL{}: lần đầu bị phóng đại}\\[1mm]
 \begin{tikzpicture}
 \begin{axis}[ybar, bar width=20pt, width=7.2cm, height=5cm, ymin=0, ymax=42,
   ylabel={Câu sai thành đúng (\%)}, symbolic x coords={p,q,r}, xtick={p,q,r},
-  xticklabels={{thử đầu}, {có đối chứng}, {chạy lại}}, xticklabel style={font=\tiny},
+  xticklabels={{lần thử đầu}, {chạy chuẩn}, {chạy lại (đối chứng)}}, xticklabel style={font=\tiny},
   nodes near coords, tick label style={font=\scriptsize}, label style={font=\scriptsize}, enlarge x limits=0.25, axis lines*=left]
 \addplot[fill=uet!35, bar shift=0pt] coordinates {(p,30.0)};
 \addplot[fill=uet!70, bar shift=0pt] coordinates {(q,26.2)};
 \addplot[fill=gray!45, bar shift=0pt] coordinates {(r,15.4)};
 \end{axis}
 \end{tikzpicture}\\
-\scriptsize Thử đầu: 15/50 câu, không có đối chứng, cấu hình khác (không giới hạn suy nghĩ). Có đối chứng: hơn 11 điểm, $p = 0{,}14$.
+\scriptsize Lần thử đầu: 15/50 câu, chưa có đối chứng, cấu hình khác. Chạy chuẩn trên 65 câu, so với chạy lại: chỉ hơn 11 điểm, $p = 0{,}14$ (không có ý nghĩa).
 \column{0.48\textwidth}
 \centering\textbf{Kiểm ở quy mô lớn}\\[2mm]
-\footnotesize
-\begin{tabular}{@{}p{2.3cm}p{1.2cm}p{2.9cm}@{}}
+\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{1.0cm}>{\raggedright\arraybackslash}p{2.6cm}@{}}
 \toprule
 \textbf{Can thiệp} & \textbf{Quy mô} & \textbf{Kết quả} \\
 \midrule
-\TuMoTa{} so với chạy lại & 544 câu & 39,2\% so với \textbf{41,4\%}, $p=0{,}43$ \\
-\TuMoTa{}, toàn VMMU & 641 câu & 67,1\% $\to$ 67,3\%, $p=0{,}79$ \\
-\NghiGapDoi{} & 55 câu & 29,1\% $\to$ 30,9\% (+8/$-$7) \\
+\TuMoTa{} vs chạy lại (tập \TapCN{}) & 544 & 39,2 vs \textbf{41,4\%}, $p=0{,}43$ \\
+\TuMoTa{} cho \emph{mọi} câu cạn ngân sách & 641 & cả VMMU: 67,1 $\to$ 67,3\%, $p=0{,}79$ \\
+\NghiGapDoi{} & 55 & 29,1 $\to$ 30,9\% (+8/$-$7) \\
 \bottomrule
 \end{tabular}
 \vspace{2mm}
-\begin{itemize}\footnotesize
-\item Trên 544 câu, \TuMoTa{} còn \emph{thua} chạy lại.
+\begin{itemize}\scriptsize
+\item 544 câu nằm trong 641 câu; trên đó \TuMoTa{} còn \emph{thua} chạy lại (67,1\%: đã loại 34 câu đáp án sai).
 \item Nghĩ gấp đôi: 32/55 câu vẫn dùng hết 24.000 token: \textbf{không hội tụ, không phải thiếu thời gian}.
 \end{itemize}
 \end{columns}
@@ -683,20 +647,22 @@ Chênh $\mathbf{+0{,}044}$, KTC 95\% \textbf{[$-0{,}100$; $+0{,}200$]} $\Rightar
                (0.108,4) -= (0.123,0) += (0.123,0)
                (0.015,5) -= (0.092,0) += (0.108,0)};
 \end{axis}
-\end{tikzpicture}
+\end{tikzpicture}\\[1mm]
+\footnotesize\raggedright \textbf{Cách nói}: kế hoạch ``chọn thuốc theo bệnh'' \textbf{không được ủng hộ}, không phải ``đã chứng minh là không thể''.
 \column{0.46\textwidth}
-\footnotesize
+\scriptsize
 \textcolor{ok}{\textbf{Khẳng định được}}
 \begin{itemize}
 \item Không can thiệp nào hơn chạy lại sau hiệu chỉnh nhiều phép so sánh.
 \item Chọn can thiệp ``khớp lỗi'' không cho lợi thế đo được.
 \item Mức hơn lớn (trên khoảng 28 điểm) bị loại trừ.
+\item Ở quy mô lớn, \TuMoTa{} không hơn chạy lại (544 câu; mọi 641 câu cạn ngân sách).
 \end{itemize}
 \textcolor{bad}{\textbf{Không khẳng định được}}
 \begin{itemize}
-\item Mức hơn nhỏ 10--15 điểm của các can thiệp đưa thêm thông tin: 65 câu \textbf{không đủ lực}. Muốn khẳng định cần $\approx$190 câu sai cho mỗi can thiệp.
+\item Mức hơn nhỏ 10--15 điểm: 65 câu \textbf{không đủ lực}; cần $\approx$190 câu sai cho mỗi can thiệp.
+\item 65 câu = \textbf{toàn bộ} câu sai của \TapPT{} (không chọn lọc), tập duy nhất có mô tả người + nhãn lỗi. Lên 190 câu cần gán nhãn tay thêm $\approx$100 câu và $>$20 giờ GPU.
 \end{itemize}
-\textbf{Cách nói}: kế hoạch ``chọn thuốc theo bệnh'' \textbf{không được ủng hộ}, không phải ``đã chứng minh là không thể''.
 \end{columns}
 \src{bootstrap 10.000 lần trên câu; cỡ mẫu tính cho McNemar, lực 80\%, $\alpha = 0{,}05$}
 \end{frame}
@@ -794,6 +760,36 @@ Chênh $\mathbf{+0{,}044}$, KTC 95\% \textbf{[$-0{,}100$; $+0{,}200$]} $\Rightar
 Hai chế độ: \textbf{ngân sách} (chuyển đúng $k\%$ câu) và \textbf{bảo đảm} (giữ sai số dưới mục tiêu).
 \end{frame}
 
+\begin{frame}{Đối chứng: mỗi kết quả phải hơn cái gì (cả cũ lẫn mới)}
+\moc{Đổi hướng · đối chứng}
+\begin{center}
+\begin{tikzpicture}[q/.style={draw=uet, fill=uet!8, rounded corners, align=center, font=\scriptsize\bfseries, text width=3.1cm, minimum height=1.0cm},
+  b/.style={draw=gray, fill=gray!8, rounded corners, align=left, font=\scriptsize, text width=4.8cm, minimum height=1.0cm},
+  c/.style={draw=ok, fill=ok!8, rounded corners, align=left, font=\scriptsize, text width=3.4cm, minimum height=1.0cm}, arr/.style={-{Stealth[length=2mm]}, thick, gray}]
+\node[font=\scriptsize\bfseries, text=uet] at (0,0.85) {Câu hỏi};
+\node[font=\scriptsize\bfseries] at (4.3,0.85) {Phải hơn (đối chứng)};
+\node[font=\scriptsize\bfseries, text=ok] at (8.75,0.85) {Mức trần để tham chiếu};
+\node[q] (q1) at (0,0) {Can thiệp có sửa được câu sai?};
+\node[b] (b1) at (4.3,0) {\textbf{Chạy lại} y nguyên trên cùng các câu: tự sửa được 15,4\% câu sai};
+\node[c] (c1) at (8.75,0) {--};
+\node[q] (q2) at (0,-1.25) {Tác tử có nâng độ chính xác?};
+\node[b] (b2) at (4.3,-1.25) {\textbf{Qwen một mình}; \textbf{chuyển ngẫu nhiên} cùng số câu sang Gemini};
+\node[c] (c2) at (8.75,-1.25) {chuyển \textbf{lý tưởng} (biết trước câu sai); \textbf{Gemini một mình}};
+\node[q] (q3) at (0,-2.5) {Tín hiệu nào báo câu sai tốt nhất?};
+\node[b] (b3) at (4.3,-2.5) {\textbf{xác suất Qwen gán cho đáp án} của nó; \textbf{môn + độ dài đề}; độ dài suy nghĩ};
+\node[c] (c3) at (8.75,-2.5) {AUROC = 1 là hoàn hảo, 0,5 là đoán bừa};
+\foreach \i in {1,2,3} {\draw[arr] (q\i)--(b\i); \draw[arr] (b\i)--(c\i);}
+\end{tikzpicture}
+\end{center}
+\vspace{-1mm}
+\scriptsize
+\begin{itemize}
+\item \textbf{Vì sao chạy lại?} Chỉ chạy lại đã đổi 15\% kết quả, nên hơn lần đầu chưa chắc là nhờ can thiệp.
+\item \textbf{Vì sao chuyển ngẫu nhiên?} Gọi Gemini cho 20\% câu bất kỳ cũng tăng độ chính xác; tác tử phải hơn khi \emph{cùng số câu chuyển}.
+\item \textbf{Vì sao xác suất đáp án, môn + độ dài?} Có sẵn, không cần mở mô hình; bộ dò phải hơn chúng mới đáng dùng.
+\end{itemize}
+\end{frame}
+
 \begin{frame}{Tín hiệu đầu tiên: cạn ngân sách suy nghĩ}
 \moc{ViEGA · 06--07/10}
 \begin{columns}[c]
@@ -872,16 +868,16 @@ Qwen dùng hết \textbf{12.005 token}, trả lời 3 \sai. Rủi ro cao $\Right
 \begin{tikzpicture}[node distance=0.3cm and 0.3cm, every node/.style={font=\scriptsize},
   box/.style={draw, rounded corners, align=center, minimum height=0.95cm, text width=2.35cm, fill=uet!8},
   arr/.style={-{Stealth[length=1.8mm]}, thick}]
-\node[box] (a) {\textbf{1. Sinh}\\llama.cpp 4 bit\\ảnh $\to$ suy nghĩ $\to$ đáp án};
-\node[box, right=of a] (b) {\textbf{2. Đọc lại}\\bản bf16 đọc đúng chuỗi đã sinh};
-\node[box, right=of b] (c) {\textbf{3. Lấy vectơ}\\8 lớp $\times$ 5 vị trí\\$d = 4096$};
-\node[box, right=of c] (d) {\textbf{4. Chuẩn hóa}\\từng chiều};
-\node[box, right=of d] (e) {\textbf{5. Logistic L2}\\nhãn ``Qwen sai''};
-\node[box, right=of e] (f) {\textbf{6. Rủi ro}\\$r(x) \in [0,1]$};
+\node[box] (a) {\textbf{1. Qwen giải đề}\\(bản nén, như khi dùng thật)};
+\node[box, right=of a] (b) {\textbf{2. Đọc lại bài giải}\\bằng bản đầy đủ để lấy trạng thái};
+\node[box, right=of b] (c) {\textbf{3. Lấy trạng thái ẩn}\\8 lớp $\times$ 5 thời điểm, mỗi cái 4.096 số};
+\node[box, right=of c] (d) {\textbf{4. Chuẩn hóa}\\đưa về cùng thang};
+\node[box, right=of d] (e) {\textbf{5. Hồi quy logistic}\\học nhãn ``Qwen sai''};
+\node[box, right=of e] (f) {\textbf{6. Điểm rủi ro}\\từ 0 đến 1};
 \foreach \u/\v in {a/b,b/c,c/d,d/e,e/f} \draw[arr] (\u)--(\v);
 \end{tikzpicture}}
 \end{center}
-\scriptsize Thiết kế tuyến tính, điều chuẩn mạnh ($C = 10^{-3}$) để bộ dò \emph{đọc} thông tin có sẵn chứ không tự học tác vụ (Hewitt \& Liang, EMNLP 2019; Marks \& Tegmark, COLM 2024). Tập học 1.160 câu, không chứa câu kiểm tra.
+\scriptsize Bộ dò cố ý thật đơn giản (tuyến tính, điều chuẩn mạnh) để nó chỉ \emph{đọc} thông tin đã có trong mô hình, không tự học cách giải đề (Hewitt \& Liang, EMNLP 2019; Marks \& Tegmark, COLM 2024). Học trên 1.160 câu, không chứa câu kiểm tra.
 \end{frame}
 
 \begin{frame}{\DoTruoc{} và \DoSau{}: cùng một bộ dò, đặt ở hai thời điểm khác nhau}
@@ -943,6 +939,31 @@ Dùng khi & cần tiết kiệm tính toán; tầng lọc sớm & cần chính x
 \end{itemize}
 \end{block}
 \end{columns}
+\end{frame}
+
+\begin{frame}{Dữ liệu cho bộ dò: thêm một bộ đề mới chưa ai nhìn}
+\moc{Bộ dò · dữ liệu, chia ngày 08/10}
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{3.0cm}c@{}}
+\toprule
+\textbf{Phần} & \textbf{Lấy từ đâu} & \textbf{Dùng để} & \textbf{Khi nào} \\
+\midrule
+VMMU: \TapPT{} 210 + \TapCN{} 550 & có sẵn từ kế hoạch cũ & \textcolor{uet}{\textbf{học}} bộ dò & 08/10 \\
+MMMU-Pro 400 câu & bộ đề tiếng Anh, cùng dạng ảnh & \textcolor{uet}{\textbf{học}} bộ dò & 08/10 \\
+\textbf{MMMU-Pro 1.330 câu} & phần còn lại của 1.730 câu, chưa ai nhìn & \textcolor{ok}{\textbf{chấm}} giả thuyết chính, một lần & 09/10 \\
+VMMU: \TapKT{} 200 & phần để dành của kế hoạch cũ & \textcolor{ok}{\textbf{chấm}} phụ, tiếng Việt & 09/10 \\
+VMMU: 1.455 câu chưa dùng & phần còn lại của VMMU & \textcolor{ok}{\textbf{chấm}} lại \DoTruoc{}, một lần & 20/10 \\
+\bottomrule
+\end{tabular}
+
+\vspace{2mm}
+\footnotesize
+\begin{itemize}
+\item \textbf{Vì sao cần bộ đề mới?} Sau nhiều vòng, mọi lựa chọn đã nhìn vào VMMU; \TapKT{} chỉ 200 câu (sai số $\pm$3 điểm), không đủ để so các tín hiệu.
+\item \textbf{Vì sao MMMU-Pro?} Cùng dạng đề trong một ảnh; khác ngôn ngữ và môn học $\Rightarrow$ phép thử khó. Qwen đúng 55,8\% trên 1.330 câu.
+\item Phần \textcolor{uet}{\textbf{học}} và phần \textcolor{ok}{\textbf{chấm}} không bao giờ trùng câu.
+\end{itemize}
 \end{frame}
 
 \begin{frame}{Kết quả đăng ký trước trên 1.330 câu MMMU-Pro giữ riêng}
@@ -1107,34 +1128,67 @@ DeepConf thấp nhất & 0,657 & 0,231 & 0,63 & 65\% & 0,701 & 0,272 & 0,68 & 61
 \end{frame}
 
 
-\begin{frame}{Bộ dò hơn tín hiệu hộp đen ở đâu? (cùng ngân sách 20\%)}
+\begin{frame}{Ở mức chuyển 20\%, bộ dò thua tín hiệu hộp đen: vì sao vẫn giữ?}
 \moc{Thăm dò · 20/10}
 \begin{columns}[T]
-\column{0.55\textwidth}
-\begin{tikzpicture}
-\begin{axis}[ybar=0.5pt, bar width=6pt, width=7.6cm, height=5.0cm, ymin=55, ymax=86, enlarge x limits=0.45,
-  symbolic x coords={VMMU,MMMU}, xtick=data, xticklabels={VMMU (200 câu), MMMU-Pro (1.330)},
-  ylabel={Độ chính xác khi chuyển 20\% (\%)}, tick label style={font=\scriptsize}, label style={font=\scriptsize},
-  legend style={font=\tiny, at={(0.5,1.02)}, anchor=south, legend columns=3, draw=none}, axis lines*=left]
-\addplot[fill=gray!30] coordinates {(VMMU,73.1) (MMMU,61.0)};
-\addplot[fill=gray!65] coordinates {(VMMU,81.0) (MMMU,65.7)};
-\addplot[fill=gray!90] coordinates {(VMMU,81.5) (MMMU,65.0)};
-\addplot[fill=warn!70] coordinates {(VMMU,78.0) (MMMU,62.9)};
-\addplot[fill=uet!75] coordinates {(VMMU,81.0) (MMMU,63.8)};
-\legend{ngẫu nhiên, độ dài suy nghĩ, $\pafter$, \DoTruoc{}, \DoSau{}}
-\end{axis}
-\end{tikzpicture}
-\column{0.43\textwidth}
+\column{0.44\textwidth}
+\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Chuyển 20\%} & \textbf{VMMU} & \textbf{MMMU-Pro} \\
+\midrule
+ngẫu nhiên & 73,1\% & 61,0\% \\
+độ dài suy nghĩ$^*$ & \textbf{81,0\%} & \textbf{65,7\%} \\
+xác suất đáp án $\pafter$ & \textbf{81,5\%} & 65,0\% \\
+\DoSau{} & 81,0\% & 63,8\% \\
+\DoTruoc{} & 78,0\% & 62,9\% \\
+\bottomrule
+\end{tabular}
+
+{\tiny $^*$không cần học. VMMU: 200 câu \TapKT{}; MMMU-Pro: 1.330 câu giữ riêng.\par}
+\vspace{2mm}
+\footnotesize \textcolor{bad}{\textbf{Nói thẳng}}: ở một điểm cắt, tín hiệu đơn giản nhất (độ dài suy nghĩ, không cần học gì) \textbf{ngang hoặc hơn} bộ dò.
+\column{0.54\textwidth}
 \footnotesize
-\textbf{Nói thẳng:} ở \emph{một} điểm cắt 20\%, tín hiệu hộp đen đơn giản ngang hoặc hơn bộ dò.\\[2mm]
-Bộ dò hơn ở ba chỗ:
+\textbf{Bộ dò chỉ còn giá trị ở chỗ hộp đen không làm được:}
 \begin{enumerate}
-\item \textbf{Biết sớm}: \DoTruoc{} quyết định \emph{trước} khi Qwen nghĩ $\Rightarrow$ bớt 24--36\% token. Hộp đen phải chờ nghĩ xong.
-\item \textbf{Xếp hạng toàn dải}: AUROC 0,756 vs 0,697; trên tiếng Việt chỉ cần chuyển \textbf{35\%} câu để lấy lại 80\% khoảng cách (xác suất đáp án: 59\%).
-\item \textbf{Xác suất đáng tin}: ECE 0,046 so với 0,352 của $\pafter$ (MMMU-Pro).
+\item \textbf{Biết trước khi nghĩ}: \DoTruoc{} là tín hiệu duy nhất có ngay sau 2,6\,s đọc đề $\Rightarrow$ bớt 24--36\% token. Độ dài suy nghĩ và $\pafter$ phải chờ Qwen nghĩ xong ($\approx$58\,s).
+\item \textbf{Xác suất đáng tin}: ECE 0,046 so với 0,352 của $\pafter$ $\Rightarrow$ đặt ngưỡng theo mức rủi ro, không chỉ theo tỉ lệ.
+\item \textbf{Xếp hạng toàn dải}: AUROC 0,756 vs 0,697; nhưng ở từng điểm cắt, lợi thế này nhỏ.
 \end{enumerate}
+\vspace{1mm}
+\scriptsize Nếu chấp nhận chờ Qwen nghĩ xong, \textbf{độ dài suy nghĩ là lựa chọn rẻ và đủ tốt}.
 \end{columns}
 \src{scripts/final\_eval.py (route\_acc ở 20\%)}
+\end{frame}
+
+\begin{frame}{Trọng số và ngưỡng: lấy tự động từ dữ liệu, không chỉnh tay}
+\moc{Bộ dò · triển khai cho đề mới}
+\begin{center}
+\begin{tikzpicture}[box/.style={draw, rounded corners, align=center, font=\scriptsize, text width=2.7cm, minimum height=1.5cm, inner sep=3pt},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[box, fill=gray!10] (a) {\textbf{1. Gom $\approx$200 câu}\\của đề mới: Qwen làm, so với đáp án có sẵn $\Rightarrow$ nhãn đúng/sai};
+\node[box, fill=uet!10, right=0.45cm of a] (b) {\textbf{2. Học trọng số}\\hồi quy logistic trên trạng thái ẩn; vài giây trên CPU};
+\node[box, fill=warn!15, right=0.45cm of b] (c) {\textbf{3. Đặt ngưỡng}\\theo ngân sách: chuyển 20\% $\Rightarrow$ ngưỡng = mức rủi ro ở phân vị 80\%};
+\node[box, fill=ok!12, right=0.45cm of c] (d) {\textbf{4. Chạy}\\mỗi câu mới: rủi ro $>$ ngưỡng thì chuyển};
+\draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d);
+\end{tikzpicture}
+\end{center}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\footnotesize
+\begin{itemize}
+\item \textbf{Không chỉnh tay}: trọng số do dữ liệu học ra; ngưỡng tính từ phân bố điểm rủi ro, không cần nhãn. Trên 1.455 câu, ngân sách 20\% cho ngưỡng \textbf{0,57}.
+\item Khác \VLuat{} (luật viết tay: ``nghĩ hết 12.000 token thì chuyển'').
+\end{itemize}
+\column{0.46\textwidth}
+\footnotesize
+\begin{itemize}
+\item \textbf{Cần bao nhiêu câu có nhãn?} 0 câu của đề mới: 0,639; $\approx$200 câu: 0,74--0,76.
+\item Độ dài suy nghĩ cũng cần bước 3 (chọn ngưỡng theo ngân sách), nhưng \textbf{không cần} bước 1--2.
+\end{itemize}
+\end{columns}
 \end{frame}
 
 \begin{frame}{Kiểm định mới: \DoTruoc{} trên 1.455 câu VMMU chưa dùng}
