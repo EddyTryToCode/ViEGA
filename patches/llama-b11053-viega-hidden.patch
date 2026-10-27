@@ -1,0 +1,270 @@
+diff --git a/tools/server/server-context.cpp b/tools/server/server-context.cpp
+index b6835e4..27ec62a 100644
+--- a/tools/server/server-context.cpp
++++ b/tools/server/server-context.cpp
+@@ -26,6 +26,58 @@
+ #include <random>
+ #include <utility>
+ #include <fstream>
++#include <map>
++#include <sstream>
++#include <cstdlib>
++
++// ViEGA: read the residual stream of chosen layers at the LAST PROMPT TOKEN of each request, in the same prefill that
++// starts the generation (no second model, no second pass). Enabled by env VIEGA_CAPTURE_LAYERS="24[,L2...]", where L is the
++// Hugging Face hidden_states index, i.e. the output of decoder layer L-1 = llama.cpp tensor "l_out-(L-1)". The vector is
++// returned as "viega_hidden" (layers concatenated) in the first streamed chunk and in the final response.
++// Requires a unified KV cache, so that every ubatch is a contiguous slice of the batch (split_simple).
++struct viega_capture {
++    std::vector<int>         layers;   // HF index L
++    std::vector<std::string> names;    // "l_out-(L-1)"
++    int64_t n_embd = 0;
++    bool    armed  = false;
++    std::vector<int32_t> seen;         // per layer: tokens of the current llama_decode() already passed
++    std::vector<int32_t> want;         // batch_view-relative rows to keep
++    std::map<int32_t, std::vector<float>> rows;
++
++    bool enabled() const { return !layers.empty(); }
++};
++static viega_capture g_viega;
++
++static bool viega_cb_eval(struct ggml_tensor * t, bool ask, void * /*user_data*/) {
++    if (!g_viega.armed) {
++        return !ask;
++    }
++    int k = -1;
++    for (size_t i = 0; i < g_viega.names.size(); ++i) {
++        if (g_viega.names[i] == t->name) {
++            k = (int) i;
++            break;
++        }
++    }
++    if (ask) {
++        return k >= 0;
++    }
++    if (k < 0) {
++        return true;
++    }
++    GGML_ASSERT(t->type == GGML_TYPE_F32 && t->ne[0] == g_viega.n_embd && ggml_is_contiguous(t));
++    const int32_t n    = (int32_t) t->ne[1];
++    const int32_t base = g_viega.seen[k];
++    for (int32_t r : g_viega.want) {
++        if (r >= base && r < base + n) {
++            auto & v = g_viega.rows[r];
++            v.resize(g_viega.n_embd * g_viega.layers.size());
++            ggml_backend_tensor_get(t, v.data() + k * g_viega.n_embd, (size_t) (r - base) * t->nb[1], g_viega.n_embd * sizeof(float));
++        }
++    }
++    g_viega.seen[k] += n;
++    return true;
++}
+ 
+ // fix problem with std::min and std::max
+ #if defined(_WIN32)
+@@ -366,6 +418,10 @@ struct server_slot {
+     int64_t t_print_last = 0;
+     int32_t n_gen_last = 0;
+ 
++    // ViEGA: hidden state at the last prompt token (see viega_capture)
++    std::vector<float> viega_hidden;
++    bool viega_sent = true;
++
+     void reset() {
+         SLT_DBG(*this, "%s", "\n");
+ 
+@@ -387,6 +443,8 @@ struct server_slot {
+         generated_tokens.clear();
+         generated_token_probs.clear();
+         json_schema = json();
++        viega_hidden.clear();
++        viega_sent = true;
+ 
+         task_prev = std::move(task);
+         task.reset();
+@@ -1096,11 +1154,38 @@ private:
+             params_base.load_progress_callback_user_data = &load_progress_text;
+         }
+ 
++        if (const char * env = std::getenv("VIEGA_CAPTURE_LAYERS")) {
++            g_viega = viega_capture();
++            std::stringstream ss(env);
++            for (std::string tok; std::getline(ss, tok, ',');) {
++                if (!tok.empty()) {
++                    g_viega.layers.push_back(std::stoi(tok));
++                    g_viega.names.push_back("l_out-" + std::to_string(g_viega.layers.back() - 1));
++                }
++            }
++            if (g_viega.enabled()) {
++                params_base.cb_eval           = viega_cb_eval;
++                params_base.cb_eval_user_data = nullptr;
++                if (!params_base.kv_unified) {
++                    SRV_WRN("%s", "VIEGA_CAPTURE_LAYERS needs a unified KV cache - enabling --kv-unified\n");
++                    params_base.kv_unified = true;
++                }
++            }
++        }
++
+         llama_init = common_init_from_params(params_base);
+ 
+         model_tgt = llama_init->model();
+         ctx_tgt   = llama_init->context();
+ 
++        if (g_viega.enabled() && model_tgt) {
++            g_viega.n_embd = llama_model_n_embd(model_tgt);
++            for (int L : g_viega.layers) {
++                GGML_ASSERT(L >= 1 && L < llama_model_n_layer(model_tgt) && "VIEGA_CAPTURE_LAYERS: need 1 <= L < n_layer");
++            }
++            SRV_INF("ViEGA: capturing hidden state of %zu layer(s) at the last prompt token, n_embd = %" PRId64 "\n", g_viega.layers.size(), g_viega.n_embd);
++        }
++
+         if (model_tgt == nullptr) {
+             SRV_ERR("failed to load model, '%s'\n", params_base.model.path.c_str());
+             return false;
+@@ -2083,6 +2168,11 @@ private:
+             res->stats = slot.stats;
+         }
+ 
++        if (!slot.viega_sent && !is_progress && !is_begin) {
++            res->viega_hidden = slot.viega_hidden;
++            slot.viega_sent   = true;
++        }
++
+         queue_results.send(std::move(res));
+     }
+ 
+@@ -2109,6 +2199,7 @@ private:
+         }
+         res->stats           = slot.stats;
+         res->prompt          = slot.task->tokens.detokenize(ctx_tgt, true);
++        res->viega_hidden    = slot.viega_hidden;
+         res->response_fields = std::move(slot.task->params.response_fields);
+ 
+         res->truncated             = slot.truncated;
+@@ -3677,6 +3768,18 @@ private:
+ 
+         // yield to the queue, so we can still handle metrics tasks while decoding
+         // note: the sync is done here too, so that the wait is also covered by the yield
++        if (g_viega.enabled()) {
++            g_viega.want.clear();
++            g_viega.rows.clear();
++            for (auto & slot : slots) {
++                if (slot.state == SLOT_STATE_DONE_PROMPT && slot.i_batch >= off && slot.i_batch < off + batch_view.n_tokens) {
++                    g_viega.want.push_back(slot.i_batch - off);
++                }
++            }
++            g_viega.seen.assign(g_viega.layers.size(), 0);
++            g_viega.armed = !g_viega.want.empty();
++        }
++
+         int ret = 0;
+         queue_tasks.yield_to_queue([&]() {
+             ret = llama_decode(ctx_tgt, batch_view);
+@@ -3684,6 +3787,7 @@ private:
+                 llama_synchronize(ctx_tgt);
+             }
+         });
++        g_viega.armed = false;
+ 
+         if (ret != 0) {
+             {
+@@ -3833,6 +3937,17 @@ private:
+ 
+                 GGML_ASSERT(slot.task->need_sampling());
+ 
++                if (g_viega.enabled()) {
++                    auto it = g_viega.rows.find(slot.i_batch - off);
++                    if (it != g_viega.rows.end()) {
++                        slot.viega_hidden = std::move(it->second);
++                    } else {
++                        slot.viega_hidden.clear();
++                        SLT_WRN(slot, "%s", "ViEGA: hidden state of the last prompt token was not captured\n");
++                    }
++                    slot.viega_sent = false;
++                }
++
+                 // prompt evaluated for next-token prediction
+                 slot.state = SLOT_STATE_GENERATING;
+ 
+diff --git a/tools/server/server-task.cpp b/tools/server/server-task.cpp
+index 0d3beb3..4f47d56 100644
+--- a/tools/server/server-task.cpp
++++ b/tools/server/server-task.cpp
+@@ -317,15 +317,27 @@ std::vector<unsigned char> completion_token_output::str_to_bytes(const std::stri
+ //
+ // server_task_result_cmpl_final
+ //
++// ViEGA: attach the captured hidden state to the first JSON object of a result (object or array of chunks/events)
++static json viega_attach(json out, const std::vector<float> & hidden) {
++    if (hidden.empty()) {
++        return out;
++    }
++    json * tgt = out.is_array() ? (out.empty() ? nullptr : &out[0]) : &out;
++    if (tgt && tgt->is_object()) {
++        (*tgt)["viega_hidden"] = hidden;
++    }
++    return out;
++}
++
+ json server_task_result_cmpl_final::to_json() {
+     GGML_ASSERT(is_updated && "update() must be called before to_json()");
+     switch (res_type) {
+         case TASK_RESPONSE_TYPE_NONE:
+-            return to_json_non_oaicompat();
++            return viega_attach(to_json_non_oaicompat(), viega_hidden);
+         case TASK_RESPONSE_TYPE_OAI_CMPL:
+-            return to_json_oaicompat();
++            return viega_attach(to_json_oaicompat(), viega_hidden);
+         case TASK_RESPONSE_TYPE_OAI_CHAT:
+-            return stream ? to_json_oaicompat_chat_stream() : to_json_oaicompat_chat();
++            return viega_attach(stream ? to_json_oaicompat_chat_stream() : to_json_oaicompat_chat(), viega_hidden);
+         case TASK_RESPONSE_TYPE_OAI_RESP:
+             return stream ? to_json_oaicompat_resp_stream() : to_json_oaicompat_resp();
+         case TASK_RESPONSE_TYPE_OAI_ASR:
+@@ -1030,11 +1042,24 @@ json server_task_result_cmpl_partial::to_json() {
+     }
+     switch (res_type) {
+         case TASK_RESPONSE_TYPE_NONE:
+-            return to_json_non_oaicompat();
++            return viega_attach(to_json_non_oaicompat(), viega_hidden);
+         case TASK_RESPONSE_TYPE_OAI_CMPL:
+-            return to_json_oaicompat();
++            return viega_attach(to_json_oaicompat(), viega_hidden);
+         case TASK_RESPONSE_TYPE_OAI_CHAT:
+-            return to_json_oaicompat_chat();
++            {
++                json out = to_json_oaicompat_chat();
++                if (!viega_hidden.empty() && out.is_array() && out.empty()) {
++                    // no text delta in this chunk: still deliver the hidden state in an empty-delta chunk
++                    out.push_back({
++                        {"choices", json::array({json {{"finish_reason", nullptr}, {"index", index}, {"delta", json::object()}}})},
++                        {"created", std::time(0)},
++                        {"id", oaicompat_cmpl_id},
++                        {"model", oaicompat_model},
++                        {"object", "chat.completion.chunk"},
++                    });
++                }
++                return viega_attach(std::move(out), viega_hidden);
++            }
+         case TASK_RESPONSE_TYPE_OAI_RESP:
+             return to_json_oaicompat_resp();
+         case TASK_RESPONSE_TYPE_OAI_ASR:
+diff --git a/tools/server/server-task.h b/tools/server/server-task.h
+index 9c99143..8d6c562 100644
+--- a/tools/server/server-task.h
++++ b/tools/server/server-task.h
+@@ -320,6 +320,7 @@ struct completion_token_output {
+ struct server_task_result_cmpl_final : server_task_result {
+     std::string content;
+     llama_tokens tokens;
++    std::vector<float> viega_hidden; // ViEGA: hidden state at the last prompt token (empty unless enabled)
+ 
+     bool stream;
+     bool include_usage;
+@@ -395,6 +396,7 @@ struct server_task_result_cmpl_final : server_task_result {
+ struct server_task_result_cmpl_partial : server_task_result {
+     std::string  content;
+     llama_tokens tokens;
++    std::vector<float> viega_hidden; // ViEGA: set on the first token chunk only
+ 
+     int32_t n_decoded;
+     int32_t n_prompt_tokens;

@@ -1,0 +1,4 @@
+{"text1": {"text": "Câu hỏi: Thủ đô của Việt Nam là gì?\nA. Huế\nB. Hà Nội\nC. Đà Nẵng\nD. Sài Gòn\nHãy chọn một đáp án."},
+ "text2": {"text": "Question: What is 17 times 23?\nA. 391\nB. 381\nC. 401\nD. 371\nAnswer with one letter."},
+ "img1": {"text": "Hãy trả lời câu hỏi trắc nghiệm trong ảnh. Chỉ ghi chữ cái đáp án đúng ở cuối.", "image": "/tmp/claude-1000/-home-host-vmmu-thesis/07501a61-1583-40ef-aa8c-0bd0913230e3/scratchpad/llmtest/img1.png"},
+ "img2": {"text": "Hãy trả lời câu hỏi trắc nghiệm trong ảnh. Chỉ ghi chữ cái đáp án đúng ở cuối.", "image": "/tmp/claude-1000/-home-host-vmmu-thesis/07501a61-1583-40ef-aa8c-0bd0913230e3/scratchpad/llmtest/img2.png"}}

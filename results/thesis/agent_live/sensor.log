@@ -1,0 +1,407 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1003.78it/s]
+Loading weights:   0%|          | 0/750 [00:00<?, ?it/s]Loading weights:   0%|          | 1/750 [00:05<1:03:27,  5.08s/it]Loading weights:   0%|          | 2/750 [00:10<1:03:53,  5.12s/it]Loading weights:   1%|          | 4/750 [00:11<27:10,  2.19s/it]  Loading weights:   1%|          | 5/750 [00:11<20:23,  1.64s/it]Loading weights:   1%|          | 6/750 [00:13<19:47,  1.60s/it]Loading weights:   1%|          | 9/750 [00:13<08:56,  1.38it/s]Loading weights:   1%|▏         | 10/750 [00:14<09:34,  1.29it/s]Loading weights:   2%|▏         | 12/750 [00:14<07:12,  1.71it/s]Loading weights:   2%|▏         | 13/750 [00:14<06:05,  2.02it/s]Loading weights:   2%|▏         | 15/750 [00:15<05:15,  2.33it/s]Loading weights:   2%|▏         | 16/750 [00:15<05:05,  2.40it/s]Loading weights:   2%|▏         | 17/750 [00:16<04:59,  2.45it/s]Loading weights:   3%|▎         | 21/750 [00:16<02:22,  5.10it/s]Loading weights:   3%|▎         | 23/750 [00:16<01:54,  6.35it/s]Loading weights:   3%|▎         | 26/750 [00:16<01:49,  6.63it/s]Loading weights:   4%|▎         | 28/750 [00:17<02:39,  4.52it/s]Loading weights:   4%|▍         | 32/750 [00:17<01:41,  7.05it/s]Loading weights:   5%|▍         | 34/750 [00:18<01:27,  8.17it/s]Loading weights:   5%|▍         | 37/750 [00:18<01:43,  6.89it/s]Loading weights:   5%|▌         | 39/750 [00:19<02:22,  5.00it/s]Loading weights:   6%|▌         | 43/750 [00:19<01:33,  7.56it/s]Loading weights:   6%|▌         | 45/750 [00:19<01:21,  8.64it/s]Loading weights:   6%|▋         | 48/750 [00:20<01:29,  7.86it/s]Loading weights:   7%|▋         | 50/750 [00:20<02:13,  5.23it/s]Loading weights:   7%|▋         | 54/750 [00:21<01:27,  7.92it/s]Loading weights:   7%|▋         | 56/750 [00:21<01:18,  8.85it/s]Loading weights:   8%|▊         | 59/750 [00:21<01:26,  7.95it/s]Loading weights:   8%|▊         | 61/750 [00:22<02:12,  5.19it/s]Loading weights:   9%|▊         | 65/750 [00:22<01:28,  7.70it/s]Loading weights:   9%|▉         | 67/750 [00:22<01:18,  8.72it/s]Loading weights:   9%|▉         | 70/750 [00:23<01:24,  8.02it/s]Loading weights:  10%|▉         | 72/750 [00:23<02:05,  5.41it/s]Loading weights:  10%|█         | 76/750 [00:24<01:23,  8.04it/s]Loading weights:  10%|█         | 78/750 [00:24<01:14,  9.01it/s]Loading weights:  11%|█         | 81/750 [00:24<01:22,  8.12it/s]Loading weights:  11%|█         | 83/750 [00:25<02:04,  5.34it/s]Loading weights:  12%|█▏        | 87/750 [00:25<01:23,  7.90it/s]Loading weights:  12%|█▏        | 89/750 [00:25<01:15,  8.78it/s]Loading weights:  12%|█▏        | 92/750 [00:26<01:21,  8.09it/s]Loading weights:  13%|█▎        | 94/750 [00:26<02:01,  5.42it/s]Loading weights:  13%|█▎        | 98/750 [00:27<01:20,  8.05it/s]Loading weights:  13%|█▎        | 100/750 [00:27<01:11,  9.04it/s]Loading weights:  14%|█▎        | 103/750 [00:27<01:21,  7.90it/s]Loading weights:  14%|█▍        | 105/750 [00:28<01:59,  5.38it/s]Loading weights:  15%|█▍        | 109/750 [00:28<01:20,  7.96it/s]Loading weights:  15%|█▍        | 111/750 [00:28<01:11,  8.89it/s]Loading weights:  15%|█▌        | 114/750 [00:29<01:17,  8.17it/s]Loading weights:  15%|█▌        | 116/750 [00:29<01:58,  5.33it/s]Loading weights:  16%|█▌        | 120/750 [00:30<01:19,  7.88it/s]Loading weights:  16%|█▋        | 122/750 [00:30<01:11,  8.81it/s]Loading weights:  17%|█▋        | 125/750 [00:30<01:18,  7.95it/s]Loading weights:  17%|█▋        | 127/750 [00:31<01:58,  5.25it/s]Loading weights:  17%|█▋        | 131/750 [00:31<01:19,  7.80it/s]Loading weights:  18%|█▊        | 133/750 [00:31<01:10,  8.73it/s]Loading weights:  18%|█▊        | 136/750 [00:32<01:17,  7.89it/s]Loading weights:  18%|█▊        | 138/750 [00:32<01:57,  5.20it/s]Loading weights:  19%|█▉        | 142/750 [00:33<01:18,  7.70it/s]Loading weights:  19%|█▉        | 144/750 [00:33<01:10,  8.63it/s]Loading weights:  20%|█▉        | 147/750 [00:33<01:16,  7.85it/s]Loading weights:  20%|█▉        | 149/750 [00:34<01:55,  5.21it/s]Loading weights:  20%|██        | 153/750 [00:34<01:17,  7.73it/s]Loading weights:  21%|██        | 155/750 [00:34<01:08,  8.66it/s]Loading weights:  21%|██        | 158/750 [00:35<01:15,  7.87it/s]Loading weights:  21%|██▏       | 160/750 [00:36<01:53,  5.21it/s]Loading weights:  22%|██▏       | 164/750 [00:36<01:15,  7.73it/s]Loading weights:  22%|██▏       | 166/750 [00:36<01:07,  8.67it/s]Loading weights:  23%|██▎       | 169/750 [00:36<01:13,  7.88it/s]Loading weights:  23%|██▎       | 171/750 [00:37<01:50,  5.24it/s]Loading weights:  23%|██▎       | 175/750 [00:37<01:14,  7.76it/s]Loading weights:  24%|██▎       | 177/750 [00:37<01:05,  8.70it/s]Loading weights:  24%|██▍       | 180/750 [00:38<01:12,  7.89it/s]Loading weights:  24%|██▍       | 182/750 [00:39<01:48,  5.22it/s]Loading weights:  25%|██▍       | 186/750 [00:39<01:12,  7.73it/s]Loading weights:  25%|██▌       | 188/750 [00:39<01:04,  8.70it/s]Loading weights:  25%|██▌       | 191/750 [00:39<01:10,  7.89it/s]Loading weights:  26%|██▌       | 193/750 [00:40<01:46,  5.23it/s]Loading weights:  26%|██▋       | 197/750 [00:40<01:11,  7.76it/s]Loading weights:  27%|██▋       | 199/750 [00:40<01:03,  8.70it/s]Loading weights:  27%|██▋       | 202/750 [00:41<01:09,  7.88it/s]Loading weights:  27%|██▋       | 204/750 [00:42<01:43,  5.28it/s]Loading weights:  28%|██▊       | 208/750 [00:42<01:09,  7.81it/s]Loading weights:  28%|██▊       | 210/750 [00:42<01:01,  8.77it/s]Loading weights:  28%|██▊       | 213/750 [00:42<01:06,  8.02it/s]Loading weights:  29%|██▊       | 215/750 [00:43<01:40,  5.35it/s]Loading weights:  29%|██▉       | 219/750 [00:43<01:06,  7.93it/s]Loading weights:  29%|██▉       | 221/750 [00:43<00:59,  8.93it/s]Loading weights:  30%|██▉       | 224/750 [00:44<01:05,  8.06it/s]Loading weights:  30%|███       | 226/750 [00:45<01:38,  5.33it/s]Loading weights:  31%|███       | 230/750 [00:45<01:05,  7.89it/s]Loading weights:  31%|███       | 232/750 [00:45<00:58,  8.83it/s]Loading weights:  31%|███▏      | 235/750 [00:45<01:04,  7.97it/s]Loading weights:  32%|███▏      | 237/750 [00:46<01:36,  5.29it/s]Loading weights:  32%|███▏      | 241/750 [00:46<01:05,  7.82it/s]Loading weights:  32%|███▏      | 243/750 [00:46<00:57,  8.78it/s]Loading weights:  33%|███▎      | 246/750 [00:47<01:03,  7.91it/s]Loading weights:  33%|███▎      | 248/750 [00:48<01:35,  5.23it/s]Loading weights:  34%|███▎      | 252/750 [00:48<01:04,  7.75it/s]Loading weights:  34%|███▍      | 254/750 [00:48<00:57,  8.70it/s]Loading weights:  34%|███▍      | 257/750 [00:48<01:02,  7.89it/s]Loading weights:  35%|███▍      | 259/750 [00:49<01:33,  5.23it/s]Loading weights:  35%|███▌      | 263/750 [00:49<01:02,  7.75it/s]Loading weights:  35%|███▌      | 265/750 [00:50<00:55,  8.71it/s]Loading weights:  36%|███▌      | 268/750 [00:50<01:01,  7.89it/s]Loading weights:  36%|███▌      | 270/750 [00:51<01:31,  5.23it/s]Loading weights:  37%|███▋      | 274/750 [00:51<01:01,  7.75it/s]Loading weights:  37%|███▋      | 276/750 [00:51<00:54,  8.68it/s]Loading weights:  37%|███▋      | 279/750 [00:52<00:59,  7.89it/s]Loading weights:  37%|███▋      | 281/750 [00:52<01:29,  5.21it/s]Loading weights:  38%|███▊      | 285/750 [00:52<00:59,  7.77it/s]Loading weights:  38%|███▊      | 287/750 [00:53<00:53,  8.69it/s]Loading weights:  39%|███▊      | 290/750 [00:53<00:58,  7.89it/s]Loading weights:  39%|███▉      | 292/750 [00:54<01:27,  5.24it/s]Loading weights:  39%|███▉      | 296/750 [00:54<00:58,  7.73it/s]Loading weights:  40%|███▉      | 298/750 [00:54<00:52,  8.68it/s]Loading weights:  40%|████      | 301/750 [00:55<00:57,  7.85it/s]Loading weights:  40%|████      | 303/750 [00:55<01:25,  5.22it/s]Loading weights:  41%|████      | 307/750 [00:56<00:57,  7.73it/s]Loading weights:  41%|████      | 309/750 [00:56<00:50,  8.67it/s]Loading weights:  42%|████▏     | 312/750 [00:56<00:55,  7.86it/s]Loading weights:  42%|████▏     | 314/750 [00:57<01:23,  5.23it/s]Loading weights:  42%|████▏     | 318/750 [00:57<00:55,  7.75it/s]Loading weights:  43%|████▎     | 320/750 [00:57<00:49,  8.69it/s]Loading weights:  43%|████▎     | 323/750 [00:58<00:54,  7.89it/s]Loading weights:  43%|████▎     | 325/750 [00:58<01:21,  5.22it/s]Loading weights:  44%|████▍     | 329/750 [00:59<00:54,  7.75it/s]Loading weights:  44%|████▍     | 331/750 [00:59<00:48,  8.69it/s]Loading weights:  45%|████▍     | 334/750 [00:59<00:52,  7.86it/s]Loading weights:  45%|████▍     | 336/750 [01:00<01:19,  5.22it/s]Loading weights:  45%|████▌     | 340/750 [01:00<00:53,  7.72it/s]Loading weights:  46%|████▌     | 342/750 [01:00<00:47,  8.67it/s]Loading weights:  46%|████▌     | 345/750 [01:01<00:51,  7.86it/s]Loading weights:  46%|████▋     | 347/750 [01:02<01:17,  5.23it/s]Loading weights:  47%|████▋     | 351/750 [01:02<00:51,  7.76it/s]Loading weights:  47%|████▋     | 353/750 [01:02<00:45,  8.70it/s]Loading weights:  47%|████▋     | 356/750 [01:02<00:50,  7.87it/s]Loading weights:  48%|████▊     | 358/750 [01:03<01:14,  5.24it/s]Loading weights:  48%|████▊     | 362/750 [01:03<00:49,  7.78it/s]Loading weights:  49%|████▊     | 364/750 [01:03<00:44,  8.72it/s]Loading weights:  49%|████▉     | 367/750 [01:04<00:48,  7.94it/s]Loading weights:  49%|████▉     | 369/750 [01:05<01:12,  5.28it/s]Loading weights:  50%|████▉     | 373/750 [01:05<00:48,  7.81it/s]Loading weights:  50%|█████     | 375/750 [01:05<00:42,  8.77it/s]Loading weights:  50%|█████     | 378/750 [01:05<00:46,  7.93it/s]Loading weights:  51%|█████     | 380/750 [01:06<01:10,  5.27it/s]Loading weights:  51%|█████     | 384/750 [01:06<00:46,  7.81it/s]Loading weights:  51%|█████▏    | 386/750 [01:06<00:41,  8.75it/s]Loading weights:  52%|█████▏    | 389/750 [01:07<00:45,  7.90it/s]Loading weights:  52%|█████▏    | 391/750 [01:08<01:08,  5.23it/s]Loading weights:  53%|█████▎    | 395/750 [01:08<00:45,  7.76it/s]Loading weights:  53%|█████▎    | 397/750 [01:08<00:40,  8.69it/s]Loading weights:  54%|█████▍    | 405/750 [01:08<00:19, 17.29it/s]Loading weights:  56%|█████▌    | 417/750 [01:08<00:10, 31.51it/s]Loading weights:  57%|█████▋    | 429/750 [01:08<00:07, 44.68it/s]Loading weights:  59%|█████▉    | 441/750 [01:08<00:05, 56.17it/s]Loading weights:  60%|██████    | 453/750 [01:09<00:04, 66.31it/s]Loading weights:  62%|██████▏   | 465/750 [01:09<00:03, 74.59it/s]Loading weights:  64%|██████▎   | 477/750 [01:09<00:03, 81.25it/s]Loading weights:  65%|██████▌   | 489/750 [01:09<00:03, 85.88it/s]Loading weights:  67%|██████▋   | 501/750 [01:09<00:02, 89.45it/s]Loading weights:  68%|██████▊   | 513/750 [01:09<00:02, 91.86it/s]Loading weights:  70%|███████   | 525/750 [01:09<00:02, 94.44it/s]Loading weights:  72%|███████▏  | 537/750 [01:09<00:02, 95.88it/s]Loading weights:  73%|███████▎  | 549/750 [01:09<00:02, 96.94it/s]Loading weights:  75%|███████▍  | 561/750 [01:10<00:01, 97.09it/s]Loading weights:  76%|███████▋  | 573/750 [01:10<00:01, 97.39it/s]Loading weights:  78%|███████▊  | 585/750 [01:10<00:01, 97.76it/s]Loading weights:  80%|███████▉  | 597/750 [01:10<00:01, 98.16it/s]Loading weights:  81%|████████  | 609/750 [01:10<00:01, 98.51it/s]Loading weights:  83%|████████▎ | 621/750 [01:10<00:01, 98.30it/s]Loading weights:  84%|████████▍ | 633/750 [01:10<00:01, 98.53it/s]Loading weights:  86%|████████▌ | 645/750 [01:10<00:01, 99.08it/s]Loading weights:  88%|████████▊ | 657/750 [01:11<00:00, 99.24it/s]Loading weights:  89%|████████▉ | 669/750 [01:11<00:00, 99.21it/s]Loading weights:  91%|█████████ | 681/750 [01:11<00:00, 98.59it/s]Loading weights:  92%|█████████▏| 693/750 [01:11<00:00, 98.60it/s]Loading weights:  94%|█████████▍| 705/750 [01:11<00:00, 98.66it/s]Loading weights:  96%|█████████▌| 717/750 [01:11<00:00, 99.22it/s]Loading weights:  97%|█████████▋| 727/750 [01:12<00:00, 58.47it/s]Loading weights:  98%|█████████▊| 735/750 [01:12<00:00, 44.66it/s]Loading weights:  99%|█████████▉| 742/750 [01:12<00:00, 36.33it/s]Loading weights: 100%|█████████▉| 747/750 [01:13<00:00, 29.14it/s]Loading weights: 100%|██████████| 750/750 [01:13<00:00, 10.27it/s]
+[transformers] Calling `crop` with a positive value is deprecated and will be removed in version 5.18. Please use a negative integer to remove that number of tokens from the cache instead.
+{"sid": "Geography_0184_test_045_question_68_page", "r_loop": 0.064, "ms": 4461}
+{"sid": "IQTest_0183_test_004_question_3_page_3_k", "r_loop": 0.2991, "ms": 1630}
+{"sid": "Geography_0453_test_092_question_26_page", "r_loop": 0.3443, "ms": 5921}
+{"sid": "Geography_0219_test_054_question_74_page", "r_loop": 0.348, "ms": 8376}
+{"sid": "Physics_0309_test_103_question_29_page_3", "r_loop": 0.8498, "ms": 2610}
+{"sid": "Physics_0150_test_063_question_32_page_4", "r_loop": 0.7136, "ms": 3086}
+{"sid": "IQTest_0141_test_002_question_47_page_36", "r_loop": 0.6487, "ms": 1394}
+{"sid": "DrivingTest_0332_test_002_question_548_p", "r_loop": 0.4465, "ms": 9140}
+{"sid": "Geography_0230_test_058_question_61_page", "r_loop": 0.1571, "ms": 8164}
+{"sid": "Physics_0042_test_020_question_39_page_4", "r_loop": 0.713, "ms": 2022}
+{"sid": "Math_0142_test_024_question_45_page_5_ke", "r_loop": 0.4001, "ms": 7135}
+{"sid": "Physics_0217_test_080_question_29_page_4", "r_loop": 0.4292, "ms": 5854}
+{"sid": "DrivingTest_0142_test_002_question_331_p", "r_loop": 0.4817, "ms": 5419}
+{"sid": "Math_0319_test_063_question_17_page_2_ke", "r_loop": 0.1017, "ms": 5036}
+{"sid": "Chemistry_0025_test_007_question_4_page_", "r_loop": 0.0618, "ms": 6562}
+{"sid": "DrivingTest_0024_test_001_question_118_p", "r_loop": 0.1147, "ms": 11489}
+{"sid": "Math_0291_test_053_question_48_page_4_ke", "r_loop": 0.8431, "ms": 2247}
+{"sid": "Geography_0462_test_092_question_38_page", "r_loop": 0.1069, "ms": 11095}
+{"sid": "Chemistry_0155_test_054_question_58_page", "r_loop": 0.2131, "ms": 5054}
+{"sid": "Physics_0187_test_071_question_35_page_4", "r_loop": 0.9401, "ms": 3525}
+{"sid": "DrivingTest_0150_test_002_question_339_p", "r_loop": 0.1455, "ms": 5392}
+{"sid": "Math_0162_test_027_question_45_page_5_ke", "r_loop": 0.2618, "ms": 10211}
+{"sid": "IQTest_0101_test_002_question_6_page_5_k", "r_loop": 0.4371, "ms": 1614}
+{"sid": "Chemistry_0175_test_055_question_31_page", "r_loop": 0.7387, "ms": 4237}
+/usr/local/lib/python3.13/dist-packages/bitsandbytes/backends/cuda/ops.py:957: UserWarning: inner dimension (4304) is not aligned for fast kernel with blocksize=64, falling back to slower implementation.
+  warn(
+{"sid": "IQTest_0015_test_001_question_15_page_10", "r_loop": 0.4933, "ms": 851}
+{"sid": "Biology_0239_test_053_question_120_page_", "r_loop": 0.9025, "ms": 10546}
+{"sid": "Math_0420_test_087_question_7_page_1_key", "r_loop": 0.1824, "ms": 5475}
+{"sid": "Geography_0223_test_055_question_33_page", "r_loop": 0.1505, "ms": 630}
+{"sid": "Biology_0077_test_017_question_112_page_", "r_loop": 0.2331, "ms": 9365}
+{"sid": "Math_0342_test_066_question_44_page_5_ke", "r_loop": 0.5326, "ms": 4873}
+{"sid": "Math_0196_test_037_question_45_page_5_ke", "r_loop": 0.4747, "ms": 1828}
+{"sid": "Biology_0072_test_015_question_119_page_", "r_loop": 0.383, "ms": 7637}
+{"sid": "Math_0264_test_048_question_39_page_4_ke", "r_loop": 0.4766, "ms": 4920}
+{"sid": "Physics_0303_test_100_question_39_page_4", "r_loop": 0.5503, "ms": 3328}
+{"sid": "Biology_0084_test_018_question_117_page_", "r_loop": 0.5702, "ms": 4809}
+{"sid": "Geography_0411_test_091_question_24_page", "r_loop": 0.0956, "ms": 2832}
+{"sid": "Chemistry_0271_test_099_question_2_page_", "r_loop": 0.0728, "ms": 3515}
+{"sid": "Biology_0183_test_044_question_111_page_", "r_loop": 0.0703, "ms": 3684}
+{"sid": "Math_0390_test_079_question_33_page_4_ke", "r_loop": 0.1756, "ms": 2982}
+{"sid": "Biology_0119_test_029_question_9_page_2_", "r_loop": 0.4197, "ms": 7510}
+{"sid": "Geography_0469_test_092_question_41_page", "r_loop": 0.1104, "ms": 10133}
+{"sid": "IQTest_0182_test_004_question_2_page_2_k", "r_loop": 0.2126, "ms": 2003}
+{"sid": "Math_0243_test_045_question_39_page_6_ke", "r_loop": 0.5796, "ms": 4119}
+{"sid": "Math_0263_test_048_question_38_page_4_ke", "r_loop": 0.2921, "ms": 5320}
+{"sid": "DrivingTest_0021_test_001_question_115_p", "r_loop": 0.1375, "ms": 10989}
+{"sid": "Biology_0304_test_081_question_108_page_", "r_loop": 0.7989, "ms": 5026}
+{"sid": "IQTest_0031_test_001_question_32_page_20", "r_loop": 0.5342, "ms": 1885}
+{"sid": "Physics_0317_test_106_question_37_page_4", "r_loop": 0.9031, "ms": 3853}
+{"sid": "Geography_0046_test_001_question_37_page", "r_loop": 0.2387, "ms": 5605}
+{"sid": "Math_0170_test_028_question_48_page_6_ke", "r_loop": 0.5915, "ms": 3787}
+{"sid": "Physics_0359_test_121_question_31_page_5", "r_loop": 0.8382, "ms": 976}
+{"sid": "Biology_0170_test_040_question_104_page_", "r_loop": 0.5091, "ms": 4139}
+{"sid": "Physics_0167_test_067_question_40_page_4", "r_loop": 0.741, "ms": 858}
+{"sid": "Chemistry_0171_test_055_question_25_page", "r_loop": 0.65, "ms": 4282}
+{"sid": "Geography_0451_test_092_question_23_page", "r_loop": 0.0415, "ms": 10716}
+{"sid": "IQTest_0216_test_004_question_42_page_38", "r_loop": 0.6224, "ms": 2130}
+{"sid": "Biology_0149_test_036_question_11_page_3", "r_loop": 0.2965, "ms": 8556}
+{"sid": "IQTest_0229_test_004_question_56_page_52", "r_loop": 0.5668, "ms": 2405}
+{"sid": "Math_0156_test_027_question_11_page_1_ke", "r_loop": 0.0714, "ms": 7796}
+{"sid": "DrivingTest_0057_test_001_question_151_p", "r_loop": 0.4492, "ms": 10750}
+{"sid": "DrivingTest_0234_test_002_question_435_p", "r_loop": 0.2067, "ms": 5327}
+{"sid": "Math_0322_test_063_question_44_page_5_ke", "r_loop": 0.6388, "ms": 8072}
+{"sid": "Biology_0136_test_034_question_4_page_1_", "r_loop": 0.3758, "ms": 4254}
+{"sid": "Physics_0286_test_095_question_12_page_2", "r_loop": 0.1019, "ms": 7999}
+{"sid": "Math_0222_test_043_question_6_page_1_key", "r_loop": 0.0812, "ms": 3006}
+{"sid": "Geography_0266_test_066_question_37_page", "r_loop": 0.1319, "ms": 8804}
+{"sid": "Math_0256_test_047_question_21_page_3_ke", "r_loop": 0.0982, "ms": 2560}
+{"sid": "DrivingTest_0054_test_001_question_148_p", "r_loop": 0.2222, "ms": 10707}
+{"sid": "DrivingTest_0231_test_002_question_432_p", "r_loop": 0.124, "ms": 5078}
+{"sid": "Math_0175_test_033_question_4_page_1_key", "r_loop": 0.2056, "ms": 2838}
+{"sid": "Math_0163_test_027_question_47_page_6_ke", "r_loop": 0.8468, "ms": 4355}
+{"sid": "Geography_0310_test_076_question_76_page", "r_loop": 0.0389, "ms": 7756}
+{"sid": "IQTest_0129_test_002_question_35_page_28", "r_loop": 0.6338, "ms": 1627}
+{"sid": "Geography_0033_test_001_question_31_page", "r_loop": 0.2388, "ms": 4234}
+{"sid": "Math_0332_test_065_question_27_page_4_ke", "r_loop": 0.4931, "ms": 3259}
+{"sid": "Math_0374_test_075_question_32_page_4_ke", "r_loop": 0.3874, "ms": 2584}
+{"sid": "Chemistry_0119_test_042_question_17_page", "r_loop": 0.1775, "ms": 5003}
+{"sid": "Math_0054_test_009_question_4_page_1_key", "r_loop": 0.2953, "ms": 2696}
+{"sid": "DrivingTest_0071_test_001_question_165_p", "r_loop": 0.2282, "ms": 10835}
+{"sid": "DrivingTest_0158_test_002_question_347_p", "r_loop": 0.4337, "ms": 6317}
+{"sid": "Chemistry_0178_test_055_question_34_page", "r_loop": 0.1893, "ms": 5362}
+{"sid": "Biology_0158_test_037_question_18_page_6", "r_loop": 0.9465, "ms": 10695}
+{"sid": "Biology_0166_test_039_question_108_page_", "r_loop": 0.544, "ms": 3724}
+{"sid": "IQTest_0211_test_004_question_36_page_33", "r_loop": 0.4261, "ms": 1048}
+{"sid": "Geography_0208_test_051_question_77_page", "r_loop": 0.1081, "ms": 3504}
+{"sid": "Geography_0110_test_029_question_45_page", "r_loop": 0.0872, "ms": 10681}
+{"sid": "Physics_0284_test_095_question_7_page_1_", "r_loop": 0.1257, "ms": 8032}
+{"sid": "Physics_0361_test_121_question_39_page_6", "r_loop": 0.9408, "ms": 5529}
+{"sid": "Physics_0169_test_068_question_35_page_4", "r_loop": 0.7917, "ms": 10366}
+{"sid": "DrivingTest_0316_test_002_question_529_p", "r_loop": 0.3721, "ms": 8612}
+{"sid": "Geography_0003_test_001_question_2_page_", "r_loop": 0.0847, "ms": 3301}
+{"sid": "Geography_0132_test_030_question_30_page", "r_loop": 0.0347, "ms": 10737}
+{"sid": "IQTest_0001_test_001_question_1_page_1_k", "r_loop": 0.7616, "ms": 1120}
+{"sid": "Chemistry_0145_test_053_question_78_page", "r_loop": 0.8882, "ms": 2186}
+{"sid": "Physics_0266_test_091_question_8_page_2_", "r_loop": 0.112, "ms": 3546}
+{"sid": "Geography_0369_test_090_question_18_page", "r_loop": 0.1881, "ms": 6354}
+{"sid": "IQTest_0064_test_001_question_68_page_44", "r_loop": 0.6431, "ms": 2690}
+{"sid": "IQTest_0199_test_004_question_19_page_19", "r_loop": 0.3479, "ms": 2143}
+{"sid": "Chemistry_0093_test_034_question_1_page_", "r_loop": 0.0489, "ms": 2824}
+{"sid": "Chemistry_0147_test_053_question_80_page", "r_loop": 0.8766, "ms": 10693}
+{"sid": "Math_0176_test_033_question_11_page_2_ke", "r_loop": 0.0532, "ms": 3496}
+{"sid": "Math_0068_test_012_question_4_page_1_key", "r_loop": 0.1261, "ms": 2002}
+{"sid": "Math_0066_test_010_question_44_page_6_ke", "r_loop": 0.5918, "ms": 6294}
+{"sid": "DrivingTest_0008_test_001_question_102_p", "r_loop": 0.217, "ms": 10713}
+{"sid": "Chemistry_0005_test_002_question_8_page_", "r_loop": 0.2032, "ms": 5325}
+{"sid": "DrivingTest_0111_test_002_question_82_pa", "r_loop": 0.2767, "ms": 6758}
+{"sid": "DrivingTest_0146_test_002_question_335_p", "r_loop": 0.276, "ms": 4975}
+{"sid": "Geography_0414_test_091_question_30_page", "r_loop": 0.046, "ms": 10649}
+{"sid": "Math_0290_test_053_question_30_page_3_ke", "r_loop": 0.2087, "ms": 2090}
+{"sid": "DrivingTest_0175_test_002_question_368_p", "r_loop": 0.1087, "ms": 5298}
+{"sid": "Chemistry_0166_test_055_question_5_page_", "r_loop": 0.2293, "ms": 5178}
+{"sid": "Physics_0216_test_080_question_21_page_3", "r_loop": 0.6448, "ms": 2761}
+{"sid": "DrivingTest_0007_test_001_question_101_p", "r_loop": 0.1483, "ms": 10774}
+{"sid": "Geography_0066_test_001_question_72_page", "r_loop": 0.1329, "ms": 3977}
+{"sid": "Chemistry_0223_test_070_question_73_page", "r_loop": 0.5304, "ms": 3572}
+{"sid": "Math_0043_test_007_question_44_page_5_ke", "r_loop": 0.2723, "ms": 8828}
+{"sid": "Biology_0025_test_006_question_113_page_", "r_loop": 0.2446, "ms": 2334}
+{"sid": "Physics_0332_test_112_question_32_page_4", "r_loop": 0.4879, "ms": 2838}
+{"sid": "IQTest_0122_test_002_question_28_page_23", "r_loop": 0.7318, "ms": 1795}
+{"sid": "Biology_0041_test_011_question_110_page_", "r_loop": 0.17, "ms": 3831}
+{"sid": "DrivingTest_0103_test_001_question_197_p", "r_loop": 0.1936, "ms": 10785}
+{"sid": "Chemistry_0259_test_091_question_29_page", "r_loop": 0.5106, "ms": 8036}
+{"sid": "Biology_0191_test_046_question_119_page_", "r_loop": 0.9402, "ms": 9554}
+{"sid": "Geography_0042_test_001_question_36_page", "r_loop": 0.1235, "ms": 5546}
+{"sid": "Physics_0265_test_091_question_2_page_1_", "r_loop": 0.1801, "ms": 3952}
+{"sid": "Math_0297_test_055_question_48_page_6_ke", "r_loop": 0.5472, "ms": 7727}
+{"sid": "DrivingTest_0350_test_002_question_571_p", "r_loop": 0.2643, "ms": 10670}
+{"sid": "Biology_0133_test_032_question_3_page_1_", "r_loop": 0.2894, "ms": 5293}
+{"sid": "Biology_0281_test_071_question_36_page_5", "r_loop": 0.4915, "ms": 7051}
+{"sid": "Physics_0081_test_037_question_39_page_7", "r_loop": 0.7221, "ms": 3369}
+{"sid": "Physics_0145_test_061_question_38_page_6", "r_loop": 0.7424, "ms": 863}
+{"sid": "Chemistry_0044_test_015_question_1_page_", "r_loop": 0.1639, "ms": 1828}
+{"sid": "Biology_0137_test_034_question_6_page_1_", "r_loop": 0.0942, "ms": 3581}
+{"sid": "DrivingTest_0083_test_001_question_177_p", "r_loop": 0.055, "ms": 10952}
+{"sid": "Math_0433_test_090_question_25_page_3_ke", "r_loop": 0.2086, "ms": 2639}
+{"sid": "IQTest_0181_test_004_question_1_page_1_k", "r_loop": 0.0923, "ms": 2012}
+{"sid": "Physics_0091_test_039_question_40_page_7", "r_loop": 0.9388, "ms": 6958}
+{"sid": "Geography_0422_test_091_question_40_page", "r_loop": 0.1408, "ms": 10546}
+{"sid": "IQTest_0185_test_004_question_5_page_5_k", "r_loop": 0.093, "ms": 1966}
+{"sid": "Physics_0353_test_119_question_37_page_8", "r_loop": 0.9251, "ms": 10510}
+{"sid": "Biology_0199_test_050_question_116_page_", "r_loop": 0.8021, "ms": 10779}
+{"sid": "DrivingTest_0263_test_002_question_464_p", "r_loop": 0.2183, "ms": 5509}
+{"sid": "Physics_0235_test_083_question_10_page_3", "r_loop": 0.4428, "ms": 2019}
+{"sid": "Biology_0246_test_056_question_116_page_", "r_loop": 0.9312, "ms": 10644}
+{"sid": "Geography_0281_test_069_question_80_page", "r_loop": 0.1368, "ms": 6164}
+{"sid": "Geography_0421_test_091_question_40_page", "r_loop": 0.1223, "ms": 4892}
+{"sid": "Physics_0234_test_083_question_9_page_2_", "r_loop": 0.1624, "ms": 8599}
+{"sid": "Biology_0335_test_081_question_120_page_", "r_loop": 0.9279, "ms": 6154}
+{"sid": "Math_0021_test_004_question_31_page_4_ke", "r_loop": 0.2042, "ms": 8860}
+{"sid": "DrivingTest_0196_test_002_question_389_p", "r_loop": 0.3223, "ms": 5539}
+{"sid": "IQTest_0103_test_002_question_8_page_7_k", "r_loop": 0.6398, "ms": 2009}
+{"sid": "Geography_0108_test_029_question_45_page", "r_loop": 0.0692, "ms": 10713}
+{"sid": "Biology_0184_test_044_question_114_page_", "r_loop": 0.2401, "ms": 5619}
+{"sid": "DrivingTest_0009_test_001_question_103_p", "r_loop": 0.31, "ms": 10807}
+{"sid": "Chemistry_0100_test_036_question_9_page_", "r_loop": 0.3312, "ms": 7298}
+{"sid": "Geography_0065_test_001_question_72_page", "r_loop": 0.1207, "ms": 3539}
+{"sid": "Geography_0231_test_058_question_62_page", "r_loop": 0.0462, "ms": 3016}
+{"sid": "IQTest_0086_test_001_question_95_page_66", "r_loop": 0.8341, "ms": 1773}
+{"sid": "Chemistry_0205_test_064_question_12_page", "r_loop": 0.242, "ms": 4896}
+{"sid": "Geography_0278_test_069_question_73_page", "r_loop": 0.0553, "ms": 7778}
+{"sid": "IQTest_0050_test_001_question_52_page_32", "r_loop": 0.5974, "ms": 2123}
+{"sid": "Geography_0383_test_090_question_39_page", "r_loop": 0.3696, "ms": 4333}
+{"sid": "DrivingTest_0096_test_001_question_190_p", "r_loop": 0.2841, "ms": 10856}
+{"sid": "Geography_0141_test_033_question_80_page", "r_loop": 0.1073, "ms": 3965}
+{"sid": "Geography_0138_test_033_question_77_page", "r_loop": 0.0981, "ms": 7794}
+{"sid": "Chemistry_0181_test_055_question_66_page", "r_loop": 0.2565, "ms": 2336}
+{"sid": "DrivingTest_0106_test_001_question_200_p", "r_loop": 0.2087, "ms": 10824}
+{"sid": "IQTest_0190_test_004_question_10_page_10", "r_loop": 0.3627, "ms": 2111}
+{"sid": "Geography_0430_test_091_question_60_page", "r_loop": 0.1173, "ms": 2833}
+{"sid": "Physics_0088_test_039_question_33_page_5", "r_loop": 0.4657, "ms": 2971}
+{"sid": "Physics_0331_test_112_question_29_page_4", "r_loop": 0.3614, "ms": 3321}
+{"sid": "DrivingTest_0194_test_002_question_387_p", "r_loop": 0.3492, "ms": 5154}
+{"sid": "Biology_0198_test_050_question_114_page_", "r_loop": 0.5018, "ms": 7337}
+{"sid": "Geography_0040_test_001_question_35_page", "r_loop": 0.0715, "ms": 6200}
+{"sid": "Geography_0140_test_033_question_79_page", "r_loop": 0.0567, "ms": 6350}
+{"sid": "Physics_0054_test_025_question_28_page_3", "r_loop": 0.1491, "ms": 4261}
+{"sid": "Math_0382_test_076_question_42_page_4_ke", "r_loop": 0.6875, "ms": 3314}
+{"sid": "Biology_0212_test_053_question_40_page_1", "r_loop": 0.9207, "ms": 1680}
+{"sid": "Math_0299_test_057_question_14_page_2_ke", "r_loop": 0.3367, "ms": 3781}
+{"sid": "Physics_0159_test_065_question_29_page_3", "r_loop": 0.2129, "ms": 9741}
+{"sid": "DrivingTest_0342_test_002_question_562_p", "r_loop": 0.533, "ms": 9578}
+{"sid": "DrivingTest_0286_test_002_question_487_p", "r_loop": 0.4112, "ms": 8271}
+{"sid": "Chemistry_0292_test_106_question_72_page", "r_loop": 0.1335, "ms": 3679}
+{"sid": "Math_0288_test_053_question_21_page_2_ke", "r_loop": 0.1673, "ms": 2001}
+{"sid": "Geography_0173_test_042_question_31_page", "r_loop": 0.0871, "ms": 8252}
+{"sid": "Physics_0291_test_096_question_12_page_2", "r_loop": 0.0375, "ms": 7202}
+{"sid": "Geography_0399_test_090_question_72_page", "r_loop": 0.1097, "ms": 4963}
+{"sid": "Chemistry_0298_test_108_question_77_page", "r_loop": 0.898, "ms": 4347}
+{"sid": "Math_0339_test_066_question_32_page_4_ke", "r_loop": 0.3346, "ms": 3357}
+{"sid": "Geography_0405_test_090_question_80_page", "r_loop": 0.1344, "ms": 3020}
+{"sid": "Geography_0071_test_006_question_14_page", "r_loop": 0.3236, "ms": 10696}
+{"sid": "Math_0453_test_259_question_22_page_3_ke", "r_loop": 0.0559, "ms": 3297}
+{"sid": "Biology_0074_test_016_question_113_page_", "r_loop": 0.2132, "ms": 3814}
+{"sid": "Biology_0237_test_053_question_120_page_", "r_loop": 0.9706, "ms": 7250}
+{"sid": "IQTest_0081_test_001_question_86_page_58", "r_loop": 0.7207, "ms": 1496}
+{"sid": "Chemistry_0016_test_005_question_11_page", "r_loop": 0.135, "ms": 2165}
+{"sid": "MMMUPro_validation_Pharmacy_21", "r_loop": 0.3503, "ms": 10524}
+{"sid": "MMMUPro_test_Materials_230", "r_loop": 0.639, "ms": 10536}
+{"sid": "MMMUPro_test_Manage_20", "r_loop": 0.3916, "ms": 2910}
+{"sid": "MMMUPro_validation_Diagnostics_and_Labor", "r_loop": 0.0567, "ms": 2374}
+{"sid": "MMMUPro_validation_Physics_12", "r_loop": 0.4915, "ms": 2650}
+{"sid": "MMMUPro_test_Chemistry_185", "r_loop": 0.4147, "ms": 7781}
+{"sid": "MMMUPro_validation_Design_14", "r_loop": 0.0795, "ms": 10613}
+{"sid": "MMMUPro_test_Architecture_and_Engineerin", "r_loop": 0.8379, "ms": 7033}
+{"sid": "MMMUPro_test_Computer_Science_227", "r_loop": 0.3592, "ms": 10576}
+{"sid": "MMMUPro_test_Accounting_360", "r_loop": 0.131, "ms": 10583}
+{"sid": "MMMUPro_test_Sociology_181", "r_loop": 0.1066, "ms": 10455}
+{"sid": "MMMUPro_test_Math_257", "r_loop": 0.5883, "ms": 3912}
+{"sid": "MMMUPro_validation_Diagnostics_and_Labor", "r_loop": 0.139, "ms": 2354}
+{"sid": "MMMUPro_test_Pharmacy_34", "r_loop": 0.3444, "ms": 1107}
+{"sid": "MMMUPro_test_History_100", "r_loop": 0.1399, "ms": 8319}
+{"sid": "MMMUPro_test_Design_135", "r_loop": 0.0974, "ms": 2935}
+{"sid": "MMMUPro_test_Computer_Science_123", "r_loop": 0.7604, "ms": 6712}
+{"sid": "MMMUPro_validation_History_17", "r_loop": 0.1436, "ms": 11234}
+{"sid": "MMMUPro_test_Energy_and_Power_384", "r_loop": 0.5547, "ms": 1246}
+{"sid": "MMMUPro_test_Art_Theory_420", "r_loop": 0.0453, "ms": 1621}
+{"sid": "MMMUPro_test_Design_27", "r_loop": 0.0452, "ms": 8541}
+{"sid": "MMMUPro_test_Mechanical_Engineering_409", "r_loop": 0.6646, "ms": 4297}
+{"sid": "MMMUPro_test_Computer_Science_363", "r_loop": 0.1772, "ms": 1695}
+{"sid": "MMMUPro_validation_Design_8", "r_loop": 0.0375, "ms": 10712}
+{"sid": "MMMUPro_test_Diagnostics_and_Laboratory_", "r_loop": 0.11, "ms": 10759}
+{"sid": "MMMUPro_test_Art_231", "r_loop": 0.1159, "ms": 2427}
+{"sid": "MMMUPro_test_History_131", "r_loop": 0.4544, "ms": 2020}
+{"sid": "MMMUPro_test_Computer_Science_61", "r_loop": 0.7067, "ms": 10590}
+{"sid": "MMMUPro_test_Basic_Medical_Science_181", "r_loop": 0.1723, "ms": 3714}
+{"sid": "MMMUPro_test_Computer_Science_250", "r_loop": 0.5656, "ms": 1202}
+{"sid": "MMMUPro_test_Music_133", "r_loop": 0.1245, "ms": 939}
+{"sid": "MMMUPro_test_Sociology_145", "r_loop": 0.0211, "ms": 10782}
+{"sid": "MMMUPro_test_Chemistry_481", "r_loop": 0.1395, "ms": 1779}
+{"sid": "MMMUPro_validation_Manage_13", "r_loop": 0.2702, "ms": 10701}
+{"sid": "MMMUPro_validation_Diagnostics_and_Labor", "r_loop": 0.449, "ms": 2106}
+{"sid": "MMMUPro_test_Physics_359", "r_loop": 0.592, "ms": 10614}
+{"sid": "MMMUPro_test_Biology_59", "r_loop": 0.0668, "ms": 1139}
+{"sid": "MMMUPro_test_Pharmacy_230", "r_loop": 0.2286, "ms": 5034}
+{"sid": "MMMUPro_test_Art_8", "r_loop": 0.1876, "ms": 10663}
+{"sid": "MMMUPro_test_Manage_66", "r_loop": 0.1557, "ms": 2667}
+{"sid": "MMMUPro_test_Economics_17", "r_loop": 0.16, "ms": 1045}
+{"sid": "MMMUPro_validation_Math_1", "r_loop": 0.3105, "ms": 5410}
+{"sid": "MMMUPro_test_Pharmacy_333", "r_loop": 0.3258, "ms": 10746}
+{"sid": "MMMUPro_validation_Art_Theory_26", "r_loop": 0.0524, "ms": 10633}
+{"sid": "MMMUPro_test_Psychology_233", "r_loop": 0.4181, "ms": 10813}
+{"sid": "MMMUPro_test_Architecture_and_Engineerin", "r_loop": 0.5366, "ms": 10693}
+{"sid": "MMMUPro_validation_Pharmacy_8", "r_loop": 0.2086, "ms": 10569}
+{"sid": "MMMUPro_validation_Math_8", "r_loop": 0.3956, "ms": 5471}
+{"sid": "MMMUPro_test_Mechanical_Engineering_192", "r_loop": 0.6857, "ms": 1471}
+{"sid": "MMMUPro_test_Chemistry_362", "r_loop": 0.0959, "ms": 1235}
+{"sid": "MMMUPro_test_Clinical_Medicine_68", "r_loop": 0.1605, "ms": 2126}
+{"sid": "MMMUPro_test_Mechanical_Engineering_230", "r_loop": 0.6786, "ms": 2967}
+{"sid": "MMMUPro_test_Music_299", "r_loop": 0.4772, "ms": 10582}
+{"sid": "MMMUPro_test_Computer_Science_313", "r_loop": 0.7695, "ms": 1024}
+{"sid": "MMMUPro_validation_Basic_Medical_Science", "r_loop": 0.0749, "ms": 10671}
+{"sid": "MMMUPro_test_Art_Theory_39", "r_loop": 0.0936, "ms": 10715}
+{"sid": "MMMUPro_test_Design_4", "r_loop": 0.0743, "ms": 2827}
+{"sid": "MMMUPro_validation_Diagnostics_and_Labor", "r_loop": 0.1162, "ms": 7641}
+{"sid": "MMMUPro_test_Sociology_1", "r_loop": 0.0992, "ms": 8346}
+{"sid": "MMMUPro_validation_Biology_1", "r_loop": 0.1243, "ms": 10119}
+{"sid": "MMMUPro_test_Finance_29", "r_loop": 0.3065, "ms": 10732}
+{"sid": "MMMUPro_test_Physics_30", "r_loop": 0.2003, "ms": 7060}
+{"sid": "MMMUPro_test_Art_176", "r_loop": 0.0393, "ms": 6935}
+{"sid": "MMMUPro_test_Diagnostics_and_Laboratory_", "r_loop": 0.1745, "ms": 3382}
+{"sid": "MMMUPro_test_Design_20", "r_loop": 0.0583, "ms": 10565}
+{"sid": "MMMUPro_test_Sociology_125", "r_loop": 0.1328, "ms": 3353}
+{"sid": "MMMUPro_validation_Clinical_Medicine_18", "r_loop": 0.0794, "ms": 9294}
+{"sid": "MMMUPro_test_Mechanical_Engineering_279", "r_loop": 0.6286, "ms": 2000}
+{"sid": "MMMUPro_validation_Materials_24", "r_loop": 0.571, "ms": 4235}
+{"sid": "MMMUPro_test_Accounting_55", "r_loop": 0.225, "ms": 4380}
+{"sid": "MMMUPro_test_Clinical_Medicine_316", "r_loop": 0.1874, "ms": 1499}
+{"sid": "MMMUPro_test_Manage_49", "r_loop": 0.3323, "ms": 11178}
+{"sid": "MMMUPro_validation_Electronics_17", "r_loop": 0.8227, "ms": 10949}
+{"sid": "MMMUPro_test_Sociology_40", "r_loop": 0.0348, "ms": 10777}
+{"sid": "MMMUPro_validation_Psychology_15", "r_loop": 0.0737, "ms": 2014}
+{"sid": "MMMUPro_test_Finance_133", "r_loop": 0.4957, "ms": 988}
+{"sid": "MMMUPro_test_Math_504", "r_loop": 0.75, "ms": 5927}
+{"sid": "MMMUPro_validation_Geography_10", "r_loop": 0.6097, "ms": 2039}
+{"sid": "MMMUPro_validation_Mechanical_Engineerin", "r_loop": 0.7589, "ms": 6723}
+{"sid": "MMMUPro_test_Architecture_and_Engineerin", "r_loop": 0.7003, "ms": 1204}
+{"sid": "MMMUPro_validation_Design_10", "r_loop": 0.059, "ms": 10616}
+{"sid": "MMMUPro_test_Computer_Science_70", "r_loop": 0.0806, "ms": 10612}
+{"sid": "MMMUPro_validation_Physics_25", "r_loop": 0.1247, "ms": 2289}
+{"sid": "MMMUPro_validation_Art_Theory_30", "r_loop": 0.0549, "ms": 10746}
+{"sid": "MMMUPro_test_Clinical_Medicine_153", "r_loop": 0.1864, "ms": 5993}
+{"sid": "MMMUPro_validation_Music_19", "r_loop": 0.6888, "ms": 10795}
+{"sid": "MMMUPro_test_Sociology_83", "r_loop": 0.0472, "ms": 3861}
+{"sid": "MMMUPro_validation_Public_Health_14", "r_loop": 0.0912, "ms": 7574}
+{"sid": "MMMUPro_test_Electronics_185", "r_loop": 0.8011, "ms": 7147}
+{"sid": "MMMUPro_test_Art_Theory_156", "r_loop": 0.0706, "ms": 6236}
+{"sid": "MMMUPro_test_Economics_90", "r_loop": 0.1896, "ms": 2138}
+{"sid": "MMMUPro_test_Architecture_and_Engineerin", "r_loop": 0.7059, "ms": 9468}
+{"sid": "MMMUPro_test_Math_11", "r_loop": 0.1157, "ms": 8863}
+{"sid": "MMMUPro_validation_Pharmacy_30", "r_loop": 0.7311, "ms": 10672}
+{"sid": "MMMUPro_validation_Agriculture_29", "r_loop": 0.039, "ms": 4785}
+{"sid": "MMMUPro_test_Electronics_220", "r_loop": 0.7672, "ms": 1151}
+{"sid": "MMMUPro_test_Electronics_213", "r_loop": 0.6447, "ms": 1046}
+{"sid": "MMMUPro_test_Marketing_73", "r_loop": 0.1486, "ms": 3614}
+{"sid": "MMMUPro_validation_Music_25", "r_loop": 0.2456, "ms": 2586}
+{"sid": "MMMUPro_test_Mechanical_Engineering_96", "r_loop": 0.3472, "ms": 6692}
+{"sid": "MMMUPro_test_Finance_262", "r_loop": 0.3379, "ms": 1831}
+{"sid": "MMMUPro_test_Chemistry_189", "r_loop": 0.3671, "ms": 10561}
+{"sid": "MMMUPro_test_Clinical_Medicine_173", "r_loop": 0.0636, "ms": 3593}
+{"sid": "MMMUPro_test_Chemistry_526", "r_loop": 0.2965, "ms": 3635}
+{"sid": "MMMUPro_validation_Biology_29", "r_loop": 0.2658, "ms": 10561}
+{"sid": "MMMUPro_validation_Art_Theory_12", "r_loop": 0.0698, "ms": 10741}
+{"sid": "MMMUPro_validation_Clinical_Medicine_14", "r_loop": 0.0579, "ms": 10677}
+{"sid": "MMMUPro_test_Accounting_99", "r_loop": 0.3928, "ms": 10649}
+{"sid": "MMMUPro_test_Architecture_and_Engineerin", "r_loop": 0.5912, "ms": 10739}
+{"sid": "MMMUPro_test_Agriculture_8", "r_loop": 0.061, "ms": 7734}
+{"sid": "MMMUPro_test_Clinical_Medicine_73", "r_loop": 0.0454, "ms": 2688}
+{"sid": "MMMUPro_validation_Design_25", "r_loop": 0.0468, "ms": 3886}
+{"sid": "MMMUPro_validation_Art_Theory_28", "r_loop": 0.0648, "ms": 10621}
+{"sid": "MMMUPro_test_Public_Health_427", "r_loop": 0.0883, "ms": 9923}
+{"sid": "MMMUPro_validation_Marketing_28", "r_loop": 0.1513, "ms": 3758}
+{"sid": "MMMUPro_test_Physics_210", "r_loop": 0.3072, "ms": 10732}
+{"sid": "MMMUPro_validation_Biology_15", "r_loop": 0.019, "ms": 1006}
+{"sid": "MMMUPro_test_Art_Theory_52", "r_loop": 0.0491, "ms": 5291}
+{"sid": "MMMUPro_test_Psychology_15", "r_loop": 0.0889, "ms": 1477}
+{"sid": "MMMUPro_validation_Geography_16", "r_loop": 0.2236, "ms": 10839}
+{"sid": "MMMUPro_test_Clinical_Medicine_115", "r_loop": 0.0924, "ms": 10786}
+{"sid": "MMMUPro_test_Economics_66", "r_loop": 0.1368, "ms": 1479}
+{"sid": "MMMUPro_test_Pharmacy_24", "r_loop": 0.1207, "ms": 2537}
+{"sid": "MMMUPro_test_Computer_Science_226", "r_loop": 0.0757, "ms": 10626}
+{"sid": "MMMUPro_validation_Mechanical_Engineerin", "r_loop": 0.8111, "ms": 2663}
+{"sid": "MMMUPro_test_Music_222", "r_loop": 0.2614, "ms": 10729}
+{"sid": "MMMUPro_test_Literature_64", "r_loop": 0.088, "ms": 3793}
+{"sid": "MMMUPro_validation_Physics_9", "r_loop": 0.2747, "ms": 2383}
+{"sid": "MMMUPro_validation_Accounting_3", "r_loop": 0.2461, "ms": 11063}
+{"sid": "MMMUPro_validation_Public_Health_24", "r_loop": 0.3235, "ms": 2012}
+{"sid": "MMMUPro_test_Geography_459", "r_loop": 0.1771, "ms": 3540}
+{"sid": "MMMUPro_validation_Art_Theory_9", "r_loop": 0.1159, "ms": 2372}
+{"sid": "MMMUPro_validation_Energy_and_Power_5", "r_loop": 0.6458, "ms": 1459}
+{"sid": "MMMUPro_test_Computer_Science_228", "r_loop": 0.105, "ms": 10712}
+{"sid": "MMMUPro_test_Finance_293", "r_loop": 0.4081, "ms": 1503}
+{"sid": "MMMUPro_validation_Literature_16", "r_loop": 0.0366, "ms": 5191}
+{"sid": "MMMUPro_validation_Biology_9", "r_loop": 0.5269, "ms": 10676}
+{"sid": "MMMUPro_validation_Economics_12", "r_loop": 0.1148, "ms": 1030}
+{"sid": "MMMUPro_test_Math_80", "r_loop": 0.292, "ms": 5922}
+{"sid": "MMMUPro_test_Literature_69", "r_loop": 0.0229, "ms": 2109}
+{"sid": "MMMUPro_test_Architecture_and_Engineerin", "r_loop": 0.5828, "ms": 1218}
+{"sid": "MMMUPro_test_Art_184", "r_loop": 0.0573, "ms": 10677}
+{"sid": "MMMUPro_test_History_37", "r_loop": 0.1174, "ms": 8230}
+{"sid": "MMMUPro_test_Economics_74", "r_loop": 0.1554, "ms": 10736}
+{"sid": "MMMUPro_test_Mechanical_Engineering_234", "r_loop": 0.7599, "ms": 10703}
+{"sid": "MMMUPro_test_Mechanical_Engineering_257", "r_loop": 0.4877, "ms": 8557}
+{"sid": "MMMUPro_test_Math_393", "r_loop": 0.1914, "ms": 5457}
+{"sid": "MMMUPro_test_Agriculture_270", "r_loop": 0.0297, "ms": 3245}
+{"sid": "MMMUPro_test_History_12", "r_loop": 0.0917, "ms": 2932}
+{"sid": "MMMUPro_validation_Electronics_20", "r_loop": 0.4026, "ms": 1894}
+{"sid": "MMMUPro_test_Clinical_Medicine_283", "r_loop": 0.0782, "ms": 2386}
+{"sid": "MMMUPro_test_Marketing_64", "r_loop": 0.6036, "ms": 10688}
+{"sid": "MMMUPro_test_Pharmacy_308", "r_loop": 0.2586, "ms": 5497}
+{"sid": "MMMUPro_test_Design_154", "r_loop": 0.081, "ms": 9440}
+{"sid": "MMMUPro_validation_Accounting_30", "r_loop": 0.1309, "ms": 1466}
+{"sid": "MMMUPro_test_Mechanical_Engineering_209", "r_loop": 0.5785, "ms": 3844}
+{"sid": "MMMUPro_validation_Materials_25", "r_loop": 0.2798, "ms": 9488}
+{"sid": "MMMUPro_test_Materials_139", "r_loop": 0.5581, "ms": 1496}
+{"sid": "MMMUPro_test_Literature_101", "r_loop": 0.0218, "ms": 1184}
+{"sid": "MMMUPro_test_Music_53", "r_loop": 0.5044, "ms": 1769}
+{"sid": "MMMUPro_test_Mechanical_Engineering_186", "r_loop": 0.5962, "ms": 2425}
+{"sid": "MMMUPro_test_Electronics_69", "r_loop": 0.3541, "ms": 10669}
+{"sid": "MMMUPro_validation_Chemistry_24", "r_loop": 0.3479, "ms": 3981}
+{"sid": "MMMUPro_test_Literature_38", "r_loop": 0.0333, "ms": 10826}
+{"sid": "MMMUPro_test_History_207", "r_loop": 0.1, "ms": 2021}
+{"sid": "MMMUPro_validation_Accounting_13", "r_loop": 0.1358, "ms": 1114}
+{"sid": "MMMUPro_test_Basic_Medical_Science_98", "r_loop": 0.0568, "ms": 4392}
+{"sid": "MMMUPro_validation_Music_16", "r_loop": 0.8555, "ms": 10947}
+{"sid": "MMMUPro_test_Art_Theory_249", "r_loop": 0.1257, "ms": 2398}
+{"sid": "MMMUPro_test_Agriculture_92", "r_loop": 0.0716, "ms": 10679}
+{"sid": "MMMUPro_test_Art_Theory_168", "r_loop": 0.2468, "ms": 1246}
+{"sid": "MMMUPro_test_Biology_302", "r_loop": 0.3432, "ms": 10764}
+{"sid": "MMMUPro_validation_Public_Health_30", "r_loop": 0.4095, "ms": 10610}
+{"sid": "MMMUPro_test_Math_41", "r_loop": 0.3607, "ms": 10672}
+{"sid": "MMMUPro_validation_Literature_4", "r_loop": 0.1538, "ms": 2894}
+{"sid": "MMMUPro_validation_Biology_25", "r_loop": 0.1967, "ms": 1176}
+{"sid": "MMMUPro_test_Physics_386", "r_loop": 0.2486, "ms": 5013}
+{"sid": "MMMUPro_test_Design_143", "r_loop": 0.0312, "ms": 7004}
+{"sid": "MMMUPro_test_Music_327", "r_loop": 0.2898, "ms": 2021}
+{"sid": "MMMUPro_validation_Sociology_29", "r_loop": 0.3566, "ms": 2700}
+{"sid": "MMMUPro_validation_Chemistry_8", "r_loop": 0.0659, "ms": 3250}
+{"sid": "MMMUPro_test_Accounting_312", "r_loop": 0.6654, "ms": 1485}
+{"sid": "MMMUPro_test_Art_63", "r_loop": 0.0664, "ms": 1503}
+{"sid": "MMMUPro_test_Psychology_103", "r_loop": 0.3122, "ms": 10828}
+{"sid": "MMMUPro_test_Computer_Science_276", "r_loop": 0.2838, "ms": 10784}
+{"sid": "MMMUPro_test_Finance_338", "r_loop": 0.5466, "ms": 5467}
+{"sid": "MMMUPro_validation_Accounting_21", "r_loop": 0.3893, "ms": 10159}
+{"sid": "MMMUPro_validation_Art_Theory_22", "r_loop": 0.0614, "ms": 3696}
+{"sid": "MMMUPro_test_Electronics_58", "r_loop": 0.6447, "ms": 1471}
+{"sid": "MMMUPro_test_Marketing_150", "r_loop": 0.3651, "ms": 1091}
+{"sid": "MMMUPro_test_Finance_77", "r_loop": 0.2684, "ms": 2324}
+{"sid": "MMMUPro_test_Geography_213", "r_loop": 0.1199, "ms": 10111}
+{"sid": "MMMUPro_test_Manage_191", "r_loop": 0.2004, "ms": 10697}
+{"sid": "MMMUPro_test_Art_2", "r_loop": 0.0275, "ms": 10747}
+{"sid": "MMMUPro_test_Literature_65", "r_loop": 0.0376, "ms": 2807}
+{"sid": "MMMUPro_test_Psychology_35", "r_loop": 0.2914, "ms": 1485}
+{"sid": "MMMUPro_test_Public_Health_169", "r_loop": 0.2093, "ms": 10834}
+{"sid": "MMMUPro_test_Math_12", "r_loop": 0.1569, "ms": 2904}
+{"sid": "MMMUPro_test_History_27", "r_loop": 0.2952, "ms": 10527}
+{"sid": "MMMUPro_test_Marketing_111", "r_loop": 0.098, "ms": 8203}
+{"sid": "MMMUPro_test_Manage_73", "r_loop": 0.7083, "ms": 10680}
+{"sid": "MMMUPro_validation_Sociology_21", "r_loop": 0.0349, "ms": 1175}
+{"sid": "MMMUPro_test_Economics_94", "r_loop": 0.1416, "ms": 6211}
+{"sid": "MMMUPro_test_Architecture_and_Engineerin", "r_loop": 0.3911, "ms": 10746}
+SENSOR_DONE

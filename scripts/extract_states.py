@@ -42,6 +42,13 @@ def load(model_path, device, dtype):  # device "auto" -> device_map over all vis
     # long reasoning traces, Kaggle 10/10). Repeating K/V instead keeps the memory-efficient kernel. Same numbers.
     sdpa.use_gqa_in_sdpa = lambda *a, **k: False
     proc = AutoProcessor.from_pretrained(model_path)
+    if os.environ.get("VMMU_QUANT") == "nf4":  # docs/quant_prereg.md: 4-bit language model, vision tower + lm_head kept fp16
+        from transformers import BitsAndBytesConfig
+        q = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=dtype,
+                               bnb_4bit_use_double_quant=False, llm_int8_skip_modules=["visual", "lm_head"])
+        model = Qwen3VLForConditionalGeneration.from_pretrained(model_path, dtype=dtype, attn_implementation="sdpa",
+                                                                device_map="auto", quantization_config=q).eval()
+        return proc, model
     if device == "auto":
         n = torch.cuda.device_count()
         model = Qwen3VLForConditionalGeneration.from_pretrained(model_path, dtype=dtype, attn_implementation="sdpa", device_map="auto",

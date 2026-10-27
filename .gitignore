@@ -73,3 +73,7 @@ thesis/**/*.nav
 thesis/**/*.snm
 thesis/**/*.vrb
 thesis/**/*.synctex.gz
+
+# 27/10: NF4 sensor states of live run 1 (regenerable, binary), demo exports
+results/thesis/agent_live/states/
+results/thesis/demo/
