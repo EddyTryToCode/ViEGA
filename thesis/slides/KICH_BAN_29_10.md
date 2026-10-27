@@ -1,6 +1,7 @@
-# Kịch bản nói — báo cáo tiến độ 29/10/2026 (khớp `tien_do_29_10.pdf`, 66 trang)
+# Kịch bản nói — báo cáo tiến độ 29/10/2026 (khớp `tien_do_29_10.pdf`, 73 trang)
 
-Bản 22/10 + phần mới "Cập nhật 22–26/10" (slide 47–56). Slide 1–46 giữ nguyên lời nói như bản 22/10.
+Bản 22/10 + hai phần mới: "Cập nhật 22–26/10" (slide 47–56) và "Tác tử ViEGA-Kế hoạch" (slide 57–63). Slide 4–46 giữ nguyên
+lời nói như bản 22/10; slide 2–3 đã thêm các mốc mới.
 
 Mỗi slide: **câu mở** (nói đầu tiên) → số cần nói → **câu chuyển** sang slide sau.
 Chân trang giữa mỗi slide ghi mốc thời gian, nhìn vào đó để kể theo dòng thời gian.
@@ -9,12 +10,15 @@ Phần chính khoảng 39 slide; nếu bị giới hạn 15–20 phút, các sli
 ---
 
 ## Mở đầu (slide 2–3)
-**2. Ba câu hỏi và câu chuyện.** "Hôm nay em trả lời ba câu: ban đầu định làm gì, kế hoạch đó đúng đến đâu, và vì sao
-đổi hướng." Đọc khung bên phải theo thứ tự: kế hoạch → chẩn đoán → sửa không được → đổi hướng.
+**2. Bốn câu hỏi và câu chuyện.** "Hôm nay em trả lời bốn câu: ban đầu định làm gì, kế hoạch đó đúng đến đâu, vì sao
+đổi hướng, và phần mới từ buổi trước: tác tử đã thật sự là tác tử chưa." Đọc khung bên phải theo thứ tự: kế hoạch → chẩn đoán →
+sửa không được → đổi hướng → đoán không hội tụ → tác tử tự cấp ngân sách, chạy thật.
 → "Trước hết là dòng thời gian."
 
 **3. Dòng thời gian.** Đi từ trái sang phải. Chấm xanh là giả thuyết đạt, chấm đỏ là giả thuyết bị bác.
-Mốc quan trọng nhất là 06–08/10: các can thiệp không hơn chạy lại, nên em đổi hướng.
+Mốc quan trọng nhất là 06–08/10: các can thiệp không hơn chạy lại, nên em đổi hướng. Sau buổi 22/10: dừng sớm giữa lời giải
+không đạt (đỏ), đoán không hội tụ trước khi nghĩ và ViEGA-Kết hợp đạt, rồi tác tử ViEGA-Kế hoạch chạy thật hai lần.
+Nói rõ dòng chú thích: các kế hoạch từ 20/10 được viết thành tệp trước khi chạy nhưng chỉ commit sau khi chạy.
 → "Em nhắc lại bài toán."
 
 ## Kế hoạch ban đầu (slide 4–6) — 23/09
@@ -31,8 +35,8 @@ cùng một khuôn: giả định → phép thử → kết quả → quyết đ
 (32/210, McNemar p = 0,050). Vì vậy can thiệp nào cũng phải hơn *chạy lại*, không phải hơn lần đầu.
 
 **8. Nguyên tắc 2: tách phần xây dựng và phần kiểm tra.** "Phần bên trái em được nhìn: xem câu nào sai, rút luật, học bộ dò.
-Phần bên phải em không được nhìn cho đến khi mọi thứ đã đóng băng, và chỉ chấm một lần." Kế hoạch và mã phân tích ghi vào kho
-mã trước khi chạy (từ 01/10).
+Phần bên phải em không được nhìn cho đến khi mọi thứ đã đóng băng, và chỉ chấm một lần." Kế hoạch và mã phân tích được viết thành
+tệp trước khi chạy (từ 01/10); các tệp từ 20/10 chỉ được commit sau khi chạy.
 
 **9. Dữ liệu của kế hoạch ban đầu (01/10).** Đọc bảng từ trên xuống:
 - **VMMU trọn bộ:** Qwen chạy một lượt, đúng **66,25%**, ra **860 câu sai**.
@@ -256,7 +260,7 @@ Nói luôn giới hạn: NF4 không giống hệt Q4 của llama.cpp."
 vào họ Mới, dữ liệu sinh sau khi đóng băng. Sổ cái gồm cả hai lần chạy thật ở phần tiếp theo."
 → "Phần cuối là bản cuối của tác tử, làm theo góp ý rằng tác tử phải ra chất tác tử và không được khóa cứng 6.000 token."
 
-## Cập nhật 26/10: tác tử ViEGA-Kế hoạch (slide 57–62)
+## Cập nhật 26–27/10: tác tử ViEGA-Kế hoạch (slide 57–63)
 **57. Tác tử nhìn gì, quyết định gì, gọi công cụ gì.** "Với mỗi câu, tác tử làm bốn bước. Một, tự đánh giá: Qwen đọc đề, hai bộ dò
 cho rủi ro không hội tụ và rủi ro sai. Hai, lập kế hoạch: lấy 200 ca giống nhất trong bộ nhớ 1.496 ca đã chấm, tính lợi ích kỳ vọng
 của 'hỏi Gemini ngay' và 'nghĩ tối đa b token' rồi chọn cái lớn nhất. Ba, hành động: Qwen nghĩ, máy chủ dừng đúng ở ngân sách đó,

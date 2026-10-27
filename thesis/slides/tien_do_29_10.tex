@@ -65,31 +65,32 @@
 \begin{document}
 
 \begin{frame}
-\moc{Báo cáo tiến độ 22/10/2026}
+\moc{Báo cáo tiến độ 29/10/2026}
 \titlepage
 \end{frame}
 
 
 %=====================================================
-\begin{frame}{Buổi báo cáo này trả lời ba câu hỏi}
+\begin{frame}{Buổi báo cáo này trả lời bốn câu hỏi}
 \moc{Tổng quan}
 \begin{columns}[T]
 \column{0.5\textwidth}
 \begin{enumerate}
 \item \textbf{Ban đầu em định làm gì?}\\{\small Chẩn đoán lỗi của mô hình rồi chọn cách sửa phù hợp với từng loại lỗi.}
-\item[]
 \item \textbf{Kế hoạch đó đúng đến đâu?}\\{\small Kiểm từng giả định bằng thí nghiệm có đối chứng; ba giả định có kết quả âm tính.}
-\item[]
-\item \textbf{Vì sao đổi sang hướng mới, và hướng mới có vững không?}\\{\small Không sửa được thì \emph{biết trước câu nào sẽ sai}; các giả thuyết chính được đăng ký trước và đạt, lặp lại trên mô hình thứ hai.}
+\item \textbf{Vì sao đổi hướng, hướng mới có vững không?}\\{\small Không sửa được thì \emph{biết trước câu nào sẽ sai}; đăng ký trước, đạt, lặp lại trên mô hình thứ hai.}
+\item \textbf{Mới từ 22/10: đã ra chất tác tử chưa?}\\{\small \KeHoach{} tự cấp ngân sách, không ngưỡng tay; chạy thật 2 lần.}
 \end{enumerate}
 \column{0.46\textwidth}
 \begin{block}{Câu chuyện theo thời gian}
-\small
+\footnotesize
 \begin{enumerate}
-\item \textbf{Kế hoạch} (23/09): tìm xem mô hình sai vì sao, rồi chọn cách sửa hợp với từng loại lỗi.
-\item \textbf{Chẩn đoán} (02--04/10): mô hình \textbf{cần hình nhưng đọc hình kém}; lỗi lớn nhất là \textbf{thiếu kiến thức}.
+\item \textbf{Kế hoạch} (23/09): tìm vì sao mô hình sai, chọn cách sửa hợp với từng loại lỗi.
+\item \textbf{Chẩn đoán} (02--04/10): \textbf{cần hình nhưng đọc hình kém}; lỗi lớn nhất là \textbf{thiếu kiến thức}.
 \item \textbf{Sửa} (06/10, 19/10): 7 cách sửa, \textbf{không cách nào hơn chạy lại}.
-\item \textbf{Đổi hướng} (từ 06/10): không sửa được thì \textbf{biết trước câu nào sẽ sai} và chuyển câu đó cho mô hình mạnh hơn.
+\item \textbf{Đổi hướng} (từ 06/10): \textbf{biết trước câu nào sẽ sai}, chuyển cho mô hình mạnh hơn.
+\item \textbf{Không hội tụ} (22--25/10): đoán \textbf{trước khi nghĩ} câu nào sẽ nghĩ mãi không xong.
+\item \textbf{Tác tử} (26--27/10): tự cấp ngân sách; chạy thật \textbf{bớt 25--46\% token}.
 \end{enumerate}
 \end{block}
 \end{columns}
@@ -99,28 +100,31 @@
 \begin{frame}{Dòng thời gian: các mốc quyết định}
 \moc{Tổng quan}
 \centering
-\begin{tikzpicture}[x=0.92cm,y=1cm, every node/.style={font=\scriptsize}]
-\draw[very thick, uet, -{Stealth}] (-0.3,0) -- (14.7,0);
+\begin{tikzpicture}[x=0.75cm,y=1cm, every node/.style={font=\scriptsize}]
+\draw[very thick, uet, -{Stealth}] (-0.2,0) -- (19.0,0);
 \foreach \px/\pdate/\ptext/\yy/\ppos/\col in {
-  0.6/{đầu 09}/{Ý tưởng: tác tử\\tìm bằng chứng}/1.25/above/uet,
-  2.1/{23/09}/{Báo cáo tiến độ 2:\\khung lập luận ``sửa 30\%''}/-1.3/below/uet,
-  3.9/{01/10}/{Kiểm toán lại số liệu;\\đăng ký trước kế hoạch}/1.25/above/uet,
-  5.7/{02--04/10}/{Thang biến thể,\\chạy lại, lỗi đáp án}/-1.3/below/uet,
-  7.5/{06--08/10}/{Can thiệp không hơn\\chạy lại $\Rightarrow$ \textbf{đổi hướng}}/1.25/above/bad,
-  9.3/{08--09/10}/{Bộ dò trạng thái ẩn\\(đăng ký trước): đạt}/-1.3/below/ok,
-  11.0/{10--12/10}/{Lặp lại trên mô hình 4B:\\đạt}/1.25/above/ok,
-  12.4/{19/10}/{Chạy nốt 3 can thiệp;\\kiểm ``khớp lỗi'': không đạt}/-1.3/below/bad,
-  13.4/{20/10}/{\DoTruoc{} trên 1.455 câu\\chưa dùng: đạt}/1.25/above/ok,
-  14.4/{22/10}/{Hôm nay}/-1.3/below/uet}
+  0.5/{đầu 09}/{Ý tưởng: tác tử\\tìm bằng chứng}/1.3/above/uet,
+  2.0/{23/09}/{Báo cáo tiến độ 2:\\khung ``sửa 30\%''}/-1.35/below/uet,
+  3.5/{01/10}/{Kiểm toán số liệu;\\kế hoạch phân tích}/1.3/above/uet,
+  5.0/{02--04/10}/{Thang biến thể,\\chạy lại, lỗi đáp án}/-1.35/below/uet,
+  6.5/{06--08/10}/{Can thiệp không hơn\\chạy lại $\Rightarrow$ \textbf{đổi hướng}}/1.3/above/bad,
+  8.0/{08--09/10}/{Bộ dò trạng thái ẩn\\(đăng ký trước): đạt}/-1.35/below/ok,
+  9.5/{10--12/10}/{Lặp lại trên\\mô hình 4B: đạt}/1.3/above/ok,
+  11.0/{19/10}/{3 can thiệp nữa;\\``khớp lỗi'': không đạt}/-1.35/below/bad,
+  12.5/{20/10}/{\DoTruoc{} trên 1.455\\câu chưa dùng: đạt}/1.3/above/ok,
+  14.0/{22/10}/{Dừng sớm giữa\\lời giải: không đạt}/-1.35/below/bad,
+  15.5/{23--25/10}/{Đoán không hội tụ;\\\KetHop{} câu mới: đạt}/1.3/above/ok,
+  17.0/{26--27/10}/{\KeHoach{}\\chạy thật 2 lần: đạt}/-1.35/below/ok,
+  18.5/{29/10}/{Hôm nay}/1.3/above/uet}
 {
   \fill[\col] (\px,0) circle (3pt);
   \node[font=\scriptsize\bfseries, \ppos=2pt] at (\px,0) {\pdate};
-  \node[align=center, text width=2.0cm] at (\px,\yy) {\ptext};
+  \node[align=center, text width=2.1cm, font=\tiny] at (\px,\yy) {\ptext};
 }
 \end{tikzpicture}
 \vspace{3mm}
 
-\small Chấm \textcolor{ok}{xanh}: giả thuyết đạt. Chấm \textcolor{bad}{đỏ}: giả thuyết bị bác hoặc không được ủng hộ. Mọi kế hoạch từ 01/10 được ghi vào kho mã \emph{trước} khi chạy.
+\small Chấm \textcolor{ok}{xanh}: giả thuyết đạt. Chấm \textcolor{bad}{đỏ}: giả thuyết bị bác hoặc không được ủng hộ. Mọi kế hoạch từ 01/10 được viết thành tệp \emph{trước} khi chạy; các tệp từ 20/10 chỉ được commit sau khi chạy (thời điểm commit có trong kho mã).
 \end{frame}
 
 %=====================================================
@@ -247,7 +251,7 @@ Không hội tụ & lặp vòng tới khi hết ngân sách & \NghiGapDoi{} \\
 \begin{itemize}
 \item \textbf{Vì sao?} Thử nhiều cách ngay trên đề thi rồi chọn cách đẹp nhất thì con số đẹp giả tạo. Đề luyện xem thoải mái; đề thi chỉ làm \textbf{một lần}, kết quả nào cũng báo.
 \item \textbf{Ví dụ}: từ đề luyện thấy ``câu nghĩ hết 12.000 token thường sai'' $\Rightarrow$ ghi luật lại $\Rightarrow$ áp lên tập \TapKT{} một lần.
-\item \textbf{Đăng ký trước}: giả thuyết, ngưỡng đạt và mã phân tích được ghi vào kho mã \emph{trước} khi chạy; thay đổi nào cũng ghi kèm ngày và lý do.
+\item \textbf{Đăng ký trước}: giả thuyết, ngưỡng đạt và mã phân tích được viết thành tệp \emph{trước} khi chạy (tệp từ 20/10 chỉ commit sau khi chạy); thay đổi nào cũng ghi kèm ngày và lý do.
 \item So nhiều thứ cùng lúc thì hiệu chỉnh Holm; kết quả âm tính cũng báo cáo đầy đủ.
 \end{itemize}
 \end{frame}
@@ -275,7 +279,7 @@ Còn lại 1.497 & phần chưa dùng & -- & chưa dùng \\
 \footnotesize
 $^*$Hai số = lần gốc / lần chạy lại (chạy lại để mọi điều kiện cùng một cấu hình máy).\\[1mm]
 \textbf{Ba con số ``câu sai''}: \textbf{860} = mọi câu sai của lần gốc trên trọn VMMU; \TapCS{} = \textbf{200} câu lấy mẫu từ 860 câu đó; \textbf{65} = câu sai của \TapPT{} ở lần gốc.\\[1mm]
-{\scriptsize Vì sao chia nhỏ: mô tả do người viết chỉ có 210 câu; thử cách sửa chỉ có nghĩa trên câu sai; một lượt trọn VMMU $\approx$44 giờ GPU.}
+{\scriptsize Vì sao chia nhỏ: mô tả người viết chỉ có 210 câu; sửa chỉ có nghĩa trên câu sai; trọn VMMU $\approx$44 giờ GPU.}
 \end{frame}
 
 %=====================================================
@@ -1573,12 +1577,12 @@ s1 (budget forcing) 2025 & Giới hạn / ép số token suy nghĩ & Bộ dò \t
 --- & Can thiệp & Khớp nhóm lỗi; \KhungLL{} hơn chạy lại & \fail{} 0/2 \\
 20/10 & V1, V2 & \DoTruoc{} trên 1.455 câu VMMU chưa dùng & \pass{} 2/2 \\
 22/10 & Dừng-1--3 & Dừng sớm giữa lời giải & \fail{} 0/3 \\
-23/10 & Trước-1--4 & Không hội tụ trước khi nghĩ, 3 bối cảnh + tiết kiệm token & \pass{} 4/4 \\
+23/10 & Trước-1--4 & Không hội tụ trước khi nghĩ; tiết kiệm token & \pass{} 4/4 \\
 23/10 & Mẫu-1, 2 & Lấy mẫu trên câu mới & \motphan{} 1/2 \\
-25/10 & Mới-1--3 & \KetHop{} vs \HanToken{}; câu mới MMMU-Pro + VMMU & \pass{} 3/3 \\
+25/10 & Mới-1--3 & \KetHop{} vs \HanToken{} trên câu mới & \pass{} 3/3 \\
 26/10 & Lượng tử-1--3 & Bộ dò fp16 trên trạng thái 4-bit & \pass{} 3/3 \\
-26/10 & Chạy thật-1--3 & \KeHoach{} chạy thật: ít token hơn; khớp phát lại & \pass{} 3/3 \\
-26/10 & Chạy thật-4--6 & Như trên, trạng thái từ máy chủ, Gemini thật, 1.126 câu & \pass{} 3/3 \\
+26/10 & Chạy thật-1--3 & \KeHoach{} chạy thật 1: ít token, khớp phát lại & \pass{} 3/3 \\
+26/10 & Chạy thật-4--6 & Chạy thật 2: một máy chủ, Gemini thật, 1.126 câu & \pass{} 3/3 \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1606,7 +1610,7 @@ s1 (budget forcing) 2025 & Giới hạn / ép số token suy nghĩ & Bộ dò \t
 \footnotesize
 \textbf{Vòng lặp cho một câu}
 \begin{enumerate}
-\item \textbf{Tự đánh giá}: đọc đề, ra $r_{\text{lặp}}, r_{\text{sai}}$ (trung vị 5 giây khi chạy thật).
+\item \textbf{Tự đánh giá}: đọc đề, ra $r_{\text{lặp}}, r_{\text{sai}}$ (trung vị 5 giây ở lần chạy 1; 9,7 giây ở lần 2, kể cả mạng).
 \item \textbf{Lập kế hoạch}: lấy 200 ca giống nhất trong bộ nhớ, tính lợi ích kỳ vọng của ``hỏi Gemini ngay'' và ``nghĩ tối đa $b$'' $\to$ chọn $b^*$.
 \item \textbf{Hành động}: Qwen nghĩ, máy chủ dừng đúng ở $b^*$; chưa xong $\to$ Gemini.
 \item \textbf{Tự kiểm}: xong rồi thì đáp án có đáng giữ không?
@@ -1655,8 +1659,8 @@ b^* = \arg\max_{a}\ \frac{1}{200}\sum_{j \in N(x)} u_j(a)
 $V$: giá trị 1 câu đúng; $R$: giá 1 lượt gọi ra ngoài (riêng tư, mạng, hạn mức API) --- quy ra token.\\[1mm]
 \textbf{Chọn giá chỉ trên bộ nhớ}, bằng luật viết trước: 25\% $\pm$ 2 lượt gọi, không kém hạn token, ít token nhất $\Rightarrow$ $V = 4.000$, $R = 8.000$.
 \column{0.48\textwidth}
-\includegraphics[width=\linewidth]{tac_tu_budget.png}\par
-{\scriptsize Ngân sách tự cấp giảm dần theo rủi ro tự đánh giá; nhóm rủi ro cao nhất: 71\% câu hỏi Gemini ngay.}
+\includegraphics[width=0.9\linewidth]{tac_tu_budget.png}\par
+{\scriptsize Ngân sách tự cấp giảm dần theo rủi ro; nhóm rủi ro cao nhất: 71\% câu hỏi Gemini ngay.}
 \end{columns}
 \src{src/thesis/agent.py; scripts/build\_agent.py; tables/viega/agent\_calibration.md}
 \end{frame}
@@ -1689,7 +1693,8 @@ Giá hiệu chỉnh lại trên bộ nhớ đó; đối chứng chọn ngưỡng
 \item Sửa: \textbf{hiệu chỉnh cảm biến}, chuẩn hóa logit 4-bit về thang fp16 trên 1.126 câu có cả hai (chỉ dùng trạng thái, không dùng nhãn) $\to$ dự báo 0,708, thực tế 0,750.
 \end{itemize}
 \vspace{2mm}
-Máy chủ giả phát lại lời giải đã ghi: vòng lặp chạy thật cho quyết định \textbf{trùng 30/30 câu} với bản phát lại.
+Máy chủ giả phát lại lời giải đã ghi: vòng lặp chạy thật cho quyết định \textbf{trùng 30/30 câu} với bản phát lại.\\[1mm]
+{\color{gray}Lần chạy thật 2 bỏ hẳn bước này: bộ dò học lại trên trạng thái đọc từ chính llama.cpp, nên không còn lệch thang.}
 \src{docs/agent\_live\_prereg.md; scripts/mock\_llama\_server.py}
 \end{frame}
 
@@ -1705,8 +1710,8 @@ Máy chủ giả phát lại lời giải đã ghi: vòng lặp chạy thật ch
 \item Công cụ Gemini: câu trả lời đã lưu (khóa API không lên máy thuê).
 \end{itemize}
 196 câu VMMU + 204 câu MMMU-Pro, \textbf{lời giải mới} (seed khác).\\[1mm]
-\textbf{G1}: ít token hơn hạn token cùng lượt gọi, không kém quá 5 điểm.\\
-\textbf{G2, G3}: chạy thật khớp phát lại ($\pm$15\% token, $\pm$5 điểm).
+\textbf{Chạy thật-1}: ít token hơn hạn token cùng lượt gọi, không kém quá 5 điểm.\\
+\textbf{Chạy thật-2, 3}: chạy thật khớp phát lại ($\pm$15\% token, $\pm$5 điểm).
 \column{0.52\textwidth}
 \footnotesize
 \textbf{Kết quả (400 câu, 175 phút, 0 lỗi)}\\[1mm]
@@ -1719,9 +1724,9 @@ Máy chủ giả phát lại lời giải đã ghi: vòng lặp chạy thật ch
 Tác tử, phát lại & 0,750 & 1.558 & 30,5\% \\
 \bottomrule
 \end{tabular}}\\[1mm]
-\pass{} \textbf{G1}: bớt 1.222 token/câu [826; 1.619] (46\%), độ chính xác bằng nhau.\\
-\pass{} \textbf{G2}: token thật/phát lại 0,93 [0,86; 1,01].\\
-\pass{} \textbf{G3}: độ chính xác $+0{,}002$ [$-0{,}020$; $+0{,}025$].\\[1mm]
+\pass{} \textbf{Chạy thật-1}: bớt 1.222 token/câu [826; 1.619] (46\%), độ chính xác bằng nhau.\\
+\pass{} \textbf{Chạy thật-2}: token thật/phát lại 0,93 [0,86; 1,01].\\
+\pass{} \textbf{Chạy thật-3}: độ chính xác $+0{,}002$ [$-0{,}020$; $+0{,}025$].\\[1mm]
 Hỏi Gemini ngay 109 câu, cho nghĩ 12.000 token 75 câu. Trung bình \textbf{93\,s/câu}, nghĩ hết 236\,s. Tự dự báo đúng 0,71 (thực tế 0,75): thận trọng.
 \end{columns}
 \src{docs/agent\_live\_prereg.md; scripts/run\_agent\_live.py, analyze\_agent\_live.py}
@@ -1906,7 +1911,7 @@ lặp lại trên mô hình 4B (0,792 vs 0,706).
 \end{block}
 \end{columns}
 \vspace{1mm}
-\scriptsize \textbf{Không huấn luyện lại Qwen}; bộ dò học từ $\approx$1.000 câu có nhãn, không trùng câu chấm (đề mới cần $\approx$200 câu). \textbf{Dùng khi} cần chạy cục bộ hoặc giới hạn chi phí API; Gemini một mình đúng 93--95\% nhưng phải gửi mọi câu.
+\scriptsize \textbf{Không huấn luyện lại Qwen}; bộ dò học từ $\approx$1.000 câu có nhãn, không trùng câu chấm (đề mới cần $\approx$200). Gemini một mình đúng 93--95\% nhưng phải gửi mọi câu. \textbf{\KeHoach{}} chạy thật: bớt 25\% token so với \HanToken{} cùng lượt gọi.
 \end{frame}
 
 \begin{frame}{Việc còn lại đến bảo vệ và điều cần thầy cô góp ý}
@@ -1919,6 +1924,7 @@ lặp lại trên mô hình 4B (0,792 vs 0,706).
 \item Viết lại các chương theo văn phong cá nhân; lời cảm ơn; rà toàn bộ bản in.
 \item Rút gọn slide bảo vệ theo thời lượng.
 \item \textcolor{gray}{(Tùy chọn)} Kiểm khẳng định \TuDocChu{} trên 200 câu sai của tập \TapCS{}: khoảng 5 giờ GPU, đăng ký trước khi chạy.
+\item \textcolor{gray}{(Tùy chọn)} Chạy lại chỉ Qwen trên L4 (1.126 câu, $\approx$19 giờ trên 2 GPU, $\approx$30 USD) để tách khoảng chênh $-2{,}6$ điểm của lần chạy thật 2 thành phần ngẫu nhiên và phần do môi trường.
 \end{itemize}
 \column{0.46\textwidth}
 \begin{block}{Xin thầy cô góp ý}
@@ -1927,6 +1933,7 @@ lặp lại trên mô hình 4B (0,792 vs 0,706).
 \item Thời lượng trình bày khi bảo vệ.
 \item Có nên chạy phép kiểm khẳng định cho \TuDocChu{}, hay giữ kết luận ``không được ủng hộ''?
 \item Có cần kiểm \DoSau{} trên 1.497 câu VMMU chưa dùng? (phải cho Qwen giải lại, $\approx$25 giờ GPU)
+\item Khoảng chênh $-2{,}6$ điểm của lần chạy thật 2 (trong biên, nhưng có ý nghĩa): báo cáo như hiện tại có đủ, hay cần chạy tách?
 \item Quy định của Khoa về sử dụng công cụ AI trong khóa luận.
 \end{enumerate}
 \end{block}
