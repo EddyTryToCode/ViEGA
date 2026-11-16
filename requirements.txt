@@ -17,3 +17,4 @@ google-genai==2.22.0
 openai==3.8.0
 huggingface_hub==1.29.0
 modal==1.5.5
+# GPU hidden-state reading (Kaggle 2x T4, 11/2026): torch (CUDA), transformers==5.16.1, accelerate, bitsandbytes

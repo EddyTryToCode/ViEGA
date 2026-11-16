@@ -1,103 +1,261 @@
-# ViEGA — Failure diagnosis and a self-assessing agent for multimodal reasoning models
+<div align="center">
 
-Bachelor thesis (VNU University of Engineering and Technology, 2026):
-*Nghiên cứu chẩn đoán lỗi và xây dựng tác tử tự đánh giá độ tin cậy cho mô hình suy luận đa phương thức trên đề thi tiếng Việt
-và tiếng Anh* — diagnosing the failures of a multimodal reasoning model on Vietnamese and English exam questions, and building
-an agent that assesses the reliability of each of its answers and acts on it.
+# ViEGA
 
-**Main model:** Qwen3-VL-8B-Thinking (GGUF Q4_K_M, llama.cpp b11053). **Checked on four more:** Qwen3-VL-4B-Thinking,
-Qwen3-VL-8B-Instruct, GLM-4.6V-Flash (thinking), Ministral 3 8B Instruct. **External model:** Gemini Flash (only as an action).
-**Benchmarks:** VMMU (Vietnamese, [arXiv:2508.13680](https://arxiv.org/abs/2508.13680)), MMMU-Pro vision and EXAMS-V (English),
-every question rendered as one image.
+### Knowing when a multimodal reasoning model is wrong
+**Failure diagnosis and a self-assessing agent for vision–language models on Vietnamese and English exam questions**
 
-## Results in one page (final, 11/2026)
+*Bachelor thesis · VNU University of Engineering and Technology (UET–VNU) · 2026*
 
-1. **Diagnosis (RQ1).** No in-model fix beat a plain rerun; the largest error class is missing knowledge. Part of the "errors"
-   are in the benchmark: a blind audit found the key wrong in 103 of 113 EXAMS-V items where Qwen and Gemini agree against it.
-   Errors are therefore sorted by the action that resolves them (relabel, retry, escalate, abstain).
-2. **Self-assessment (RQ2).** One benchmark split by exam, locked before scoring. A linear probe on the layer-24 state at the
-   answer brace (*Dò-sau*) is the best single signal (AUROC 0.808 on 1,612 audited items); the agent that pools five signals
-   reaches 0.832. Pre-registered test (02/11): the pooled agent did **not** beat the probe on the official keys.
-3. **Actions (RQ3).** Checking the most uncertain items with Gemini beats random checking (pre-registered, passed); closing
-   3/4 of the gap to Gemini needs 26–39% of the items instead of 74–75%; a budget planner read before thinking saves 46% of
-   tokens at equal accuracy in a live run; abstention with a Clopper–Pearson guarantee holds when calibration data match.
-4. **Confirmation and label noise.** On 695 untouched EXAMS-V items all three hypotheses passed, but the audit shows one
-   "pass" came from wrong keys, not from catching model errors.
-5. **Five models, three families (14–15/11).** Same 917 test items, same protocol, plans hashed before any trace:
-   13/15 pre-registered tests pass; *Dò-sau* is the best single signal on all five; on GLM and Ministral self-assessment is
-   weaker (0.75–0.77) but the agent still sends 45–56% of the items to Gemini instead of 75%. Deviations (Gemma 4 replaced,
-   a bare-letter answer rule for GLM) are logged in `docs/plan_khac_ho_14_11_lech.md`.
-6. **Against self-consistency.** On all 417 VMMU test items, one answer + one state read beats two sampled answers by
-   +0.138 AUROC and three by +0.074.
+[![Thesis](https://img.shields.io/badge/thesis-PDF%20(VI)-2a78d6)](thesis/main.pdf)
+[![Slides](https://img.shields.io/badge/defence-slides-2a78d6)](thesis/slides/bao_ve.pdf)
+[![Models](https://img.shields.io/badge/models-5%20·%203%20families-52514e)](#5-the-recipe-holds-on-five-models-from-three-families)
+[![Benchmarks](https://img.shields.io/badge/data-VMMU%20·%20EXAMS--V%20·%20MMMU--Pro-52514e)](#benchmark-and-protocol)
+[![Pre-registered](https://img.shields.io/badge/hypotheses-pre--registered-1baf7a)](docs)
 
-## Where to find things
+[**Thesis (PDF)**](thesis/main.pdf) · [**Defence slides**](thesis/slides/bao_ve.pdf) · [**Result tables**](results/thesis/tables/viega) · [**Pre-registrations**](docs)
 
-| What | Where |
-|---|---|
-| Thesis (LaTeX, Vietnamese, 60 pages) | `thesis/main.tex` → `thesis/main.pdf`; chapters in `thesis/content/`; references `thesis/refs.bib` |
-| Defence slides and speaking script | `thesis/slides/bao_ve.{tex,pdf}`, `thesis/slides/KICH_BAN_BAO_VE.md` |
-| Pre-registrations and logged deviations | `docs/` (`benchmark_02_11*`, `plan_da_mo_hinh*`, `plan_khac_ho_14_11*`, `plan_sc_*`, earlier `*_prereg.md`) |
-| Result tables (one per analysis) | `results/thesis/tables/viega/*.md` (final benchmark: `final_v1_08_11.md`; five models: `mm_14_11.md`, `extra_mm_14_11.md`, `layers_mm_15_11.md`; self-consistency: `sc_14_11.md`) |
-| Per-question run outputs | `results/thesis/runs/E*/` |
-| Scoring and Kaggle scripts | `scripts/` (`score_*`, `make_kaggle_*`, `extract_*`) |
+</div>
 
-Hidden states, model weights, the benchmark images and Kaggle/Modal bundles are not in the repository (large or regenerable);
-`.gitignore` lists them.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/routing_dark.png">
+  <img alt="Accuracy when the k% riskiest answers are checked by Gemini: the agent reaches 92.8% at 50%, random selection 85.3%" src="docs/assets/routing_light.png" width="100%">
+</picture>
 
-## Code layout
+## TL;DR
+
+Open vision–language models such as **Qwen3-VL-8B-Thinking** can read a photographed exam page and reason for thousands of
+tokens before answering, and they run on one or two consumer GPUs, so no exam or student work has to leave the machine.
+But they are wrong on about **one question in four** (VMMU), and they do not say which.
+
+- **The model knows more than it says.** A linear probe on *one* hidden vector, read at the moment the model writes its
+  answer, is the best single self-assessment signal (AUROC **0.81** on 1,612 unseen questions) — better than token
+  entropy, thinking length or asking the model to grade itself. Pooling five signals reaches **0.83**.
+- **Acting on it pays.** Sending only the riskiest half of the answers to Gemini lifts accuracy from 75.8% to **92.8%**
+  (Gemini alone: 95.0%; random checking: 85.3%). Closing three quarters of the gap needs **26–39%** of the calls instead
+  of 74–75%. Read *before* thinking, the same idea cuts **46%** of the tokens at equal accuracy in a live run.
+- **It is not specific to one model.** On five models from three families (Qwen3-VL, GLM, Mistral), **13 of 15**
+  pre-registered tests pass, and the agent beats self-consistency at the cost of one extra forward pass (**+0.14** AUROC).
+- **Check the answer key first.** In 103 of 113 EXAMS-V questions where Qwen and Gemini agree against the key,
+  a blind audit found the **key** wrong — enough to manufacture a "passed" confirmatory test.
+
+<details>
+<summary><b>Tóm tắt tiếng Việt</b></summary>
+
+<br>
+
+Khóa luận chẩn đoán lỗi của mô hình ngôn ngữ–thị giác có bước suy luận (Qwen3-VL-8B-Thinking) trên đề thi in trong ảnh
+(VMMU tiếng Việt; EXAMS-V, MMMU-Pro tiếng Anh), rồi xây dựng một tác tử tự đánh giá độ tin cậy của từng câu trả lời.
+
+- **Chẩn đoán:** sửa ngay lúc suy luận không tốt hơn một lần chạy lại, vì lỗi lớn nhất là thiếu kiến thức; vì vậy mỗi lỗi
+  được xếp theo hành động xử lý được nó (sửa nhãn, giải lại, hỏi nguồn mạnh hơn, từ chối).
+- **Tự đánh giá:** bộ dò đọc trạng thái ẩn lúc chốt đáp án (Dò-sau) là tín hiệu đơn tốt nhất (AUROC 0,808); tác tử gộp
+  các tín hiệu đạt 0,832.
+- **Hành động:** gửi Gemini kiểm một nửa số câu rủi ro nhất đưa độ chính xác từ 75,8% lên 92,8%; cấp ngân sách suy nghĩ
+  trước khi nghĩ bớt 46% token; từ chối trả lời với mức sai được bảo đảm.
+- **Tổng quát:** kết luận giữ trên năm mô hình thuộc ba họ (13/15 kiểm định đăng ký trước đạt).
+- **Bộ đề:** 103/113 câu EXAMS-V nghi ngờ có đáp án chuẩn sai; kiểm đáp án chuẩn phải đi trước mọi kết luận về lỗi.
+
+Toàn văn: [`thesis/main.pdf`](thesis/main.pdf) (60 trang).
+
+</details>
+
+---
+
+## How the agent works
+
+```mermaid
+flowchart LR
+    Q["Exam page (image)"] --> R["Qwen reads the question"]
+    R --> PRE["Pre-thinking probe (free)"]
+    PRE --> BUD{"Budget planner"}
+    BUD -- "think up to b tokens" --> T["Qwen thinks"]
+    BUD -- "hard case: ask now" --> GEM
+    T --> A["Answer"]
+    A --> TOOLS["5 self-assessment tools: answer-time probe, entropy, text, length, self-grading"]
+    TOOLS --> HEAD["Pooling head: P(wrong)"]
+    HEAD -- "low risk" --> KEEP["Keep the answer"]
+    HEAD -- "riskiest k%" --> GEM["Check with Gemini"]
+    HEAD -- "above threshold" --> ABS["Abstain with a guaranteed error rate"]
+```
+
+The agent never retrains the model. It assesses itself at two moments:
+
+| When | What it reads | Cost | What it decides |
+|---|---|---|---|
+| **Before thinking** | hidden state at the last prompt token (*pre-thinking probe*, Dò-trước) | free | how many tokens to think, or ask Gemini right away |
+| **After answering** | hidden state at the answer brace (*answer-time probe*, Dò-sau) + entropy, length, text of the reasoning, self-grading | one extra forward pass (×1.26 the time of one solution) | keep, send to Gemini, or abstain |
+
+Each probe is a logistic regression on a single 4,096-number vector (layer 24 of 36, fixed by a rule written in advance);
+it trains in under a second on a laptop CPU. No threshold is hand-tuned: the user sets a goal (a checking budget, an
+allowed error rate) and every remaining choice is made by a pre-written rule on the training and validation splits.
+
+## Results
+
+### 1. Reading the hidden state beats reading the output
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/signals_dark.png">
+  <img alt="AUROC of seven self-assessment signals; the pooled agent 0.832 and the answer-time probe 0.808 lead" src="docs/assets/signals_light.png" width="100%">
+</picture>
+
+What a few points of AUROC buy, on the same 1,612 questions (17.5% wrong):
+
+| Signal | AUROC | Wrong answers caught when checking 30% | Wrong answers left per 1,000 kept (keeping 70%) |
+|---|---|---|---|
+| No self-assessment | 0.500 | 30% | 175 |
+| Thinking length | 0.671 | 54% | 116 |
+| Token entropy (DeepConf) | 0.749 | 64% | 90 |
+| Answer-time probe | 0.808 | 68% | 79 |
+| **Agent (pooled)** | **0.832** | **73%** | **67** |
+
+### 2. Acting on the confidence
+
+| Action | Result | Status |
+|---|---|---|
+| Check the riskiest k% with Gemini | 50% checked → 92.8% accuracy (random: 85.3%; Gemini alone: 95.0%) | pre-registered, passed |
+| Reach 3/4 of the gap to Gemini | 26–39% of the questions checked instead of 74–75% | benchmark 1.0 |
+| Budget thinking before it starts | 1,452 vs 2,674 tokens per question at equal accuracy (0.752), live run | pre-registered, passed |
+| Abstain with a guaranteed error rate | target 10% → observed 5.5% on VMMU | holds when calibration data match the new exam |
+
+### 3. Cheaper and better than solving several times
+
+Self-consistency samples several solutions and flags the question when they disagree. On all 417 VMMU test questions:
+
+| Method | Cost per question | AUROC |
+|---|---|---|
+| **Agent**: one solution + one state read | **63 s** (×1.26) | **0.829** |
+| Self-consistency, 2 solutions | 101 s (×2) | 0.691 |
+| Self-consistency, 3 solutions | 151 s (×3) | 0.755 |
+| Both combined | — | 0.865 |
+
+### 4. The benchmark was wrong too
+
+Where Qwen and Gemini agree on an answer that the key marks wrong, the question was re-solved **blind** (renamed image,
+no key, no model answers shown). On EXAMS-V the key was wrong in **103 of 113** such questions — e.g. heating CaCO₃ gives
+CaO + CO₂, but the key says "CaO + CO". These labels made one confirmatory hypothesis "pass": the probe had learned *which
+kinds of questions carry wrong keys*, not to catch the model's errors. With audited labels the effect disappears. Lesson:
+**audit the answer key before drawing any conclusion about model errors.**
+
+### 5. The recipe holds on five models from three families
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/models_dark.png">
+  <img alt="AUROC of entropy, the answer-time probe and the agent on five models" src="docs/assets/models_light.png" width="100%">
+</picture>
+
+Same 917 test questions, same protocol, plans hashed before any answer was generated:
+
+| Model | Family | Thinking | Accuracy | Agent AUROC | Sent to Gemini (agent / random) | Pre-registered tests |
+|---|---|---|---|---|---|---|
+| Qwen3-VL-8B-Thinking | Qwen | long | 78.4% | 0.814 | 38% / 75% | 3/3 |
+| Qwen3-VL-4B-Thinking | Qwen | long | 69.0% | 0.850 | 40% / 75% | 3/3 |
+| Qwen3-VL-8B-Instruct | Qwen | none | 61.6% | 0.803 | 44% / 75% | 2/3 |
+| GLM-4.6V-Flash | GLM | long | 67.4% | 0.770 | 45% / 75% | 2/3 |
+| Ministral 3 8B Instruct | Mistral | none | 50.1% | 0.751 | 56% / 75% | 3/3 |
+
+The answer-time probe is the best single signal on all five models. The two failed tests mark the boundary: when a model
+barely writes a solution (Instruct), entropy has nothing to measure and pooling only adds noise; on GLM, entropy is almost
+as good as the probe. Self-assessment is weaker outside the Qwen family, and reading the best layer instead of the
+pre-set one gains at most +0.007, so the gap is the model's, not the probe's.
+
+## What did not work
+
+Reported in full in the thesis, because they shaped the design:
+
+- **Fixing errors inside the model.** Thinking twice as long, describing the image, self-OCR, self-zoom, structured
+  reasoning, retrieving similar questions: none beat a plain rerun after correction for multiple tests. The largest error
+  class is missing knowledge, which no rephrasing supplies.
+- **Pooling vs the probe on the official keys.** The pre-registered test that the pooled agent beats the probe failed
+  (signals from one model overlap); it wins clearly only on audited labels and on GLM.
+- **Replicating the Gemini check in English.** It failed on the confirmation set — traced back to wrong answer keys.
+- **Local verifiers.** OCR, a second open model (Gemma 4), a process reward model (VisualPRM) and an arithmetic checker
+  did not add to the agent. Only a much stronger model helps, so the external model is an *action*, not a signal.
+- **Gemma 4 as the non-thinking test model** wrote very long answers and could not finish in the compute budget; it was
+  replaced by Ministral 3 before any of its results were read (logged in `docs/plan_khac_ho_14_11_lech.md`).
+
+## Benchmark and protocol
+
+| Split | English | Vietnamese | Used for |
+|---|---|---|---|
+| Train (Học) | MMMU-Pro 930 | VMMU 436 (141 exams) | fitting probes and the pooling head |
+| Validation (Chọn) | MMMU-Pro 300 | VMMU 206 (85 exams) | choosing layer, tools, thresholds |
+| Test (Chấm) | EXAMS-V 500 | VMMU 417 (114 exams) | scored **once** |
+| Reserve (Dự trữ) | EXAMS-V 697 | — | one confirmatory test |
+
+- **Split by exam, by code.** No exam appears in two splits; the split is a fixed hash of the exam id, not hand-picked.
+  Splitting by question instead would inflate the probe (0.824 vs 0.799).
+- **Pre-register, score once.** Every hypothesis family has a plan written and hashed before its run; deviations are
+  appended as dated notes; anything decided after seeing labels is labelled exploratory. The full ledger, including the
+  failures, is in the thesis appendix.
+- **Hardware.** Free Kaggle 2×T4 sessions, plus about 20 USD of Modal L4 time and Gemini calls; llama.cpp b11053 with Q4_K_M weights for
+  generation, transformers fp16 for reading states.
+
+## Repository map
 
 ```
-src/thesis/        diagnosis pipeline, interventions, probes (CLI below); agent.py = ViEGA-Kế hoạch
-                   (memory, utility planner, price calibration); agent_live.py = live loop, server sensing, live Gemini
-src/benchmark/ data/ evaluation/ models/ analysis/ utils/    VMMU adapter, loaders, official scorer, providers
-scripts/           extract_*.py (hidden states), analyze_*.py (one scorer per pre-registration), build_agent*.py,
-                   run_agent_live.py, modal_llama.py (patched llama-server on Modal), make_kaggle_*_notebook.py, demo_*.py
-patches/           llama.cpp b11053 patch returning the prompt's last-token states ("viega_hidden")
-configs/           model/backend registry (llama-server, Gemini, OpenRouter)
-diagnosis/         failure universe and annotations (human-reviewed labels; see limitations)
-docs/              pre-registrations, plans, design notes; docs/archive/ = superseded plans
-tests/             pytest suite
+thesis/                  thesis (LaTeX, Vietnamese) -> main.pdf; slides/ = defence deck bao_ve.pdf + speaking script
+docs/                    pre-registrations (*_prereg.md, plan_*.md + .sha256), logged deviations (*_lech.md), design notes
+results/thesis/
+  tables/viega/          one Markdown table per analysis (the source of every number in the thesis)
+  runs/E*/               per-question outputs: answer, reasoning trace, tokens, latency
+  viega/                 audits (label_audit_*.json), scores, run orders
+src/thesis/              pipeline: data, prompts, runner, llama.cpp/Gemini client, CLI, agent, benchmark helpers
+src/{benchmark,data,evaluation,models,analysis,utils}/   VMMU adapter, loaders, official scorer, providers
+scripts/                 extract_*.py (hidden states) · score_*.py (one scorer per plan) · make_kaggle_*.py (GPU jobs)
+patches/                 llama.cpp patch that returns hidden states from the serving model
+diagnosis/               failure annotations and reports of the original diagnosis phase
+configs/                 model and backend registry
 ```
 
-## Setup
+Main result tables: `final_v1_08_11.md` (benchmark 1.0), `auroc_meaning_13_11.md`, `mm_14_11.md` + `extra_mm_14_11.md`
+(five models), `layers_mm_15_11.md`, `sc_14_11.md` (self-consistency), `reserve_07_11.md` (confirmation).
+
+## Reproduce
 
 ```bash
-conda activate vmmu-thesis            # Python 3.10
-pip install -r requirements.txt
-cp .env.example .env                  # GEMINI_API_KEY / OPENROUTER_API_KEY; never commit .env
-# VMMU parquet files -> data/data/ (from HF anvo25/vmmu)
+conda create -n vmmu-thesis python=3.10 && conda activate vmmu-thesis
+pip install -r requirements.txt              # GPU state reading also needs torch, transformers==5.16.1, accelerate, bitsandbytes
+cp .env.example .env                         # GEMINI_API_KEY only if you call Gemini; never commit .env
+# VMMU images -> data/data/ (Hugging Face: anvo25/vmmu); EXAMS-V and MMMU-Pro are fetched by the build scripts
 python -m pytest tests -q
 ```
 
-Hidden-state caches (`results/thesis/viega/probe/states_*`, several GB) are not tracked; regenerate them with
-`scripts/extract_states.py` / `extract_native.py`. The replay demos and the probe/agent scorers need them.
+What is in the repository and what is not:
 
-## Common commands
+- **Included:** every per-question answer and reasoning trace, every audit, every result table, every plan and its hash.
+- **Not included (size or licence):** hidden-state caches (several GB, regenerate with `scripts/extract_*.py` on a GPU),
+  model weights, the benchmark images, Kaggle/Modal bundles (regenerate with `scripts/make_kaggle_*.py`).
+
+Typical entry points:
 
 ```bash
-python scripts/demo_viega.py                    # replay: Dò-trước gate on the unused VMMU items, 20% budget
-python scripts/demo_agent.py --sid <id>         # replay: one agent decision, step by step
-python scripts/analyze_agent_live2.py           # score live run 2 (pre-registered; already scored once)
-python scripts/explore_agent_live2_gap.py       # exploratory accuracy-gap decomposition
-
-python -m src.thesis.cli status                 # diagnosis pipeline: build-sets, run-condition, run-intervention,
-                                                # gen-variants, tag-visual, judge, status
-modal deploy scripts/modal_llama.py             # patched llama-server on 2 GPUs (stop: modal app stop viega-llama)
+python -m src.thesis.cli status                      # diagnosis pipeline (build-sets, run-condition, run-intervention, ...)
+python scripts/make_kaggle_mm_14_11.py mis           # build a Kaggle job that generates answers for one model
+python scripts/score_mm_14_11.py                     # score the five models (needs the hidden states)
+python scripts/score_sc_14_11.py                     # agent vs self-consistency
+python scripts/readme_figures.py                     # regenerate the figures in this README
 ```
 
-Self-hosted runs read `LLAMA_THINKING_URL` (comma-separated for several servers); Google-billed calls are capped by a
-persistent spend ledger.
+Integrity notes: sample ids contain the answer key (`_key_<GT>_`) and must never enter a prompt; prediction files are
+never overwritten; the error-type labels of the diagnosis phase were proposed by an LLM and reviewed by one person; the
+blind key audit was solved by an AI assistant and still needs a subject expert (see the thesis limitations).
 
-## Integrity rules
+## Citation
 
-- **Pre-register, score once.** Each hypothesis family has a plan file written before its run; deviations are appended as
-  dated notes. Commit times of every plan are in the git history; plans from 20/10 on were committed only after
-  running (first commit 27/10), so for those the file timestamps, run logs and (live run 2) the frozen-agent hash are the evidence.
-  Analyses not in a plan are labelled exploratory.
-- Sample IDs contain the answer key (`_key_<GT>_`): never put them in prompts.
-- Never overwrite prediction artifacts; new runs go to `results/thesis/runs/`.
-- Error labels were proposed by an LLM and reviewed by one person who saw the proposal; inter-annotator agreement is
-  still missing. Gemini is a reference model, not an oracle.
-- The thesis uses Vietnamese names for every variant, set and agent (`thesis/content/ky_hieu.tex`); the short codes
-  (E1, C0, I3, …) only exist to locate files in this repository.
-- `results/w3_qwen3vl_visual_dependency/` is an invalid control (see `INVALID.md`).
+```bibtex
+@thesis{hoang2026viega,
+  author = {Hoàng Minh Quyền},
+  title  = {Nghiên cứu chẩn đoán lỗi và xây dựng tác tử tự đánh giá độ tin cậy cho mô hình suy luận đa phương thức
+            trên đề thi tiếng Việt và tiếng Anh},
+  school = {VNU University of Engineering and Technology},
+  type   = {Bachelor's thesis},
+  year   = {2026},
+  url    = {https://github.com/EddyTryToCode/ViEGA}
+}
+```
+
+## Acknowledgements
+
+Supervised by Assoc. Prof. Nguyễn Việt Hà and MSc. Nguyễn Thị Thùy Linh (UET–VNU). Built on Qwen3-VL, GLM-4.6V,
+Ministral 3, llama.cpp, the VMMU, EXAMS-V and MMMU-Pro benchmarks, and free GPU time from Kaggle.
