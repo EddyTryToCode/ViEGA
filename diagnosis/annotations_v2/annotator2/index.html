@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gán nhãn lỗi — người gán 2</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--mute:#5d6878;--line:#d9dee6;--uet:#00488c;--ok:#14783c;--bad:#aa1e1e;--warn:#be6e00;--mark:#ffe27a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--uet);color:#fff;padding:8px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+header input,header select,header button{font:inherit;padding:4px 8px;border-radius:6px;border:1px solid #9fb6d3}
+header button{background:#fff;color:var(--uet);cursor:pointer}
+header .sp{flex:1}
+#prog{font-weight:600}
+main{display:grid;grid-template-columns:minmax(300px,1fr) minmax(320px,1.2fr) minmax(320px,1fr);gap:12px;padding:12px}
+@media (max-width:1100px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}
+h2{font-size:15px;margin:0 0 8px;color:var(--uet)}
+h3{font-size:13px;margin:12px 0 4px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:8px 0}
+.kv b{color:var(--mute);font-weight:500}
+#img{width:100%;cursor:zoom-in;border:1px solid var(--line);border-radius:6px;background:#fff}
+#img.zoom{width:220%;cursor:zoom-out}
+#imgbox{overflow:auto;max-height:70vh}
+.pre{white-space:pre-wrap;word-break:break-word;font:12.5px/1.5 ui-monospace,Consolas,monospace;background:#fafbfc;border:1px solid var(--line);border-radius:6px;padding:8px}
+#trace{max-height:62vh;overflow:auto}
+mark{background:var(--mark)}
+mark.cur{outline:2px solid var(--warn)}
+.banner{padding:8px 10px;border-radius:6px;margin:6px 0;font-weight:500}
+.b-ok{background:#e4f3ea;color:var(--ok)}.b-warn{background:#fdf0dc;color:var(--warn)}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:0 0 10px;padding:8px 10px}
+legend{font-weight:600;color:var(--uet);padding:0 4px}
+label.opt{display:block;padding:3px 4px;border-radius:5px;cursor:pointer}
+label.opt:hover{background:#eef3fa}
+label.opt small{display:block;color:var(--mute);margin-left:22px}
+textarea,input[type=text]{width:100%;font:inherit;padding:5px;border:1px solid var(--line);border-radius:6px}
+textarea{min-height:56px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.row input[type=text]{flex:1;min-width:120px}
+button.s{font:inherit;padding:3px 9px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer}
+.dis{opacity:.4;pointer-events:none}
+#guide{display:none;position:fixed;inset:40px 6% 20px;z-index:10;overflow:auto;background:#fff;border:2px solid var(--uet);border-radius:12px;padding:18px 24px;box-shadow:0 10px 40px #0004}
+#guide table{border-collapse:collapse;margin:6px 0}#guide td,#guide th{border:1px solid var(--line);padding:4px 8px;vertical-align:top;text-align:left}
+.saved{color:#cfe0f5;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <b>Gán nhãn lỗi · người gán 2</b>
+  <label>Tên: <input id="name" size="10" placeholder="vd: lan"></label>
+  <button id="prev">◀</button>
+  <select id="pick"></select>
+  <button id="next">▶</button>
+  <span id="prog"></span>
+  <span class="saved" id="saved"></span>
+  <span class="sp"></span>
+  <button id="btnGuide">Hướng dẫn</button>
+  <button id="btnImport">Nhập CSV</button>
+  <button id="btnExport">Xuất CSV</button>
+  <input type="file" id="file" accept=".csv" hidden>
+</header>
+
+<main>
+  <section class="card">
+    <h2 id="title"></h2>
+    <div id="imgbox"><img id="img" alt="Ảnh đề"></div>
+    <div class="kv">
+      <b>Môn</b><span id="domain"></span>
+      <b>Đáp án đúng (GT)</b><span id="gt"></span>
+      <b>Mô hình trả lời</b><span id="ans"></span>
+      <b>Số token suy nghĩ</b><span id="tok"></span>
+    </div>
+    <div id="banners"></div>
+    <h3>Chữ của đề (chép lại để tham khảo)</h3>
+    <div class="pre" id="qtext"></div>
+    <div id="descbox"><h3>Mô tả hình do người viết (tham khảo)</h3><div class="pre" id="desc"></div></div>
+  </section>
+
+  <section class="card">
+    <h2>Lời giải của mô hình</h2>
+    <div class="row">
+      <input type="text" id="q" placeholder="Tìm trong lời giải (số, từ khoá)…">
+      <button class="s" id="find">Tìm tiếp</button>
+      <span id="hits"></span>
+      <button class="s" id="toEnd">Đến kết luận ↓</button>
+    </div>
+    <div class="pre" id="trace"></div>
+    <h3>Câu trả lời cuối</h3>
+    <div class="pre" id="final"></div>
+  </section>
+
+  <section class="card" id="form">
+    <h2>Nhãn của bạn</h2>
+    <fieldset><legend>Bước 1 · Câu hỏi có hợp lệ không?</legend><div id="f_validity"></div></fieldset>
+    <div id="rest">
+      <fieldset><legend>Bước 2–3 · Dữ kiện cần thiết và mô hình đọc chúng thế nào (ghi ngắn)</legend>
+        <textarea id="f_required_evidence" placeholder="[T] chữ trong đề…&#10;[V] số liệu/chi tiết trong hình…&#10;[K] kiến thức cần…"></textarea>
+        <textarea id="f_evidence_check" placeholder="Mỗi dữ kiện: OK / MISREAD (đọc sai) / MISSED (bỏ sót) / MISINTERP (hiểu sai) / WRONG_KNOWLEDGE / UNCLEAR"></textarea>
+      </fieldset>
+      <fieldset><legend>Bước 4 · Lỗi chính (đi từ trên xuống, chọn chỗ hỏng <u>sớm nhất</u>)</legend><div id="f_primary"></div>
+        <div id="scopebox" class="row">Lỗi nằm ở: <div id="f_scope"></div></div>
+        <div id="ureason" class="row">Vì sao không xác định: <div id="f_uncertain"></div></div>
+        <h3>Lỗi phụ (nếu có)</h3><select id="f_secondary"></select>
+      </fieldset>
+      <fieldset><legend>Bước 5 · Cần ít nhất gì để mô hình làm đúng?</legend><div id="f_intervention"></div></fieldset>
+      <fieldset><legend>Mức chắc chắn</legend><div id="f_confidence"></div>
+        <h3>Câu trong lời giải chứa lỗi đầu tiên (dán vào)</h3><textarea id="f_evidence_quote"></textarea>
+      </fieldset>
+    </div>
+    <fieldset><legend>Ghi chú</legend><textarea id="f_notes" placeholder="Lý do, nghi ngờ đáp án, chỗ chưa chắc…"></textarea></fieldset>
+  </section>
+</main>
+
+<div id="guide">
+  <button class="s" style="float:right" onclick="guide(false)">Đóng ✕</button>
+  <h2>Hướng dẫn (đọc một lần, khoảng 10 phút)</h2>
+  <p><b>Bạn làm gì:</b> với mỗi câu trong 30 câu, mô hình Qwen3-VL đã trả lời <b>sai</b> (hoặc đề có vấn đề). Bạn đọc đề, đọc lời giải của mô hình, rồi chỉ ra <b>chỗ hỏng sớm nhất</b> khiến nó sai. Mỗi câu khoảng 4–6 phút; tổng 2–3 giờ, có thể chia nhiều buổi.</p>
+  <p><b>Gán độc lập:</b> đừng hỏi người nhờ bạn về câu nào, đừng xem nhãn của ai khác, đừng dùng AI để gán. Không chắc thì chọn “Không xác định” và ghi lý do: như vậy vẫn có ích.</p>
+  <h3>Cách làm một câu</h3>
+  <ol>
+    <li><b>Bước 1 — Câu hỏi hợp lệ?</b> Nếu bạn tin đáp án chuẩn (GT) sai, hoặc đề thiếu dữ kiện/ảnh mờ, chọn mục tương ứng, ghi lý do và sang câu sau. Nếu khung xanh báo “lần chạy này mô hình trả lời đúng”, chọn “Mô hình trả lời đúng”.</li>
+    <li><b>Bước 2 — Tự giải</b> và ghi 2–6 dữ kiện cần để ra đáp án: <code>[T]</code> chữ trong đề, <code>[V]</code> chi tiết trong hình (số, nhãn, ký hiệu, vị trí), <code>[K]</code> kiến thức môn học/luật.</li>
+    <li><b>Bước 3 — Dò lời giải:</b> mô hình nêu đúng, đọc sai, bỏ sót hay hiểu sai từng dữ kiện? Lời giải dài thì bấm <i>Đến kết luận ↓</i> rồi dùng ô tìm kiếm với các con số/từ khoá. Lời giải bằng tiếng Anh.</li>
+    <li><b>Bước 4 — Lỗi chính</b>: đi từ trên xuống trong danh sách, dừng ở dòng đầu tiên đúng.</li>
+    <li><b>Bước 5</b> — cần ít nhất gì để mô hình làm đúng; mức chắc chắn; dán câu chứa lỗi.</li>
+  </ol>
+  <h3>Phân biệt hay nhầm</h3>
+  <table>
+    <tr><th>Đọc sai hình (E1-V)</th><td>Viết sai giá trị trong hình: biểu đồ ghi 3,8 mà mô hình viết 8,3.</td></tr>
+    <tr><th>Hiểu sai bằng chứng (E4)</th><td>Đọc đúng số nhưng hiểu sai <i>quan hệ trong chính hình</i>: nhầm trục, chú thích, chiều mũi tên, đơn vị.</td></tr>
+    <tr><th>Thiếu kiến thức (EK)</th><td>Mô tả đúng hình nhưng sai <i>kiến thức ngoài hình</i>: luật, công thức, định nghĩa (vd tả đúng biển “mũi tên rẽ trái bị gạch” nhưng nói là cấm quay đầu).</td></tr>
+    <tr><th>Không hội tụ (E8)</th><td>Lời giải lặp đi lặp lại, dao động, hoặc bị cắt ở 12.000 token mà không có kết luận được chứng minh, và không có lỗi nào ở trên xảy ra trước đó.</td></tr>
+  </table>
+  <h3>Lưu và gửi lại</h3>
+  <p>Nhãn tự lưu trong trình duyệt theo tên bạn nhập (dùng cùng một trình duyệt, cùng một máy). Cuối mỗi buổi bấm <b>Xuất CSV</b> để có bản sao lưu. Xong cả 30 câu thì bấm <b>Xuất CSV</b> lần cuối và gửi tệp đó lại. Đổi máy: mở công cụ ở máy mới, nhập cùng tên, bấm <b>Nhập CSV</b> và chọn tệp đã xuất.</p>
+</div>
+
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const ITEMS=window.ITEMS||[];
+const VALIDITY=[["VALID","Hợp lệ","Đề đọc được, đáp án chuẩn đúng theo hiểu biết của bạn."],
+ ["QUESTIONABLE_GT","Nghi đáp án chuẩn sai","Ghi lý do cụ thể trong Ghi chú."],
+ ["AMBIGUOUS_ITEM","Đề có vấn đề","Thiếu dữ kiện, ảnh mờ, hoặc nhiều đáp án hợp lý."],
+ ["MODEL_CORRECT","Mô hình trả lời đúng","Chỉ khi lần chạy hiển thị ở đây trả lời trùng đáp án chuẩn."]];
+const PRIMARY=[["E6","Ánh xạ đáp án (E6)","Lời giải đã ra kết luận đúng nhưng ghi sai chữ cái/số phương án."],
+ ["E1-T","Đọc sai chữ của đề (E1-T)","Một dữ kiện [T] bị đọc sai hoặc bỏ sót."],
+ ["E1-V","Đọc sai hình (E1-V)","Một dữ kiện [V] bị đọc sai giá trị/ký hiệu."],
+ ["E2/E3","Bỏ sót hoặc lấy nhầm bằng chứng (E2/E3)","Dữ kiện [V] bị bỏ sót, hoặc mô hình dùng sai vùng/dữ kiện."],
+ ["E4","Hiểu sai bằng chứng (E4)","Đọc đúng nhưng hiểu sai quan hệ trong hình: trục, chú thích, chiều, đơn vị."],
+ ["EK","Thiếu/sai kiến thức (EK)","Áp dụng sai hoặc thiếu kiến thức [K]: luật, công thức, định nghĩa."],
+ ["E5","Suy luận/tính toán sai (E5)","Mọi dữ kiện đúng nhưng tính toán hoặc logic sai."],
+ ["E8","Không hội tụ (E8)","Lặp vòng, dao động, hoặc bị cắt ở 12.000 token mà chưa chứng minh được kết luận."],
+ ["UNCERTAIN","Không xác định được","Bắt buộc chọn lý do bên dưới."]];
+const SCOPE=[["TEXT","phần chữ/bố cục đề"],["VISUAL","phần hình"]];
+const UREASON=[["U1","lời giải quá dài/rối"],["U2","bản thân không giải được"],["U3","nhiều lỗi ngang nhau"]];
+const INTERV=[["TEXT_OCR","Cho chữ của đề dạng văn bản"],["ZOOM_CROP","Phóng to/tách vùng hình"],["DESCRIPTION","Mô tả hình bằng lời"],
+ ["REASONING_SCAFFOLD","Gợi khung suy luận/bước giải"],["MORE_BUDGET","Cho thêm thời gian suy nghĩ"],["KNOWLEDGE_HINT","Nhắc kiến thức/luật"],
+ ["NONE_POSSIBLE","Không cách nào ở trên giúp được"]];
+const CONF=[["HIGH","Cao","Chỉ ra được câu cụ thể chứa lỗi đầu tiên (dán vào ô bên dưới)."],["MEDIUM","Vừa","Suy ra từ lời giải, không có một câu rõ ràng."],["LOW","Thấp","Phỏng đoán."]];
+const COLS=["annotator","no","sample_id","item_validity","required_evidence","evidence_check","primary_failure","e2e3_scope","secondary_failure",
+ "uncertain_reason","minimal_intervention","confidence","evidence_quote","notes","minutes_spent","saved_at"];
+let idx=0,store={},t0=Date.now(),hits=[],hi=-1;
+
+function key(){return "viega_ann2::"+($("name").value.trim()||"_")}
+function load(){try{store=JSON.parse(localStorage.getItem(key())||"{}")}catch(e){store={}}}
+function persist(){try{localStorage.setItem(key(),JSON.stringify(store));$("saved").textContent="đã lưu "+new Date().toLocaleTimeString()}catch(e){$("saved").textContent="KHÔNG lưu được trong trình duyệt: hãy Xuất CSV thường xuyên"}}
+function esc(s){return String(s??"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+function radios(box,name,opts,withHelp){$(box).innerHTML=opts.map(o=>`<label class="opt"><input type="radio" name="${name}" value="${o[0]}"> ${esc(o[1])}${withHelp&&o[2]?`<small>${esc(o[2])}</small>`:""}</label>`).join("")}
+function inline(box,name,opts){$(box).innerHTML=opts.map(o=>`<label style="margin-right:10px"><input type="radio" name="${name}" value="${o[0]}"> ${esc(o[1])}</label>`).join("")}
+function getR(name){const e=document.querySelector(`input[name="${name}"]:checked`);return e?e.value:""}
+function setR(name,v){document.querySelectorAll(`input[name="${name}"]`).forEach(e=>e.checked=(e.value===v))}
+
+function rec(it){return store[it.sample_id]||(store[it.sample_id]={})}
+function done(r){if(!r.item_validity)return false;if(r.item_validity!=="VALID")return true;return !!(r.primary_failure&&r.confidence&&(r.primary_failure!=="UNCERTAIN"||r.uncertain_reason)&&(r.primary_failure!=="E2/E3"||r.e2e3_scope))}
+function fillPick(){$("pick").innerHTML=ITEMS.map((it,i)=>`<option value="${i}">${done(store[it.sample_id]||{})?"✓":"·"} Câu ${i+1}/30 — ${esc(it.domain)}</option>`).join("");$("pick").value=idx;
+ const n=ITEMS.filter(it=>done(store[it.sample_id]||{})).length;$("prog").textContent=`Xong ${n}/30`}
+
+function tick(){const it=ITEMS[idx];if(!it)return;const r=rec(it);r.minutes_spent=Math.round(((+r.minutes_spent||0)+(Date.now()-t0)/60000)*10)/10;t0=Date.now()}
+
+function save(){const it=ITEMS[idx],r=rec(it);tick();
+ r.item_validity=getR("validity");
+ const pf=getR("primary");
+ if(r.item_validity==="VALID"){r.primary_failure=pf}else if(r.item_validity==="MODEL_CORRECT"){r.primary_failure="NOT_REPRODUCED"}else if(r.item_validity){r.primary_failure="NOT_A_MODEL_FAILURE"}else{r.primary_failure=pf}
+ r.e2e3_scope=r.primary_failure==="E2/E3"?getR("scope"):"-";
+ r.uncertain_reason=r.primary_failure==="UNCERTAIN"?getR("ureason"):"";
+ r.secondary_failure=$("f_secondary").value;r.minimal_intervention=getR("interv");r.confidence=getR("conf");
+ for(const f of ["required_evidence","evidence_check","evidence_quote","notes"])r[f]=$("f_"+f).value;
+ r.saved_at=new Date().toISOString();persist();sync();fillPick()}
+
+function sync(){const v=getR("validity"),pf=getR("primary");
+ $("rest").classList.toggle("dis",!!v&&v!=="VALID");
+ $("scopebox").style.display=pf==="E2/E3"?"flex":"none";$("ureason").style.display=pf==="UNCERTAIN"?"flex":"none"}
+
+function show(i){if(ITEMS.length===0)return;tick();idx=Math.max(0,Math.min(ITEMS.length-1,i));const it=ITEMS[idx],r=rec(it);t0=Date.now();
+ $("title").textContent=`Câu ${idx+1}/30`;$("img").src="images/"+encodeURIComponent(it.image);$("img").classList.remove("zoom");
+ $("domain").textContent=it.domain;$("gt").textContent=it.ground_truth;$("ans").textContent=it.model_answer??"(không rõ)";
+ $("tok").textContent=it.tokens!=null?it.tokens.toLocaleString("vi-VN"):"—";
+ let b="";if(it.model_correct)b+=`<div class="banner b-ok">Lần chạy hiển thị ở đây mô hình trả lời ĐÚNG. Chỉ cần làm Bước 1 (chọn “Mô hình trả lời đúng”, trừ khi đề có vấn đề).</div>`;
+ if(it.budget_hit)b+=`<div class="banner b-warn">Lời giải chạm trần 12.000 token (bị cắt).</div>`;
+ if(!it.reasoning)b+=`<div class="banner b-warn">Lần chạy này không lưu chuỗi suy nghĩ; chỉ có câu trả lời cuối (cột giữa, phía dưới).</div>`;
+ $("banners").innerHTML=b;
+ $("qtext").textContent=it.question_text||"(không có)";$("descbox").style.display=it.human_description?"":"none";$("desc").textContent=it.human_description||"";
+ $("q").value="";renderTrace("");$("final").textContent=it.final||"(trống)";
+ setR("validity",r.item_validity||"");setR("primary",["NOT_A_MODEL_FAILURE","NOT_REPRODUCED"].includes(r.primary_failure)?"":r.primary_failure||"");
+ setR("scope",r.e2e3_scope||"");setR("ureason",r.uncertain_reason||"");$("f_secondary").value=r.secondary_failure||"";
+ setR("interv",r.minimal_intervention||"");setR("conf",r.confidence||"");
+ for(const f of ["required_evidence","evidence_check","evidence_quote","notes"])$("f_"+f).value=r[f]||"";
+ sync();fillPick();$("trace").scrollTop=0;window.scrollTo(0,0)}
+
+function renderTrace(q){const it=ITEMS[idx];const t=it.reasoning||"(không có chuỗi suy nghĩ)";hits=[];hi=-1;
+ if(!q){$("trace").innerHTML=esc(t);$("hits").textContent="";return}
+ const re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi");let out="",last=0,m,k=0;
+ while((m=re.exec(t))!==null){out+=esc(t.slice(last,m.index))+`<mark id="h${k++}">${esc(m[0])}</mark>`;last=m.index+m[0].length;if(m[0].length===0)re.lastIndex++}
+ out+=esc(t.slice(last));$("trace").innerHTML=out;hits=[...$("trace").querySelectorAll("mark")];$("hits").textContent=hits.length?`${hits.length} chỗ`:"không thấy";next()}
+function next(){if(!hits.length)return;if(hi>=0)hits[hi].classList.remove("cur");hi=(hi+1)%hits.length;hits[hi].classList.add("cur");
+ const tr=$("trace");tr.scrollTop=hits[hi].offsetTop-tr.offsetTop-80;$("hits").textContent=`${hi+1}/${hits.length}`}
+
+function csvCell(v){v=String(v??"");return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function exportCSV(){save();const name=$("name").value.trim();if(!name){alert("Nhập tên trước khi xuất.");return}
+ const rows=[COLS.join(",")];ITEMS.forEach(it=>{const r=store[it.sample_id]||{};const o={...r,annotator:name,no:it.no,sample_id:it.sample_id};
+  if(o.item_validity==="MODEL_CORRECT")o.item_validity="VALID";rows.push(COLS.map(c=>csvCell(o[c])).join(","))});
+ const blob=new Blob(["﻿"+rows.join("\r\n")],{type:"text/csv;charset=utf-8"});const a=document.createElement("a");
+ const d=new Date(),p=n=>String(n).padStart(2,"0");a.href=URL.createObjectURL(blob);a.download=`gan_nhan_${name}_${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}.csv`;a.click()}
+function parseCSV(s){const rows=[];let row=[],f="",q=false;for(let i=0;i<s.length;i++){const c=s[i];
+ if(q){if(c==='"'){if(s[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+ else if(c==='"')q=true;else if(c===","){row.push(f);f=""}else if(c==="\n"){row.push(f);rows.push(row);row=[];f=""}else if(c!=="\r")f+=c}
+ if(f||row.length){row.push(f);rows.push(row)}return rows}
+function importCSV(file){const fr=new FileReader();fr.onload=()=>{const rows=parseCSV(String(fr.result).replace(/^﻿/,""));const h=rows.shift();let n=0;
+ rows.forEach(r=>{if(r.length<h.length)return;const o={};h.forEach((c,i)=>o[c]=r[i]);if(!o.sample_id)return;
+  if(o.primary_failure==="NOT_REPRODUCED")o.item_validity="MODEL_CORRECT";delete o.annotator;delete o.no;store[o.sample_id]=o;n++});
+ persist();show(idx);alert(`Đã nhập ${n} câu.`)};fr.readAsText(file,"utf-8")}
+function guide(on){$("guide").style.display=on?"block":"none"}
+
+radios("f_validity","validity",VALIDITY,true);radios("f_primary","primary",PRIMARY,true);inline("f_scope","scope",SCOPE);inline("f_uncertain","ureason",UREASON);
+radios("f_intervention","interv",INTERV,false);radios("f_confidence","conf",CONF,true);
+$("f_secondary").innerHTML='<option value="">(không)</option>'+PRIMARY.filter(p=>p[0]!=="UNCERTAIN").map(p=>`<option value="${p[0]}">${esc(p[1])}</option>`).join("")+'<option value="E7">Thấy mâu thuẫn mà vẫn chốt (E7)</option>';
+$("form").addEventListener("change",save);$("form").addEventListener("input",e=>{if(e.target.tagName==="TEXTAREA")save()});
+$("prev").onclick=()=>show(idx-1);$("next").onclick=()=>show(idx+1);$("pick").onchange=e=>show(+e.target.value);
+$("img").onclick=()=>$("img").classList.toggle("zoom");
+$("q").addEventListener("keydown",e=>{if(e.key==="Enter"){hits.length&&$("q").dataset.last===$("q").value?next():(renderTrace($("q").value),$("q").dataset.last=$("q").value)}});
+$("find").onclick=()=>{$("q").dataset.last===$("q").value&&hits.length?next():(renderTrace($("q").value),$("q").dataset.last=$("q").value)};
+$("toEnd").onclick=()=>{const tr=$("trace");tr.scrollTop=tr.scrollHeight};
+$("btnExport").onclick=exportCSV;$("btnImport").onclick=()=>$("file").click();$("file").onchange=e=>e.target.files[0]&&importCSV(e.target.files[0]);
+$("btnGuide").onclick=()=>guide(true);
+$("name").onchange=()=>{try{localStorage.setItem("viega_ann2_name",$("name").value.trim())}catch(e){}load();show(idx)};
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="s"){e.preventDefault();save()}if(e.key==="Escape")guide(false)});
+window.addEventListener("beforeunload",()=>{try{save()}catch(e){}});
+try{$("name").value=localStorage.getItem("viega_ann2_name")||""}catch(e){}
+load();show(0);if(!$("name").value)guide(true);
+</script>
+</body>
+</html>

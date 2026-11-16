@@ -1,0 +1,11 @@
+2026-11-14T10:54:54Z [vmmu-mm-glm] vmmu-mm-glm: hongminhquyn/vmmu-mm-glm has status "KernelWorkerStatus.COMPLETE"
+results/thesis/kaggle_out/vmmu-mm-glm/thesis_runs: merged 917 new records into /home/host/vmmu-thesis/ViEGA/results/thesis/runs
+2026-11-14T10:55:04Z [vmmu-mm-glm] gen gate gate_E23_glm46v_SC1.json: {"run": "E23/glm46v/SC1", "n": 30, "parsed": 21, "reasoning": 30, "ok": true}
+2026-11-14T10:55:04Z [vmmu-mm-glm] E23/glm46v/SC1: 917 traces
+2026-11-14T10:55:04Z [vmmu-mm-glm] E20/thinking4b/SC1: 917 traces
+glm 917 traces, 917 jobs 
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/hongminhquyn/vmmu-mms14-glm-bundle
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/hongminhquyn/vmmu-mms14-glm
+2026-11-14T12:37:05Z [vmmu-mm-glm] vmmu-mms14-glm: hongminhquyn/vmmu-mms14-glm has status "KernelWorkerStatus.CANCEL_ACKNOWLEDGED"
+2026-11-14T12:37:06Z [vmmu-mm-glm] states glm: 0 files
+2026-11-14T12:37:06Z [vmmu-mm-glm] done

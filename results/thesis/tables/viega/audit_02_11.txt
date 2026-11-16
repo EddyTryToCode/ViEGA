@@ -1,0 +1,11 @@
+# Khám phá sau khóa, dùng điểm Test đã chấm
+test_en 500
+  cho phép 10% | m=50: giữ 0.47 sai 0.151 vượt 1.00 từ chối 1.00 | m=100: giữ 0.36 sai 0.137 vượt 1.00 từ chối 0.97 | m=150: giữ 0.29 sai 0.147 vượt 1.00 từ chối 0.98
+  cho phép 15% | m=50: giữ 0.50 sai 0.157 vượt 0.51 từ chối 0.92 | m=100: giữ 0.42 sai 0.149 vượt 0.36 từ chối 0.82 | m=150: giữ 0.40 sai 0.144 vượt 0.31 từ chối 0.76
+  cho phép 20% | m=50: giữ 0.50 sai 0.157 vượt 0.20 từ chối 0.74 | m=100: giữ 0.49 sai 0.155 vượt 0.14 từ chối 0.53 | m=150: giữ 0.49 sai 0.151 vượt 0.11 từ chối 0.35
+  cho phép 30% | m=50: giữ 0.66 sai 0.192 vượt 0.02 từ chối 0.24 | m=100: giữ 0.76 sai 0.214 vượt 0.07 từ chối 0.03 | m=150: giữ 0.82 sai 0.231 vượt 0.09 từ chối 0.00
+test_vi 417
+  cho phép 10% | m=50: giữ 0.60 sai 0.118 vượt 0.64 từ chối 0.95 | m=100: giữ 0.43 sai 0.069 vượt 0.10 từ chối 0.58 | m=150: giữ 0.43 sai 0.066 vượt 0.11 từ chối 0.42
+  cho phép 15% | m=50: giữ 0.52 sai 0.087 vượt 0.11 từ chối 0.62 | m=100: giữ 0.52 sai 0.085 vượt 0.07 từ chối 0.19 | m=150: giữ 0.56 sai 0.090 vượt 0.07 từ chối 0.03
+  cho phép 20% | m=50: giữ 0.58 sai 0.101 vượt 0.03 từ chối 0.25 | m=100: giữ 0.66 sai 0.122 vượt 0.04 từ chối 0.01 | m=150: giữ 0.70 sai 0.131 vượt 0.07 từ chối 0.00
+  cho phép 30% | m=50: giữ 0.80 sai 0.168 vượt 0.00 từ chối 0.02 | m=100: giữ 0.92 sai 0.207 vượt 0.00 từ chối 0.00 | m=150: giữ 0.96 sai 0.222 vượt 0.00 từ chối 0.00

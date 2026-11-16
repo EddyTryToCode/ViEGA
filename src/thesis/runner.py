@@ -258,6 +258,21 @@ def _memory_blocks() -> Dict[str, Any]:
     return _MEMORY
 
 
+_OCR: Optional[Dict[str, str]] = None
+
+
+def _ocr_texts() -> Dict[str, str]:
+    """Text from the outside reader, one JSON line per image, path in THESIS_OCR_FILE."""
+    global _OCR
+    if _OCR is None:
+        _OCR = {}
+        with open(os.environ["THESIS_OCR_FILE"], encoding="utf-8") as f:
+            for line in f:
+                r = json.loads(line)
+                _OCR[r["id"]] = r["text"]
+    return _OCR
+
+
 async def run_intervention(
     answer_client: ChatClient,
     exp: str,
@@ -301,6 +316,10 @@ async def run_intervention(
                 meta.update({"tool_bbox": box, "tool_cost_usd": (tools.get(sid) or {}).get("cost_usd", 0.0)})
             elif name == "I7":
                 prompt = build_intervention("I7", item)
+            elif name == "VW":
+                if sid not in _ocr_texts():
+                    raise RuntimeError("missing OCR text")
+                prompt = build_intervention("VW", item, tool_output={"text": _ocr_texts()[sid]})
             elif name in ("I8", "I9"):
                 memory = _memory_blocks()[name][sid]
                 prompt = build_intervention(name, item, tool_output={"memory": memory})
@@ -309,6 +328,9 @@ async def run_intervention(
                 prompt = build_intervention(name, item)
             if name == "I7":
                 result = await answer_client.chat(prompt, overrides=I7_OVERRIDES)
+            elif name == "VW":
+                meta.update({"sc_sample": 1, "sc_overrides": SC_OVERRIDES | {"seed": 3408}})
+                result = await answer_client.chat(prompt, overrides=SC_OVERRIDES | {"seed": 3408})
             elif name.startswith("SC"):
                 k = int(name[2:])
                 meta.update({"sc_sample": k, "sc_overrides": SC_OVERRIDES | {"seed": 3407 + k}})

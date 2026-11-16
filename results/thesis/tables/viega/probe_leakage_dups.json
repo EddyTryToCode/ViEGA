@@ -1,0 +1,22 @@
+{
+ "Bộ dò 09/10 (1.160) -> MMMU-Pro giữ riêng (1.330)": [],
+ "Bộ dò 09/10 (1.160) -> VMMU kiểm tra (T, 200)": [
+  "DrivingTest_0142_test_002_question_331_page_55_key_2_vqa.png",
+  "IQTest_0050_test_001_question_52_page_32_key_A_vqa.png"
+ ],
+ "Bộ dò 09/10 (1.160) -> VMMU chưa dùng (1.497)": [
+  "Biology_0255_test_059_question_99_page_3_key_A_vqa.png",
+  "DrivingTest_0018_test_001_question_112_page_113_key_2_vqa.png",
+  "DrivingTest_0040_test_001_question_134_page_135_key_2_vqa.png",
+  "IQTest_0013_test_001_question_13_page_8_key_B_vqa.png",
+  "Physics_0221_test_081_question_33_page_3_key_C_vqa.png"
+ ],
+ "Bộ dò 1.251 (không hội tụ, tác tử) -> Lời dặn tiếng Anh (E7, 610)": [],
+ "Bộ dò 1.251 (không hội tụ, tác tử) -> Lấy mẫu (E9)": [],
+ "Bộ dò 1.251 (không hội tụ, tác tử) -> Câu mới / chạy thật (E11, 1.126)": [
+  "DrivingTest_0142_test_002_question_331_page_55_key_2_vqa.png",
+  "IQTest_0050_test_001_question_52_page_32_key_A_vqa.png"
+ ],
+ "Bộ dò 1.251 (không hội tụ, tác tử) -> MMMU-Pro giữ riêng (1.330)": [],
+ "Bộ dò 4B (400 phần thử) -> 4B giữ riêng (400)": []
+}

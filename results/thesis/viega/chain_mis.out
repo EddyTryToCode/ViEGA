@@ -1,0 +1,15 @@
+2026-11-14T12:45:24Z [mis] gemma session ended: hongminhquyn/vmmu-mm-gem has status "KernelWorkerStatus.CANCEL_REQUESTED"
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/hongminhquyn/vmmu-mm-mis
+2026-11-14T15:38:07Z [vmmu-mm-mis] vmmu-mm-mis: hongminhquyn/vmmu-mm-mis has status "KernelWorkerStatus.COMPLETE"
+results/thesis/kaggle_out/vmmu-mm-mis/thesis_runs: merged 917 new records into /home/host/vmmu-thesis/ViEGA/results/thesis/runs
+2026-11-14T15:38:18Z [vmmu-mm-mis] gen gate gate_E25_ministral_SC1.json: {"run": "E25/ministral/SC1", "n": 30, "parsed": 29, "reasoning": 0, "ok": true}
+2026-11-14T15:38:18Z [vmmu-mm-mis] E23/glm46v/SC1: 917 traces
+2026-11-14T15:38:18Z [vmmu-mm-mis] E25/ministral/SC1: 917 traces
+2026-11-14T15:38:18Z [vmmu-mm-mis] E20/thinking4b/SC1: 917 traces
+mis 917 traces, 917 jobs 
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/hongminhquyn/vmmu-mms14-mis-bundle
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/hongminhquyn/vmmu-mms14-mis
+2026-11-14T16:50:45Z [vmmu-mm-mis] vmmu-mms14-mis: hongminhquyn/vmmu-mms14-mis has status "KernelWorkerStatus.COMPLETE"
+2026-11-14T16:53:19Z [vmmu-mm-mis] states gate mis: {"n": 30, "brace": 30, "finite": 30, "toks": [" {"], "brace_ok": true, "finite_ok": true, "ok": true, "mode": ["", "float16"]}
+2026-11-14T16:53:25Z [vmmu-mm-mis] states mis: 917 files
+2026-11-14T16:53:25Z [vmmu-mm-mis] done

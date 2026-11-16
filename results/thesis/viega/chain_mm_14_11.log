@@ -1,0 +1,65 @@
+2026-11-14T07:28:02Z [vmmu-mm-gem4b] vmmu-mm-gem4b: hongminhquyn/vmmu-mm-gem4b has status "KernelWorkerStatus.COMPLETE"
+results/thesis/kaggle_out/vmmu-mm-gem4b/thesis_runs: merged 288 new records into /home/host/vmmu-thesis/ViEGA/results/thesis/runs
+2026-11-14T07:28:12Z [vmmu-mm-gem4b] gen gate gate_E20_thinking4b_SC1.json: {"run": "E20/thinking4b/SC1", "n": 30, "parsed": 30, "reasoning": 30, "ok": true}
+2026-11-14T07:28:12Z [vmmu-mm-gem4b] gen gate gate_E24_gemma4_SC1.json: {"run": "E24/gemma4/SC1", "n": 0, "parsed": 0, "reasoning": 0, "ok": false}
+2026-11-14T07:28:12Z [vmmu-mm-gem4b] E20/thinking4b/SC1: 917 traces
+2026-11-14T07:28:12Z [vmmu-mm-gem4b] gem: generation gate failed or missing, no states
+m4r 917 traces, 288 jobs (skipped 629 with states)
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/hongminhquyn/vmmu-mms14-m4r-bundle
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/hongminhquyn/vmmu-mms14-m4r
+2026-11-14T07:59:03Z [vmmu-mm-gem4b] vmmu-mms14-m4r: hongminhquyn/vmmu-mms14-m4r has status "KernelWorkerStatus.COMPLETE"
+2026-11-14T07:59:38Z [vmmu-mm-gem4b] states gate m4r: {"n": 30, "brace": 30, "finite": 30, "toks": [" {"], "brace_ok": true, "finite_ok": true, "ok": true}
+2026-11-14T07:59:39Z [vmmu-mm-gem4b] states m4r: 288 files
+2026-11-14T07:59:39Z [vmmu-mm-gem4b] done
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/hongminhquyn/vmmu-mm-gem
+2026-11-14T08:12:08Z [vmmu-mm-gem] vmmu-mm-gem: hongminhquyn/vmmu-mm-gem has status "KernelWorkerStatus.COMPLETE"
+results/thesis/kaggle_out/vmmu-mm-gem/thesis_runs: merged 0 new records into /home/host/vmmu-thesis/ViEGA/results/thesis/runs
+2026-11-14T08:12:12Z [vmmu-mm-gem] gen gate gate_E24_gemma4_SC1.json: {"run": "E24/gemma4/SC1", "n": 0, "parsed": 0, "reasoning": 0, "ok": false}
+2026-11-14T08:12:12Z [vmmu-mm-gem] E20/thinking4b/SC1: 917 traces
+2026-11-14T08:12:12Z [vmmu-mm-gem] gem: generation gate failed or missing, no states
+2026-11-14T08:12:12Z [vmmu-mm-gem] nothing to read
+2026-11-14T10:48:15Z [vmmu-mm-gem] vmmu-mm-gem: hongminhquyn/vmmu-mm-gem has status "KernelWorkerStatus.ERROR"
+2026-11-14T10:48:17Z [vmmu-mm-gem] E20/thinking4b/SC1: 917 traces
+2026-11-14T10:48:17Z [vmmu-mm-gem] gem: generation gate failed or missing, no states
+2026-11-14T10:48:17Z [vmmu-mm-gem] nothing to read
+2026-11-14T10:54:54Z [vmmu-mm-glm] vmmu-mm-glm: hongminhquyn/vmmu-mm-glm has status "KernelWorkerStatus.COMPLETE"
+results/thesis/kaggle_out/vmmu-mm-glm/thesis_runs: merged 917 new records into /home/host/vmmu-thesis/ViEGA/results/thesis/runs
+2026-11-14T10:55:04Z [vmmu-mm-glm] gen gate gate_E23_glm46v_SC1.json: {"run": "E23/glm46v/SC1", "n": 30, "parsed": 21, "reasoning": 30, "ok": true}
+2026-11-14T10:55:04Z [vmmu-mm-glm] E23/glm46v/SC1: 917 traces
+2026-11-14T10:55:04Z [vmmu-mm-glm] E20/thinking4b/SC1: 917 traces
+glm 917 traces, 917 jobs 
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/hongminhquyn/vmmu-mms14-glm-bundle
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/hongminhquyn/vmmu-mms14-glm
+2026-11-14T12:37:05Z [vmmu-mm-glm] vmmu-mms14-glm: hongminhquyn/vmmu-mms14-glm has status "KernelWorkerStatus.CANCEL_ACKNOWLEDGED"
+2026-11-14T12:37:06Z [vmmu-mm-glm] states glm: 0 files
+2026-11-14T12:37:06Z [vmmu-mm-glm] done
+Kernel version 2 successfully pushed.  Please check progress at https://www.kaggle.com/code/hongminhquyn/vmmu-mms14-glm
+2026-11-14T12:45:24Z [mis] gemma session ended: hongminhquyn/vmmu-mm-gem has status "KernelWorkerStatus.CANCEL_REQUESTED"
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/hongminhquyn/vmmu-mm-mis
+2026-11-14T15:38:07Z [vmmu-mm-mis] vmmu-mm-mis: hongminhquyn/vmmu-mm-mis has status "KernelWorkerStatus.COMPLETE"
+results/thesis/kaggle_out/vmmu-mm-mis/thesis_runs: merged 917 new records into /home/host/vmmu-thesis/ViEGA/results/thesis/runs
+2026-11-14T15:38:18Z [vmmu-mm-mis] gen gate gate_E25_ministral_SC1.json: {"run": "E25/ministral/SC1", "n": 30, "parsed": 29, "reasoning": 0, "ok": true}
+2026-11-14T15:38:18Z [vmmu-mm-mis] E23/glm46v/SC1: 917 traces
+2026-11-14T15:38:18Z [vmmu-mm-mis] E25/ministral/SC1: 917 traces
+2026-11-14T15:38:18Z [vmmu-mm-mis] E20/thinking4b/SC1: 917 traces
+mis 917 traces, 917 jobs 
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/hongminhquyn/vmmu-mms14-mis-bundle
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/hongminhquyn/vmmu-mms14-mis
+2026-11-14T16:50:45Z [vmmu-mm-mis] vmmu-mms14-mis: hongminhquyn/vmmu-mms14-mis has status "KernelWorkerStatus.COMPLETE"
+2026-11-14T16:52:13Z [sc2] slots: mis states KernelWorkerStatus.COMPLETE, glm states KernelWorkerStatus.RUNNING
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/hongminhquyn/vmmu-mm-sc2
+2026-11-14T16:53:19Z [vmmu-mm-mis] states gate mis: {"n": 30, "brace": 30, "finite": 30, "toks": [" {"], "brace_ok": true, "finite_ok": true, "ok": true, "mode": ["", "float16"]}
+2026-11-14T16:53:25Z [vmmu-mm-mis] states mis: 917 files
+2026-11-14T16:53:25Z [vmmu-mm-mis] done
+2026-11-14T21:00:35Z [glm-states] hongminhquyn/vmmu-mms14-glm has status "KernelWorkerStatus.COMPLETE"
+2026-11-14T21:03:42Z [glm-states] states gate glm: {"n": 30, "brace": 30, "finite": 30, "toks": [" {"], "brace_ok": true, "finite_ok": true, "ok": true, "mode": ["", "float16"]}
+2026-11-14T21:03:49Z [glm-states] states glm: 917 files
+2026-11-14T21:04:42Z [sc2] vmmu-mm-sc2: KernelWorkerStatus.COMPLETE
+results/thesis/kaggle_out/vmmu-mm-sc2/thesis_runs: merged 265 new records into /home/host/vmmu-thesis/ViEGA/results/thesis/runs
+2026-11-14T21:04:51Z [sc2] gate {"run": "E22/thinking/SC2", "n": 30, "parsed": 30, "reasoning": 30, "ok": true}
+2026-11-14T21:04:51Z [sc2] SC2 new traces: 265
+2026-11-14T21:06:11Z [finish] 2026-11-14T16:53:25Z [vmmu-mm-mis] states mis: 917 files 2026-11-14T21:03:49Z [glm-states] states glm: 917 files 
+[finish] GLM bare-letter items with states: 277 | frame used the letter: 277 | frame used '?': 0
+2026-11-14T21:10:34Z [finish] scored (main rule): exit 0
+2026-11-14T21:14:52Z [finish] scored (strict sensitivity): exit 0
+2026-11-14T21:14:52Z [finish] done: results/thesis/tables/viega/mm_14_11.md and mm_14_11_strict.md

@@ -1,0 +1,131 @@
+tool pre
+tool end
+tool entropy
+tool token
+tool pre
+tool end
+tool entropy
+tool token
+tool pre
+tool end
+tool entropy
+tool token
+tool pre
+tool end
+tool entropy
+tool token
+tool pre
+tool end
+tool entropy
+tool token
+{'model': 'Qwen3-VL-8B-Thinking', 'n': 917, 'ece': 0.04892586819811449, 'levels': [(0.5812431842966194, 0.07692307692307693), (0.9029443838604144, 0.17632850241545894), (0.9989094874591058, 0.21615720524017468)]}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Qwen3-VL-4B-Thinking rows 914 skipped (no '{' or non-finite) 3
+tool pre
+tool end
+tool entropy
+tool token
+tool pre
+tool end
+tool entropy
+tool token
+tool pre
+tool end
+tool entropy
+tool token
+tool pre
+tool end
+tool entropy
+tool token
+tool pre
+tool end
+tool entropy
+tool token
+{'model': 'Qwen3-VL-4B-Thinking', 'n': 914, 'ece': 0.04748505870076542, 'levels': [(0.5109409190371991, 0.07708779443254818), (0.7472647702407003, 0.1800878477306003), (0.9223194748358862, 0.27283511269276395)]}
+tool pre
+tool end
+tool entropy
+tool token
+tool pre
+tool end
+tool entropy
+tool token
+tool pre
+tool end
+tool entropy
+tool token
+tool pre
+tool end
+tool entropy
+tool token
+tool pre
+tool end
+tool entropy
+tool token
+{'model': 'Qwen3-VL-8B-Instruct', 'n': 896, 'ece': 0.04164718224640951, 'levels': [(0.2421875, 0.055299539170506916), (0.5323660714285714, 0.18238993710691823), (0.7131696428571429, 0.27543035993740217)]}
+GLM-4.6V-Flash (suy nghĩ dài) rows 916 skipped (no '{' or non-finite) 1
+tool pre
+tool end
+tool entropy
+tool token
+tool pre
+tool end
+tool entropy
+tool token
+tool pre
+tool end
+tool entropy
+tool token
+tool pre
+tool end
+tool entropy
+tool token
+tool pre
+tool end
+tool entropy
+tool token
+{'model': 'GLM-4.6V-Flash', 'n': 916, 'ece': 0.04097908115758208, 'levels': [(0.22161572052401746, 0.08866995073891626), (0.574235807860262, 0.17680608365019013), (0.8460698689956332, 0.2658064516129032)]}
+Ministral 3 8B Instruct (không suy nghĩ dài) rows 894 skipped (no '{' or non-finite) 23
+tool pre
+tool end
+tool entropy
+tool token
+tool pre
+tool end
+tool entropy
+tool token
+tool pre
+tool end
+tool entropy
+tool token
+tool pre
+tool end
+tool entropy
+tool token
+tool pre
+tool end
+tool entropy
+tool token
+{'model': 'Ministral 3 8B Instruct', 'n': 894, 'ece': 0.04704721272050833, 'levels': [(0.01901565995525727, 0.11764705882352941), (0.19015659955257272, 0.15294117647058825), (0.37360178970917224, 0.25449101796407186)]}
+# Năm mô hình: bảng phụ (docs/plan_khac_ho_14_11.md)
+
+## Trên cùng 870 câu Chấm mà cả năm mô hình đều có trạng thái (mô tả)
+
+| Mô hình | Mô hình đúng | Entropy | Dò-sau | Tác tử | Gửi Gemini để đi 75% quãng: tác tử / ngẫu nhiên |
+|---|---|---|---|---|---|
+| Qwen3-VL-8B-Thinking | 0.787 | 0.747 | 0.808 | 0.816 | 38% / 75% |
+| Qwen3-VL-4B-Thinking | 0.687 | 0.666 | 0.848 | 0.851 | 39% / 75% |
+| Qwen3-VL-8B-Instruct | 0.616 | 0.549 | 0.816 | 0.806 | 44% / 75% |
+| GLM-4.6V-Flash | 0.671 | 0.743 | 0.754 | 0.771 | 45% / 75% |
+| Ministral 3 8B Instruct | 0.505 | 0.647 | 0.739 | 0.752 | 56% / 75% |
+
+## Từ chối có bảo đảm và ECE của tác tử (khám phá; ngưỡng Clopper–Pearson 95% đặt trên 4 phần, áp cho phần còn lại)
+
+| Mô hình | Câu | ECE | Mức 10%: giữ / sai | Mức 20%: giữ / sai | Mức 30%: giữ / sai |
+|---|---|---|---|---|---|
+| Qwen3-VL-8B-Thinking | 917 | 0.049 | 0.58 / 0.077 | 0.90 / 0.176 | 1.00 / 0.216 |
+| Qwen3-VL-4B-Thinking | 914 | 0.047 | 0.51 / 0.077 | 0.75 / 0.180 | 0.92 / 0.273 |
+| Qwen3-VL-8B-Instruct | 896 | 0.042 | 0.24 / 0.055 | 0.53 / 0.182 | 0.71 / 0.275 |
+| GLM-4.6V-Flash | 916 | 0.041 | 0.22 / 0.089 | 0.57 / 0.177 | 0.85 / 0.266 |
+| Ministral 3 8B Instruct | 894 | 0.047 | 0.02 / 0.118 (vượt) | 0.19 / 0.153 | 0.37 / 0.254 |
+

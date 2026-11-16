@@ -1,52 +1,91 @@
-# Việc cần làm để hoàn thiện khóa luận (cập nhật 19/10/2026)
+# Việc cần làm trước khi nộp (cập nhật 13/11/2026, theo "Quy định thực hiện KLTN")
 
-Mở tệp này trong VS Code: bấm vào đường dẫn để mở đúng tệp (có số dòng thì nhảy thẳng tới dòng đó).
-Sau khi sửa tệp `.tex`, biên dịch lại bằng lệnh ở cuối tệp.
+Tệp này đi kèm gói Overleaf. Bản PDF hiện tại biên dịch sạch (74 trang; thân bài chương 1–6 khoảng 46 trang, trong khoảng 35–75 trang của quy định). Slide bảo vệ 49 trang: 17 trang chính cho 12–15 phút trình bày (theo quy định) và 32 trang dự phòng. Slide bìa đang ghi ngày 13/11/2026 (buổi báo cáo); đổi lại ngày khi bảo vệ (`\date` trong `slides/bao_ve.tex`).
 
-## A. Bắt buộc trước khi nộp
+## Cách biên dịch trên Overleaf
 
-| # | Việc | Mở tệp này | Làm gì | Thời gian |
-|---|---|---|---|---|
-| 1 | Viết lời cảm ơn | [content/loi_cam_on.tex](content/loi_cam_on.tex#L8) | Xóa dòng `\todo{...}`, tự viết lời cảm ơn TS. Nguyễn Việt Hà, ThS. Nguyễn Thị Thùy Linh, Khoa/Viện, gia đình, bạn gán nhãn. **Không dùng AI.** | 20 phút |
-| 2 | Điền tổng chi phí | [content/chuong5.tex](content/chuong5.tex#L15) | Thay `\todo{...}` bằng tổng USD. Gemini: **$9,54** theo [spend_ledger.jsonl](../results/thesis/spend_ledger.jsonl). Cộng thêm tiền thuê GPU: xem trang Billing trên vast.ai. | 10 phút |
-| 3 | Khai báo mức độ dùng AI | [content/phu_luc.tex](content/phu_luc.tex#L16) | Viết trung thực: chương nào bạn tự viết lại, chương nào chỉ sửa nhẹ, bạn đã kiểm tra những gì. | 30 phút |
-| 4 | Viết lại theo giọng văn của bạn | [chuong1.tex](content/chuong1.tex) · [chuong2.tex](content/chuong2.tex) · [chuong6.tex](content/chuong6.tex) | Đọc từng đoạn, diễn đạt lại bằng lời của mình. Giữ nguyên số liệu và `\cite`. | 1–2 ngày |
-| 5 | Kiểm tra bìa | [content/cover.tex](content/cover.tex#L31) · [content/cover2.tex](content/cover2.tex#L31) | Kiểm tra ngành ("Trí tuệ nhân tạo"). Nếu trường yêu cầu mã sinh viên: tài liệu handoff ghi **23020421**, xác nhận rồi báo mình điền. | 5 phút |
-| 6 | Hỏi Khoa về quy định dùng AI | [GHI_CHU_BAN_NHAP.md](GHI_CHU_BAN_NHAP.md) (mục "Đạo văn và sử dụng AI") | Hỏi Khoa hoặc giảng viên hướng dẫn về quy định dùng AI và ngưỡng kiểm tra trùng lặp. | 1 email |
-| 7 | Đọc lại toàn bộ bản PDF | [main.pdf](main.pdf) · [slides/slides.pdf](slides/slides.pdf) | Đánh dấu chỗ sai hoặc khó hiểu, gửi mình số trang. | 2–3 giờ |
-| 8 | Rút gọn slide để bảo vệ | [slides/slides.tex](slides/slides.tex) | Báo mình thời lượng trình bày (ví dụ 15 phút). Mình sẽ chọn khoảng 20 slide chính, phần còn lại chuyển vào phụ lục. | báo mình |
+- **Đồ án**
+  - Tệp chính là `main.tex`, trình biên dịch **pdfLaTeX** (dùng gói `vietnam`).
+  - Đặt trong Menu → Settings → Compiler.
+- **Slide**
+  - Đổi Main document thành `slides/bao_ve.tex`, vẫn dùng **pdfLaTeX**.
+  - Không dùng XeLaTeX, vì XeLaTeX làm mất dấu tiếng Việt với gói `vietnam`.
+- **Chỗ cần bổ sung**: các ô `[CẦN BỔ SUNG: ...]` màu đỏ trong PDF; trong mã nguồn chúng là lệnh `\todo{...}`.
 
-## B. Gán nhãn (nên làm, xóa được hạn chế lớn nhất của khóa luận)
+## A. Bắt buộc
 
-| # | Việc | Mở tệp này | Làm gì | Thời gian |
-|---|---|---|---|---|
-| 9 | Gửi gói gán nhãn cho bạn cùng lớp | [handoff/for_classmate_annotation.zip](../../handoff/for_classmate_annotation.zip) · hướng dẫn: [HUONG_DAN.md](../../handoff/classmate/HUONG_DAN.md) | Gửi zip cho một bạn **chưa xem nhãn của mình**. Bạn ấy gán 30 câu độc lập rồi gửi lại tệp CSV. | bạn ấy mất 2–3 giờ |
-| 10 | Nhận CSV và tính κ | Lưu CSV vào [diagnosis/annotations_v2/exports/](../diagnosis/annotations_v2/exports/) | Báo mình. Mình sẽ tính κ và điền vào [chuong3.tex](content/chuong3.tex#L112) cùng Chương 6. | 10 phút |
-| 11 | (Tùy chọn) Gán lại 30 câu để đo độ ổn định | [annotator.html](../diagnosis/annotations_v2/annotator.html) · danh sách câu: [manifest.csv](../diagnosis/annotations_v2/manifest.csv) (cột `reannotation`) | Dùng tên người gán `quyen_r2`, xuất CSV vào `exports/`. Lưu ý: bạn đã thấy nhãn đề xuất, nên đây chỉ đo độ ổn định của chính bạn. | 1,5 giờ |
+| # | Việc | Tệp | Ghi chú |
+|---|---|---|---|
+| 1 | Sửa lời cảm ơn bằng lời của bạn | `content/loi_cam_on.tex` | Đã có bản chung chung (thầy Hà, cô Linh, Viện Trí tuệ nhân tạo, gia đình, bạn bè); thêm người bạn muốn cảm ơn. |
+| 2 | Khai báo mức độ dùng AI | `content/phu_luc.tex` (ô đỏ thứ hai) | Ghi trung thực chương nào tự viết lại, chương nào chỉ sửa, đã kiểm tra những gì. |
+| 3 | Tự kiểm lại các câu đã sửa nhãn | `content/phu_luc.tex` (ô đỏ thứ nhất) | Danh sách ở `results/thesis/viega/label_audit_v1_0.json` trong kho mã. Đây là các câu kết luận "ĐÁP ÁN CHUẨN SAI": 15 câu VMMU, 103 câu EXAMS-V. Ưu tiên 15 câu VMMU (tiếng Việt). |
+| 4 | Viết lại bằng giọng văn của bạn | `content/chuong1.tex`, `chuong2.tex`, `chuong6.tex`, `tom_tat.tex` | Giữ nguyên số liệu và `\cite`. Đây cũng là cách tốt nhất để giảm rủi ro khi bị kiểm tra văn bản do AI viết. |
+| 5 | Kiểm tra trùng lặp trước khi nộp | Cả bản PDF | Xem mục C. |
+| 6 | Đổi ngày trên slide bìa nếu ngày bảo vệ khác 13/11 | `slides/bao_ve.tex` (dòng `\date`) | |
+| 7 | Kiểm tra bìa (ngành, mã sinh viên) | `content/cover.tex`, `content/cover2.tex` | |
+| 8 | Kiểm tra mình có thuộc chương trình chất lượng cao / chuẩn quốc tế không | `main.tex` | Theo quy định, chỉ các chương trình này phải có phụ bìa và tóm tắt tiếng Anh (ABSTRACT, khoảng 360 từ). Hiện chỉ có `TÓM TẮT` tiếng Việt. |
+| 8b | Ký tên ở lời cam đoan khi in | `content/loi_cam_doan.tex` | Quy định yêu cầu sinh viên ký. |
 
-## C. Tùy chọn
+## B. Nên làm
 
-| # | Việc | Mở tệp này | Làm gì | Thời gian |
-|---|---|---|---|---|
-| 12 | Đường dẫn GitHub | [content/phu_luc.tex](content/phu_luc.tex#L24) | Nếu công khai mã: điền URL. Trước khi công khai, báo mình quét khóa bí mật. | 5 phút |
-| 13 | Tên ViEGA | [content/thuat_ngu.tex](content/thuat_ngu.tex) · [content/chuong4.tex](content/chuong4.tex) | Giữ ViEGA như tên dự án, hay đổi nghĩa viết tắt (vì tác tử không còn "tìm bằng chứng")? Báo mình quyết định. | quyết định |
-| 14 | Hội nghị của bài BlindTest | [refs.bib](refs.bib) (mục `rahmanzadehgervi2024vision`) | Đang ghi là bản arXiv vì chưa xác nhận được hội nghị. Nếu biết bài đã đăng ở đâu, sửa lại. | 5 phút |
-| 15 | ~~Chạy bổ sung 3 can thiệp chưa chạy~~ **Đã xong 19/10** | Kết quả: [interventions_i134.md](../results/thesis/tables/viega/interventions_i134.md) · đã cập nhật Chương 3, 5, 6, tóm tắt, slide | Không còn việc. | – |
-| 16 | Commit lên git | thư mục [ViEGA/](../) | Báo "commit" là mình làm. Chưa đẩy lên GitHub nếu bạn chưa yêu cầu. | 1 phút |
+| # | Việc | Tệp |
+|---|---|---|
+| 9 | Có người gán thứ hai độc lập cho 30 câu để tính hệ số κ; nếu không có, xóa ô đỏ và giữ phần nói về điểm này trong mục Hạn chế | `content/phu_luc_chan_doan.tex` (Mục A.1) |
+| 10 | Điền đường dẫn GitHub nếu công khai mã; trước đó nhờ quét khóa bí mật | `content/phu_luc.tex` (ô đỏ cuối) |
+| 11 | Đọc lại toàn bộ PDF, đánh dấu chỗ khó hiểu | `main.pdf` |
 
-## Đã xong (để tham khảo)
+## C. Kiểm tra trùng lặp và AI
 
-- Tên cán bộ hướng dẫn và đồng hướng dẫn: bìa phụ, lời cam đoan, slide.
-- Bỏ mã chữ cái; tên gọi chuẩn ở [content/ky_hieu.tex](content/ky_hieu.tex).
-- Ảnh ví dụ cho mọi slide có ví dụ; slide ý định ban đầu, chỗ thất bại, lý do đổi tên đề tài.
-- Phần cấu tạo bộ dò (Mục 4.4) và các kết luận có dẫn chứng (39 tài liệu, đều đã đối chiếu trên arXiv).
-- Chạy bổ sung Nhắc chốt đáp án, Tự đọc chữ, Tự phóng to (Kaggle, 19/10); kiểm định giả thuyết "khớp nhóm lỗi": không đạt.
-- Đo gián tiếp tần suất kiến thức: [scripts/knowledge_freq_proxy.py](../scripts/knowledge_freq_proxy.py) → [knowledge_frequency_proxy.md](../results/thesis/tables/knowledge_frequency_proxy.md).
+- **DoIT**
+  - Đây là hệ thống kiểm tra trùng lặp và chính tả do Khoa CNTT, Trường ĐH Công nghệ phát triển, dùng cho khóa luận và luận văn ở ĐHQGHN.
+  - **Quy định thực hiện KLTN của trường: phần trùng hợp không quá 20%**, và phần trùng phải có trích dẫn nguồn; kiểm lại bằng phần mềm sau khi sửa.
+- **Turnitin / iThenticate**
+  - Nhiều trường dùng; bộ phát hiện văn bản AI của Turnitin hiện không hỗ trợ tiếng Việt.
+  - Không nên dựa vào việc đó: quy định chung của Bộ GD&ĐT về dùng AI trong học tập và nghiên cứu đang được siết, nên phải khai báo trung thực (việc 2) và viết lại bằng giọng của mình (việc 4).
+- **Đã tự kiểm trong máy**
+  - Lặp nội bộ giữa các chương rất thấp: đoạn trùng dài nhất 24 từ, giữa tóm tắt và chương 1.
+  - Chương 2 diễn giải lại các bài gốc tiếng Anh, có trích dẫn ở mọi đoạn.
+  - Phần có thể bị tính trùng nhiều nhất là các mẫu cố định: lời cam đoan, bìa, danh mục tài liệu tham khảo. Thường các phần này được loại khi chấm.
+- **Không tự tải bản khóa luận lên các trang kiểm tra miễn phí trôi nổi**: có trang lưu văn bản lại, và lần kiểm chính thức sau đó sẽ báo trùng với chính bản của bạn.
 
-## Lệnh biên dịch
+## D0. Đã căn theo quy định và khóa luận tham khảo (13/11)
 
-```bash
-export PATH=~/.TinyTeX/bin/x86_64-linux:$PATH
-cd /home/host/vmmu-thesis/ViEGA/thesis && latexmk -pdf main
-cd slides && pdflatex slides.tex && pdflatex slides.tex
-```
+- Mở đầu viết lại đủ các mục quy định yêu cầu: tính cấp thiết; mục tiêu và câu hỏi; đối tượng và phạm vi; phương pháp; ý nghĩa khoa học và thực tiễn; đóng góp; bố cục.
+- Kết luận có thêm đoạn "Đánh giá kết quả đạt được".
+- Tóm tắt khoảng 370 từ, cỡ chữ 12pt, 4 cụm từ khóa (quy định: khoảng 360 từ, tối đa 4 từ khóa).
+- Lời cam đoan rút còn 5–10 dòng. Bảng thuật ngữ xếp theo ABC tiếng Việt. Tài liệu tham khảo chuyển sang xếp ABC theo họ tác giả (kiểu `plain`).
+- Danh xưng sửa thành PGS.TS. Nguyễn Việt Hà, như các khóa luận tham khảo cùng hướng dẫn.
+- Rút gọn độ dài từ 91 xuống 80 trang:
+  - Phụ lục A (hướng sửa tại chỗ ban đầu) từ 14 xuống 4 trang.
+  - Bỏ bảng liệt kê thư mục các đợt chạy và 10 dòng bảng nguồn không còn dùng.
+  - Chương 5 bỏ 3 bảng trùng hoặc phụ, giữ các con số trong lời văn.
+- Slide sắp lại theo cùng mạch với đồ án, 17 trang chính cho 12–15 phút:
+  - Thêm "Tính cấp thiết" và "Mục tiêu, câu hỏi, phạm vi".
+  - Gộp chẩn đoán thành một trang, ba hành động thành một trang, kiểm định lại và nhãn sai thành một trang.
+  - Các trang chi tiết chuyển sang dự phòng (DP 2–32); kịch bản viết lại.
+- Định dạng đã đạt sẵn: chữ 13pt, giãn dòng 1,3, lề 2,5/3/3/2 cm, đoạn cách 6pt, thụt đầu dòng 1 cm, số trang ở giữa chân trang, bảng có tiêu đề ở trên, hình có tiêu đề ở dưới.
+
+## D. Đã xong đêm 12–13/11
+
+- Kiểm mù 24 câu nghi sai của MMMU-Pro: 7 sai, 3 đúng, 5 hỏng, 9 chưa chắc. AUROC chỉ đổi khoảng +0,01; bảo đảm ở mức 20% hết vượt, mức 30% vẫn vượt. Tệp: `results/thesis/viega/label_audit_mmmu_12_11.json` trong kho mã. Đã ghi vào chương 3, 5, 6, phụ lục; slide 11, DP 9.
+- Từ chối có bảo đảm trên ba mô hình (khám phá): không vượt mức ở cả 3 mức; ECE 0,042–0,049. Đã ghi vào chương 5 (Mục 5.12) và slide 14.
+- Chi phí thời gian đo thật trên Kaggle 2×T4: một lời giải 50 giây, một lượt đọc 13 giây, nên tác tử gấp 1,26 lần so với self-consistency gấp 2, 3, 5 lần. Đã ghi vào chương 5 (Mục 5.14), slide 22, DP 15.
+- Slide (sửa lần hai, 13/11):
+  - Chẩn đoán lỗi tách thành 3 slide (4–6): khâu nào sai, sửa tại chỗ không được, từ phát hiện đến thiết kế; mỗi slide có biểu đồ và một kết luận.
+  - Slide 3 ghi rõ quy tắc chia tập.
+  - Slide 13 (công cụ chạy trên máy) viết lại bằng lời thường.
+  - Đặt lại tên mọi slide, mỗi tên một dòng.
+  - Slide "Bộ dò thấy gì" chuyển sang DP 18; slide "Vì sao giả thuyết 3 đạt" ở DP 17.
+  - Thêm slide 20 so với giải nhiều lần.
+  - Thêm slide 9 (bộ dò học thế nào, bao nhiêu, bao lâu) và slide 10 (vì sao AUROC, chênh AUROC đổi gì), DP 19 (phân bố môn, độ khó giữa các phần). Kịch bản viết lại cho 25 trang.
+- Chưa làm (không còn GPU: Kaggle hết hạn mức tuần, Modal còn rất ít, máy chỉ có GPU 4 GB): mô hình khác họ (GLM-4.1V), 288 câu còn lại của 4B, self-consistency nhiều lời giải hơn.
+
+## E. Đã xong (10–12/11)
+
+- Chương 3 viết lại theo hướng "lỗi nằm ở đâu và cần xử lý bằng gì":
+  - Hướng sửa tại chỗ ban đầu và việc đổi hướng chỉ còn 2 đoạn; chi tiết chuyển sang Phụ lục A.
+  - Thêm chẩn đoán theo hành động.
+- Chương 5: bảng "từ chẩn đoán đến thiết kế tác tử", mục chẩn đoán theo hành động, mục so với self-consistency (152 câu VMMU chạy trên Modal), mục ba mô hình.
+- Chương 1, chương 6 và tóm tắt cập nhật theo các kết quả mới.
+- Bảng thuật ngữ và ba bảng phụ lục chuyển sang `longtable`, hết tràn trang.
+- Slide: slide 4 "sửa tại chỗ không được, nên đổi hướng"; slide 19 "chẩn đoán theo hành động"; slide thử cải tiến chuyển sang dự phòng (DP 16). Kịch bản: `slides/KICH_BAN_BAO_VE.md`.

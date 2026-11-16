@@ -1,0 +1,27 @@
+# Khám phá sau khóa, chỉ Train + Val, không dùng để kết luận
+text+crop (C1)                         n= 96 alone 0.775 (Dò-sau 0.840, diff [-0.169;+0.042]) | agent 0.828 -> 0.886 +0.058 [+0.011;+0.114] | wrong when agree 0.176 / flip 0.786
+text+crop+desc (C2)                    n= 96 alone 0.744 (Dò-sau 0.840, diff [-0.197;+0.008]) | agent 0.828 -> 0.861 +0.033 [-0.004;+0.076] | wrong when agree 0.194 / flip 0.724
+desc instead of image, human (C3h)     n= 96 alone 0.724 (Dò-sau 0.840, diff [-0.219;-0.011]) | agent 0.828 -> 0.868 +0.040 [-0.003;+0.088] | wrong when agree 0.219 / flip 0.783
+desc instead of image, auto (C3a)      n=168 alone 0.767 (Dò-sau 0.827, diff [-0.156;+0.046]) | agent 0.810 -> 0.852 +0.042 [-0.005;+0.094] | wrong when agree 0.158 / flip 0.729
+self-describe (I5)                     n=175 alone 0.716 (Dò-sau 0.818, diff [-0.194;-0.015]) | agent 0.816 -> 0.836 +0.021 [-0.011;+0.054] | wrong when agree 0.188 / flip 0.621
+rerun same input                       n=174 alone 0.651 (Dò-sau 0.819, diff [-0.240;-0.092]) | agent 0.828 -> 0.828 -0.000 [-0.013;+0.015] | wrong when agree 0.248 / flip 0.649
+share of views that flip (>=2 views)   n=172 alone 0.829 (Dò-sau 0.828, diff [-0.093;+0.102]) | agent 0.822 -> 0.856 +0.034 [-0.014;+0.084] | wrong when agree 0.103 / flip 0.565
+text+crop (C1) base acc 0.646 view acc 0.74 n 96
+desc instead of image, auto (C3a) base acc 0.679 view acc 0.726 n 168
+
+bank: siglip rows 1160 train 589 val 35
+ cos 0-0.8: n=5 same key share 0.400
+ cos 0.8-0.9: n=22 same key share 0.182
+ cos 0.9-0.95: n=8 same key share 0.250
+ cos 0.95-0.98: n=0 same key share 0.000
+ cos 0.98-1.01: n=0 same key share 0.000
+M errors 542 share where Gemini gives the same wrong letter 0.131
+  Dò-sau AUROC all 0.783 without shared errors 0.804
+V errors 133 share where Gemini gives the same wrong letter 0.113
+  Dò-sau AUROC all 0.81 without shared errors 0.835
+
+learning curve, Dò-sau L24, Val AUROC M/V:
+  0.25 309 [0.742 0.801]
+  0.5 619 [0.744 0.837]
+  0.75 929 [0.755 0.834]
+  1.0 1239 [0.758 0.844]

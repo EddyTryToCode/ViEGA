@@ -25,9 +25,22 @@ from typing import Any, Awaitable, Callable, Dict, List, Optional, Protocol, Seq
 import numpy as np
 from sklearn.linear_model import LogisticRegression
 
-GRID = tuple(range(0, 13000, 1000))   # 0 = ask Gemini before thinking
+BUDGET_CAP = 12000   # token cap the memory traces were generated with (Qwen3-VL-8B runs); not a tuned threshold
+LOOP_MARGIN = 100    # a trace within this many tokens of the cap counts as "did not converge"
 STATE_LAYERS = (6, 12, 16, 20, 24, 28, 32, 36)   # layers stored by scripts/extract_states.py (index into H)
-LOOP_TOKENS = 11900
+
+
+def budget_grid(cap: int = BUDGET_CAP, steps: int = 12) -> tuple:
+    """Budgets the planner may choose: 0 (ask Gemini before thinking) and `steps` equal steps up to the cap."""
+    return tuple(round(cap * i / steps) for i in range(steps + 1))
+
+
+def loop_tokens(cap: int = BUDGET_CAP) -> int:
+    return cap - LOOP_MARGIN
+
+
+GRID = budget_grid()                  # (0, 1000, ..., 12000)
+LOOP_TOKENS = loop_tokens()           # 11900
 
 
 def logit(p):
@@ -76,9 +89,12 @@ class Percept:
 
 
 class Memory:
-    """Graded past episodes: self-assessment before thinking, trace length, Qwen correct, Gemini correct."""
+    """Graded past episodes: self-assessment before thinking, trace length, Qwen correct, Gemini correct.
+    `cap` is the token cap the traces were generated with; the planner's budgets and the "did not converge" label follow it,
+    so a new model only needs its memory traces generated with its own cap (no threshold to set by hand)."""
 
-    def __init__(self, sid, T, q, g, r_loop, r_wrong, source=None):
+    def __init__(self, sid, T, q, g, r_loop, r_wrong, source=None, cap: int = BUDGET_CAP):
+        self.cap = int(cap)
         self.sid = np.asarray(sid, dtype=object)
         self.T, self.q, self.g = (np.asarray(x, float) for x in (T, q, g))
         self.r_loop, self.r_wrong = np.asarray(r_loop, float), np.asarray(r_wrong, float)
@@ -104,19 +120,20 @@ class Memory:
 
     def save(self, path: Path) -> None:
         np.savez(path, sid=self.sid.astype(str), T=self.T, q=self.q, g=self.g, r_loop=self.r_loop, r_wrong=self.r_wrong,
-                 source=self.source.astype(str))
+                 source=self.source.astype(str), cap=self.cap)
 
     @classmethod
     def load(cls, path: Path) -> "Memory":
         z = np.load(path, allow_pickle=False)
-        return cls(z["sid"], z["T"], z["q"], z["g"], z["r_loop"], z["r_wrong"], z["source"])
+        cap = int(z["cap"]) if "cap" in z.files else BUDGET_CAP   # memories saved before the cap was stored: 12,000
+        return cls(z["sid"], z["T"], z["q"], z["g"], z["r_loop"], z["r_wrong"], z["source"], cap=cap)
 
 
 class PostCheck:
     """P(Qwen answer correct | it finished after T tokens, r_loop, r_wrong), fitted on finished memory episodes."""
 
     def __init__(self, memory: Memory):
-        fin = memory.T < LOOP_TOKENS
+        fin = memory.T < loop_tokens(memory.cap)
         self.m = LogisticRegression(max_iter=2000).fit(self._x(memory.T, memory.r_loop, memory.r_wrong)[fin], memory.q[fin])
 
     @staticmethod
@@ -139,7 +156,8 @@ class Plan:
 
 
 class Planner:
-    def __init__(self, memory: Memory, V: float, R: float, k: int = 200, grid: Sequence[int] = GRID):
+    def __init__(self, memory: Memory, V: float, R: float, k: int = 200, grid: Optional[Sequence[int]] = None):
+        grid = budget_grid(memory.cap) if grid is None else grid
         self.mem, self.V, self.R, self.k, self.grid = memory, float(V), float(R), int(k), tuple(grid)
         self.post = PostCheck(memory)
         self.qhat = self.post.p(memory.T, memory.r_loop, memory.r_wrong)
@@ -308,4 +326,4 @@ def load_agent(path: Path) -> tuple:
     cfg = json.loads((path / "agent.json").read_text(encoding="utf-8"))
     mem = Memory.load(path / "memory.npz")
     pr = cfg["prices"]
-    return probes, Planner(mem, pr["V"], pr["R"], pr.get("k", 200)), cfg
+    return probes, Planner(mem, pr["V"], pr["R"], pr.get("k", 200), cfg.get("grid")), cfg

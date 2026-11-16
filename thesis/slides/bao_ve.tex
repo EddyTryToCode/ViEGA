@@ -1,0 +1,1664 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+% Slide bảo vệ khóa luận (dựng từ chính bản khóa luận ../main.tex, 08/11/2026). Chi tiết ở phần Dự phòng (DP n), có mục lục bấm được.
+% Mọi con số lấy từ results/thesis/tables/viega/*.md; tên gọi từ ../content/ky_hieu.tex. Kịch bản nói: KICH_BAN_BAO_VE.md.
+% Biên dịch: pdflatex bao_ve.tex (2 lần).
+\usepackage[utf8]{vietnam}
+\usepackage{booktabs,multirow,array,tikz,pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,decorations.pathreplacing,fit}
+\usetheme{Madrid}
+\definecolor{uet}{RGB}{0,72,140}
+\definecolor{ok}{RGB}{20,120,60}
+\definecolor{bad}{RGB}{170,30,30}
+\definecolor{warn}{RGB}{190,110,0}
+\usecolortheme[named=uet]{structure}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\colorlet{tencolor}{uet}
+\newcommand{\ten}[1]{\textcolor{tencolor}{#1}}
+\addtobeamertemplate{frametitle}{\colorlet{tencolor}{white}}{}
+\addtobeamertemplate{block begin}{\colorlet{tencolor}{white}}{\colorlet{tencolor}{uet}}
+\addtobeamertemplate{block alerted begin}{\colorlet{tencolor}{white}}{\colorlet{tencolor}{uet}}
+\IfFileExists{../content/ky_hieu.tex}{\input{../content/ky_hieu}}{\input{content/ky_hieu}}% chạy được cả khi biên dịch trong slides/ lẫn từ thư mục gốc (Overleaf)
+\graphicspath{{fig/}{slides/fig/}}
+\newcommand{\pass}{\textcolor{ok}{\textbf{ĐẠT}}}
+\newcommand{\fail}{\textcolor{bad}{\textbf{KHÔNG ĐẠT}}}
+\newcommand{\phu}{\textcolor{warn}{\textbf{PHỤ}}}
+\newcommand{\src}[1]{\vfill\hfill{\tiny\color{gray}Nguồn: #1}}
+\newcommand{\Hoc}{\ten{Học}}
+\newcommand{\Chon}{\ten{Chọn}}
+\newcommand{\Cham}{\ten{Chấm}}
+% Thu bảng lại cho vừa cột, chỉ khi bảng rộng hơn cột (không phóng to bảng nhỏ)
+\newsavebox{\fitbox}
+\newcommand{\fitw}[1]{\sbox{\fitbox}{#1}\ifdim\wd\fitbox>\linewidth\resizebox{\linewidth}{!}{\usebox{\fitbox}}\else\usebox{\fitbox}\fi}
+
+\newcommand{\mocthoigian}{Bảo vệ khóa luận tốt nghiệp}
+\newcommand{\moc}[1]{\gdef\mocthoigian{#1}}
+\newif\ifdp
+\providecommand{\maintotal}{?}
+\makeatletter
+\newcommand{\ghitongchinh}{\immediate\write\@auxout{\gdef\string\maintotal{\the\c@framenumber}}}
+\makeatother
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{%
+  \begin{beamercolorbox}[wd=.3\paperwidth,ht=2.4ex,dp=1ex,center]{author in head/foot}%
+    \usebeamerfont{author in head/foot}\insertshortauthor~~(\insertshortinstitute)%
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.45\paperwidth,ht=2.4ex,dp=1ex,center]{title in head/foot}%
+    \usebeamerfont{title in head/foot}\scriptsize\textbf{\mocthoigian}%
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.25\paperwidth,ht=2.4ex,dp=1ex,right]{date in head/foot}%
+    \usebeamerfont{date in head/foot}\insertshortdate{}\hspace*{2em}\ifdp\hyperlink{mucluc-dp}{DP~1~\insertframenumber}\else\insertframenumber{} / \maintotal\fi\hspace*{2ex}%
+  \end{beamercolorbox}}%
+  \vskip0pt}
+
+% Dải 4 ô: giả định -> phép thử -> kết quả -> quyết định
+\newcommand{\chuoi}[4]{%
+\begin{center}
+\begin{tikzpicture}[cell/.style={draw, rounded corners, align=left, text width=3.0cm, minimum height=1.45cm, inner sep=3pt, font=\scriptsize, anchor=north west},
+  arr/.style={-{Stealth[length=2mm]}, thick, gray}]
+\node[cell, fill=uet!8, draw=uet] (a) at (0,0) {\textbf{\color{uet}Giả định}\\#1};
+\node[cell, fill=gray!8, draw=gray] (b) at (3.45,0) {\textbf{Phép thử}\\#2};
+\node[cell, fill=warn!10, draw=warn] (c) at (6.9,0) {\textbf{\color{warn}Kết quả}\\#3};
+\node[cell, fill=ok!8, draw=ok] (d) at (10.35,0) {\textbf{\color{ok}Quyết định}\\#4};
+\draw[arr] (a.east)--(b.west); \draw[arr] (b.east)--(c.west); \draw[arr] (c.east)--(d.west);
+\end{tikzpicture}
+\end{center}}
+
+\tikzset{st/.style={draw, rounded corners, fill=#1!8, draw=#1, align=left, text width=2.42cm, minimum height=2.9cm, inner sep=3pt, font=\tiny, anchor=north west}}
+
+
+\title[Bảo vệ khóa luận]{Nghiên cứu chẩn đoán lỗi và xây dựng tác tử tự đánh giá độ tin cậy cho mô hình suy luận đa phương thức trên đề thi tiếng Việt và tiếng Anh}
+\subtitle{Khóa luận tốt nghiệp}
+\author[Hoàng Minh Quyền]{Hoàng Minh Quyền}
+\institute[UET--VNU]{Cán bộ hướng dẫn: PGS.TS. Nguyễn Việt Hà\\Cán bộ đồng hướng dẫn: ThS. Nguyễn Thị Thùy Linh\\[2mm]Trường Đại học Công nghệ, ĐHQGHN}
+\date[2026]{13/11/2026}
+
+\begin{document}
+
+\begin{frame}
+\moc{Bảo vệ khóa luận tốt nghiệp}
+\titlepage
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=need]{Tính cấp thiết: mô hình mở sai mà không biết mình sai}
+\moc{Mở đầu}
+\begin{columns}[T]
+\column{0.47\textwidth}
+\centering\textbf{\footnotesize Một câu VMMU: đề, hình, phương án nằm trong một ảnh}\\[1mm]
+\includegraphics[width=\linewidth]{song.jpg}\\[2mm]
+\scriptsize
+\fitw{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Độ chính xác, phần \Cham{} & VMMU & EXAMS-V & MMMU-Pro\\
+\midrule
+Qwen3-VL-8B-Thinking (tại chỗ) & 75,8\% & 71,0\%$^{*}$ & 55,6\%\\
+Gemini Flash (thương mại) & 95,0\% & -- & 84,0\%\\
+\bottomrule
+\end{tabular}}\\[0.5mm]
+\tiny $^{*}$theo đáp án chuẩn; nhiều đáp án chuẩn của EXAMS-V sai.
+\column{0.50\textwidth}
+\footnotesize
+\textbf{Bối cảnh}: mô hình mở có suy luận giải được đề thi trong ảnh, chạy tại chỗ: không tốn phí theo lượt, đề và bài làm không rời máy (luyện đề, hỗ trợ chấm bài).\\[1.5mm]
+\textbf{Vấn đề}: sai 24--44\% số câu mà \emph{không báo câu nào sai}. Xác suất đáp án của chính mô hình chỉ đạt AUROC 0,697.\\[1.5mm]
+\textbf{Khoảng trống}: các cách đo độ tin cậy chưa được so công bằng trên mô hình suy nghĩ dài, đề tiếng Việt in trong ảnh; và đáp án chuẩn của bộ đề cũng có thể sai.
+\begin{beamercolorbox}[wd=\linewidth,sep=4pt,rounded=true]{block body alerted}
+\scriptsize\textbf{Cần}: biết câu nào đáng ngờ, để chỉ gửi những câu đó cho mô hình mạnh hơn hoặc cho người kiểm tra.
+\end{beamercolorbox}
+\end{columns}
+\src{benchmark\_test\_02\_11; probe\_night 09/10}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=goal]{Mục tiêu, câu hỏi nghiên cứu và phạm vi}
+\moc{Mở đầu}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\footnotesize
+\textbf{Mục tiêu}: chẩn đoán lỗi của mô hình, rồi xây dựng tác tử tự đánh giá độ tin cậy từng câu trả lời và dùng nó để chọn hành động.\\[1.5mm]
+\begin{beamercolorbox}[wd=\linewidth,sep=4pt,rounded=true]{block body alerted}
+\scriptsize\textbf{RQ1.} Lỗi nằm ở mô hình hay bộ đề, và mỗi lỗi cần xử lý bằng gì?\\[0.5mm]
+\textbf{RQ2.} Chỉ từ bên trong mô hình, đo độ tin cậy tốt tới đâu? Tín hiệu nào tốt nhất?\\[0.5mm]
+\textbf{RQ3.} Dùng độ tin cậy để hành động (gửi kiểm, cấp ngân sách suy nghĩ, từ chối) có lợi hơn cách đơn giản không?
+\end{beamercolorbox}
+\column{0.47\textwidth}
+\scriptsize
+\textbf{Đối tượng}: Qwen3-VL-8B-Thinking; kiểm lại trên Qwen3-VL-4B-Thinking và 8B-Instruct.\\[1mm]
+\textbf{Phạm vi}: đề trắc nghiệm in trong ảnh (VMMU tiếng Việt; MMMU-Pro, EXAMS-V tiếng Anh); không huấn luyện lại mô hình; Gemini chỉ là nguồn kiểm được gọi; GPU phổ thông.\\[1mm]
+\textbf{Phương pháp}\\[0.5mm]
+\begin{tikzpicture}[b/.style={draw, rounded corners, fill=uet!8, draw=uet, font=\tiny, text width=1.55cm, minimum height=0.9cm, align=center}]
+\node[b] (a) at (0,0) {Chẩn đoán lỗi\\(RQ1)};
+\node[b, right=0.25cm of a] (b) {Xây dựng tác tử\\(RQ2)};
+\node[b, right=0.25cm of b, fill=ok!10, draw=ok] (c) {Đánh giá hành động\\(RQ3)};
+\draw[-{Stealth[length=1.5mm]}] (a)--(b); \draw[-{Stealth[length=1.5mm]}] (b)--(c);
+\end{tikzpicture}\\[1mm]
+Mọi phương pháp so trên cùng một bộ dữ liệu chia theo đề; kế hoạch và giả thuyết được viết, khóa lại trước khi chấm.
+\end{columns}
+\src{Chương 1 của khóa luận}
+\end{frame}
+
+%=====================================================
+\begin{frame}{Dữ liệu: ba bộ đề, chia theo đề thi, khóa trước khi chấm}
+\moc{Mở đầu}
+\begin{columns}[T]
+\column{0.56\textwidth}
+\scriptsize
+\fitw{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Phần} & \textbf{Tiếng Việt} & \textbf{Tiếng Anh} & \textbf{Dùng để}\\
+\midrule
+\Hoc{} & VMMU 436 câu (141 đề) & MMMU-Pro 930 & học bộ dò, bộ gộp\\
+\Chon{} & VMMU 206 câu (85 đề) & MMMU-Pro 300 & chọn lớp, công cụ, ngưỡng\\
+\Cham{} & VMMU 417 câu (114 đề) & EXAMS-V 500 & chấm \textbf{một lần} (02/11)\\
+ & & MMMU-Pro 500 (phụ) & \\
+\TapDuTru{} & & EXAMS-V 697 & kiểm định lại (07/11)\\
+\bottomrule
+\end{tabular}}\\[2mm]
+\textbf{Quy tắc chia} (viết trước, chạy bằng mã, không chọn tay; \emph{ngẫu nhiên theo đề, không cân theo môn hay độ khó}, xem \hyperlink{bk-mix}{DP~27}):
+\begin{itemize}
+\item \textbf{VMMU}: mỗi \emph{đề thi} nhận một số ngẫu nhiên cố định tính từ mã đề: 40\% số đề vào \Cham{}, 24\% vào \Chon{}, 36\% vào \Hoc{}. \Cham{} chỉ giữ câu \emph{chưa từng được giải} lúc phát triển.
+\item \textbf{MMMU-Pro}: câu đã dùng khi thăm dò vào \Hoc{}; câu còn lại xếp ngẫu nhiên cố định: 500 \Cham{} phụ, 300 \Chon{}, 130 \Hoc{}.
+\item \textbf{EXAMS-V} (chưa từng dùng): mọi câu đều là ảnh đề; 500 câu \Cham{} = cả 175 câu có hình vẽ trong đề (đồ thị, sơ đồ) + câu chỉ có chữ chia đều theo môn; 697 câu còn lại để dành.
+\end{itemize}
+\column{0.41\textwidth}
+\scriptsize
+\textbf{Vì sao chia theo đề, không theo câu?}\\
+Các câu cùng một đề giống nhau về trình bày và chủ đề. Chia theo câu thì bộ dò ``nhớ đề'': \DoSau{} trên VMMU trông như 0,824; chia theo đề chỉ còn 0,799.\\[2mm]
+\textbf{Thứ tự làm}\\[1mm]
+\begin{tikzpicture}[b/.style={draw, rounded corners, fill=uet!8, draw=uet, font=\tiny, minimum height=0.55cm, align=center}]
+\node[b] (h) at (0,0) {Học};
+\node[b, right=0.2cm of h] (c) {Chọn};
+\node[b, right=0.2cm of c, fill=warn!10, draw=warn] (k) {Khóa\\kế hoạch};
+\node[b, right=0.2cm of k, fill=ok!10, draw=ok] (t) {Chấm\\1 lần};
+\node[b, right=0.2cm of t, fill=ok!10, draw=ok] (r) {Dự trữ\\1 lần};
+\foreach \u/\v in {h/c,c/k,k/t,t/r} \draw[-{Stealth[length=1.5mm]}] (\u)--(\v);
+\end{tikzpicture}\\[2mm]
+Mọi lựa chọn chỉ làm trên \Hoc{} + \Chon{}; phần \Cham{} chỉ được chấm đúng một lần. Nhãn của mỗi câu: Qwen trả lời sai so với đáp án chuẩn.
+\end{columns}
+\src{src/thesis/bench.py, docs/benchmark\_02\_11.md; chi tiết: \hyperlink{bk-whole}{DP~26}}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=diag]{Chẩn đoán lỗi: thiếu kiến thức là chính, sửa tại chỗ không được}
+\moc{RQ1: chẩn đoán lỗi}
+\begin{columns}[T]
+\column{0.48\textwidth}
+\centering\footnotesize
+\textbf{Mô hình sai vì đâu?}\\
+{\scriptsize Đọc kỹ 58 lời giải sai (đáp án đã kiểm)}\\[1mm]
+\begin{tikzpicture}
+\begin{axis}[xbar, width=6.2cm, height=4.0cm, bar width=6pt, xmin=0, xmax=28, symbolic y coords={khac,chu,suy,lap,hinh,kt}, ytick=data,
+  yticklabels={Khác, Đọc sai chữ, Suy luận sai, Nghĩ không dứt, Đọc sai hình, Thiếu kiến thức}, tick label style={font=\scriptsize}, nodes near coords, nodes near coords style={font=\scriptsize},
+  enlarge y limits=0.12, axis x line*=bottom, axis y line*=left, xtick=\empty]
+\addplot[fill=warn!60] coordinates {(3,khac) (1,chu) (3,suy) (8,lap) (19,hinh) (24,kt)};
+\end{axis}
+\end{tikzpicture}\\[1mm]
+\raggedright\scriptsize \textbf{Thiếu kiến thức nhiều nhất}; đọc sai chữ trong ảnh hầu như không có.
+\column{0.48\textwidth}
+\centering\footnotesize
+\textbf{Sửa ngay lúc giải có được không?}\\
+{\scriptsize Thử 7 cách sửa trên cùng 65 câu sai}\\[1mm]
+\begin{tikzpicture}
+\begin{axis}[xbar, width=6.0cm, height=3.0cm, bar width=10pt, xmin=0, xmax=40, symbolic y coords={lai,tot}, ytick=data,
+  yticklabels={Chỉ giải lại, Cách sửa tốt nhất}, tick label style={font=\scriptsize}, nodes near coords={\pgfmathprintnumber{\pgfplotspointmeta}\%}, nodes near coords style={font=\scriptsize},
+  enlarge y limits=0.5, axis x line*=bottom, axis y line*=left, xtick=\empty]
+\addplot[fill=gray!50] coordinates {(15,lai) (31,tot)};
+\end{axis}
+\end{tikzpicture}\\[1mm]
+\raggedright\scriptsize Cách tốt nhất sửa được 31\% số câu sai, nhưng chỉ giải lại cũng sửa được 15\%; thử 7 cách cùng lúc thì mức chênh này \textbf{có thể chỉ do may}.
+\end{columns}
+\vfill
+\begin{beamercolorbox}[wd=\textwidth,sep=4pt,rounded=true]{block body example}
+\footnotesize\textbf{Vì vậy đổi hướng}: thiếu kiến thức thì trình bày đề khác đi cũng không bù được. Thay vì sửa, mô hình cần \emph{biết câu nào nó có thể sai}, rồi chọn cách xử lý.
+\end{beamercolorbox}
+\src{Chương 3, Phụ lục A; chi tiết: \hyperlink{diag1}{DP~2}, \hyperlink{diag2}{DP~3}}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=diag3]{Từ chẩn đoán đến thiết kế tác tử}
+\moc{RQ1: chẩn đoán lỗi}
+\scriptsize
+\centering
+\begin{tikzpicture}[f/.style={draw=warn, fill=warn!8, rounded corners, text width=5.0cm, minimum height=0.78cm, align=left, font=\scriptsize, inner sep=3pt},
+  d/.style={draw=ok, fill=ok!8, rounded corners, text width=5.6cm, minimum height=0.78cm, align=left, font=\scriptsize, inner sep=3pt}, arr/.style={-{Stealth[length=2mm]}, thick, gray}]
+\node[font=\scriptsize\bfseries, text=warn] at (0,0.75) {Chẩn đoán cho thấy};
+\node[font=\scriptsize\bfseries, text=ok] at (6.9,0.75) {Nên tác tử};
+\foreach \i/\a/\b in {
+ 0/{Sửa ngay lúc giải không hơn giải lại}/{Không tự sửa; chỉ cần biết câu nào đáng ngờ},
+ 1/{Lỗi nhiều nhất là thiếu kiến thức (24/58)}/{Gửi câu đáng ngờ cho mô hình biết nhiều hơn (Gemini), không dùng công cụ ``nhìn kỹ hơn''},
+ 2/{Lời giải nghĩ không dứt tới 12.000 token chỉ đúng khoảng 30\%}/{Đoán ngay khi vừa đọc đề để cấp ít token hoặc gửi đi luôn},
+ 3/{Che hình đi, chỉ đưa lại lời giải mô hình đã viết: 97\% câu vẫn ra cùng đáp án, tức đáp án do lời giải quyết định}/{Đọc trạng thái của mô hình ngay lúc chốt đáp án, khi lời giải đã xong},
+ 4/{Một phần ``lỗi'' là đáp án chuẩn sai}/{Kiểm nhãn trước khi học và chấm tác tử}} {
+  \node[f] (a\i) at (0,-\i*0.98) {\a};
+  \node[d] (b\i) at (6.9,-\i*0.98) {\b};
+  \draw[arr] (a\i.east)--(b\i.west);
+}
+\end{tikzpicture}\\[2mm]
+\raggedright Tác tử vì vậy có ba hành động: \textbf{gửi kiểm}, \textbf{cấp ngân sách suy nghĩ}, \textbf{từ chối có bảo đảm} (trang sau).
+\src{Chương 3, Mục 5.2 (Bảng 5.1); che hình: \hyperlink{bk-sees}{DP~7}}
+\end{frame}
+
+%=====================================================
+\begin{frame}{Tác tử tự đánh giá: hai thời điểm, rồi chọn hành động}
+\moc{RQ2: tự đánh giá}
+\centering
+\begin{tikzpicture}[font=\scriptsize,
+  box/.style={draw, rounded corners, align=center, inner sep=3pt, minimum height=0.8cm},
+  sen/.style={draw=uet, fill=uet!8, rounded corners, align=left, inner sep=2pt, text width=3.3cm, font=\tiny},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[box, fill=gray!10] (img) at (0,0) {Ảnh đề\\+ câu lệnh};
+\node[box, fill=gray!10, right=0.5cm of img] (read) {Qwen đọc đề};
+\node[box, fill=gray!10, right=0.5cm of read] (think) {Qwen nghĩ\\(trung vị $\approx$2.000 token)};
+\node[box, fill=gray!10, right=0.5cm of think] (ans) {Chốt\\``Đáp án: \{X\}''};
+\draw[arr] (img)--(read); \draw[arr] (read)--(think); \draw[arr] (think)--(ans);
+\node[sen, below=0.45cm of read, xshift=-0.6cm] (s1) {\textbf{\DoTruoc{}}: trạng thái lớp 24 ở token cuối của đề. \textit{Miễn phí.}};
+\node[sen, below=0.45cm of think] (s2) {\textbf{Entropy}, \textbf{chữ của lời giải}, \textbf{số token}. \textit{Miễn phí.}};
+\node[sen, below=0.45cm of ans, xshift=1.2cm] (s3) {\textbf{\DoSau{}} (lớp 24 ở dấu ``\{''), \textbf{tự chấm} (hỏi lại ``đúng hay sai''). \textit{1 lượt đọc lại.}};
+\draw[-{Stealth}, uet, dashed] (read.south)--(s1.north); \draw[-{Stealth}, uet, dashed] (think.south)--(s2.north); \draw[-{Stealth}, uet, dashed] (ans.south)--(s3.north);
+\node[box, fill=ok!10, draw=ok, below=0.45cm of s1, text width=3.0cm] (bud) {\textbf{Trước khi nghĩ}: cấp ngân sách hoặc chuyển ngay};
+\node[box, fill=warn!12, draw=warn, below=1.55cm of think, xshift=1.3cm, text width=4.4cm] (head) {\textbf{Bộ gộp}: kết hợp điểm của các công cụ $\Rightarrow$ xác suất sai \textbf{P(sai)}};
+\draw[arr, gray] (s1.south)--(bud.north); \draw[arr, gray] (s1.south east)--(head.north west); \foreach \s in {s2,s3} \draw[arr, gray] (\s.south)--(head);
+\node[box, fill=ok!10, draw=ok, below=0.5cm of head, xshift=-3.4cm, text width=2.4cm] (d1) {\textbf{Giữ}\\nếu P(sai) thấp};
+\node[box, fill=ok!10, draw=ok, below=0.5cm of head, text width=3.0cm] (d2) {\textbf{Kiểm bằng Gemini}\\$k\%$ câu rủi ro nhất};
+\node[box, fill=ok!10, draw=ok, below=0.5cm of head, xshift=3.4cm, text width=2.4cm] (d3) {\textbf{Từ chối}\\theo mức sai cho phép};
+\foreach \d in {d1,d2,d3} \draw[arr] (head)--(\d);
+\end{tikzpicture}\\[1mm]
+\scriptsize Mô hình ngoài chỉ là \emph{công cụ được gọi}; phần tự đánh giá chỉ dùng tín hiệu của Qwen. Giống bài toán ``học khi nào nhường cho chuyên gia'' \textcolor{gray}{(Madras 2018; Mozannar \& Sontag 2020)}.
+\\[1mm]{\scriptsize\textbf{Bộ dò học thế nào}: hồi quy logistic trên vectơ trạng thái ẩn 4.096 số, học trên 2.293 lời giải có nhãn, dưới 1 giây trên CPU; Qwen không bị huấn luyện lại (\hyperlink{learn}{DP~5}).}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=auroc]{Đo thế nào: AUROC và ý nghĩa cho quyết định}
+\moc{RQ2: tự đánh giá}
+\begin{columns}[T]
+\column{0.38\textwidth}
+\scriptsize
+\textbf{AUROC} = xác suất một câu \emph{sai} lấy ngẫu nhiên bị chấm rủi ro cao hơn một câu \emph{đúng} lấy ngẫu nhiên. 0,5 là đoán mò, 1 là tách hoàn hảo.\\[1.5mm]
+\textbf{Vì sao chọn AUROC}
+\begin{itemize}
+\item Đo đúng việc tác tử cần: \emph{xếp câu đáng ngờ lên đầu}.
+\item Không phụ thuộc ngưỡng: ngưỡng đặt sau, theo ngân sách gửi kiểm hay mức sai cho phép.
+\item Không phụ thuộc tỉ lệ sai: so được giữa bộ đề, mô hình đúng 56\% hay 84\%.
+\end{itemize}
+Ngoài AUROC, khóa luận báo thêm vài thước đo về xác suất (\hyperlink{bk-defs}{DP~29}).
+\column{0.59\textwidth}
+\centering\scriptsize
+\textbf{Cùng 1.612 câu (VMMU + EXAMS-V), Qwen sai 17,5\%}\\[1mm]
+\fitw{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& & \textbf{Gửi kiểm 30\%} & \multicolumn{2}{c}{\textbf{Giữ 70\% câu tự tin nhất}}\\
+\textbf{Tín hiệu} & \textbf{AUROC} & \textbf{câu sai bắt được} & \textbf{đúng} & \textbf{sai lọt / 1.000}\\
+\midrule
+Không tự đánh giá (ngẫu nhiên) & 0,500 & 30\% & 82,5\% & 175\\
+Số token & 0,671 & 54\% & 88,4\% & 116\\
+Entropy kiểu DeepConf & 0,749 & 64\% & 91,0\% & 90\\
+\DoSau{} & 0,808 & 68\% & 92,1\% & 79\\
+\textbf{Tác tử 1.0} & \textbf{0,832} & \textbf{73\%} & \textbf{93,3\%} & \textbf{67}\\
+\bottomrule
+\end{tabular}}\\[2mm]
+\raggedright
+Đọc: từ entropy (0,749) lên tác tử (0,832), cùng ngân sách gửi kiểm 30\% thì bắt thêm 9 điểm \% câu sai, và trong 1.000 câu được giữ, số câu sai lọt qua giảm từ 90 xuống 67. Chênh vài phần trăm AUROC là chênh hàng chục câu sai trên mỗi nghìn câu.
+\end{columns}
+\src{auroc\_meaning\_13\_11.md (bộ chuẩn 1.0, nhãn đã kiểm)}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=rq2]{RQ2: đọc trạng thái lúc chốt đáp án là tín hiệu tốt nhất}
+\moc{RQ2: tự đánh giá}
+\begin{columns}[T]
+\column{0.55\textwidth}
+\centering\footnotesize
+\textbf{AUROC trên 417 câu VMMU chưa từng dùng}\\{\scriptsize (chấm một lần, theo kế hoạch viết trước)}\\[1mm]
+\begin{tikzpicture}
+\begin{axis}[xbar, width=6.8cm, height=4.6cm, bar width=6pt, xmin=0.5, xmax=0.85, symbolic y coords={tok,self,ent,pre,txt,end,ag}, ytick={tok,self,ent,pre,txt,end,ag},
+  yticklabels={Số token, Tự chấm, Entropy, \DoTruoc{}, Chữ của lời giải, \DoSau{}, Tác tử (gộp)}, tick label style={font=\scriptsize},
+  nodes near coords, nodes near coords style={font=\scriptsize, /pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=2, /pgf/number format/use comma},
+  enlarge y limits=0.08, axis x line*=bottom, axis y line*=left, xtick=\empty]
+\addplot[fill=uet!60] coordinates {(0.662,tok) (0.730,self) (0.735,ent) (0.765,pre) (0.776,txt) (0.784,end) (0.804,ag)};
+\end{axis}
+\end{tikzpicture}
+\column{0.42\textwidth}
+\footnotesize
+\begin{itemize}
+\item Trong các tín hiệu đơn, \textbf{\DoSau{}} (đọc trạng thái lúc chốt đáp án) cao nhất; \textbf{số token và entropy thấp nhất}.
+\item Giả thuyết 1 (gộp nhiều công cụ \emph{hơn hẳn} \DoSau{}) \fail{}: các công cụ cùng đọc một mô hình nên trùng thông tin.
+\item Trên EXAMS-V, con số bị đáp án chuẩn sai làm nhiễu (trang 11).
+\end{itemize}
+\end{columns}
+\src{benchmark\_test\_02\_11 (chấm một lần, 02/11/2026); bảng đủ cột: \hyperlink{bk-test}{DP~8}}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=rq3]{RQ3: tác tử dùng độ tin cậy cho ba hành động}
+\moc{RQ3: hành động}
+\scriptsize
+\begin{columns}[T]
+\column{0.32\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,sep=3pt,rounded=true]{block body example}
+\textbf{1. Gửi Gemini câu đáng ngờ}\\[1mm]
+Kiểm một nửa số câu VMMU: \textbf{92,8\%} đúng (chọn ngẫu nhiên: 85,3\%; Qwen một mình: 75,8\%; Gemini: 95,0\%).\\[1mm]
+Giả thuyết 2 \pass{}: kiểm 30\% câu đáng ngờ nhất thì xác suất cuối của tác tử khớp thực tế hơn kiểm ngẫu nhiên, có ý nghĩa thống kê.
+\end{beamercolorbox}
+\column{0.32\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,sep=3pt,rounded=true]{block body example}
+\textbf{2. Cấp ngân sách suy nghĩ}\\[1mm]
+Đọc trạng thái ngay khi vừa đọc đề, đoán trước lời giải sẽ nghĩ không dứt (AUROC 0,84--0,92 ở 6 bối cảnh).\\[1mm]
+Chạy thật: \textbf{bớt 46\% token} ở cùng độ chính xác (75,2\%), cùng số lượt gọi Gemini.
+\end{beamercolorbox}
+\column{0.32\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,sep=3pt,rounded=true]{block body example}
+\textbf{3. Từ chối có bảo đảm}\\[1mm]
+Chỉ trả lời câu có rủi ro dưới một ngưỡng được tính để giữ mức sai. VMMU, mức sai cho phép 10\%: giữ 44\% câu, sai thực tế \textbf{5,5\%}.\\[1mm]
+Giữ được trên bốn trong năm mô hình; trên EXAMS-V chỉ vỡ khi tính theo đáp án chuẩn sai.
+\end{beamercolorbox}
+\end{columns}
+\vspace{2mm}
+\raggedright \textbf{Không có ngưỡng chỉnh tay}: người dùng chỉ đặt mục tiêu (gửi kiểm bao nhiêu \%, cho phép sai bao nhiêu \%); ngưỡng được tính từ dữ liệu có nhãn (\hyperlink{bk-params}{DP~35}).\\[1mm]
+\raggedright \textbf{Nói thẳng về chi phí}: một lượt Gemini rẻ hơn một lời giải Qwen trên GPU thuê; giá trị của tác tử là \emph{không phải gửi mọi đề ra ngoài}. Công cụ chạy trên máy (OCR, Gemma, VisualPRM\dots) đều không thay được Gemini (\hyperlink{bk-local}{DP~15}).
+\src{Mục 5.6 của khóa luận; chi tiết: \hyperlink{bk-act1}{DP~9}, \hyperlink{bk-act2}{DP~10}, \hyperlink{bk-act3}{DP~11}}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=confirmkeys]{Kiểm định lại đạt, nhưng một phần do đáp án chuẩn sai}
+\moc{Kiểm định xác nhận}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\scriptsize
+\textbf{Kiểm định lại trên 695 câu EXAMS-V chưa từng chạm} (kế hoạch khóa trước; chấm một lần):\\[1mm]
+\fitw{%
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Giả thuyết} & \textbf{Hiệu AUROC} & \\
+\midrule
+1. \DoSau{} hơn entropy & $+0{,}276$ & \pass{}\\
+2. \DoSau{} hơn số token & $+0{,}333$ & \pass{}\\
+3. Học thêm EXAMS-V cũ thì tốt hơn & $+0{,}154$ & \pass{}\\
+\bottomrule
+\end{tabular}}\\[2mm]
+\textbf{Nhưng}: câu Qwen và Gemini cùng một đáp án khác đáp án chuẩn chiếm 32--46\% số câu ``sai'' của EXAMS-V (VMMU, MMMU-Pro: 9--11\%). Kiểm \textbf{mù} 113 câu như vậy: \textbf{103 đáp án chuẩn sai}.
+\column{0.47\textwidth}
+\centering
+\includegraphics[width=0.95\linewidth]{examsv_caco3.jpg}\\
+\tiny Đáp án chuẩn: CaO + CO. Qwen và Gemini: CaO + CO$_2$.\\[2mm]
+\raggedright\scriptsize
+\textbf{Sửa nhãn rồi đọc lại} (phân tích thêm sau khi chấm):
+\begin{itemize}
+\item Giả thuyết 3: $+0{,}154 \to +0{,}000$, tức bộ dò đã học \emph{dạng đề có đáp án sai}.
+\item \textbf{Cách xử lý}: câu chắc chắn sai đáp án thì \emph{sửa nhãn} rồi học lại bộ dò; câu hỏng thì bỏ; câu chưa chắc giữ nhãn gốc.
+\end{itemize}
+\end{columns}
+\vspace{1mm}
+\begin{beamercolorbox}[wd=\textwidth,sep=3pt,rounded=true]{block body example}
+\scriptsize\textbf{Bài học}: với bài toán đoán lỗi, kiểm tra đáp án chuẩn phải đi trước mọi kết luận.
+\end{beamercolorbox}
+\src{reserve\_07\_11, explore\_labels\_08\_11; chi tiết: \hyperlink{bk-confirm}{DP~17}, \hyperlink{keys}{DP~18}, \hyperlink{reread}{DP~19}}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=final]{Bảng cuối: mọi phương pháp trên một bộ chuẩn, hai ngôn ngữ}
+\moc{Bộ chuẩn 1.0}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\centering\footnotesize
+\textbf{AUROC trên 1.612 câu (VMMU + EXAMS-V)}\\{\scriptsize nhãn đã sửa ở các câu kiểm mù kết luận đáp án sai}\\[1mm]
+\begin{tikzpicture}
+\begin{axis}[xbar, width=6.4cm, height=4.4cm, bar width=6pt, xmin=0.5, xmax=0.88, symbolic y coords={tok,pre,ent,self,txt,end,ag}, ytick={tok,pre,ent,self,txt,end,ag},
+  yticklabels={Số token, \DoTruoc{}, Entropy, Tự chấm, Chữ của lời giải, \DoSau{}, Tác tử (gộp)}, tick label style={font=\scriptsize},
+  nodes near coords, nodes near coords style={font=\scriptsize, /pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=2, /pgf/number format/use comma},
+  enlarge y limits=0.08, axis x line*=bottom, axis y line*=left, xtick=\empty]
+\addplot[fill=ok!60] coordinates {(0.671,tok) (0.735,pre) (0.749,ent) (0.780,self) (0.802,txt) (0.808,end) (0.832,ag)};
+\end{axis}
+\end{tikzpicture}
+\column{0.47\textwidth}
+\footnotesize
+\textbf{Ba con số cần nhớ}
+\begin{enumerate}
+\item Tác tử \textbf{0,832} $>$ \DoSau{} 0,808 $>$ entropy 0,749.
+\item Để đạt gần mức Gemini, tác tử chỉ gửi \textbf{26--39\%} số câu, chọn ngẫu nhiên phải gửi 74--75\%.
+\item Học trên đề tiếng Việt, chấm đề tiếng Anh vẫn đạt \textbf{0,816}.
+\end{enumerate}
+\vspace{1mm}
+{\scriptsize Bảng tổng hợp sau khi đã mở nhãn, dùng để mô tả; kết luận chính thức vẫn là hai lần chấm một lần.}
+\end{columns}
+\src{final\_bench\_v1\_0.md; bảng đủ cột: \hyperlink{bk-final}{DP~32}}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=mm]{Năm mô hình, ba họ: kết luận chính vẫn giữ}
+\moc{Bộ chuẩn 1.0}
+\footnotesize
+Cùng quy trình, chạy thêm hai mô hình cùng họ và hai mô hình \textbf{khác họ}. So trên \textbf{cùng 870 câu} mà cả năm mô hình đều chạy xong.\\[1.5mm]
+\centering
+\fitw{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Mô hình} & \textbf{Đúng} & \textbf{Entropy} & \textbf{\DoSau{}} & \textbf{Tác tử} & \textbf{Gửi Gemini: tác tử / ngẫu nhiên}\\
+\midrule
+Qwen3-VL-8B-Thinking & 79\% & 0,75 & 0,81 & \textbf{0,82} & 38\% / 75\%\\
+Qwen3-VL-4B-Thinking (nhỏ hơn) & 69\% & 0,67 & 0,85 & \textbf{0,85} & 39\% / 75\%\\
+Qwen3-VL-8B-Instruct (không suy nghĩ dài) & 62\% & \textcolor{bad}{0,55} & \textbf{0,82} & 0,81 & 44\% / 75\%\\
+GLM-4.6V-Flash (khác họ, suy nghĩ dài) & 67\% & 0,74 & 0,75 & \textbf{0,77} & 45\% / 75\%\\
+Ministral 3 8B (khác họ, không suy nghĩ dài) & 51\% & 0,65 & 0,74 & \textbf{0,75} & 56\% / 75\%\\
+\bottomrule
+\end{tabular}}\\[2mm]
+\raggedright
+\begin{itemize}
+\item \DoSau{} là công cụ đơn tốt nhất ở \textbf{cả năm} mô hình; kế hoạch viết trước khi chạy: \textbf{13/15} kiểm định đạt.
+\item Entropy của Instruct gần như đoán mò vì Instruct hầu như không viết lời giải; \DoSau{} đọc bên trong mô hình nên vẫn tốt.
+\item Trên họ khác, tự đánh giá yếu hơn (0,75--0,77) nhưng tác tử vẫn chỉ cần gửi 45--56\% số câu cho Gemini, chọn ngẫu nhiên phải gửi 75\%.
+\end{itemize}
+\src{extra\_mm\_14\_11.md, mm\_14\_11.md; kiểm định từng mô hình: \hyperlink{bk-mm}{DP~33}}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=sc]{So với giải nhiều lần: tác tử rẻ hơn mà tốt hơn}
+\moc{Bộ chuẩn 1.0}
+\footnotesize
+\textbf{Giải nhiều lần} (self-consistency): cho mô hình giải lại một câu $k$ lần; nếu các đáp án không khớp nhau thì câu đó đáng ngờ. Đây là cách đo bất định phổ biến nhất.\\[2mm]
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Cách} & \textbf{Thời gian mỗi câu} & \textbf{AUROC (đủ 417 câu VMMU)}\\
+\midrule
+\textbf{Tác tử}: 1 lời giải + 1 lượt đọc trạng thái & \textbf{63 giây} & \textbf{0,83}\\
+Giải 2 lần & 101 giây & 0,69\\
+Giải 3 lần & 151 giây & 0,76\\
+\bottomrule
+\end{tabular}\\[2mm]
+\raggedright
+\begin{itemize}
+\item Tác tử \textbf{rẻ hơn} (chỉ thêm 26\% thời gian so với giải một lần) \textbf{mà tốt hơn}.
+\item Phải giải khoảng 5 lần mới ngang tác tử (thử trên 46 câu MMMU-Pro).
+\item Dùng cả hai cách cùng lúc thì tốt nhất (0,87).
+\end{itemize}
+\src{sc\_14\_11.md, cost\_time\_12\_11.md; bảng đủ: \hyperlink{bk-sc}{DP~34}}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=diagact]{Độ tin cậy của tác tử khớp với cách xử lý lỗi}
+\moc{Bộ chuẩn 1.0}
+\scriptsize
+Mỗi câu xếp theo \emph{hành động xử lý được nó}; đọc rủi ro tác tử 1.0 gán cho từng nhóm (bộ chuẩn 1.0, Qwen3-VL-8B-Thinking; khám phá).\\[1mm]
+\centering
+\fitw{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+& \multicolumn{2}{c}{\textbf{VMMU}} & \multicolumn{2}{c}{\textbf{EXAMS-V}}\\
+\textbf{Nhóm (hành động)} & \textbf{Câu} & \textbf{Trong 30\% rủi ro nhất} & \textbf{Câu} & \textbf{Trong 30\% rủi ro nhất}\\
+\midrule
+Mô hình đúng (giữ) & 316 & 21\% & 905 & 22\%\\
+Đáp án chuẩn sai, mô hình thực ra đúng (sửa nhãn) & 6 & \textcolor{ok}{0\%} & 103 & \textcolor{ok}{22\%}\\
+Sai, Gemini đúng (gửi kiểm) & 87 & \textbf{60\%} & 142 & \textbf{80\%}\\
+Sai, Gemini cũng sai (từ chối) & 8 & \textbf{100\%} & 45 & \textbf{60\%}\\
+\bottomrule
+\end{tabular}}\\[1.5mm]
+\raggedright
+\begin{itemize}
+\item Tác tử xếp đúng thứ tự hành động: câu đúng và câu đáp án chuẩn sai rủi ro thấp như nhau; câu cần gửi kiểm, cần từ chối rủi ro cao.
+\item Chiều ngược lại: trong 290 câu EXAMS-V bị đáp án gốc chấm sai, rủi ro \emph{thấp} nhận ra câu đáp án chuẩn sai với AUROC 0,812 [0,759; 0,863]. \textbf{Tự tin mà bị chấm sai $\Rightarrow$ nghi đáp án.}
+\end{itemize}
+\src{diag\_action\_10\_11.md; câu đáp án chuẩn sai thường là câu dễ, nên một phần có thể do độ dễ}
+\end{frame}
+
+%=====================================================
+\begin{frame}{Kết luận và hướng phát triển}
+\moc{Kết luận}
+\begin{columns}[T]
+\column{0.52\textwidth}
+\scriptsize
+\textbf{Trả lời ba câu hỏi}
+\begin{enumerate}
+\item \textbf{RQ1}: lỗi không sửa được tại chỗ, nên chẩn đoán theo hành động; một phần ``lỗi'' là của đáp án chuẩn.
+\item \textbf{RQ2}: \DoSau{} là tín hiệu nội bộ tốt nhất; gộp thêm chưa chắc hơn.
+\item \textbf{RQ3}: giá trị nằm ở hành động: kiểm đúng chỗ, cấp ngân sách trước khi nghĩ, từ chối có bảo đảm khi dữ liệu hiệu chỉnh cùng nguồn.
+\end{enumerate}
+\textbf{Giới hạn, nói trước}
+\begin{itemize}\scriptsize
+\item Kiểm mù đáp án do trợ lý AI giải, chưa có chuyên gia môn học; MMMU-Pro chỉ kiểm 24 câu.
+\item Năm mô hình, ba họ; trên họ khác Qwen tự đánh giá yếu hơn (0,75--0,77); \DoSau{} cần một lượt đọc lại bằng fp16.
+\item Gemini rẻ hơn Qwen trên GPU thuê: lợi ích là không gửi mọi đề ra ngoài.
+\end{itemize}
+\column{0.45\textwidth}
+\scriptsize
+\textbf{Hướng phát triển}
+\begin{enumerate}\scriptsize
+\item Kiểm đáp án chuẩn EXAMS-V với chuyên gia; công bố danh sách câu, nhãn, điểm từng phương pháp.
+\item Đưa vào tác tử: học trên nhãn đã làm sạch, hiệu chỉnh lại bộ gộp bằng vài chục nhãn khi sang bộ đề mới; kiểm định trên bộ đề mới hoàn toàn.
+\item Đọc \DoSau{} ngay trong máy chủ suy luận như đã làm với \DoTruoc{}.
+\item Thay Gemini bằng mô hình mở đủ mạnh để cả hệ thống chạy tại chỗ.
+\end{enumerate}
+\end{columns}
+\vfill
+\begin{beamercolorbox}[wd=\textwidth,sep=4pt,rounded=true]{block body example}
+\small\textbf{Thông điệp:} mô hình mở tự biết được khá tốt khi nào nó không đáng tin; giá trị của tác tử là \emph{biết khi nào cần hỏi}; và trước khi tin một kết luận về lỗi, phải kiểm đáp án chuẩn.
+\end{beamercolorbox}
+
+\end{frame}
+
+%=====================================================
+\begin{frame}
+\centering
+\vspace{1cm}
+{\Large Em xin cảm ơn thầy cô đã lắng nghe.}\\[6mm]
+\small Kế hoạch, mã nguồn và kết quả từng câu nằm trong kho mã của đề tài.\\
+Mỗi con số trong slide sinh lại được từ \texttt{results/thesis/tables/viega}.
+\end{frame}
+
+%=====================================================
+\ghitongchinh
+\appendix
+\dptrue
+\setcounter{framenumber}{0}
+\section*{Dự phòng}
+\begin{frame}[label=mucluc-dp]{Dự phòng: mục lục --- bấm vào tên trang để mở}
+\moc{Dự phòng}
+\begin{columns}[T]
+\column{0.33\textwidth}
+\tiny
+\par\smallskip{\textbf{\color{uet}Chẩn đoán lỗi (RQ1)}}\par
+\hyperlink{diag1}{DP~2\quad Chẩn đoán lỗi (1): mô hình sai ở khâu\dots}\par
+\hyperlink{diag2}{DP~3\quad Chẩn đoán lỗi (2): sửa ngay lúc giải\dots}\par
+\par\smallskip{\textbf{\color{uet}Tự đánh giá (RQ2)}}\par
+\hyperlink{bk-tools}{DP~4\quad Sáu công cụ tự đánh giá; bộ dò đọc ở\dots}\par
+\hyperlink{learn}{DP~5\quad Bộ dò học thế nào, và cần bao nhiêu\dots}\par
+\hyperlink{bk-readout}{DP~6\quad Một vectơ có đủ thông tin không?}\par
+\hyperlink{bk-sees}{DP~7\quad Bộ dò ``thấy'' gì: cả hình lẫn chữ,\dots}\par
+\hyperlink{bk-test}{DP~8\quad Bảng \Cham{} đủ cột}\par
+\column{0.33\textwidth}
+\tiny
+\par\smallskip{\textbf{\color{uet}Hành động (RQ3)}}\par
+\hyperlink{bk-act1}{DP~9\quad chỉ gửi Gemini câu đáng ngờ}\par
+\hyperlink{bk-act2}{DP~10\quad đoán trước câu sẽ nghĩ không dứt}\par
+\hyperlink{bk-act3}{DP~11\quad từ chối mà vẫn bảo đảm mức sai}\par
+\hyperlink{bk-nll}{DP~12\quad Kiểm bằng Gemini theo ngân sách: NLL,\dots}\par
+\hyperlink{bk-budget}{DP~13\quad Cấp ngân sách suy nghĩ: dự báo không\dots}\par
+\hyperlink{bk-ppi}{DP~14\quad Kiểm toán ít nhãn: Clopper--Pearson\dots}\par
+\hyperlink{bk-local}{DP~15\quad Thay Gemini bằng công cụ chạy trên\dots}\par
+\hyperlink{bk-external}{DP~16\quad Nguồn kiểm chứng ngoài: chi tiết}\par
+\par\smallskip{\textbf{\color{uet}Xác nhận và nhãn}}\par
+\hyperlink{bk-confirm}{DP~17\quad Kiểm định lại trên 695 câu mới: ba\dots}\par
+\hyperlink{keys}{DP~18\quad Nhưng nhiều đáp án chuẩn của EXAMS-V sai}\par
+\hyperlink{reread}{DP~19\quad Sửa nhãn rồi đọc lại: một kết quả\dots}\par
+\hyperlink{bk-h3}{DP~20\quad Vì sao giả thuyết 3 ``đạt'', và vì\dots}\par
+\hyperlink{bk-reserve}{DP~21\quad Tập dự trữ: bảng đủ}\par
+\hyperlink{bk-audit}{DP~22\quad Kiểm mù đáp án chuẩn}\par
+\hyperlink{bk-old500}{DP~23\quad 500 câu EXAMS-V của phần \Cham{}: đáp\dots}\par
+\hyperlink{bk-dup}{DP~24\quad Câu trùng, hai câu bị loại, và đường học}\par
+\hyperlink{bk-improve}{DP~25\quad Thử nghiệm cải tiến tác tử}\par
+\column{0.32\textwidth}
+\tiny
+\par\smallskip{\textbf{\color{uet}Phương pháp, chi phí}}\par
+\hyperlink{bk-whole}{DP~26\quad Vì sao chia nhỏ benchmark? Tập Chấm\dots}\par
+\hyperlink{bk-mix}{DP~27\quad Phân bố môn và độ khó giữa các phần}\par
+\hyperlink{bk-rules}{DP~28\quad Quy tắc chống rò rỉ và khóa trước khi\dots}\par
+\hyperlink{bk-defs}{DP~29\quad Định nghĩa thước đo}\par
+\hyperlink{bk-cost}{DP~30\quad Chi phí và tài nguyên}\par
+\hyperlink{bk-contrib}{DP~31\quad Đóng góp và giới hạn, kèm bằng chứng}\par
+\hyperlink{bk-final}{DP~32\quad Bộ chuẩn 1.0: bảng đủ cột}\par
+\hyperlink{bk-mm}{DP~33\quad Năm mô hình: kiểm định từng mô hình}\par
+\hyperlink{bk-sc}{DP~34\quad Self-consistency: bảng đủ}\par
+\hyperlink{bk-params}{DP~35\quad Các thông số và cách chọn}\par
+\hyperlink{bk-ref}{DP~36\quad Tài liệu tham khảo chính}\par
+\end{columns}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=diag1]{Chẩn đoán lỗi (1): mô hình sai ở khâu nào?}
+\moc{RQ1: chẩn đoán lỗi}
+\chuoi{Nếu bớt cho mô hình một việc mà nó hết sai, thì lỗi nằm ở việc đó.}{Cùng câu hỏi ở nhiều dạng: tách chữ khỏi ảnh, thay hình bằng mô tả, bỏ hình; so với một lần giải lại y hệt.}{Mô hình cần hình nhưng đọc hình chưa tốt; lỗi nhiều nhất là thiếu kiến thức.}{Thử sửa đúng khâu gây lỗi ngay lúc giải (trang sau).}
+\begin{columns}[T]
+\column{0.47\textwidth}
+\centering\scriptsize
+\textbf{Độ chính xác, 210 câu VMMU có mô tả hình do người viết}\\[0.5mm]
+\begin{tikzpicture}
+\begin{axis}[xbar, width=5.9cm, height=3.0cm, bar width=7pt, xmin=40, xmax=80, symbolic y coords={bo,lai,mota}, ytick=data,
+  yticklabels={Bỏ hình, Giải lại y hệt, Thay hình bằng mô tả}, tick label style={font=\tiny}, nodes near coords, nodes near coords style={font=\tiny, /pgf/number format/fixed, /pgf/number format/fixed zerofill, /pgf/number format/precision=1, /pgf/number format/use comma},
+  xlabel={\% đúng}, label style={font=\tiny}, enlarge y limits=0.3, axis x line*=bottom, axis y line*=left]
+\addplot[fill=uet!60] coordinates {(48.6,bo) (63.3,lai) (71.0,mota)};
+\end{axis}
+\end{tikzpicture}\\
+\tiny Bỏ hình: tụt 15 điểm (câu cần hình). Có mô tả: tăng 8 điểm (đọc hình chưa tốt).
+\column{0.5\textwidth}
+\centering\scriptsize
+\textbf{Đọc 58 lời giải sai (đáp án đã kiểm): lỗi gì?}\\[0.5mm]
+\begin{tikzpicture}
+\begin{axis}[xbar, width=6.2cm, height=3.6cm, bar width=5pt, xmin=0, xmax=28, symbolic y coords={khac,chu,suy,lap,hinh,kt}, ytick=data,
+  yticklabels={Khác, Đọc sai chữ, Suy luận sai, Nghĩ không dứt, Đọc sai hình, Thiếu kiến thức}, tick label style={font=\tiny}, nodes near coords, nodes near coords style={font=\tiny},
+  enlarge y limits=0.12, axis x line*=bottom, axis y line*=left]
+\addplot[fill=warn!60] coordinates {(3,khac) (1,chu) (3,suy) (8,lap) (19,hinh) (24,kt)};
+\end{axis}
+\end{tikzpicture}
+\end{columns}
+\src{Chương 3 và Phụ lục A của khóa luận}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=diag2]{Chẩn đoán lỗi (2): sửa ngay lúc giải không hơn giải lại}
+\moc{RQ1: chẩn đoán lỗi}
+\chuoi{Biết khâu gây lỗi thì sửa đúng khâu đó ngay lúc giải, không cần nguồn ngoài.}{7 cách sửa (tự đọc chữ, tự phóng to hình, khung lập luận, nghĩ gấp đôi\dots) trên cùng 65 câu sai.}{Không cách nào hơn giải lại; cách sửa khớp loại lỗi cũng không hơn cách không khớp.}{Đổi hướng: không sửa tại chỗ, mà để mô hình biết câu nào nó có thể sai.}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\centering\scriptsize
+\textbf{Tỉ lệ câu sai được sửa (65 câu)}\\[0.5mm]
+\begin{tikzpicture}
+\begin{axis}[xbar, width=6.0cm, height=2.6cm, bar width=8pt, xmin=0, xmax=40, symbolic y coords={lai,tot}, ytick=data,
+  yticklabels={Giải lại y hệt, Cách sửa tốt nhất}, tick label style={font=\tiny}, nodes near coords, nodes near coords style={font=\tiny, /pgf/number format/use comma},
+  xlabel={\%}, label style={font=\tiny}, enlarge y limits=0.5, axis x line*=bottom, axis y line*=left]
+\addplot[fill=gray!50] coordinates {(15.4,lai) (30.8,tot)};
+\end{axis}
+\end{tikzpicture}\\
+\tiny Chênh 15 điểm, nhưng thử 7 cách cùng lúc thì có thể do may: sau hiệu chỉnh Holm, $p = 0{,}21$.
+\column{0.47\textwidth}
+\scriptsize
+\textbf{Chọn cách sửa theo loại lỗi cũng không giúp}
+\begin{itemize}
+\item Cách sửa khớp loại lỗi đã chẩn đoán: 11/30 câu (37\%).
+\item Cách sửa không khớp: 29/90 lượt (32\%). Không khác có ý nghĩa.
+\end{itemize}
+\textbf{Vì sao?} Lỗi nhiều nhất là \emph{thiếu kiến thức}: trình bày đề khác đi thì mô hình vẫn không biết thêm điều gì.
+\end{columns}
+\vspace{1mm}
+\begin{beamercolorbox}[wd=\textwidth,sep=3pt,rounded=true]{block body example}
+\scriptsize\textbf{Đổi hướng:} thay vì sửa, mô hình cần \emph{biết khi nào nó có thể sai}, rồi chọn việc phù hợp: gửi cho mô hình mạnh hơn kiểm, nghĩ ít lại, hoặc từ chối trả lời.
+\end{beamercolorbox}
+\src{Chương 3, Phụ lục A}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=bk-tools]{Sáu công cụ tự đánh giá; bộ dò đọc ở lớp 24}
+\moc{RQ2: tự đánh giá}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\scriptsize
+\fitw{%
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{2.9cm}c@{}}
+\toprule
+\textbf{Công cụ} & \textbf{Ý tưởng từ} & \textbf{AUROC \Chon{}}\\
+\midrule
+Số token & mốc hộp đen & 0,656\\
+Entropy & DeepConf (Fu 2025) & 0,753\\
+\DoTruoc{} & Lugoloobi 2026; ReLope & 0,741\\
+\DoSau{} & Azaria \& Mitchell 2023 & \textbf{0,799}\\
+Tự chấm & P(True), Kadavath 2022 & 0,776\\
+Chữ của lời giải & dấu hiệu do dự & 0,768\\
+\midrule
+So đáp án Gemini & đồng thuận chéo & 0,891\\
+\bottomrule
+\end{tabular}}\\[1mm]
+\tiny Cùng 504 câu \Chon{}; bộ dò lớp 20 trước khi chọn lớp. Công cụ bị loại: \hyperlink{bk-external}{DP~16}.
+\column{0.47\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=6.6cm, height=4.4cm, xmin=0.5, xmax=36.5, ymin=0.72, ymax=0.82, xtick={1,12,24,36}, ylabel={AUROC (\Hoc{})}, xlabel={Lớp}, label style={font=\tiny}, tick label style={font=\tiny}, legend style={font=\tiny, at={(0.98,0.03)}, anchor=south east}, y tick label style={/pgf/number format/fixed, /pgf/number format/precision=2, /pgf/number format/use comma}]
+\fill[ok!15] (axis cs:20.5,0.72) rectangle (axis cs:24.5,0.82);
+\addplot[uet, thick, mark=none] coordinates {(1,.773)(2,.780)(3,.780)(4,.786)(5,.788)(6,.782)(7,.784)(8,.788)(9,.789)(10,.794)(11,.797)(12,.794)(13,.798)(14,.791)(15,.784)(16,.786)(17,.787)(18,.789)(19,.796)(20,.802)(21,.803)(22,.810)(23,.809)(24,.804)(25,.801)(26,.801)(27,.796)(28,.796)(29,.799)(30,.796)(31,.795)(32,.797)(33,.799)(34,.796)(35,.797)(36,.794)};
+\addplot[warn, thick, mark=none] coordinates {(1,.751)(2,.761)(3,.778)(4,.769)(5,.767)(6,.761)(7,.763)(8,.757)(9,.763)(10,.774)(11,.774)(12,.781)(13,.794)(14,.799)(15,.794)(16,.776)(17,.766)(18,.771)(19,.771)(20,.765)(21,.785)(22,.790)(23,.777)(24,.770)(25,.757)(26,.754)(27,.749)(28,.748)(29,.750)(30,.745)(31,.745)(32,.745)(33,.746)(34,.741)(35,.736)(36,.738)};
+\draw[bad, dashed] (axis cs:24,0.72)--(axis cs:24,0.82);
+\legend{MMMU-Pro, VMMU}
+\end{axis}
+\end{tikzpicture}\\
+\scriptsize\raggedright
+\textbf{Luật viết trước, chỉ dùng \Hoc{}}: lớp không tách được khỏi lớp tốt nhất ở \emph{cả hai} ngôn ngữ $\Rightarrow$ \textbf{24}. Lớp giữa--sau là vùng phẳng: không có ``lớp vàng''.
+\end{columns}
+\src{benchmark\_val\_02\_11, layers\_02\_11; một vectơ có đủ không: \hyperlink{bk-readout}{DP~6}}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=learn]{Bộ dò học thế nào, và cần bao nhiêu dữ liệu?}
+\moc{RQ2: tự đánh giá}
+\begin{columns}[T]
+\column{0.47\textwidth}
+\scriptsize
+\textbf{Học cái gì}: mỗi lời giải cho \emph{một} vectơ 4.096 số (trạng thái lớp 24 ở dấu ``\{'' của đáp án) và nhãn đúng/sai. Qwen \emph{không} bị huấn luyện lại.\\[1.5mm]
+\textbf{Học bằng gì}: hồi quy logistic có điều chuẩn mạnh ($C = 0{,}001$), chuẩn hóa từng chiều. Bộ gộp: hồi quy logistic trên điểm của 5 công cụ, dùng điểm chéo 5 phần theo đề.\\[1.5mm]
+\textbf{Học trên}: \Hoc{} + \Chon{} = 2.293 lời giải (VMMU 688, MMMU-Pro 1.605).\\[1.5mm]
+\textbf{Học bao lâu}: dưới 1 giây trên CPU máy tính xách tay. Phần tốn là \emph{có dữ liệu}: mỗi lời giải mất khoảng 50 giây sinh + 13 giây đọc trạng thái (2×T4), tức khoảng 40 giờ GPU cho 2.293 lời giải.\\[1.5mm]
+\textbf{Môn chưa từng học thì kém hơn}: Lái xe không có trong \Hoc{}; trên 118 câu Lái xe của \Cham{}, \DoSau{} chỉ 0,661. Sang bộ đề mới nên có vài trăm câu có nhãn của chính bộ đề đó.
+\column{0.5\textwidth}
+\centering\scriptsize
+\textbf{Đường học: AUROC trên 917 câu \Cham{} (nhãn đã kiểm)}\\[0.5mm]
+\begin{tikzpicture}
+\begin{axis}[width=6.4cm, height=4.4cm, xmode=log, log basis x=10, xmin=80, xmax=3000, ymin=0.68, ymax=0.80, xtick={100,250,500,1000,2293}, xticklabels={100,250,500,1.000,2.293},
+  ytick={0.70,0.72,0.74,0.76,0.78,0.80}, yticklabels={0{,}70,0{,}72,0{,}74,0{,}76,0{,}78,0{,}80},
+  xlabel={Số lời giải dùng để học (thang log)}, ylabel={AUROC}, label style={font=\tiny}, tick label style={font=\tiny}, grid=major, grid style={gray!20}]
+\addplot[uet, thick, mark=*, mark size=1.3pt, error bars/.cd, y dir=both, y explicit] coordinates {(112,0.732) +- (0,0.043) (238,0.712) +- (0,0.031) (457,0.746) +- (0,0.017) (921,0.748) +- (0,0.009) (1594,0.773) +- (0,0.008) (2293,0.780)};
+\end{axis}
+\end{tikzpicture}\\
+\raggedright\tiny Mỗi điểm: trung bình 5 lần rút (giữ nguyên cả đề), thanh: độ lệch chuẩn. Khoảng 100 lời giải đã được 0,73; thêm dữ liệu vẫn tăng (0,78 với toàn bộ), chưa bão hòa.
+\end{columns}
+\src{learning\_curve\_13\_11.md, cost\_time\_12\_11.md (khám phá)}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=bk-readout]{Một vectơ có đủ thông tin không? (tiêu chí đặt trước: $+0{,}02$ ở cả hai ngôn ngữ)}
+\moc{Dự phòng}
+\scriptsize
+\begin{columns}[T]
+\column{0.5\textwidth}
+\fitw{%
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Cách đọc khác} & \textbf{MMMU-Pro} & \textbf{VMMU}\\
+\midrule
+Trung bình các lớp vùng phẳng & +0,008 & +0,026\\
+Trung bình mọi lớp & +0,006 & +0,014\\
+Mỗi câu tự chọn lớp & $-$0,007 & $-$0,001\\
+Ghép 5 vị trí trong lời giải & +0,008 & $-$0,020\\
+Bộ dò chú ý, mọi token$^{*}$ & -- & +0,001\\
+Trung bình token lời giải$^{*}$ & -- & +0,003\\
+\bottomrule
+\end{tabular}}\\[1mm]
+\tiny $^{*}$Thêm vào tác tử, 147 câu \Chon{} VMMU.
+\column{0.47\textwidth}
+\textbf{Bài học}: bộ dò chú ý (ý của ReLope) tưởng hơn $+0{,}04$ chỉ vì cả hai bên ở không gian chiếu 512 chiều; so với \DoSau{} 4.096 chiều thì thua (0,827 so với 0,842).\\[2mm]
+\textbf{Lớp}: chọn lớp trên nửa số đề rồi đo trên nửa kia mất trung bình 0,009. Trên \Chon{}: lớp 24 hơn lớp 16 $+0{,}012$ [$-0{,}010$; $+0{,}033$], hơn lớp 20 $+0{,}003$.
+\end{columns}
+\src{layers\_02\_11, attn\_stack}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=bk-sees]{Bộ dò ``thấy'' gì: cả hình lẫn chữ, nhưng đáp án do lời giải quyết định}
+\moc{RQ2: tự đánh giá}
+\chuoi{Nếu bộ dò đọc cả hình và chữ thì bỏ một trong hai làm giảm điểm.}{Cùng câu, ba phiên bản đầu vào; che hình trên trang VMMU thật.}{Bỏ phần nào cũng giảm; che hình mà giữ lời giải thì đáp án gần như không đổi.}{Đọc ở lúc chốt đáp án là đúng chỗ; một vectơ là đủ.}
+\scriptsize
+\begin{columns}[T]
+\column{0.5\textwidth}
+\fitw{%
+\begin{tabular}{@{}lc@{}}
+\toprule
+MMMU-Pro, 747 câu & AUROC\\
+\midrule
+Chữ + hình / chỉ chữ / chỉ hình & 0,708 / 0,647 / 0,650\\
+Loại hình giải mã từ trạng thái & 0,76--0,81\\
+\bottomrule
+\end{tabular}}\\[1mm]
+\fitw{%
+\begin{tabular}{@{}lc@{}}
+\toprule
+VMMU trang thật, 152 câu & \\
+\midrule
+Trang thật / che hình / chỉ hình & 0,721 / 0,702 / 0,652\\
+Che hình, đưa lại lời giải đã viết: vẫn cùng đáp án & 97,4\%\\
+\bottomrule
+\end{tabular}}
+\column{0.47\textwidth}
+\textbf{Vị trí đọc (lớp 24, MMMU-Pro / VMMU)}\\[1mm]
+\fitw{%
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Trước khi nghĩ & 0,729 & 0,659\\
+Giữa lời giải & 0,727 & 0,668\\
+\textbf{Lúc chốt đáp án} & \textbf{0,804} & \textbf{0,770}\\
+Xáo nhãn (đối chứng) & $\approx$0,50 & $\approx$0,47\\
+\bottomrule
+\end{tabular}}\\[1mm]
+6 cách đọc khác (trung bình lớp, mọi token, chú ý\dots) không thêm được $+0{,}02$ ở cả hai ngôn ngữ.
+\end{columns}
+\src{evidence\_02\_11, layers\_02\_11}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=bk-test]{Bảng \Cham{} đủ cột (hai tập sạch, 917 câu, theo đáp án chuẩn)}
+\moc{Dự phòng}
+\scriptsize\centering
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Phương pháp & AUROC & AURC & Đúng khi giữ 50 / 70 / 90\% & ECE & NLL\\
+\midrule
+Số token & 0,577 & 0,236 & 0,766 / 0,774 / 0,758 & -- & --\\
+Entropy kiểu DeepConf & 0,657 & 0,206 & 0,823 / 0,814 / 0,759 & -- & --\\
+\DoTruoc{} lớp 24 & 0,661 & 0,187 & 0,821 / 0,802 / 0,759 & -- & --\\
+Chữ của lời giải & 0,723 & 0,145 & 0,860 / 0,824 / 0,767 & -- & --\\
+Tự chấm kèm lời giải & 0,735 & 0,153 & 0,878 / 0,824 / 0,760 & -- & --\\
+\DoSau{} lớp 24 & 0,743 & 0,132 & 0,880 / 0,810 / 0,770 & -- & --\\
+Tác tử không đọc lại & 0,707 & 0,174 & 0,858 / 0,830 / 0,766 & 0,049 & 0,544\\
+Tác tử một lượt đọc & 0,748 & 0,144 & 0,884 / 0,835 / 0,767 & 0,061 & 0,512\\
+\bottomrule
+\end{tabular}\\[2mm]
+\raggedright\tiny Hiệu AURC so với \DoSau{}: entropy $+0{,}075$ [$+0{,}044$; $+0{,}108$], số token $+0{,}104$ [$+0{,}074$; $+0{,}139$], tự chấm $+0{,}021$ [$-0{,}003$; $+0{,}040$]. Tác tử + Gemini kiểm mọi câu, VMMU: AUROC 0,950, AURC 0,052.
+\src{benchmark\_test\_02\_11}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=bk-act1]{RQ3, hành động 1: chỉ gửi Gemini câu đáng ngờ}
+\moc{RQ3: hành động}
+\begin{columns}[T]
+\column{0.55\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, width=8.2cm, height=5.0cm, bar width=8pt, ymin=60, ymax=104, ytick={60,70,80,90,100}, ylabel={Độ chính xác (\%)}, symbolic x coords={q,c10,c30,c50,g}, xtick=data,
+  xticklabels={Qwen, chuyển 10\%, chuyển 30\%, chuyển 50\%, Gemini}, tick label style={font=\tiny}, label style={font=\scriptsize},
+  legend style={font=\tiny, at={(0.5,1.02)}, anchor=south, legend columns=2, draw=none}, nodes near coords, every node near coord/.append style={font=\tiny, rotate=90, anchor=west, /pgf/number format/fixed, /pgf/number format/precision=1, /pgf/number format/use comma}, enlarge x limits=0.12]
+\addplot[fill=uet!70] coordinates {(q,75.8) (c10,80.3) (c30,86.6) (c50,92.8) (g,95.0)};
+\addplot[fill=gray!40] coordinates {(q,75.8) (c10,77.7) (c30,81.5) (c50,85.3) (g,95.0)};
+\legend{tác tử chọn câu, chọn ngẫu nhiên}
+\end{axis}
+\end{tikzpicture}\\
+\tiny VMMU, 417 câu \Cham{}.
+\column{0.42\textwidth}
+\footnotesize
+\textbf{Giả thuyết 2: \pass{}.} Kiểm 30\% câu theo độ bất định làm NLL của xác suất cuối thấp hơn kiểm ngẫu nhiên $-0{,}047$ [$-0{,}072$; $-0{,}014$], $p_{\text{Holm}} = 0{,}008$.\\[2mm]
+\scriptsize
+\begin{itemize}
+\item Kiểm một nửa số câu: 92,8\%, gần Gemini (95,0\%).
+\item MMMU-Pro (phụ): độ chính xác hơn ngẫu nhiên (68,2 so với 64,2\% ở 30\%), NLL thì không.
+\item \textbf{Nói thẳng về chi phí}: Gemini rẻ hơn Qwen trên GPU thuê ($\approx$0,005 so với 0,011 USD/câu). Lý do dùng tác tử là \emph{không gửi mọi đề ra ngoài}.
+\end{itemize}
+\end{columns}
+\src{benchmark\_test\_02\_11, baseline\_compare\_02\_11}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=bk-act2]{RQ3, hành động 2: đoán trước câu sẽ nghĩ không dứt}
+\moc{RQ3: hành động}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\scriptsize
+\textbf{Dự báo lời giải không hội tụ trước khi nghĩ} (đăng ký trước, 6 bối cảnh: mô hình 4B, lời dặn tiếng Anh, lấy mẫu, câu mới):\\
+bộ dò 0,836--0,921 so với hộp đen 0,70--0,82; KTC của hiệu luôn trên 0.\\[2mm]
+\textbf{\KeHoach{}}: tìm 200 ca gần nhất trong bộ nhớ, chọn ngân sách $b^*$ có lợi kỳ vọng cao nhất; $b^* = 0$ là hỏi Gemini ngay. Không có ngưỡng đặt tay.\\[2mm]
+\fitw{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Chạy thật, cùng lượt gọi & Đúng & Token/câu & Gọi\\
+\midrule
+Lần 1, 400 câu: \KeHoach{} & 0,752 & \textbf{1.452} & 30,2\%\\
+\quad \HanToken{} & 0,752 & 2.674 & 30,2\%\\
+Lần 2, 1.126 câu: \KeHoach{} & 0,669 & \textbf{1.948} & 27,1\%\\
+\quad \HanToken{} & 0,694 & 2.608 & 27,1\%\\
+\bottomrule
+\end{tabular}}
+\column{0.47\textwidth}
+\centering
+\includegraphics[width=0.72\linewidth]{tac_tu_bars.png}\\
+\scriptsize\raggedright
+Lần 1: bớt \textbf{46\%} token, cùng độ chính xác. Lần 2 (Gemini thật, trạng thái đọc ngay từ máy chủ): bớt 25\% token, thấp hơn 2,6 điểm, trong biên đăng ký 5 điểm; khoảng chênh nằm ở lời giải mới và Gemini thật, không ở quyết định (phát lại: 0,693 so với 0,694).
+\end{columns}
+\src{agent\_live, agent\_live2 (đăng ký trước 26--27/10); chi tiết: \hyperlink{bk-budget}{DP~13}}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=bk-act3]{RQ3, hành động 3: từ chối mà vẫn bảo đảm mức sai}
+\moc{RQ3: hành động}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\scriptsize
+Ngưỡng Clopper--Pearson 95\% trên điểm chéo của dữ liệu phát triển. Giữ / sai thực tế, phần \Cham{}:\\[1mm]
+\fitw{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Cho phép & VMMU & EXAMS-V$^{*}$ & MMMU-Pro\\
+\midrule
+10\% & 0,44 / \textcolor{ok}{0,055} & 0,59 / \textcolor{bad}{0,164} & 0,22 / \textcolor{ok}{0,082}\\
+20\% & 0,71 / \textcolor{ok}{0,149} & 0,83 / \textcolor{bad}{0,229} & 0,45 / \textcolor{bad}{0,211}\\
+30\% & 0,88 / \textcolor{ok}{0,192} & 0,95 / \textcolor{ok}{0,277} & 0,71 / \textcolor{bad}{0,343}\\
+\bottomrule
+\end{tabular}}\\[1mm]
+\tiny $^{*}$theo đáp án chuẩn; \hyperlink{reread}{với nhãn sạch hơn}, EXAMS-V không còn vượt mức. MMMU-Pro, kiểm mù 24 câu nghi sai: mức 20\% hết vượt (0,186), mức 30\% vẫn vượt (0,321).\\[1.5mm]
+\scriptsize\textbf{Trên năm mô hình} (kiểm định chéo, khám phá): sai thực tế \textcolor{ok}{không vượt} ở cả 3 mức trên bốn mô hình; Ministral ở mức 10\% chỉ giữ 2\% số câu và vượt (11,8\%); ECE 0,041--0,049.
+\column{0.47\textwidth}
+\scriptsize
+\textbf{Khi gặp bộ đề mới}
+\begin{itemize}
+\item \textbf{Kiểm toán}: chấm tay $m$ câu rồi đặt lại ngưỡng. Hợp lệ, nhưng với 25--50 nhãn thường không cho ngưỡng nào.
+\item \textbf{Kiểm toán nhờ dự đoán} (PPI, Angelopoulos 2023): dùng ``Gemini khác Qwen'' làm nhãn thay thế, sửa lệch bằng $m$ câu chấm tay. VMMU, mức 20\%, 25 nhãn: giữ 68\% so với 14\% của Clopper--Pearson (khám phá).
+\item Nhưng PPI chỉ hợp lệ xấp xỉ: trên EXAMS-V dự trữ, ở mức 10\% với 25 nhãn, vượt mức ở 32\% số lần rút.
+\end{itemize}
+\end{columns}
+\src{benchmark\_test\_02\_11, explore\_07\_11, explore\_reserve\_08\_11; \hyperlink{bk-ppi}{DP~14}}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=bk-nll]{Kiểm bằng Gemini theo ngân sách: NLL, chọn bất định so với ngẫu nhiên}
+\moc{Dự phòng}
+\scriptsize\centering
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Bộ & Ngân sách & Tác tử: NLL / AUROC & Ngẫu nhiên: NLL & Hiệu NLL [KTC 95\%]\\
+\midrule
+VMMU (\Cham{}) & 10\% & 0,419 / 0,841 & 0,427 & $-$0,009 [$-$0,029; +0,008]\\
+VMMU (\Cham{}) & 30\% & 0,325 / 0,898 & 0,372 & $-$0,047 [$-$0,072; $-$0,014]\\
+VMMU (\Cham{}) & 50\% & 0,247 / 0,928 & 0,316 & $-$0,070 [$-$0,099; $-$0,031]\\
+MMMU-Pro (phụ) & 30\% & 0,498 / 0,832 & 0,497 & +0,002 [$-$0,030; +0,034]\\
+EXAMS-V dự trữ & 30\% & 0,403 / 0,749 & 0,369 & +0,034 [+0,004; +0,064]\\
+\bottomrule
+\end{tabular}\\[2mm]
+\raggedright\tiny Phép thử = 30\% $\times$ (lợi trung bình của Gemini $-$ lợi trên câu được chọn). Trên EXAMS-V, ở câu Gemini giống Qwen, Qwen vẫn bị tính sai 11,1\% (VMMU học: 3,9\%), nên bộ gộp quá tự tin đúng ở chỗ đáp án chuẩn sai. Hiệu chỉnh lại trên chính EXAMS-V (học chéo): $-0{,}012$ [$-0{,}027$; $+0{,}004$], $p = 0{,}07$.
+\src{benchmark\_test\_02\_11, reserve\_07\_11, explore\_reserve\_08\_11}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=bk-budget]{Cấp ngân sách suy nghĩ: dự báo không hội tụ trước khi nghĩ (đăng ký trước)}
+\moc{Dự phòng}
+\scriptsize
+\begin{columns}[T]
+\column{0.55\textwidth}
+\fitw{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Bối cảnh (không hội tụ / tổng) & Bộ dò & Hộp đen & Hiệu [KTC 95\%]\\
+\midrule
+Mô hình 4B (118/400) & 0,840 & 0,774 & +0,067 [+0,029; +0,109]\\
+Lời dặn tiếng Anh (150/610) & 0,836 & 0,702 & +0,134 [+0,096; +0,175]\\
+Lấy mẫu T 0,6 (48/490) & 0,897 & 0,756 & +0,141 [+0,034; +0,236]\\
+MMMU-Pro mới (24/240) & 0,919 & 0,816 & +0,103 [+0,041; +0,164]\\
+MMMU-Pro mới (112/930) & 0,894 & 0,819 & +0,075 [+0,041; +0,107]\\
+VMMU mới (38/196) & 0,921 & 0,760 & +0,161 [+0,096; +0,226]\\
+\bottomrule
+\end{tabular}}
+\column{0.42\textwidth}
+\textbf{Kiểm định trên câu mới}: \KetHop{}(6.000) dùng 57,9\% token so với 68,6\% của \HanToken{} cùng 25,3\% lượt gọi; độ chính xác 66,5\% so với 66,6\%.\\[1mm]
+\textbf{Lượng tử 4-bit}: AUROC 0,895 so với 0,894 (fp16).\\[1mm]
+\textbf{Trong lúc nghĩ}: ở 1.024 token, bộ dò 0,716 so với hộp đen 0,685, $p_{\text{Holm}} = 0{,}21$ $\Rightarrow$ tín hiệu nằm ở đề, không ở đoạn đầu lời giải.\\[1mm]
+\textbf{Thời gian}: lần chạy thật 2, 71 giây/câu so với 226 giây khi nghĩ hết.
+\end{columns}
+\src{Chương 5 của khóa luận; docs/fresh\_prereg.md, docs/agent\_live\_prereg.md}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=bk-ppi]{Kiểm toán ít nhãn: Clopper--Pearson và PPI}
+\moc{Dự phòng}
+\scriptsize
+\begin{columns}[T]
+\column{0.5\textwidth}
+\textbf{VMMU \Cham{} làm ``bộ đề mới'' (300 lần rút, khám phá)}\\[1mm]
+\fitw{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Mức & Nhãn & Cách & Giữ & Vượt mức\\
+\midrule
+20\% & 25 & Clopper--Pearson & 0,139 & 1,7\%\\
+20\% & 25 & PPI (Gemini khác Qwen) & 0,678 & 1,0\%\\
+20\% & 100 & Clopper--Pearson & 0,621 & 4,0\%\\
+20\% & 100 & PPI & 0,762 & 2,7\%\\
+10\% & 100 & PPI & 0,369 & 4,7\%\\
+\bottomrule
+\end{tabular}}\\[1mm]
+Dùng xác suất của tác tử có Gemini làm nhãn thay thế: vượt mức tới 23\% $\Rightarrow$ loại.
+\column{0.47\textwidth}
+\textbf{EXAMS-V dự trữ (200 lần rút): giữ / sai / vượt mức}\\[1mm]
+\fitw{%
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Mức & Nhãn & Clopper--Pearson & PPI & PPI nửa lượt Gemini\\
+\midrule
+10\% & 25 & 0,00 / -- / 0\% & 0,53 / 0,067 / \textcolor{bad}{32\%} & 0,50 / 0,058 / \textcolor{bad}{17\%}\\
+10\% & 50 & 0,10 / 0,011 / 1\% & 0,41 / 0,049 / \textcolor{bad}{11\%} & 0,36 / 0,044 / 7\%\\
+10\% & 100 & 0,26 / 0,029 / 2\% & 0,55 / 0,061 / 8\% & 0,36 / 0,043 / 4\%\\
+20\% & 25 & 0,33 / 0,042 / 0\% & 0,75 / 0,114 / 9\% & 0,55 / 0,085 / 8\%\\
+20\% & 100 & 0,82 / 0,120 / 2\% & 0,87 / 0,140 / 4\% & 0,75 / 0,120 / 2\%\\
+\bottomrule
+\end{tabular}}\\[1mm]
+Không kiểm toán, ngưỡng từ dữ liệu học: có EXAMS-V cũ 0,063 / 0,145 (mức 10 / 20\%); không có EXAMS-V cũ \textcolor{bad}{0,131} / 0,173.
+\end{columns}
+\src{explore\_07\_11, explore3\_07\_11, explore\_reserve\_08\_11}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=bk-local]{Thay Gemini bằng công cụ chạy trên máy? Chưa được}
+\moc{RQ3: hành động}
+\scriptsize
+\textbf{Câu hỏi}: có công cụ nào chạy tại chỗ (không gửi đề ra ngoài) giúp tác tử nhận ra câu sai tốt hơn? \textbf{Điều kiện đặt trước}: tăng AUROC ít nhất 0,02, không bộ đề nào kém đi.\\[1mm]
+\centering
+\fitw{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Công cụ (làm gì)} & \textbf{Kết quả} & \\
+\midrule
+Tự kiểm lại các phép tính trong lời giải & gần như đoán mò (AUROC 0,47--0,51) & \textcolor{bad}{không}\\
+Mô hình khác hãng (Granite) chấm lời giải & $+0{,}001$ & \textcolor{bad}{không}\\
+Qwen nhỏ (2B, 4B) đoán trước câu 8B sẽ sai & 0,685 / 0,703, kém 8B tự đoán (0,714) & \textcolor{bad}{không}\\
+OCR đọc chữ trong ảnh rồi cho giải lại & $+0{,}058$ trên 96 câu, chỉ $+0{,}007$ trên 504 câu & \textcolor{bad}{không}\\
+Gemma 12B (mô hình mở) giải độc lập rồi so đáp án & $+0{,}071$ trên 139 câu, không đổi trên 200 câu mới & \textcolor{bad}{không}\\
+VisualPRM-8B chấm điểm từng bước lời giải & $-0{,}001$ & \textcolor{bad}{không}\\
+\bottomrule
+\end{tabular}}\\[1.5mm]
+\raggedright
+\textbf{Bài học 1}: kết quả đẹp trên vài chục câu thường không lặp lại (OCR, Gemma), nên mọi công cụ phải qua đủ 504 câu \Chon{}.\\[0.8mm]
+\textbf{Bài học 2}: mô hình mở chạy trên máy yếu hơn Gemini nhiều ở câu khó (Gemma bỏ dở 29--44\% câu; khi trả lời, đúng 70\% so với 92\%). Vì vậy Gemini nằm ở bước \emph{hành động} (gửi kiểm), không ở bước tự đánh giá.
+\src{Mục 5.7 (Bảng 5.6); chi tiết: \hyperlink{bk-external}{DP~16}}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=bk-external]{Nguồn kiểm chứng ngoài: chi tiết}
+\moc{Dự phòng}
+\scriptsize
+\begin{columns}[T]
+\column{0.5\textwidth}
+\textbf{OCR (PaddleOCR-VL-1.6), đổi góc nhìn}\\
+Cổng OCR trên 97 câu có chữ người chép: số đúng trung vị 1,000, ký tự 0,915. Trên 96 câu thăm dò: $+0{,}058$ [$+0{,}011$; $+0{,}114$], chọn từ 6 phép so. Trên 504 câu \Chon{}: 0,807 $\rightarrow$ 0,814, $+0{,}007$ [$-0{,}006$; $+0{,}020$]; chạy lại y nguyên $+0{,}004$.\\[2mm]
+\textbf{VisualPRM-8B} (chấm từng bước, nhìn ảnh, khác họ)\\
+Một mình: 0,598 (1 $-$ trung bình), 0,670 (bước đáp án). Thêm vào tác tử: 0,807 $\rightarrow$ 0,807.
+\column{0.47\textwidth}
+\textbf{Gemma 4 12B giải độc lập}\\
+\Chon{}, 139 câu ngẫu nhiên: $+0{,}071$ [$+0{,}017$; $+0{,}126$]. \Cham{}, 200 câu bất định nhất (đăng ký mới sau khi mở \Cham{}): AURC 0,1436 $\rightarrow$ 0,1462, $p = 0{,}78$. Không chốt được: 29\% (VMMU), 44\% (EXAMS-V).\\[2mm]
+\textbf{Giám khảo, gác cổng}\\
+Granite: $+0{,}001$. Qwen 2B / 4B gác cổng: 0,685 / 0,703 so với 0,714 của 8B (368 câu có ảnh).\\[2mm]
+\textbf{Kiểm phép tính}: 409/1.745 lời giải có phép tính lệch; AUROC 0,467 / 0,510.
+\end{columns}
+\src{view\_val\_02\_11, ocr\_quality, gemma\_test\_02\_11, prm\_val\_07\_11, explore\_verifiers\_02\_11}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=bk-confirm]{Kiểm định lại trên 695 câu mới: ba giả thuyết đạt}
+\moc{Kiểm định xác nhận}
+\begin{columns}[T]
+\column{0.48\textwidth}
+\scriptsize
+Kế hoạch băm trước khi có lời giải; lời giải mới trên Kaggle; cổng kiểm trạng thái 30 câu (Pearson 0,9996). Qwen sai 20,9\% (theo đáp án chuẩn).\\[1mm]
+\fitw{%
+\begin{tabular}{@{}lc@{}}
+\toprule
+Phương pháp & AUROC\\
+\midrule
+Số token & 0,515\\
+Entropy kiểu DeepConf & 0,572\\
+Tự chấm & 0,748\\
+\DoTruoc{} & 0,800\\
+\textbf{\DoSau{}} & \textbf{0,848}\\
+\DoSau{}, học không có EXAMS-V cũ & 0,694\\
+Tác tử & 0,849\\
+\bottomrule
+\end{tabular}}
+\column{0.49\textwidth}
+\scriptsize
+\textbf{Ba giả thuyết chính (Holm)}\\[1mm]
+\fitw{%
+\begin{tabular}{@{}lcc@{}}
+\toprule
+& Hiệu [KTC 95\%] & \\
+\midrule
+1. \DoSau{} $-$ entropy & $+0{,}276$ [$+0{,}213$; $+0{,}341$] & \pass{}\\
+2. \DoSau{} $-$ số token & $+0{,}333$ [$+0{,}262$; $+0{,}404$] & \pass{}\\
+3. Có $-$ không có EXAMS-V cũ & $+0{,}154$ [$+0{,}108$; $+0{,}202$] & \pass{}\\
+\bottomrule
+\end{tabular}}\\[2mm]
+\begin{itemize}
+\item Tác tử vẫn = \DoSau{} (AURC $-0{,}0006$).
+\item Lặp lại giả thuyết 2 bằng tiếng Anh \fail{}: chuyển 30\% câu cho 84,3\% so với 81,1\% ngẫu nhiên, nhưng NLL \emph{tệ hơn} ngẫu nhiên $+0{,}034$.
+\item Câu trùng nội dung với 500 câu cũ: 7 câu (1\%), tìm bằng trạng thái ẩn + xem bằng mắt.
+\end{itemize}
+\end{columns}
+\vfill
+\begin{beamercolorbox}[wd=\textwidth,sep=3pt,rounded=true]{block body alerted}
+\scriptsize Vì sao giả thuyết 3 tăng tới $+0{,}154$, và vì sao Gemini làm NLL tệ đi? Chẩn đoán ở trang sau.
+\end{beamercolorbox}
+\src{reserve\_07\_11 (chấm một lần, 07/11/2026)}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=keys]{Nhưng nhiều đáp án chuẩn của EXAMS-V sai}
+\moc{Chẩn đoán đáp án chuẩn}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\centering
+\includegraphics[width=0.92\linewidth]{examsv_caco3.jpg}\\
+\tiny Đáp án chuẩn: C (CaO + CO). Qwen và Gemini: D (CaO + CO$_2$).\\[1mm]
+\includegraphics[width=0.92\linewidth]{examsv_mno4.jpg}\\
+\tiny Đáp án chuẩn: B (``bị oxi hóa''). Qwen và Gemini: D (bị khử, +7 $\to$ +2).
+\column{0.47\textwidth}
+\scriptsize
+\textbf{Câu nghi sai}: Qwen và Gemini cùng một đáp án, khác đáp án chuẩn.\\[1mm]
+\fitw{%
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Bộ & Qwen bị tính sai & Nghi sai\\
+\midrule
+VMMU \Cham{} & 101 & 9 (9\%)\\
+MMMU-Pro \Cham{} & 222 & 24 (11\%)\\
+EXAMS-V \Cham{} & 145 & \textbf{46 (32\%)}\\
+EXAMS-V dự trữ & 145 & \textbf{67 (46\%)}\\
+\bottomrule
+\end{tabular}}\\[2mm]
+\begin{itemize}
+\item Kiểm \textbf{mù} (không thấy đáp án) cả 113 câu: \textbf{103 đáp án chuẩn sai}, 2 đúng, 8 chưa chắc. VMMU 30 câu: 15 sai, \textbf{5 đúng (Gemini sai)}, 1 hỏng, 9 chưa chắc. MMMU-Pro 24 câu: 7 sai, 3 đúng, 5 hỏng (do phương án thêm vào), 9 chưa chắc.
+\item Dồn vào môn Hóa (ảnh dạng trình chiếu, phương án không ghi chữ cái): Qwen ``sai'' 50\% $\to$ 17\% khi sửa đáp án.
+\item Đáp án lấy nguyên cột \texttt{answer\_key} của bản phát hành; hai lần tải độc lập khớp nhau ở 1.197 câu.
+\end{itemize}
+\end{columns}
+\src{explore\_labels\_08\_11, explore\_clean\_08\_11 (khám phá); kiểm mù 143 câu: \hyperlink{bk-audit}{DP~22}}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=reread]{Sửa nhãn rồi đọc lại: một kết quả ``đạt'' là giả}
+\moc{Chẩn đoán đáp án chuẩn}
+\scriptsize
+\begin{columns}[T]
+\column{0.5\textwidth}
+\textbf{Phần \Cham{} 02/11, EXAMS-V (điểm đã lưu)}\\[1mm]
+\fitw{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& Như đã chấm & Sửa đáp án & Bỏ nghi ngờ\\
+\midrule
+Entropy & 0,598 & 0,790 & 0,784\\
+Số token & 0,523 & 0,727 & 0,712\\
+\DoSau{} & 0,741 & 0,778 & 0,791\\
+Tác tử & 0,732 & \textbf{0,828} & \textbf{0,834}\\
+\midrule
+Bảo đảm 10\%: sai thực tế & \textcolor{bad}{0,163} & \textcolor{ok}{0,038} & \textcolor{ok}{0,043}\\
+Bảo đảm 20\%: sai thực tế & \textcolor{bad}{0,229} & \textcolor{ok}{0,100} & \textcolor{ok}{0,111}\\
+\bottomrule
+\end{tabular}}\\[1mm]
+Giả thuyết 1 đổi chiều: AURC tác tử $-$ \DoSau{} $= -0{,}0075$ [$-0{,}016$; $+0{,}001$], vẫn chứa 0.
+\column{0.47\textwidth}
+\textbf{Tập dự trữ, ba giả thuyết xác nhận}\\[1mm]
+\fitw{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+& Như đã chấm & Sửa & Bỏ\\
+\midrule
+1. \DoSau{} $-$ entropy & +0,276 & $-$0,002 & +0,047\\
+2. \DoSau{} $-$ số token & +0,333 & +0,023 & +0,078\\
+3. Có $-$ không có EXAMS-V cũ & +0,154 & $-$0,041 & +0,000\\
+\bottomrule
+\end{tabular}}\\[2mm]
+\begin{itemize}
+\item ``Entropy không chuyển sang đề mới'' và ``bảo đảm vỡ trên EXAMS-V'' chủ yếu do đáp án chuẩn sai.
+\item Giả thuyết 3 đạt \emph{giả}: 500 câu EXAMS-V cũ dạy bộ dò nhận ra \emph{dạng đề có đáp án sai} (\hyperlink{bk-h3}{DP~20}). \textbf{Bài học}: kiểm đáp án chuẩn trước mọi kết luận.
+\end{itemize}
+\end{columns}
+\vfill
+{\tiny Bảng chấm chính thức giữ nguyên. Hai phiên bản nhãn dựa vào Gemini để nhận ra câu nghi sai, nên không dùng chúng làm bằng chứng cho Gemini.}
+\src{explore\_clean\_08\_11, explore\_labels\_08\_11}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=bk-h3]{Vì sao giả thuyết 3 ``đạt'', và vì sao Gemini làm NLL tệ đi}
+\moc{Chẩn đoán đáp án chuẩn}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\scriptsize
+\textbf{Tách từng nhóm câu khỏi câu Qwen đúng thật (AUROC, dự trữ)}\\[1mm]
+\fitw{%
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Nhóm & Học có & Học không có\\
+& EXAMS-V cũ & EXAMS-V cũ\\
+\midrule
+Câu nghi đáp án sai (67) & \textbf{0,832} & 0,553\\
+Câu Qwen sai thật (68) & 0,851 & 0,851\\
+\bottomrule
+\end{tabular}}\\[2mm]
+500 câu EXAMS-V cũ mang đáp án sai cùng kiểu đã dạy bộ dò nhận ra \emph{dạng đề có đáp án sai}, không dạy nó bắt lỗi của Qwen tốt hơn.
+\column{0.47\textwidth}
+\scriptsize
+\textbf{Gemini đồng ý với Qwen mà Qwen vẫn bị tính sai}\\[1mm]
+VMMU (học): 3,9\% \quad MMMU-Pro: 9,8\% \quad EXAMS-V dự trữ: \textbf{11,1\%}.\\[1mm]
+Trong 30\% câu bất định nhất có Gemini đồng ý: thực tế 34\% bị tính sai, bộ gộp dự đoán 8\% $\Rightarrow$ quá tự tin đúng ở câu có đáp án sai, NLL tăng.\\[2mm]
+Hiệu chỉnh lại trên chính EXAMS-V (học chéo, không sửa nhãn): hiệu NLL đổi chiều, $-0{,}012$, $p = 0{,}07$.
+\end{columns}
+\vfill
+\begin{beamercolorbox}[wd=\textwidth,sep=4pt,rounded=true]{block body example}
+\small\textbf{Bài học:} với bài toán đoán lỗi, kiểm tra đáp án chuẩn phải đi trước mọi kết luận; một kiểm định xác nhận vẫn ``đạt'' giả được nếu nhãn sai có cấu trúc.
+\end{beamercolorbox}
+\src{explore\_labels\_08\_11, explore\_reserve\_08\_11}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=bk-reserve]{Tập dự trữ: bảng đủ (chấm một lần, 07/11)}
+\moc{Dự phòng}
+\scriptsize
+\begin{columns}[T]
+\column{0.5\textwidth}
+\textbf{Kiểm bằng Gemini theo ngân sách}\\[1mm]
+\fitw{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Ngân sách & Tác tử NLL & Ngẫu nhiên & Hiệu NLL & Chuyển: tác tử / ngẫu nhiên\\
+\midrule
+10\% & 0,384 & 0,373 & +0,011 & 0,820 / 0,798\\
+30\% & 0,403 & 0,369 & +0,034 & 0,843 / 0,811\\
+50\% & 0,380 & 0,365 & +0,015 & 0,850 / 0,825\\
+\bottomrule
+\end{tabular}}\\[1mm]
+Qwen một mình 0,791; Gemini một mình 0,859 (theo đáp án chuẩn).
+\column{0.47\textwidth}
+\textbf{Bảo đảm: giữ / sai thực tế}\\[1mm]
+\fitw{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Mức & Không kiểm toán & Kiểm toán 100 câu & Trọng số dịch chuyển\\
+\midrule
+10\% & 0,659 / 0,059 & không có ngưỡng & 0,751 / 0,089\\
+20\% & 0,879 / 0,149 & 0,871 / 0,145 & 0,998 / \textcolor{bad}{0,209}\\
+30\% & 0,988 / 0,201 & 0,998 / 0,209 & 1,000 / 0,210\\
+\bottomrule
+\end{tabular}}\\[1mm]
+\textbf{Phụ}: bỏ 500 câu MMMU-Pro cũ thay cho EXAMS-V: \DoSau{} 0,849 so với 0,848 $\Rightarrow$ giả thuyết 3 đo nguồn đề, không đo số câu. Tác tử $-$ \DoSau{}, AURC: $-0{,}0006$ [$-0{,}0057$; $+0{,}0046$].
+\end{columns}
+\src{reserve\_07\_11}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=bk-audit]{Kiểm mù đáp án chuẩn (167 câu nghi sai)}
+\moc{Dự phòng}
+\scriptsize
+\textbf{Cách làm}: ảnh đổi tên; người giải không thấy đáp án chuẩn, đáp án Qwen hay Gemini; ghi đáp án, độ tự tin, lý do; rồi mới đối chiếu. Chỉ sửa nhãn khi kết luận ``đáp án chuẩn sai'' với độ tự tin cao hoặc vừa.\\[2mm]
+\centering
+\fitw{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+& Câu nghi sai & Đáp án chuẩn sai & Đáp án chuẩn đúng (Gemini sai) & Câu hỏng & Chưa chắc\\
+\midrule
+VMMU (Học, Chọn, Chấm) & 30 & 15 & 5 & 1 & 9\\
+EXAMS-V (1.195 câu) & 113 & 103 & 2 & 0 & 8\\
+MMMU-Pro (Chấm phụ, 12/11) & 24 & 7 & 3 & 5 & 9\\
+\bottomrule
+\end{tabular}}\\[2mm]
+\raggedright
+\begin{itemize}
+\item Trùng kết luận với lần kiểm không mù trước ở mọi câu cả hai lần cùng kết luận được (24 câu EXAMS-V; các câu VMMU kiểm ngày 01/10).
+\item ``Chưa chắc'': đề có hai phương án đúng (entropi, polime tổng hợp), đáp án chính thức gây tranh cãi (ống mao dẫn, vật đen), ảnh bị cắt.
+\item VMMU: Gemini đồng ý với Qwen mà vẫn sai ở 5/21 câu kết luận được $\Rightarrow$ không sửa nhãn chỉ dựa vào Gemini.
+\item MMMU-Pro: câu hỏng phần lớn do phương án thêm vào (``đốm'' và ``đốm vòng''; ``tất cả đều đúng'' không còn đúng). Chỉ dùng cho phân tích độ nhạy: AUROC $+0{,}01$.
+\end{itemize}
+\src{label\_audit\_v1\_0.json, label\_audit\_mmmu\_12\_11.json (đáp án, độ tự tin, lý do từng câu)}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=bk-old500]{500 câu EXAMS-V của phần \Cham{}: đáp án chuẩn và đọc lại}
+\moc{Dự phòng}
+\scriptsize
+\begin{columns}[T]
+\column{0.45\textwidth}
+Gemini gọi ngày 08/11 (cùng mô hình, tham số với tập dự trữ), 499/500 câu có đáp án; Gemini bị tính sai 13,4\%.\\[1mm]
+\fitw{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Môn & Câu & Qwen bị tính sai & Nghi đáp án sai\\
+\midrule
+Hóa & 180 & 84 & 39\\
+Sinh & 47 & 17 & 3\\
+Lý & 169 & 36 & 4\\
+Khoa học & 104 & 8 & 0\\
+\midrule
+Tổng & 500 & 145 & 46\\
+\bottomrule
+\end{tabular}}\\[1mm]
+Qwen viết sai dạng đáp án (nội dung thay cho chữ cái): 19 câu.
+\column{0.52\textwidth}
+\fitw{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+AUROC, EXAMS-V \Cham{} & Như đã chấm & Sửa & Bỏ\\
+\midrule
+Câu / Qwen sai & 500 / 0,290 & 481 / 0,166 & 435 / 0,184\\
+Số token & 0,523 & 0,727 & 0,712\\
+Entropy & 0,598 & 0,790 & 0,784\\
+\DoTruoc{} & 0,655 & 0,734 & 0,735\\
+Chữ của lời giải & 0,685 & 0,805 & 0,807\\
+Tự chấm & 0,738 & 0,789 & 0,804\\
+\DoSau{} & 0,741 & 0,778 & 0,791\\
+Tác tử & 0,732 & 0,828 & 0,834\\
+\midrule
+Bảo đảm 10/15/20/30\% & .163/.201/.229/.277 & .038/.077/.100/.151 & .043/.085/.111/.167\\
+\bottomrule
+\end{tabular}}\\[1mm]
+VMMU gần như không đổi (9 câu nghi sai): \DoSau{} 0,784 $\to$ 0,790.
+\end{columns}
+\src{explore\_clean\_08\_11 (điểm đã lưu từ 02/11, không học lại)}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=bk-dup]{Câu trùng, hai câu bị loại, và đường học}
+\moc{Dự phòng}
+\scriptsize
+\begin{columns}[T]
+\column{0.5\textwidth}
+\textbf{Câu trùng giữa 500 câu cũ và 695 câu dự trữ}: dấu vân ảnh không thấy cặp nào (nhỏ nhất 20/256 bit) vì cùng câu có thể dàn trang khác; so trạng thái ẩn lúc đọc đề (cosin $\ge$ 0,975) rồi xem bằng mắt: 7 câu cùng đề bài (1\%). Bộ chuẩn 1.0 không học trên EXAMS-V nên không rò rỉ.\\[2mm]
+\textbf{Hai câu không có ``\{''} (một lời giải bị cắt, một đáp án dạng lạ), đều sai; loại trước khi chấm, ghi phụ lục có mã băm. Trường hợp xấu nhất khi đưa lại: $+0{,}259$, $+0{,}315$, $+0{,}138$.
+\column{0.47\textwidth}
+\textbf{Đường học, nhãn như đã chấm}: \DoSau{} trên tập dự trữ theo số câu EXAMS-V cũ đưa vào dữ liệu học\\[1mm]
+\fitw{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Câu & 0 & 50 & 100 & 200 & 300 & 500\\
+\midrule
+AUROC & 0,694 & 0,767 & 0,819 & 0,834 & 0,843 & 0,848\\
+\bottomrule
+\end{tabular}}\\[1mm]
+Với nhãn bẩn, phần tăng này phần lớn là học đáp án sai; với nhãn sạch ở cả hai phía, EXAMS-V cũ chỉ còn giúp khoảng $+0{,}015$.
+\end{columns}
+\src{explore\_reserve\_08\_11, explore\_clean\_08\_11}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=bk-improve]{Thử nghiệm cải tiến tác tử (khám phá, trên tập dự trữ)}
+\moc{Cải tiến}
+\scriptsize
+\begin{columns}[T]
+\column{0.5\textwidth}
+\textbf{1. Học trên nhãn đã làm sạch} (bỏ hoặc sửa câu nghi sai trong dữ liệu học)\\[1mm]
+\fitw{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Học trên & Nhãn chấm: gốc & Sửa & Bỏ\\
+\midrule
+\multicolumn{4}{@{}l}{\DoSau{}}\\
+\quad Nhãn gốc & 0,848 & 0,808 & 0,851\\
+\quad Đã sửa & 0,665 & \textbf{0,869} & 0,867\\
+\multicolumn{4}{@{}l}{Tác tử}\\
+\quad Nhãn gốc & 0,849 & 0,845 & 0,877\\
+\quad Đã sửa & 0,706 & \textbf{0,887} & 0,887\\
+\bottomrule
+\end{tabular}}\\[1mm]
+196 câu học nghi sai. Nhãn sạch ở cả hai phía: +0,06 cho \DoSau{}, +0,04 cho tác tử. Chấm bằng nhãn gốc thì \emph{thấp hơn}: AUROC cao trên nhãn bẩn không chứng minh bộ dò tốt.
+\column{0.47\textwidth}
+\textbf{2. Hiệu chỉnh lại bộ gộp có Gemini bằng nhãn kiểm toán} (200 lần rút)\\[1mm]
+\fitw{%
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Nhãn kiểm toán & 25 & 50 & 100\\
+\midrule
+NLL tác tử + Gemini: khóa / hiệu chỉnh & 0,355 / 0,368 & 0,355 / 0,331 & 0,355 / 0,318\\
+Kiểm 30\% bất định $-$ ngẫu nhiên & $-$0,008 & $-$0,011 & $-$0,011\\
+Thắng ngẫu nhiên & 95\% & 98\% & 99\%\\
+\bottomrule
+\end{tabular}}\\[1mm]
+Bộ gộp đã khóa: $+0{,}034$ (thua ngẫu nhiên). Chỉ 25 câu chấm tay đã đủ để kiểm đúng chỗ lại.\\[2mm]
+\textbf{3. PPI}: hợp lệ trên VMMU, MMMU-Pro; trên EXAMS-V vượt mức ở 32\% lần rút (mức 10\%, 25 nhãn) $\Rightarrow$ chỉ dùng khi mức không quá chặt hoặc có $\ge$ 100 nhãn.
+\end{columns}
+\src{explore\_clean\_08\_11, explore\_reserve\_08\_11}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=bk-whole]{Vì sao chia nhỏ benchmark? Tập Chấm có phải ``tự chế''?}
+\moc{Dự phòng}
+\begin{columns}[T]
+\column{0.5\textwidth}
+\scriptsize
+\begin{enumerate}\setlength\itemsep{2pt}
+\item \textbf{Benchmark đo việc khác.} VMMU, MMMU-Pro, EXAMS-V đo độ chính xác của mô hình; nhãn ``Qwen sai'' chỉ có sau khi chạy đúng mô hình, đúng bản lượng tử, đúng câu lệnh. Các công trình bộ dò (Azaria \& Mitchell, Lugoloobi, ReLope) cũng học trên một phần, chấm trên phần còn lại.
+\item \textbf{Có phương pháp phải học.} Chấm trên chính câu đã học là tự lừa.
+\item \textbf{VMMU đã bị nhìn khi phát triển}: 1.680 câu dùng trước 02/11; chỉ 417 câu sạch.
+\item \textbf{Chi phí}: 917 câu \Cham{} tốn $\approx$10,4 USD sinh lời giải + 1,2 USD đọc trạng thái.
+\end{enumerate}
+\column{0.47\textwidth}
+\scriptsize
+\textbf{Tập con không bị chọn cho đẹp}: \DoSau{} MMMU-Pro 0,767 (500 câu \Cham{}) so với 0,777 (trọn 1.730, kiểm định chéo); \DoTruoc{} VMMU 0,765 so với 0,752 (trọn 2.548).\\[2mm]
+\textbf{Điều chuyển được sang bài toán khác}: thứ hạng phương pháp (số token luôn cuối, \DoSau{} luôn đứng đầu các công cụ đơn ở cả ba bộ), quy trình (chia theo đề, luật chọn lớp, khóa trước khi chấm), và chi phí áp sang bộ đề mới: vài trăm câu có nhãn sạch.\\[2mm]
+\textbf{Vì sao 500 câu EXAMS-V}: so hai phương pháp trên cùng câu hẹp hơn nhiều so với một AUROC đơn (917 câu: hiệu AUROC $\pm$0,021); để dành 697 câu cho kiểm định xác nhận.
+\end{columns}
+\src{full\_benchmark (20/10), benchmark\_test\_02\_11}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=bk-mix]{Phân bố môn và độ khó giữa các phần}
+\moc{Dự phòng}
+\scriptsize
+Chia \emph{ngẫu nhiên theo đề} (băm mã đề), \emph{không} cân theo môn hay độ khó. Hệ quả trên VMMU:\\[1mm]
+\centering
+\fitw{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+\textbf{Phần VMMU} & \textbf{Lời giải} & \textbf{Qwen sai} & \textbf{Toán} & \textbf{Lý} & \textbf{Hóa} & \textbf{Sinh} & \textbf{Địa} & \textbf{IQ} & \textbf{Lái xe}\\
+\midrule
+\Hoc{} & 482 & 33\% & 31\% & 16\% & 13\% & 17\% & 17\% & 6\% & 0\%\\
+\Chon{} & 206 & 29\% & 23\% & 26\% & 22\% & 21\% & 8\% & 0\% & 0\%\\
+\Cham{} & 417 & 24\% & 13\% & 8\% & 6\% & 6\% & 28\% & 12\% & 28\%\\
+\bottomrule
+\end{tabular}}\\[1.5mm]
+\raggedright
+\begin{itemize}
+\item MMMU-Pro: Qwen sai 44\% (\Hoc{}), 42\% (\Chon{}). EXAMS-V \Cham{}: 29\% (theo đáp án chuẩn).
+\item Môn Lái xe chỉ có ở \Cham{}. Trên 118 câu này: \DoSau{} 0,661, tác tử 0,663, entropy 0,672, thấp nhất trong các môn (Địa 0,813; Sinh 0,817; IQ 0,956; Lý 0,628 trên 32 câu).
+\item Vì vậy bảng \Cham{} VMMU là phép thử khó hơn \Chon{} về độ lệch môn, nhưng dễ hơn về tỉ lệ sai. Khi đưa sang bộ đề mới, nên có vài trăm câu có nhãn của bộ đề đó.
+\end{itemize}
+\src{src/thesis/bench.py; final\_bench\_v1\_0\_scores.npz}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=bk-rules]{Quy tắc chống rò rỉ và khóa trước khi chấm}
+\moc{Dự phòng}
+\scriptsize
+\begin{enumerate}
+\item \textbf{Chia theo đề} cho VMMU; MMMU-Pro, EXAMS-V theo câu. Một đề không nằm ở hai phần.
+\item \textbf{Câu đã dùng thuộc đề của \Cham{}}: bỏ hẳn (1.038 câu), không học, không báo.
+\item \textbf{Chọn lớp, công cụ, ngưỡng}: chỉ trên \Hoc{} và \Chon{}; mọi lựa chọn ghi vào tệp khóa, băm sha256 cùng mã chấm, bảng chia và lời giải.
+\item \textbf{Chấm một lần}: mã chấm từ chối chạy lần hai.
+\item \textbf{Trước khi khóa chỉ kiểm toàn vẹn}: số câu, lời giải bị cắt, phân bố chữ cái đáp án.
+\item \textbf{Điểm lệch kế hoạch}: ghi phụ lục có ngày và mã băm \emph{trước} khi chấm (ví dụ: 2 câu dự trữ không có ``\{'').
+\item \textbf{Phân tích sau khi đọc nhãn}: luôn ghi ``khám phá''; bảng chấm chính thức không bao giờ sửa lại.
+\end{enumerate}
+\src{docs/benchmark\_02\_11.md, docs/plan\_07\_11.md, docs/plan\_07\_11\_phuluc.md}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=bk-defs]{Định nghĩa thước đo}
+\moc{Dự phòng}
+\scriptsize
+\begin{itemize}
+\item \textbf{AUROC}: xác suất một câu sai ngẫu nhiên có điểm rủi ro cao hơn một câu đúng ngẫu nhiên; 0,5 là đoán bừa.
+\item \textbf{AURC}: sắp câu từ tự tin nhất; với mỗi mức giữ lại, tính tỉ lệ sai trong phần giữ; lấy trung bình. Thấp là tốt.
+\item \textbf{Đúng khi giữ 50/70/90\%}: độ chính xác khi chỉ trả lời phần câu tự tin nhất.
+\item \textbf{ECE} (15 ngăn), \textbf{NLL}: xác suất dự đoán có khớp tần suất sai thực tế không.
+\item \textbf{KTC 95\%}: lấy mẫu lại theo đề (VMMU) hoặc theo câu, 2.000--4.000 lần. \textbf{Holm} cho họ giả thuyết chính.
+\item \textbf{Kiểm theo ngân sách}: so NLL khi kiểm $k\%$ câu bất định nhất với kỳ vọng của kiểm $k\%$ ngẫu nhiên, trên cùng câu.
+\item \textbf{Bảo đảm}: ngưỡng lớn nhất có cận trên Clopper--Pearson một phía 95\% của tỉ lệ sai trong phần giữ không vượt mức cho phép.
+\item \textbf{PPI}: tỉ lệ sai ước lượng = trung bình nhãn thay thế (Gemini khác Qwen) trên mọi câu giữ + trung bình (nhãn thật $-$ nhãn thay thế) trên câu kiểm toán giữ; cận trên = ước lượng + 1,645 $\times$ sai số chuẩn.
+\end{itemize}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=bk-cost]{Chi phí và tài nguyên}
+\moc{Dự phòng}
+\scriptsize
+\begin{columns}[T]
+\column{0.5\textwidth}
+\fitw{%
+\begin{tabular}{@{}lc@{}}
+\toprule
+Hạng mục & Chi phí\\
+\midrule
+Sinh lời giải \Cham{} (917 câu, Modal L4) & $\approx$10,4 USD\\
+Đọc lại trạng thái \Cham{} (Modal) & $\approx$1,2 USD\\
+Gemma trên \Cham{} (Modal L4) & $\approx$4,8 USD\\
+OCR, đổi góc nhìn, Gemma \Chon{} (Vast) & 1,77 USD\\
+Gemini trên 697 câu dự trữ & 2,22 USD\\
+Gemini trên 500 câu EXAMS-V cũ (08/11) & 1,85 USD\\
+Self-consistency, 152 câu VMMU (Modal 2×L4, 10/11) & 1,81 USD\\
+Self-consistency 265 câu còn lại, GLM, Ministral, 4B nốt (Kaggle, 14/11) & miễn phí\\
+Hai mô hình mới, sinh + đọc trạng thái (Kaggle) & miễn phí\\
+Sinh lời giải và đọc trạng thái dự trữ (Kaggle) & miễn phí\\
+\bottomrule
+\end{tabular}}
+\column{0.47\textwidth}
+\textbf{Giá mỗi câu}: Qwen trên Modal L4 $\approx$0,0113 USD; Gemini Flash $\approx$0,0046 USD; Gemma trên L4 $\approx$0,02 USD.\\[2mm]
+\textbf{Tốc độ}: \KeHoach{} chạy thật 71 giây/câu trên L4, so với 226 giây khi nghĩ hết. Trên Kaggle 2×T4: một lời giải 50 giây, một lượt đọc trạng thái 13 giây (26\% một lời giải).\\[2mm]
+Gemini rẻ hơn Qwen trên GPU thuê; lý do dùng tác tử là không gửi mọi đề ra ngoài.
+\end{columns}
+\src{bảng chi phí Modal, Vast, sổ chi Google}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=bk-contrib]{Đóng góp và giới hạn, kèm bằng chứng}
+\moc{Kết luận}
+\scriptsize
+\renewcommand{\arraystretch}{0.95}\setlength{\tabcolsep}{4pt}\fontsize{7}{8.2}\selectfont
+\begin{tabular}{@{}p{5.9cm}p{4.4cm}c@{}}
+\toprule
+\textbf{Khẳng định} & \textbf{Bằng chứng} & \textbf{Mức}\\
+\midrule
+Bộ chuẩn chia theo đề, 7 phương pháp, chấm một lần, cộng tập dự trữ & tệp khóa sha256 & đã làm\\
+Sửa tại chỗ không hơn chạy lại & 65 câu sai, Holm & mạnh\\
+\DoSau{} là tín hiệu nội bộ đơn tốt nhất (lớp theo luật viết trước) & 917 + 695 câu mới & mạnh\\
+Giữ khi đổi mô hình (năm mô hình, ba họ) & 15 kiểm định khóa trước: 13 đạt; họ khác yếu hơn (0,75--0,77) & đạt một phần\\
+Một lời giải + một lượt đọc (×1,26 thời gian) hơn self-consistency 2 lời giải (×2) & VMMU 417 câu, MMMU-Pro 484 câu & mô tả\\
+Kiểm Gemini theo độ bất định hơn ngẫu nhiên & giả thuyết 2 (VMMU); bộ chuẩn 1.0: cả ba bộ & đạt\\
+Cấp ngân sách trước khi nghĩ: bớt 46\% token, cùng độ chính xác & 2 lần chạy thật, đăng ký trước & đạt\\
+Đáp án EXAMS-V sai nhiều, đổi 3 kết luận; tác tử giúp tìm chúng & kiểm mù 103/113 sai; AUROC 0,81 & khám phá\\
+Gộp công cụ nội bộ hơn \DoSau{} & giả thuyết 1 không đạt; nhãn kiểm mù $+0{,}025$ & \textcolor{warn}{khám phá}\\
+Nguồn kiểm chứng ngoài chạy tại chỗ giúp tác tử & OCR, Gemma, VisualPRM & \textcolor{bad}{không}\\
+\bottomrule
+\end{tabular}\\[0.5mm]
+{\tiny\textbf{Kế thừa}: bộ dò trạng thái ẩn (Azaria \& Mitchell; Lugoloobi; ReLope), DeepConf, P(True), dự đoán có chọn lọc, PPI. \textbf{Của đề tài}: so sánh công bằng trên VLM có suy nghĩ dài, đề thi Việt--Anh in trong ảnh; tác tử hành động theo độ tin cậy ở hai thời điểm; chẩn đoán đáp án chuẩn cho thấy nhãn sai tạo kết quả ``đạt'' giả; báo đủ kết quả âm.}
+
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=bk-final]{Bộ chuẩn 1.0: bảng đủ cột}
+\moc{Bộ chuẩn 1.0}
+\scriptsize
+Học: \Hoc{} + \Chon{} (VMMU 642, MMMU-Pro 1.230). Chấm: VMMU 417 (tiếng Việt), EXAMS-V 1.195 (tiếng Anh), MMMU-Pro 500 (phụ). Nhãn: đáp án gốc, sửa ở câu kiểm mù kết luận đáp án sai. Tổng hợp mô tả.\\[1mm]
+\centering
+\fitw{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Phương pháp} & \textbf{VMMU} & \textbf{EXAMS-V} & \textbf{Gộp [KTC 95\%]} & \textbf{Hiệu với \DoSau{}} & \textbf{MMMU-Pro}\\
+\midrule
+Số token & 0,671 & 0,685 & 0,671 [0,627; 0,724] & $-0{,}136$ & 0,630\\
+Entropy kiểu DeepConf & 0,757 & 0,741 & 0,749 [0,715; 0,785] & $-0{,}059$ & 0,708\\
+\DoTruoc{} & 0,791 & 0,731 & 0,735 [0,699; 0,765] & $-0{,}072$ & 0,713\\
+Tự chấm kèm lời giải & 0,749 & 0,789 & 0,780 [0,738; 0,820] & $-0{,}028$ & 0,756\\
+Chữ của lời giải & 0,800 & 0,795 & 0,802 [0,773; 0,830] & $-0{,}006$ & 0,757\\
+\DoSau{} & 0,805 & 0,805 & 0,808 [0,778; 0,837] & -- & 0,769\\
+\midrule
+\textbf{Tác tử 1.0} & \textbf{0,829} & \textbf{0,830} & \textbf{0,832} [0,802; 0,861] & $\mathbf{+0{,}025}$ [$+0{,}011$; $+0{,}039$] & \textbf{0,781}\\
+\bottomrule
+\end{tabular}}\\[1mm]
+\raggedright
+\fitw{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\% câu phải gửi Gemini để đi 75\% quãng Qwen $\to$ Gemini & Tác tử 1.0 & \DoSau{} & Entropy & Ngẫu nhiên\\
+\midrule
+VMMU (0,772 $\to$ 0,916) & \textbf{39\%} & 44\% & 42\% & 74\%\\
+EXAMS-V (0,844 $\to$ 0,922) & \textbf{26\%} & 28\% & 32\% & 75\%\\
+\bottomrule
+\end{tabular}}\\[1mm]
+Chuyển ngôn ngữ: học chỉ VMMU $\to$ EXAMS-V 0,816; học chỉ MMMU-Pro $\to$ VMMU 0,814. Bảo đảm mức sai giữ ở VMMU và EXAMS-V mọi mức.
+\src{final\_bench\_v1\_0.md; nhãn: label\_audit\_v1\_0.json}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=bk-mm]{Năm mô hình: kiểm định đăng ký trước từng mô hình}
+\moc{Bộ chuẩn 1.0}
+\scriptsize
+917 câu \Cham{} (VMMU 417 + EXAMS-V 500), nhãn đã kiểm; mọi phương pháp học bằng kiểm định chéo 5 phần theo đề; lớp đọc ở cùng độ sâu 2/3 (24/36, 27/40, 23/34), không chọn lại. Kế hoạch và ba giả thuyết khóa trước khi có lời giải (mã băm).\\[1mm]
+\centering
+\fitw{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Mô hình} & \textbf{Câu} & \textbf{Đúng} & \textbf{Entropy} & \textbf{\DoSau{}} & \textbf{Tác tử 1.0} & \textbf{Gửi Gemini: tác tử / entropy / ngẫu nhiên}\\
+\midrule
+Qwen3-VL-8B-Thinking & 917 & 0,784 & 0,734 & 0,805 & \textbf{0,814} & 38 / 42 / 75\%\\
+Qwen3-VL-4B-Thinking & 914 & 0,690 & 0,665 & 0,848 & \textbf{0,850} & 40 / 56 / 75\%\\
+Qwen3-VL-8B-Instruct & 896 & 0,616 & \textcolor{bad}{0,547} & \textbf{0,812} & 0,803 & 44 / 70 / 75\%\\
+GLM-4.6V-Flash & 916 & 0,674 & 0,739 & 0,754 & \textbf{0,770} & 45 / 46 / 75\%\\
+Ministral 3 8B Instruct & 894 & 0,501 & 0,648 & 0,738 & \textbf{0,751} & 56 / 67 / 75\%\\
+\bottomrule
+\end{tabular}}\\[1mm]
+\fitw{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Giả thuyết (Holm trong từng mô hình)} & \textbf{8B-Thinking} & \textbf{4B-Thinking} & \textbf{8B-Instruct} & \textbf{GLM} & \textbf{Ministral}\\
+\midrule
+(1) \DoSau{} hơn entropy & $+0{,}070$ \textcolor{ok}{\checkmark} & $+0{,}183$ \textcolor{ok}{\checkmark} & $+0{,}265$ \textcolor{ok}{\checkmark} & $+0{,}015$ \textcolor{bad}{$\times$} & $+0{,}090$ \textcolor{ok}{\checkmark}\\
+(2) Tác tử không kém \DoSau{} quá 0,01 & $+0{,}009$ \textcolor{ok}{\checkmark} & $+0{,}003$ \textcolor{ok}{\checkmark} & $-0{,}009$ \textcolor{bad}{$\times$} & $+0{,}016$ \textcolor{ok}{\checkmark} & $+0{,}013$ \textcolor{ok}{\checkmark}\\
+(3) Kiểm Gemini 30\% theo bất định: NLL thấp hơn ngẫu nhiên & $-0{,}038$ \textcolor{ok}{\checkmark} & $-0{,}044$ \textcolor{ok}{\checkmark} & $-0{,}028$ \textcolor{ok}{\checkmark} & $-0{,}046$ \textcolor{ok}{\checkmark} & $-0{,}024$ \textcolor{ok}{\checkmark}\\
+\bottomrule
+\end{tabular}}\\[1mm]
+\raggedright
+13/15 kiểm định đạt. Hai chỗ không đạt chỉ ra ranh giới: Instruct gần như không viết lời giải nên gộp công cụ chỉ thêm nhiễu; ở GLM, entropy tốt gần bằng \DoSau{}, nhưng vì vậy gộp lại hơn \DoSau{} có ý nghĩa. GLM có 277 câu ghi đáp án là chữ cái trần, được đọc bằng quy tắc bổ sung viết trước khi xem nhãn; Gemma 4 bị thay bằng Ministral vì không chạy kịp 917 câu.
+\src{mm\_14\_11.md; docs/plan\_khac\_ho\_14\_11.md (+ \_lech.md)}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=bk-sc]{Self-consistency: bảng đủ}
+\moc{Bộ chuẩn 1.0}
+\scriptsize
+Self-consistency: giải $k$ lần, rủi ro = tỉ lệ lời giải có đáp án khác (với câu trắc nghiệm gần như là entropy ngữ nghĩa). Kế hoạch băm trước khi sinh lời giải mới; so sánh mô tả.\\[1mm]
+\centering
+\fitw{%
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Cách} & \textbf{Thời gian/câu (2×T4)} & \textbf{VMMU, 417 câu} & \textbf{MMMU-Pro, 484 câu} & \textbf{MMMU-Pro, 46 câu}\\
+\midrule
+\textbf{Tác tử 1.0}: 1 lời giải + 1 lượt đọc & \textbf{63 giây (×1,26)} & \textbf{0,829} & \textbf{0,784} & 0,754\\
+Self-consistency, 2 lời giải & 101 giây (×2) & 0,691 & 0,684 & \\
+Self-consistency, 3 lời giải & 151 giây (×3) & 0,755 & & \\
+Self-consistency, 5 lời giải & 252 giây (×5) & & & \textbf{0,794}\\
+\midrule
+Gộp tác tử + self-consistency & & 0,865 & 0,830 & 0,837\\
+\bottomrule
+\end{tabular}}\\[1.5mm]
+\raggedright
+\begin{itemize}
+\item Cùng chi phí hai lời giải, tác tử hơn $+0{,}138$ [$+0{,}087$; $+0{,}194$] (VMMU, đủ 417 câu) và $+0{,}100$ [$+0{,}049$; $+0{,}149$] (MMMU-Pro); hơn cả khi giải 3 lần ($+0{,}074$ [$+0{,}027$; $+0{,}123$]).
+\item Self-consistency chỉ đuổi kịp khi có khoảng 5 lời giải (46 câu, KTC rộng); kiểm định đăng ký trước 10/10 trên 120 câu cùng hướng (0,714 so với 0,648) nhưng không đạt vì KTC rộng.
+\item Hai cách bổ sung nhau: nếu đã có nhiều lời giải thì nên gộp. Giải lại sửa được 27/95 lỗi thật, nhưng độ tin cậy không chỉ ra câu nào chỉ cần giải lại.
+\end{itemize}
+\src{sc\_14\_11.md, cost\_time\_12\_11.md; kế hoạch: plan\_sc\_10\_11.md, phụ lục plan\_sc\_14\_11.md}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=bk-params]{Các thông số và cách chọn}
+\moc{Dự phòng}
+\scriptsize
+\begin{columns}[T]
+\column{0.5\textwidth}
+\textbf{1. Người dùng chọn (mục tiêu, không phải ngưỡng)}\\[0.5mm]
+\fitw{%
+\begin{tabular}{@{}ll@{}}
+\toprule
+Ngân sách gửi kiểm & 10 / 30 / 50\% số câu\\
+Mức sai cho phép khi từ chối & 10 / 20 / 30\%\\
+Tỉ lệ gọi Gemini của Tác tử Kế hoạch & khoảng 25\%\\
+Số câu chấm tay khi sang bộ đề mới & 25--100\\
+\bottomrule
+\end{tabular}}\\[2mm]
+\textbf{2. Chọn bằng luật viết trước, chỉ trên \Hoc{} + \Chon{}}\\[0.5mm]
+\fitw{%
+\begin{tabular}{@{}ll@{}}
+\toprule
+Lớp đọc trạng thái & lớp 24: không thua lớp tốt nhất ở cả hai ngôn ngữ\\
+Công cụ đưa vào bộ gộp & giữ công cụ giúp rõ trên \Chon{}\\
+Hệ số giá của Tác tử Kế hoạch & đạt $\approx$25\% lượt gọi, ít token nhất\\
+Ngưỡng từ chối & lớn nhất mà cận trên 95\% của tỉ lệ sai $\le$ mức cho phép\\
+\bottomrule
+\end{tabular}}
+\column{0.47\textwidth}
+\textbf{3. Cố định theo thông lệ, không tinh chỉnh}\\[0.5mm]
+\fitw{%
+\begin{tabular}{@{}ll@{}}
+\toprule
+Điều chuẩn bộ dò & $C = 0{,}001$ (4.096 chiều, vài nghìn câu)\\
+Điều chuẩn bộ gộp & $C = 1$\\
+Kiểm định chéo cho bộ gộp & 5 phần, chia theo đề\\
+Số câu tối thiểu được giữ & 30 (10 khi chỉ có ít nhãn)\\
+Ngân sách suy nghĩ tối đa & 12.000 token\\
+``Nghĩ không dứt'' & từ 11.900 token\\
+Số câu giống nhất (Kế hoạch) & 200\\
+Lấy mẫu khi giải & nhiệt độ 0,6, top-$p$ 0,95\\
+\bottomrule
+\end{tabular}}\\[2mm]
+\textbf{Đã kiểm}: chọn lớp trên nửa số đề rồi đo nửa kia chỉ chênh 0,009, tức chọn lớp không thổi phồng kết quả.\\[1mm]
+\textbf{Chưa thử độ nhạy}: $C$, số câu giống nhất, mốc 11.900 token.
+\end{columns}
+\src{Chương 4 của khóa luận}
+\end{frame}
+
+%=====================================================
+\begin{frame}[label=bk-ref]{Tài liệu tham khảo chính}
+\moc{Dự phòng}
+\tiny
+\begin{itemize}\setlength\itemsep{0.5pt}
+\item Kadavath et al. (2022). Language Models (Mostly) Know What They Know. arXiv 2207.05221.
+\item Fu et al. (2025). Deep Think with Confidence (DeepConf). arXiv 2508.15260.
+\item Azaria \& Mitchell (2023). The Internal State of an LLM Knows When It's Lying. arXiv 2304.13734.
+\item Lugoloobi et al. (2026). LLMs Encode Their Failures. arXiv 2602.09924. \quad Zeng et al. (2026). ReLope. arXiv 2603.24787.
+\item Geifman \& El-Yaniv (2017). Selective Classification for Deep Neural Networks. \quad Clopper \& Pearson (1934). Biometrika 26(4).
+\item Angelopoulos et al. (2023). Prediction-Powered Inference. Science 382.
+\item Northcutt, Athalye, Mueller (2021). Pervasive Label Errors in Test Sets Destabilize ML Benchmarks. NeurIPS D\&B. \quad Northcutt et al. (2021). Confident Learning. JAIR 70.
+\item Chen, Zaharia \& Zou (2023). FrugalGPT. arXiv 2305.05176. \quad Wang et al. (2023). Self-Consistency. ICLR.
+\item Wang et al. (2025). VisualPRM. arXiv 2503.10291. \quad Zhang, Liu et al. (2026). PaddleOCR-VL-1.6. arXiv 2606.03264.
+\item Dữ liệu: VMMU (Dang et al. 2025, arXiv 2508.13680); MMMU-Pro (Yue et al. 2024, arXiv 2409.02813); EXAMS-V (Das et al., ACL 2024, arXiv 2403.10378). Mô hình: Qwen3-VL (arXiv 2511.21631); GLM-V (arXiv 2507.01006); Ministral 3 (arXiv 2601.08584).
+\end{itemize}
+\end{frame}
+
+\end{document}

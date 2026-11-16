@@ -1,720 +1,513 @@
 \chapter{Thực nghiệm và đánh giá}
 \label{chap:experiments}
 
-Mọi con số trong chương này được tính từ tệp kết quả từng câu trong kho mã của đề tài; Phụ lục~\ref{app:repro} liệt kê tệp nguồn của từng bảng.
+Chương này trình bày toàn bộ thực nghiệm theo thứ tự ba câu hỏi nghiên cứu: chẩn đoán lỗi (RQ1, Mục~\ref{sec:res-rq1}), độ tin cậy đo từ bên trong mô hình (RQ2, Mục~\ref{sec:res-signals}) và tác tử hành động theo độ tin cậy (RQ3, Mục~\ref{sec:res-actions}). Sau đó là kiểm định xác nhận trên tập dự trữ (Mục~\ref{sec:res-reserve}), bộ chuẩn tổng hợp trên hai ngôn ngữ (Mục~\ref{sec:res-final}), và các kiểm tra trên nhiều mô hình cùng so sánh với self-consistency (Mục~\ref{sec:res-multimodel}). Mọi con số được tính từ tệp kết quả của từng câu trong kho mã.
 
-\section{Môi trường và công cụ thực nghiệm}
+\section{Môi trường thực nghiệm}
 \label{sec:env}
 
-Mô hình chính là Qwen3-VL-8B-Thinking~\cite{bai2025qwen3vl}, chạy bằng llama.cpp (bản b11053) với trọng số lượng tử hóa Q4\_K\_M. Đây là cùng tệp trọng số và cùng phần mềm với lần chạy gốc trên VMMU. Tham số sinh được giữ giống lần chạy gốc: nhiệt độ 0, top-$k$ 40, hạt giống 3407, ngân sách suy nghĩ 12.000 token. Mô hình thứ hai, Qwen3-VL-4B-Thinking, được dùng để kiểm tra lặp lại. Mô hình mạnh dùng để chuyển tầng là Gemini Flash, gọi qua API. Câu trả lời của Gemini trên VMMU lấy từ lần chạy có sẵn của đề tài; trên MMMU-Pro, tôi chạy bổ sung.
+Mô hình chính là Qwen3-VL-8B-Thinking~\cite{bai2025qwen3vl}, chạy bằng llama.cpp với trọng số nén 4-bit (Q4\_K\_M) và ngân sách suy nghĩ 12.000 token. Lời giải của phần \PhanCham{} và tập \TapDuTru{} dùng cấu hình lấy mẫu khuyến cáo (nhiệt độ 0,6, top-$p$ 0,95); phần \PhanHoc{} và \PhanChon{} gồm cả lời giải tham lam lẫn lời giải lấy mẫu. Câu lệnh tiếng Việt giống nhau cho mọi bộ đề; đổi sang câu lệnh tiếng Anh trên MMMU-Pro không làm thay đổi độ chính xác (57,0\% so với 55,0\%, $p = 0{,}40$). Trạng thái ẩn được đọc lại bằng bản đầy đủ (fp16) trên thư viện Hugging Face Transformers. Mô hình bên ngoài là Gemini 3.8 Flash, gọi qua API với nhiệt độ 0. Lời giải được sinh trên Kaggle (2 GPU T4), Modal (GPU L4) và Vast.ai; bộ dò và thống kê dùng scikit-learn, SciPy và NumPy. Mỗi lượt chạy lưu đủ đoạn suy nghĩ, số token và cấu hình, và chạy tiếp được từ câu đang dở.
 
-Các lượt sinh lời giải chạy trên Kaggle (2 GPU T4, miễn phí khoảng 30 giờ mỗi tuần) và trên máy thuê ở Vast.ai (2 GPU RTX 3090, cùng loại GPU với lần chạy gốc). Việc trích trạng thái ẩn dùng Hugging Face Transformers ở độ chính xác bf16. Bộ dò, thống kê và phân tích dùng scikit-learn, SciPy và NumPy.
-
-Máy miễn phí bị giới hạn thời gian còn máy thuê có thể bị ngắt bất cứ lúc nào, nên tôi viết bộ chạy thí nghiệm có thể chạy tiếp từ câu đang dở. Bộ chạy lưu đầy đủ chuỗi suy nghĩ, số token và cấu hình của từng lượt. Sau mỗi lần tải kết quả về, một bộ kiểm tra tự chấm lại, đối chiếu đáp án và tìm bản ghi trùng. Các kịch bản khác lo việc dựng máy, chạy hàng đợi, tải kết quả và dừng khi GPU gặp lỗi.
-
-Tổng chi phí tiền mặt của đề tài là \todo{tổng chi phí cuối cùng, USD}. Phần lớn là tiền thuê GPU và tiền gọi API Gemini.
-
-\section{Dữ liệu thực nghiệm}
-\label{sec:data}
-
-Bảng~\ref{tab:datasets} tóm tắt các tập dữ liệu. Tập \TapKT{} được lấy ngẫu nhiên theo từng môn, không trùng tập \TapPT{}, và không chứa các câu có đáp án sai đã được xác nhận. Mọi luật và bộ ước lượng của ViEGA được đóng băng trước khi xem kết quả trên tập \TapKT{}. Với MMMU-Pro, tôi dùng phiên bản \emph{vision}, trong đó toàn bộ đề nằm trong ảnh giống VMMU. Câu lệnh trả lời được giữ đúng như câu lệnh tiếng Việt của VMMU. Kết quả trên MMMU-Pro vì thế dùng để kiểm tra khả năng chuyển giao, không so được với bảng xếp hạng của MMMU-Pro.
-
-\begin{table}[H]
-\centering
-\caption{Các tập dữ liệu dùng trong thực nghiệm}
-\label{tab:datasets}
-\begin{tabular}{p{2.4cm}p{6.4cm}p{5.6cm}}
-\toprule
-\textbf{Tên tập} & \textbf{Thành phần} & \textbf{Vai trò} \\
-\midrule
-VMMU & 2.548 câu, 7 môn, đề tiếng Việt dạng ảnh & Đánh giá toàn bộ; kiểm tra đáp án chuẩn \\
-\TapPT{} & 210 câu VMMU có mô tả hình do người viết & Thang chẩn đoán; xây dựng \VLuat{} \\
-\TapKT{} & 200 câu VMMU ngẫu nhiên, không trùng \TapPT{} & Kiểm tra giữ riêng cho ViEGA \\
-\TapCS{} & 200 câu Qwen làm sai, lấy mẫu phân tầng theo môn và loại hình & Mở rộng chẩn đoán (mô tả do máy) \\
-\TapCN{} & 550 câu VMMU cạn ngân sách, không trùng hai tập trên & Kiểm tra can thiệp quy mô lớn \\
-\TapMP{} & 150 câu MMMU-Pro \emph{vision}, 30 môn & Kiểm tra chuyển giao của \VNhan{}, \VTuHoc{} \\
-MMMU-Pro & 1.730 câu: 400 câu học (pilot) + 1.330 câu giữ riêng & Đánh giá đăng ký trước các tín hiệu \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Tập \TapMP{} có 122 câu nằm trong 1.330 câu MMMU-Pro giữ riêng. Các câu này chỉ được dùng để kiểm tra chuyển giao của \VNhan{} và \VTuHoc{}, không dùng để học hay chọn tham số của bộ dò.
-
-\subsection{Vì sao chia thành nhiều tập và vì sao kiểm tra trên đề tiếng Anh}
-\label{sec:data-why}
-
-Một câu hỏi tự nhiên là vì sao không chạy mọi thí nghiệm trên toàn bộ một bộ đề chuẩn, mà lại chia thành nhiều tập nhỏ. Thực tế, mọi phép đo rẻ đều được làm trên toàn bộ VMMU: độ chính xác của Qwen (66,25\%) và Gemini (91,17\%) trên cả 2.548 câu, phân tích cạn ngân sách trên toàn bộ 860 câu sai, kiểm tra đáp án chuẩn trên cả 169 câu mà hai mô hình cùng sai, và \VNhan{} học trên toàn bộ VMMU trừ tập \TapKT{}. Chỉ những thí nghiệm đắt hoặc cần dữ liệu giữ riêng mới dùng tập con, vì các lý do sau.
-
-Thứ nhất, \emph{chi phí tính toán}, và đây là lý do quyết định. Trên 2 GPU T4 của Kaggle, mỗi câu mất trung bình khoảng 4 phút với khoảng 4.600 token đầu ra; chạy song song 4 câu thì trung bình khoảng 1 phút một câu. Một lượt qua toàn bộ VMMU vì vậy tốn khoảng 44 giờ GPU, trong khi hạn mức miễn phí của Kaggle là 30 giờ mỗi tuần. Thang biến thể có 5 điều kiện ngoài lần chạy gốc. Chạy hết trên cả VMMU sẽ tốn hơn 200 giờ, tức khoảng 7 tuần hạn mức, vượt quá thời gian của khóa luận. Các tập con giúp mỗi thí nghiệm hoàn thành trong một hoặc hai phiên chạy.
-
-Thứ hai, \emph{mô tả hình}. Các mô hình đa phương thức hiện nay viết được mô tả hình khá chi tiết. Tôi đã dùng Gemini Flash-Lite để sinh mô tả tự động và dùng chúng để mở rộng thang biến thể sang tập \TapCS{} và tập \TapKT{} (Mục~\ref{sec:res-diag}). Nếu có đủ thời gian GPU, cách này áp dụng được cho toàn bộ VMMU. Tuy vậy, kết luận chính của thang biến thể vẫn dựa trên 210 câu có mô tả do người viết, vì hai lý do. Một là cần một chuẩn để kiểm tra mô tả máy. Trên cùng các câu, hai loại mô tả cho độ chính xác tổng gần như bằng nhau (72,9\% so với 72,4\%), nhưng chỉ khớp từng câu ở mức $\kappa = 0{,}49$, dưới ngưỡng 0,6 đặt trước. Mô tả máy dùng được cho kết luận tổng thể, nhưng chưa đủ tin cậy cho kết luận từng câu. Hai là mô tả của một mô hình mạnh hơn có thể đã ``nhìn hộ'' Qwen. Gemini có thể đọc đúng tỉ lệ trục hay chi tiết hình mà Qwen đọc sai, thậm chí để lộ gợi ý đáp án dù câu lệnh sinh đã cấm và đã lọc theo từ khóa. Khi đó, mức tăng của \MoTaThayAnh{} phản ánh một phần khả năng nhìn của Gemini chứ không chỉ điểm yếu của Qwen. Mô tả do tác giả VMMU viết độc lập với cả hai mô hình nên tránh được nhiễu này.
-
-Thứ ba, \emph{tách dữ liệu xây dựng khỏi dữ liệu kiểm tra}. Luật của \VLuat{} được rút ra sau khi xem kết quả trên tập \TapPT{}. Nếu đánh giá luật trên chính các câu đã dùng để tìm ra nó, kết quả sẽ lạc quan quá mức. Đây là nguyên tắc chia tập học, tập phát triển và tập kiểm tra quen thuộc trong học máy. Vì vậy, tập \TapKT{} được lấy ngẫu nhiên theo môn, không trùng tập \TapPT{}, và mọi luật được đóng băng trước khi xem kết quả trên nó.
-
-Ngoài ra, \emph{mỗi câu hỏi nghiên cứu cần một loại câu khác nhau}. Tập \TapPT{} chỉ có 65 câu sai, quá ít để chẩn đoán lỗi, nên tập \TapCS{} bổ sung 200 câu sai, lấy mẫu phân tầng theo môn và loại hình. Can thiệp nhắm vào câu cạn ngân sách nên được kiểm tra trên tập \TapCN{} gồm 550 câu cạn ngân sách. Nếu dùng câu ngẫu nhiên, hai phần ba số câu là câu mô hình đã làm đúng, và tác dụng của can thiệp bị pha loãng.
-
-Về ngôn ngữ, đề tài lấy tiếng Việt làm đối tượng chính. Toàn bộ chẩn đoán lỗi (RQ1) và can thiệp (RQ2) được làm trên VMMU, và tác tử cũng được kiểm tra trên đề tiếng Việt giữ riêng (tập \TapKT{}). MMMU-Pro được dùng thêm ở RQ3 vì ba lý do. Một là sau nhiều vòng phân tích, gần như mọi quyết định thiết kế đã được đưa ra sau khi nhìn vào VMMU. Tập \TapKT{} chỉ có 200 câu, sai số chuẩn khoảng $\pm$3 điểm, không đủ để so các tín hiệu với nhau một cách chắc chắn. Một bộ đề hoàn toàn mới, chưa từng dùng khi phát triển, cho phép kiểm định đăng ký trước một cách sạch. Hai là phiên bản \emph{vision} của MMMU-Pro~\cite{yue2024mmmupro} có cùng định dạng với VMMU: toàn bộ đề, hình và phương án nằm trong một ảnh. Tôi dùng trọn bộ 1.730 câu của phiên bản này. Ba là MMMU-Pro khác VMMU cả về ngôn ngữ lẫn môn học (30 môn bậc đại học so với 7 môn bậc phổ thông). Đây là phép thử chuyển giao khó, giống tình huống thực tế khi đưa tác tử vào một kỳ thi mới. Nếu tín hiệu vẫn hoạt động trên đề tiếng Anh, nó không phụ thuộc vào đặc thù của đề tiếng Việt.
-
-Chiều ngược lại, phát triển trên tiếng Anh rồi kiểm tra trên tiếng Việt, không phù hợp với mục tiêu của đề tài. Mô tả hình do người viết chỉ có trên VMMU, và câu hỏi chính của đề tài là mô hình sai ở đâu trên đề thi tiếng Việt. Để chắc rằng kết quả trên MMMU-Pro không bị ảnh hưởng bởi việc giữ câu lệnh tiếng Việt, tôi chạy thêm một kiểm tra với câu lệnh tiếng Anh. Độ chính xác không thay đổi có ý nghĩa: 57,0\% so với 55,0\%, $p = 0{,}40$ (Mục~\ref{sec:res-probe}).
-
-\section{Kết quả chẩn đoán lỗi (RQ1)}
+\section{Chẩn đoán lỗi (RQ1)}
+\label{sec:res-rq1}
 \label{sec:res-diag}
 
-\subsection{Độ ổn định khi chạy lại}
+\textbf{Kết quả không ổn định ngay cả khi chạy lại.} Trên tập \TapPT{}, 32/210 câu (15\%) đổi kết quả giữa lần chạy gốc và lần chạy lại dù đặt nhiệt độ 0. Mức dao động này ngang tác dụng của nhiều cách sửa, nên mọi so sánh dưới đây đều lấy lần chạy lại làm mốc.
 
-Trên tập \TapPT{}, lần \Goc{} đạt 69,0\%, còn lần \ChayLai{} đạt 63,3\%. Có 32/210 câu (15\%) đổi kết quả: 10 câu từ sai thành đúng và 22 câu từ đúng thành sai (McNemar $p = 0{,}050$). Một lần chạy lại thứ ba trên RTX 3090 cho kết quả gần với \ChayLai{} (64,3\%; +16/$-$14; $p = 0{,}86$). Nói cách khác, dù đặt nhiệt độ 0, khoảng 15\% số câu vẫn đổi kết quả khi chạy lại. Mức nhiễu này ngang hoặc lớn hơn tác dụng của nhiều can thiệp, nên mọi biến thể đều được so với \ChayLai{}.
-
-\subsection{Thang biến thể trên tập \TapPT{}}
-
-Bảng~\ref{tab:ladder-res} và Hình~\ref{fig:ladder} trình bày kết quả của thang biến thể trên tập \TapPT{}.
+\textbf{Mô hình cần hình nhưng đọc hình kém.} Bỏ hình làm độ chính xác giảm 14,7 điểm ($p = 0{,}001$), nên phần lớn câu VMMU cần hình; thay hình bằng mô tả lại tăng 7,7 điểm ($p = 0{,}023$) (Bảng~\ref{tab:ladder-res}). Khó khăn nằm ở việc hiểu hình chứ không ở việc đọc chữ trong ảnh. Mô tả do máy sinh cho độ chính xác tương đương mô tả của người (72,9\% so với 72,4\%), nhưng không giúp trên tập lấy ngẫu nhiên gồm cả câu đúng (67,5\% so với 66,5\%), vì sửa được một số câu sai thì cũng làm hỏng một số câu đúng.
 
 \begin{table}[H]
 \centering
-\caption{Độ chính xác của các biến thể đầu vào trên tập \TapPT{}, so ghép cặp với \ChayLai{}}
+\caption{Độ chính xác của các biến thể đầu vào trên tập \TapPT{} (210 câu VMMU), so ghép cặp với lần chạy lại}
 \label{tab:ladder-res}
 \begin{tabular}{lccc}
 \toprule
 \textbf{Biến thể} & \textbf{Độ chính xác} & \textbf{Sai$\to$đúng / đúng$\to$sai} & \textbf{McNemar $p$} \\
 \midrule
 \ChayLai{} (mốc) & 63,3\% & -- & -- \\
-\TachChu{} -- chữ + ảnh cắt & 66,2\% & 28 / 22 & không có ý nghĩa \\
-\TachChuMoTa{} -- như trên + mô tả & 69,5\% & 30 / 17 & 0,08 \\
-\MoTaThayAnh{} -- chữ + mô tả, không ảnh & \textbf{71,0\%} & 30 / 14 & \textbf{0,023} \\
-\BoHinh{} -- chỉ chữ & 48,6\% & 28 / 59 & 0,001 \\
+\TachChu{} & 66,2\% & 28 / 22 & không có ý nghĩa \\
+\TachChuMoTa{} & 69,5\% & 30 / 17 & 0,08 \\
+\MoTaThayAnh{} & \textbf{71,0\%} & 30 / 14 & \textbf{0,023} \\
+\BoHinh{} & 48,6\% & 28 / 59 & 0,001 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{figure}[H]
-\centering
-\begin{tikzpicture}
-\begin{axis}[ybar, bar width=18pt, width=12cm, height=5.6cm, ymin=40, ymax=78,
-  ylabel={Độ chính xác (\%)}, symbolic x coords={a,b,c,d,e}, xtick=data, xticklabels={\ChayLai{},\TachChu{},\TachChuMoTa{},\MoTaThayAnh{},\BoHinh{}},
-  nodes near coords, nodes near coords style={font=\scriptsize}, every node near coord/.append style={/pgf/number format/use comma},
-  tick label style={font=\small}, label style={font=\small}, enlarge x limits=0.15, axis lines*=left,
-  xticklabel style={font=\footnotesize, rotate=20, anchor=north east}]
-\addplot[fill=gray!55] coordinates {(a,63.3) (b,66.2) (c,69.5) (d,71.0) (e,48.6)};
-\end{axis}
-\end{tikzpicture}
-\caption{Độ chính xác trên tập \TapPT{} theo biến thể đầu vào. Bỏ ảnh (\BoHinh{}) làm giảm mạnh độ chính xác, trong khi thay ảnh bằng mô tả (\MoTaThayAnh{}) làm tăng độ chính xác.}
-\label{fig:ladder}
-\end{figure}
-
-Bỏ hẳn thông tin hình (\BoHinh{}) làm độ chính xác giảm 14,7 điểm ($p = 0{,}001$), vậy phần lớn câu trong VMMU thực sự cần hình. Nhưng khi hình được diễn đạt bằng lời (\MoTaThayAnh{}), mô hình lại làm tốt hơn lúc tự nhìn ảnh, tăng 7,7 điểm ($p = 0{,}023$). Tách riêng phần chữ (\TachChu{}) không giúp có ý nghĩa thống kê. Nút thắt vì vậy nằm ở việc đọc hiểu hình chứ không ở việc đọc chữ trong ảnh, khớp với nhận xét của nhóm tác giả VMMU~\cite{dang2025vmmu} và cùng chiều với Lost in Perception~\cite{jaiswal2026lost}.
-
-\subsection{Mô tả do máy và mở rộng sang tập \TapCS{}}
-
-Trên 203 câu của tập \TapPT{} có đủ cả hai bản mô tả, \MoTaThayAnh{} với mô tả do Gemini Flash-Lite sinh đạt 72,9\%, tương đương bản do người viết (72,4\%; +21/$-$20; $p = 1{,}0$). Tiêu chí về độ chính xác (chênh không quá 5 điểm) đạt, nhưng hệ số $\kappa$ giữa kết quả đúng/sai từng câu ở hai bản chỉ là 0,49, thấp hơn ngưỡng 0,6 đặt trước. Hai bản mô tả cho cùng độ chính xác tổng nhưng khác nhau trên từng câu, nên kết quả quy lỗi từng câu dựa trên mô tả máy chỉ nên coi là gần đúng.
-
-Trên tập \TapCS{} gồm 200 câu mà lần chạy gốc làm sai, chỉ riêng lần \ChayLai{} đã làm đúng 20,0\% số câu. Biến thể \MoTaThayAnh{} dùng mô tả máy làm đúng 30,8\%, hơn hẳn lần chạy lại (+37/$-$17; $p = 0{,}009$). Biến thể \TachChu{} đạt 25,8\%, không khác có ý nghĩa ($p = 0{,}23$). Theo quy tắc quy lỗi ở Mục~\ref{sec:attribution}, 200 câu của tập \TapCS{} phân bố như sau: 40 câu không ổn định, 33 câu tích hợp chữ--hình, 22 câu bằng chứng thị giác, 99 câu suy luận hoặc kiến thức, và 6 câu thiếu biến thể. Khoảng một nửa số lỗi vẫn còn dù hình đã được mô tả bằng lời.
-
-Ngược lại, trên tập \TapKT{} lấy ngẫu nhiên (gồm cả câu đúng lẫn câu sai), \MoTaThayAnh{} với mô tả máy \emph{không} giúp: 67,5\% so với 66,5\% (+19/$-$21; $p = 0{,}87$). Mô tả sửa được một số câu sai nhưng cũng làm hỏng một số câu đang đúng, và trên phân bố tự nhiên hai phần này bù trừ nhau. Áp dụng mô tả cho mọi câu vì vậy không có lợi.
-
-\subsection{Cạn ngân sách suy nghĩ là dấu hiệu lỗi mạnh}
-
-Trong 860 câu lần chạy gốc làm sai, 401 câu (46,6\%) dùng hết đúng ngân sách 12.000 token suy nghĩ. Độ chính xác của các câu cạn ngân sách là 38,1\%, so với 75,8\% ở các câu còn lại. Trên lần \ChayLai{} của tập \TapPT{}, hai con số tương ứng là 29\% và 75\%. Tỉ lệ cạn ngân sách khác nhau rõ giữa các môn: 102/150 câu sai của môn Vật lý cạn ngân sách, trong khi Địa lý chỉ có 13/116. Tín hiệu này có ngay lúc suy luận, và tôi dùng nó làm \VLuat{}.
-
-\subsection{Chất lượng đáp án chuẩn của VMMU}
-
-Trong 169 câu mà cả Qwen lẫn Gemini cùng sai, ít nhất 94 câu (55,6\%) có đáp án hoặc đề đáng ngờ. Các vấn đề gồm: đáp án sai; đề không hợp lệ, ví dụ mất phương án hoặc có hai phương án giống hệt nhau; hai câu trùng nhau nhưng mang đáp án khác nhau; và đáp án lộ ngay trong ảnh. Con số này tương ứng khoảng 3,9\% toàn bộ benchmark và là cận dưới, vì các câu mà mô hình trả lời đúng chưa được kiểm tra. Người nghiên cứu đã đối chiếu và xác nhận 34/34 câu đáp án sai ở mức tin cậy cao. Khi loại các câu đáng ngờ, độ chính xác của Qwen tăng từ 66,25\% lên 68,9\%, còn của Gemini tăng từ 91,17\% lên 94,9\%. Bộ đề đang chấm thấp cả hai mô hình, và khoảng 11\% trong 860 câu Qwen bị chấm sai có thể không phải lỗi của mô hình. Các phân tích lỗi phía sau đều loại những câu này.
-
-\subsection{Phân tích lỗi có người duyệt}
-
-Trong 100 câu sai được phân tích, 79 câu vẫn sai khi chạy lại. Người duyệt đồng ý với 97/100 nhãn đề xuất và đánh dấu không chắc 3 nhãn. 32 câu bị loại khỏi phân tích chính: 12 câu được xác định không phải lỗi của mô hình (đề hoặc đáp án có vấn đề) và 20 câu không đủ căn cứ để gán nhãn. Bảng~\ref{tab:failures} trình bày phân bố lỗi trên 58 câu có đáp án đã được kiểm chứng.
+\textbf{Lỗi lớn nhất là thiếu kiến thức.} Trong 100 câu sai được phân tích, 32 câu bị loại (12 câu do đề hoặc đáp án có vấn đề, 20 câu không đủ căn cứ). Trên 58 câu còn lại (Bảng~\ref{tab:failures}), thiếu kiến thức và đọc sai hình chiếm 43 câu; đọc sai chữ chỉ 1 câu. Ngoài ra, lời giải dùng hết ngân sách là một dấu hiệu lỗi mạnh: trong 860 câu lần chạy gốc làm sai, 401 câu (46,6\%) dùng hết 12.000 token; các câu dùng hết ngân sách chỉ đúng 38,1\%, so với 75,8\% ở các câu còn lại.
 
 \begin{table}[H]
 \centering
-\caption{Phân bố loại lỗi trên 58 câu có đáp án đã kiểm chứng}
+\caption{Phân bố loại lỗi trên 58 câu sai có đáp án đã kiểm chứng}
 \label{tab:failures}
-\begin{tabular}{lcp{8.2cm}}
+\begin{tabular}{lcL{8.6cm}}
 \toprule
-\textbf{Nhóm lỗi} & \textbf{Số câu} & \textbf{Ví dụ điển hình} \\
+\textbf{Loại lỗi} & \textbf{Số câu} & \textbf{Ví dụ điển hình} \\
 \midrule
 Kiến thức & 24 & Nhầm ý nghĩa biển báo giao thông; chọn sai loại biểu đồ cho yêu cầu ``thể hiện sự thay đổi cơ cấu'' \\
-Bằng chứng thị giác & 19 & Đọc nhầm số liệu giữa hai đường trên cùng một đồ thị \\
-Không hội tụ & 8 & Lặp lại cùng một hướng thử hàng chục lần tới khi cạn ngân sách \\
+Đọc hình & 19 & Đọc nhầm số liệu giữa hai đường trên cùng một đồ thị \\
+Không hội tụ & 8 & Lặp lại cùng một hướng thử hàng chục lần tới khi hết ngân sách \\
 Suy luận & 3 & Đủ dữ kiện nhưng tính toán sai \\
-Tích hợp chữ--hình & 1 & Đọc sai chữ của đề trong ảnh \\
+Đọc chữ trong ảnh & 1 & Đọc sai chữ của đề \\
 Khác & 3 & Suy ra đúng kết luận nhưng ghi nhầm chữ cái đáp án \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Nhóm lỗi lớn nhất là thiếu hoặc sai kiến thức, tập trung ở Luật giao thông và các quy ước của môn Địa lý. Nhóm thứ hai là đọc sai hình. Hai nhóm này chiếm 43/58 câu (74\%). Kết quả khớp với thang biến thể: phần lỗi sửa được bằng mô tả thuộc nhóm thị giác, còn phần lớn lỗi còn lại cần kiến thức mà mô hình không có.
-
-\section{Kết quả các can thiệp lúc suy luận (RQ2)}
-\label{sec:res-interv}
-
-Bảng~\ref{tab:interventions} trình bày kết quả của các can thiệp đã chạy (danh sách đầy đủ và trạng thái ở Bảng~\ref{tab:all-interventions}).
+\textbf{Không cách sửa nào hơn một lần chạy lại.} Riêng việc chạy lại đã sửa 15,4\% số câu sai. Trên cùng 65 câu sai, cách sửa tốt nhất (tự đọc chữ) đúng 30,8\%, nhưng không còn ý nghĩa sau hiệu chỉnh Holm ($p_{\text{Holm}} = 0{,}21$) (Bảng~\ref{tab:interventions}). Cách sửa khớp với loại lỗi đã chẩn đoán sửa được 11/30 câu, không hơn cách sửa không khớp (29/90). Ở quy mô lớn, chênh lệch biến mất: tự mô tả ảnh trên 544 câu dùng hết ngân sách còn kém lần chạy lại. Khi áp cách sửa cho mọi câu, kể cả câu đang đúng, 5/6 trường hợp làm hỏng bằng hoặc nhiều hơn số câu được sửa. Kết quả âm này khớp với các công trình về tự sửa lỗi~\cite{huang2024cannot}: mô hình không tự bù được kiến thức mà nó không có.
 
 \begin{table}[H]
 \centering
-\caption{Kết quả các can thiệp lúc suy luận, so ghép cặp trên cùng các câu}
-\label{tab:interventions}
-\begin{tabular}{p{4.6cm}p{3.6cm}p{3.4cm}p{2.6cm}}
+\caption{Các cách sửa lúc suy luận, so ghép cặp với lần chạy lại trên cùng các câu}
+\label{tab:interventions}\label{tab:all-interventions}
+\begin{tabular}{L{3.3cm}L{3.6cm}L{4.3cm}L{2.8cm}}
 \toprule
-\textbf{Can thiệp} & \textbf{Quy mô} & \textbf{Kết quả} & \textbf{Kết luận} \\
+\textbf{Cách sửa} & \textbf{Trên} & \textbf{Kết quả (sửa / chạy lại)} & \textbf{Kết luận} \\
 \midrule
-\NghiGapDoi{} (24.000 token) & 55 câu cạn ngân sách của \TapPT{} & 29,1\% $\to$ 30,9\% (+8/$-$7) & Không hiệu quả \\
-\TuMoTa{}, chỉ cho câu cạn ngân sách & Toàn bộ VMMU (641 câu cạn ngân sách) & 67,1\% $\to$ 67,3\% (+117/$-$112; $p = 0{,}79$) & Không hiệu quả \\
-\TuMoTa{} so với chạy lại & 544 câu cạn ngân sách (tập \TapCN{}) & 39,2\% so với 41,4\% (+90/$-$102; $p = 0{,}43$) & Không hơn chạy lại \\
-\NhacChot{} & 65 câu sai của \TapPT{} & 16,9\% so với 15,4\% (+6/$-$5; $p = 1{,}00$) & Không hơn chạy lại \\
-\KhungLL{} & 65 câu sai của \TapPT{} & 26,2\% so với 15,4\% (+12/$-$5; $p = 0{,}14$) & Chưa có ý nghĩa \\
-\TuDocChu{} & 65 câu sai của \TapPT{} & 30,8\% so với 15,4\% (+15/$-$5; $p = 0{,}04$) & Mất ý nghĩa sau hiệu chỉnh Holm \\
-\TuPhongTo{} & 65 câu sai của \TapPT{} & 29,2\% so với 15,4\% (+14/$-$5; $p = 0{,}06$) & Chưa có ý nghĩa \\
-\TuMoTa{} & 65 câu sai của \TapPT{} & 29,2\% so với 15,4\% (+16/$-$7; $p = 0{,}09$) & Chưa có ý nghĩa \\
-\NhoCauGiong{} (thử nhỏ) & 60 câu rủi ro cao, giữ riêng & 30,0\% $\to$ 26,7\% (+7/$-$9; $p = 0{,}80$); so với \NhoNgauNhien{} +6/$-$6 & Không hiệu quả \\
+\TuDocChu{} & 65 câu sai, tập \TapPT{} & 30,8\% / 15,4\% ($p = 0{,}04$) & Mất ý nghĩa sau Holm \\
+\TuPhongTo{} & 65 câu sai & 29,2\% / 15,4\% ($p = 0{,}06$) & Chưa có ý nghĩa \\
+\TuMoTa{} & 65 câu sai & 29,2\% / 15,4\% ($p = 0{,}09$) & Chưa có ý nghĩa \\
+\KhungLL{} & 65 câu sai & 26,2\% / 15,4\% ($p = 0{,}14$) & Chưa có ý nghĩa \\
+\NhacChot{} & 65 câu sai & 16,9\% / 15,4\% ($p = 1{,}00$) & Không hơn chạy lại \\
+\TuMoTa{} & 544 câu hết ngân sách & 39,2\% / 41,4\% ($p = 0{,}43$) & Không hơn chạy lại \\
+\NghiGapDoi{} (24.000 token) & 55 câu hết ngân sách & 29,1\% $\to$ 30,9\% & Không hiệu quả \\
+\NhoCauGiong{} & 60 câu rủi ro cao & 30,0\% $\to$ 26,7\% ($p = 0{,}80$) & Không hiệu quả \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Năm can thiệp cuối trong bảng được chạy trên cùng 65 câu sai của tập \TapPT{}, cùng cấu hình máy chủ, và cùng so với một lần \ChayLai{} (15,4\% số câu thành đúng). Ba can thiệp \NhacChot{}, \TuDocChu{} và \TuPhongTo{} được chạy bổ sung ngày 19/10 (Mục~\ref{sec:interventions}). \NhacChot{}, tức chỉ yêu cầu mô hình kiểm tra lại và chốt đáp án, cho kết quả ngang chạy lại. Bốn can thiệp còn lại, mỗi can thiệp đưa thêm cho mô hình một dạng thông tin hay cấu trúc, đều làm đúng thêm khoảng 11 đến 15 điểm so với chạy lại. Tuy vậy, sau hiệu chỉnh Holm cho năm phép so sánh, không can thiệp nào còn ý nghĩa thống kê ($p_{\text{Holm}} \ge 0{,}21$). Trên 40 câu vốn đúng, \TuDocChu{} (36/40 còn đúng) và \TuPhongTo{} (34/40) không gây hại hơn chạy lại (34/40). \TuMoTa{} thì có gây hại: trên 145 câu vốn đúng, nó làm sai 20 câu mà chạy lại giữ đúng, và chỉ sửa ngược lại 9 câu.
-
-Giả thuyết đăng ký trước rằng can thiệp khớp với nhóm lỗi hồi phục nhiều hơn không được ủng hộ. Trên 30 câu thuộc nhóm tích hợp chữ--hình hoặc nhóm bằng chứng thị giác, các can thiệp khớp nhóm (\TuDocChu{} cho nhóm tích hợp, \TuPhongTo{} cho nhóm thị giác) hồi phục 11/30 câu (36,7\%), các can thiệp không khớp hồi phục 29/90 (32,2\%), chênh $+0{,}044$ [$-0{,}100$; $+0{,}200$]. Kết quả giống nhau khi giữ cả câu có đáp án chuẩn đáng ngờ và khi bỏ \TuMoTa{}. Giả thuyết \KhungLL{} hơn cả \ChayLai{} lẫn \NhacChot{} cũng không đạt: $+12/-5$ và $+9/-3$, $p_{\text{Holm}} = 0{,}29$ cho cả hai. Nói cách khác, có dấu hiệu yếu rằng đưa thêm thông tin giúp được một phần câu sai, nhưng loại thông tin đưa vào không cần khớp với nhóm lỗi đã chẩn đoán. Với cỡ mẫu 65 câu, các chênh lệch cỡ 10 điểm chưa đủ để kết luận.
-
-Ở quy mô lớn hơn, kết quả rõ hơn. Khi được nghĩ gấp đôi, 32/55 câu vẫn dùng hết 24.000 token: các chuỗi suy nghĩ này không hội tụ, không phải thiếu thời gian. Với tự mô tả ảnh, trên 544 câu của tập \TapCN{}, lần chạy lại còn sửa được nhiều câu hơn. Đây là lời nhắc rằng các chênh lệch cỡ 10 điểm trên 65 câu ở trên có thể không lặp lại trên mẫu lớn. Kết quả âm tính này khớp với phân tích lỗi: mô hình không tự bù được kiến thức mà nó không có.
-
-\subsection{Can thiệp khi không biết câu nào sai (thăm dò)}
-\label{sec:res-interv-gate}
-
-Phần lớn các so sánh ở trên chạy trên câu \emph{đã biết là sai}. Khi gặp câu mới, tác tử không biết câu đó đúng hay sai, nên phải áp can thiệp lên cả những câu đang đúng, và can thiệp có thể làm hỏng chúng. Bảng~\ref{tab:interv-gate} xem lại các lần chạy có cả câu đúng lẫn câu sai, so với lần chạy gốc trên cùng câu. Đây là phân tích thăm dò, làm sau khi đã có dữ liệu.
+\textbf{Một phần ``lỗi'' nằm ở bộ đề.} Trên VMMU, trong 169 câu cả Qwen lẫn Gemini cùng sai, ít nhất 94 câu có đáp án hoặc đề đáng ngờ, khoảng 3,9\% toàn bộ bộ đề. Kiểm mù các câu nghi đáp án sai của bộ chuẩn cho kết quả rất khác nhau giữa các bộ đề (Bảng~\ref{tab:keys}). Trên EXAMS-V, trong 113 câu nghi sai, đáp án chuẩn sai ở 103 câu, đúng ở 2 câu (cả hai mô hình cùng sai thật) và chưa chắc ở 8 câu (đề có hai phương án đúng hoặc đáp án chính thức gây tranh cãi). Ví dụ: nung CaCO$_3$ cho CaO + CO$_2$ nhưng đáp án chuẩn chọn ``CaO + CO''; MnO$_4^-$ thành Mn$^{2+}$ là bị khử nhưng đáp án chuẩn chọn ``bị oxi hóa''. Phần lớn là câu Hóa dạng trang trình chiếu, các phương án không ghi chữ cái. Đáp án chuẩn được lấy nguyên từ bản phát hành của EXAMS-V, và hai lần tải độc lập khớp nhau ở cả 1.197 câu, nên lỗi không do khâu chuyển dữ liệu. Trên VMMU, trong 30 câu nghi sai, đáp án chuẩn sai 15 câu, đúng 5 câu, hỏng 1 câu và chưa chắc 9 câu: Gemini đồng ý với Qwen mà vẫn sai ở 5/21 câu kết luận được, nên không thể sửa nhãn chỉ dựa vào Gemini. Sửa nhãn hay bỏ các câu nghi ngờ cho kết quả gần như nhau (trên tập dự trữ, \DoSau{} học lại trên nhãn đã sửa đạt 0,869, bỏ hẳn các câu nghi ngờ đạt 0,867).
 
 \begin{table}[H]
 \centering
-\caption{Can thiệp áp cho mọi câu, so với lần chạy gốc. Cột ``chỉ câu sai'' là mức trần khi biết trước đáp án (thăm dò)}
-\label{tab:interv-gate}
-\small
-\begin{tabular}{p{5.2cm}rcccc}
-\toprule
-\textbf{Can thiệp, tập} & \textbf{n} & \textbf{Gốc} & \textbf{Mọi câu} & \textbf{Chỉ câu sai} & \textbf{Sửa / hỏng} \\
-\midrule
-\TuMoTa{}, tập \TapPT{} & 210 & 63,3\% & 62,4\% & 75,2\% & 25 / 27 \\
-\TuMoTa{}, tập \TapKT{} & 200 & 68,0\% & 63,5\% & 76,5\% & 17 / 26 \\
-\TuMoTa{}, MMMU-Pro & 548 & 37,0\% & 34,9\% & 51,1\% & 77 / 89 \\
-\TuMoTa{}, tập \TapCN{} & 550 & 40,9\% & 38,9\% & 57,5\% & 91 / 102 \\
-\MoTaThayAnh{} (máy viết), tập \TapPT{} & 203 & 64,0\% & 72,9\% & 77,8\% & 28 / 10 \\
-\MoTaThayAnh{} (máy viết), tập \TapKT{} & 194 & 67,5\% & 66,5\% & 77,3\% & 19 / 21 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Nếu biết trước câu nào sai, mọi can thiệp đều có vẻ hữu ích, với mức trần cao hơn lần chạy gốc từ 9 đến 17 điểm. Khi áp cho mọi câu, 5/6 trường hợp có số câu bị làm hỏng bằng hoặc nhiều hơn số câu được sửa. Ngoại lệ duy nhất là mô tả do máy trên tập \TapPT{}, nhưng kết quả này không lặp lại trên tập \TapKT{}. Tôi thử thêm cách chỉ can thiệp trên 10--50\% câu có điểm rủi ro \DoTruoc{} cao nhất, trên các tập nằm ngoài tập học của bộ dò (\TapKT{} và MMMU-Pro giữ riêng). Độ chính xác gần như không đổi so với không can thiệp: chênh lệch từ $-3$ đến $+0{,}5$ điểm. Ngay cả trong nhóm rủi ro cao, can thiệp vẫn sửa và làm hỏng số câu xấp xỉ nhau, ví dụ 12/12 câu khi chọn 20\% MMMU-Pro. Một phần lý do đã thấy ở trên: chạy lại y nguyên tập \TapCS{} đã làm 20,0\% (40/200) câu sai thành đúng. Phần lớn ``hiệu quả'' đo trên câu đã sai là do kết quả của mô hình dao động giữa các lần chạy, không phải do can thiệp. Bộ dò biết câu nào rủi ro, nhưng các can thiệp trong mô hình không phải là hành động tốt hơn trên những câu đó. Kết luận này dẫn tới thiết kế của \KetHop{} (Mục~\ref{sec:hybrid}): hành động trên câu rủi ro là chuyển ra ngoài mô hình.
-
-\section{Kết quả của tác tử ViEGA trên VMMU (RQ3)}
-\label{sec:res-viega-vmmu}
-
-\subsection{Chế độ ngân sách}
-
-Trên tập \TapKT{}, Qwen một mình đạt 68,0\% và Gemini một mình đạt 93,5\%. \VLuat{}, chuyển khi cạn ngân sách tương ứng với chuyển 25\% số câu, đạt 83,5\%. Bảng~\ref{tab:v1} so sánh \VNhan{} với chuyển ngẫu nhiên cùng tỉ lệ.
-
-\begin{table}[H]
-\centering
-\caption{\VNhan{} trên tập \TapKT{} (200 câu VMMU giữ riêng)}
-\label{tab:v1}
-\begin{tabular}{ccccc}
-\toprule
-\textbf{Ngân sách} & \textbf{Thực chuyển} & \textbf{\VNhan{}} & \textbf{Ngẫu nhiên} & \textbf{So với Qwen một mình} \\
-\midrule
-10\% & 9,0\% & 74,0\% & 70,3\% & +12/$-$0; $p = 5\cdot10^{-4}$ \\
-20\% & 20,5\% & \textbf{81,5\%} & 73,2\% & +27/$-$0; $p = 1{,}5\cdot10^{-8}$ \\
-30\% & 27,5\% & 84,5\% & 75,0\% & +33/$-$0; $p = 2{,}3\cdot10^{-10}$ \\
-40\% & 34,0\% & 86,5\% & 76,7\% & +38/$-$1; $p = 1{,}5\cdot10^{-10}$ \\
-50\% & 45,5\% & 89,0\% & 79,5\% & +44/$-$2; $p = 3{,}1\cdot10^{-11}$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\VNhan{} luôn hơn chuyển ngẫu nhiên cùng tỉ lệ, từ 3,7 đến 9,8 điểm. Đến ngân sách 30\%, \VNhan{} không làm hỏng câu nào mà Qwen đang làm đúng. Trên toàn bộ VMMU (2.514 câu sau khi loại 34 câu đáp án sai), \VLuat{} nâng độ chính xác từ 67,1\% lên 79,4\% khi chuyển khoảng 25\% số câu.
-
-\subsection{Học từ kinh nghiệm không cần đáp án (\VTuHoc{})}
-
-Bảng~\ref{tab:v2} trình bày kết quả của \VTuHoc{}. Trên dòng 2.314 câu VMMU, với 5 thứ tự ngẫu nhiên, \VTuHoc{} ở ngân sách 30\% đạt $79{,}9 \pm 0{,}5$\%, so với 74,4\% của chuyển ngẫu nhiên cùng tỉ lệ. Sau dòng câu đầu tiên, bộ nhớ của tác tử chứa 592 kinh nghiệm, và bộ ước lượng đã được cập nhật qua 23 phiên bản. Khi đóng băng và đem dùng trên các tập khác, \VTuHoc{} đạt gần bằng \VNhan{} dù không dùng đáp án đúng nào.
-
-\begin{table}[H]
-\centering
-\caption{So sánh \VTuHoc{} (không dùng đáp án), \VNhan{} (có đáp án) và chuyển ngẫu nhiên}
-\label{tab:v2}
-\begin{tabular}{lcccc}
-\toprule
-\textbf{Tập (ngân sách 30\%)} & \textbf{\VTuHoc{}} & \textbf{\VNhan{}} & \textbf{Chỉ độ dài} & \textbf{Ngẫu nhiên} \\
-\midrule
-\TapKT{} -- VMMU giữ riêng (200 câu) & 83,5\% & 85,0\% & 84,0\% & 75,7\% \\
-\TapMP{} -- MMMU-Pro (150 câu) & 65,3\% & 65,3\% & 64,7\% & 61,6\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Riêng độ dài suy nghĩ đã cho kết quả gần bằng \VNhan{} và \VTuHoc{}, tức phần lớn sức mạnh của các bộ ước lượng hộp đen đến từ tín hiệu cạn ngân sách.
-
-\subsection{Chế độ bảo đảm}
-
-Bảng~\ref{tab:guarantee-T} trình bày chế độ bảo đảm trên tập \TapKT{}, với ngưỡng hiệu chỉnh bằng SGR ($\delta = 0{,}05$) trên phần còn lại của VMMU. Mọi mục tiêu sai số đều được đáp ứng. Ví dụ, với mục tiêu 15\%, tác tử giữ 45\% câu trả lời của Qwen với sai số thực tế 8,9\% và đạt độ chính xác chung 90,5\%.
-
-\begin{table}[H]
-\centering
-\caption{Chế độ bảo đảm trên tập \TapKT{} (tập hiệu chỉnh và tập kiểm tra cùng phân bố)}
-\label{tab:guarantee-T}
-\begin{tabular}{ccccc}
-\toprule
-\textbf{Mục tiêu sai số} & \textbf{Tỉ lệ giữ} & \textbf{Sai số thực tế} & \textbf{Đạt?} & \textbf{Độ chính xác chung} \\
-\midrule
-10\% & 8,0\% & 0,0\% & có & 93,5\% \\
-15\% & 45,0\% & 8,9\% & có & 90,5\% \\
-20\% & 63,0\% & 13,5\% & có & 87,0\% \\
-25\% & 73,5\% & 17,0\% & có & 83,5\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Khi chuyển sang MMMU-Pro mà vẫn dùng ngưỡng hiệu chỉnh trên VMMU, bảo đảm không còn đúng. Trên 1.430 câu, với mục tiêu 25\%, tác tử giữ 76\% câu nhưng sai số thực tế là 36,1\%. Điều này đúng như lý thuyết: SGR chỉ có hiệu lực khi hai tập cùng phân bố. Ở chế độ ngân sách, bộ ước lượng \VNhan{} đóng băng từ VMMU vẫn hơn chuyển ngẫu nhiên trên MMMU-Pro, nhưng mức hơn chỉ từ 2 đến 4 điểm (ví dụ +3,9 điểm [+2,2; +5,6] ở ngân sách 20\%).
-
-\section{So sánh các tín hiệu độ tin cậy trên MMMU-Pro (đăng ký trước)}
-\label{sec:res-probe}
-
-\subsection{Kết quả chính trên mô hình 8B}
-
-Bảng~\ref{tab:signals-res} so sánh tất cả các tín hiệu trên cùng 1.330 câu MMMU-Pro giữ riêng. Trên tập này, Qwen đúng 55,8\%. Bộ dò chính được học trên 400 câu MMMU-Pro (pilot) cộng hai tập \TapPT{} và \TapCN{} của VMMU.
-
-\begin{table}[H]
-\centering
-\caption{AUROC dự đoán câu trả lời sai trên 1.330 câu MMMU-Pro giữ riêng (Qwen3-VL-8B-Thinking)}
-\label{tab:signals-res}
-\begin{tabular}{llc}
-\toprule
-\textbf{Nhóm} & \textbf{Tín hiệu} & \textbf{AUROC [KTC 95\%]} \\
-\midrule
-Hộp đen & Độ dài suy nghĩ & 0,637 [0,607; 0,668] \\
- & Tự báo tin cậy 0--100 & 0,608 [0,587; 0,629] \\
- & P(True) & 0,566 [0,534; 0,598] \\
-Xác suất & $\pafter$ & 0,697 [0,668; 0,727] \\
- & $\pdirect$ & 0,554 [0,525; 0,585] \\
-Thị giác & Điểm thông tin ảnh (VAUQ rút gọn) & 0,577 [0,547; 0,608] \\
-Chuỗi token & DeepConf trung bình & 0,578 [0,547; 0,609] \\
- & DeepConf nhóm thấp nhất & 0,701 [0,674; 0,728] \\
- & Entropy token trung bình & 0,522 [0,490; 0,554] \\
-Nội tại & \DoTruoc{} (trước khi suy nghĩ) & 0,703 [0,675; 0,729] \\
- & \DoGiua{} & 0,680 [0,653; 0,709] \\
- & \DoSau{} & \textbf{0,756 [0,730; 0,781]} \\
- & \DoSau{} không nhãn (nhãn giả từ $\pafter$) & 0,672 [0,643; 0,703] \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Cả hai giả thuyết chính đều đạt sau hiệu chỉnh Holm. Với Chính-1, \DoSau{} hơn $\pafter$ $+0{,}059$ [$+0{,}035$; $+0{,}082$], $p < 0{,}001$. Với Chính-2, \DoTruoc{} đạt 0,703, vượt ngưỡng 0,62 đặt trước, và hơn $\pdirect$ $+0{,}148$ [$+0{,}109$; $+0{,}189$]. \DoTruoc{} cũng hơn một bộ ước lượng chỉ dùng độ dài đề và môn học (AUROC 0,589) $+0{,}113$. Thông tin mà \DoTruoc{} đọc được vì thế không chỉ là độ dài hay môn học của câu hỏi.
-
-Các tín hiệu dựa trên trung bình toàn chuỗi (NLL, entropy, DeepConf trung bình) gần như đoán ngẫu nhiên trên chuỗi suy nghĩ dài. Chỉ biến thể DeepConf ``nhóm thấp nhất'' đạt mức tương đương $\pafter$. Điều này phù hợp với cách DeepConf~\cite{fu2025deep} dựa vào các đoạn có độ tin cậy thấp thay vì trung bình cả chuỗi. Khi loại các câu cạn ngân sách, kết quả chính vẫn giữ: \DoSau{} đạt 0,747 so với 0,683 của $\pafter$.
-
-Trên tập \TapKT{} của VMMU, bộ dò \DoSau{} cùng cấu hình đạt AUROC 0,824. Nhưng bộ dò học chỉ trên VMMU rồi chuyển sang MMMU-Pro thì kém hẳn, \DoSau{} chỉ đạt 0,639. Bộ dò cần vài trăm câu có nhãn của miền đích: với 200 câu pilot, AUROC của \DoSau{} đạt 0,733 nếu chỉ học trên pilot và 0,746 nếu học cả pilot lẫn VMMU.
-
-Hình~\ref{fig:auroc} so sánh các tín hiệu chính trên hai mô hình.
-
-\begin{figure}[H]
-\centering
-\begin{tikzpicture}
-\begin{axis}[xbar, bar width=6pt, width=12.5cm, height=7.2cm, xmin=0.5, xmax=0.82,
-  xlabel={AUROC dự đoán câu sai}, symbolic y coords={pdirect,len,deepconf,pafter,pre,end}, ytick=data,
-  yticklabels={$\pdirect$, Độ dài suy nghĩ, DeepConf nhóm thấp nhất, $\pafter$, \DoTruoc{}, \DoSau{}},
-  legend style={at={(0.98,0.03)}, anchor=south east, font=\small}, tick label style={font=\small}, label style={font=\small},
-  x tick label style={/pgf/number format/use comma, /pgf/number format/fixed, /pgf/number format/precision=2},
-  enlarge y limits=0.12, axis lines*=left]
-\addplot[fill=gray!75] coordinates {(0.554,pdirect) (0.637,len) (0.701,deepconf) (0.697,pafter) (0.703,pre) (0.756,end)};
-\addplot[fill=gray!25] coordinates {(0.534,pdirect) (0.676,len) (0.729,deepconf) (0.706,pafter) (0.771,pre) (0.792,end)};
-\legend{Qwen3-VL-8B (1.330 câu), Qwen3-VL-4B (400 câu)}
-\end{axis}
-\end{tikzpicture}
-\caption{AUROC của các tín hiệu chính trên MMMU-Pro. Bộ dò trạng thái ẩn đứng đầu trên cả hai mô hình.}
-\label{fig:auroc}
-\end{figure}
-
-\subsection{Lặp lại trên mô hình thứ hai}
-
-Trên Qwen3-VL-4B-Thinking, bộ dò học trên 400 câu pilot và được kiểm tra trên 400 câu giữ riêng. Mô hình 4B đúng 51,2\% các câu kiểm tra; trên cùng các câu đó, mô hình 8B đúng 57,0\%. Cả hai giả thuyết lặp lại đều đạt. Với Lặp-1, \DoSau{} đạt 0,792 so với 0,706 của $\pafter$, chênh $+0{,}086$ [$+0{,}044$; $+0{,}126$]. Với Lặp-2, \DoTruoc{} đạt 0,771 và hơn $\pdirect$ $+0{,}236$ [$+0{,}166$; $+0{,}311$]. Trên mô hình nhỏ hơn, bộ dò còn phân biệt tốt hơn, nên kết quả chính không chỉ đúng với riêng mô hình 8B.
-
-\subsection{So với bỏ phiếu nhiều lời giải}
-
-Trên 120 câu có đủ 5 lời giải (giải tham lam một lần cộng 4 lần lấy mẫu), mức bất đồng giữa các lời giải đạt AUROC 0,648. Con số này thấp hơn \DoSau{} (0,714) và $\pafter$ (0,663), dù chi phí gấp khoảng 5,5 lần số token. Dù vậy, cả Phiếu-1 và Phiếu-2 đều không đạt. Với Phiếu-1, chênh lệch $+0{,}066$ [$-0{,}040$; $+0{,}165$] có $p = 0{,}040$, không đủ nhỏ sau hiệu chỉnh Holm. Với Phiếu-2, bỏ phiếu 5 lời giải đạt 62,5\% so với 55,8\% của giải một lần (+14/$-$6), nhưng $p = 0{,}058$. Với 120 câu, thí nghiệm không đủ lực thống kê để kết luận. Ở mức mô tả, nếu chỉ bỏ phiếu cho một phần ba số câu rủi ro nhất theo \DoSau{}, độ chính xác đạt 61,7\% với chi phí 2,33 lần, gần bằng bỏ phiếu cho mọi câu.
-
-Một kiểm tra phụ cho thấy đổi câu lệnh từ tiếng Việt sang tiếng Anh không làm độ chính xác thay đổi có ý nghĩa (MMMU-Pro: 57,0\% so với 55,0\%, $p = 0{,}40$; VMMU, tập \TapPT{}: 63,3\% so với 65,7\%, $p = 0{,}51$).
-
-\subsection{Thử nâng cấp bộ dò (thăm dò)}
-\label{sec:probe-upgrade}
-
-Bộ dò chính là một hồi quy logistic trên một lớp. Để kiểm tra lựa chọn này, tôi thử sáu biến thể trên chính các trạng thái ẩn đã trích xuất, không cần chạy lại mô hình. Kế hoạch được ghi lại trước khi chạy: mọi siêu tham số và việc chọn biến thể tốt nhất đều làm bằng kiểm định chéo trên tập học, và mọi biến thể đều được báo cáo. Một biến thể chỉ được coi là nâng cấp khi nó thắng bản chính trong kiểm định chéo và chênh lệch AUROC trên tập kiểm tra có khoảng tin cậy không chứa 0. Vì 1.330 câu giữ riêng đã được dùng để chấm Chính-1 và Chính-2, phần này chỉ là thăm dò. Bảng~\ref{tab:probe-upgrade} trình bày kết quả.
-
-\begin{table}[H]
-\centering
-\caption{Các biến thể của bộ dò \DoSau{} trên 1.330 câu MMMU-Pro giữ riêng (thăm dò)}
-\label{tab:probe-upgrade}
-\small
-\begin{tabular}{p{6.2cm}ccc}
-\toprule
-\textbf{Biến thể} & \textbf{AUROC} & \textbf{Chênh với bản chính [KTC 95\%]} & \textbf{Chuyển 20\%} \\
-\midrule
-Bản chính: logistic, một lớp & 0,756 & -- & 63,8\% \\
-Ghép 8 lớp (PCA 256 chiều) & 0,768 & $+0{,}013$ [$+0{,}001$; $+0{,}025$] & 64,5\% \\
-Ghép 5 vị trí dọc chuỗi suy nghĩ & 0,763 & $+0{,}007$ [$-0{,}005$; $+0{,}020$] & 64,4\% \\
-Mạng MLP một lớp ẩn & 0,700 & $-0{,}055$ [$-0{,}075$; $-0{,}037$] & 64,1\% \\
-Xếp chồng: bộ dò, $\pafter$, DeepConf, độ dài & \textbf{0,773} & $+0{,}017$ [$+0{,}008$; $+0{,}026$] & 64,5\% \\
-Thêm 400 câu VMMU vào tập học & 0,772 & $+0{,}016$ [$+0{,}004$; $+0{,}028$] & 63,9\% \\
-Nhãn định tuyến: Qwen sai và Gemini đúng & -- & -- & 64,4\% \\
-\midrule
-Chuyển ngẫu nhiên / lý tưởng & -- & -- & 61,0\% / 75,8\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Có ba nhận xét. Thứ nhất, mạng phi tuyến kém hơn hẳn hồi quy logistic ($-0{,}055$): với khoảng 1.160 câu học và vectơ 4.096 chiều, mô hình phức tạp hơn nhiều khả năng bị quá khớp (điểm kiểm định chéo trên tập học cũng thấp nhất, 0,686). Kết quả này ủng hộ lựa chọn bộ dò tuyến tính, phù hợp với khuyến nghị dùng bộ dò đơn giản của Hewitt và Liang~\cite{hewitt2019designing}. Thứ hai, ghép nhiều lớp, thêm dữ liệu và kết hợp bộ dò với các tín hiệu khác đều cải thiện thật nhưng nhỏ, khoảng $+0{,}01$ đến $+0{,}02$ AUROC. Khi chuyển 20\% câu sang Gemini, mức cải thiện chưa tới 1 điểm. Thứ ba, khoảng cách giữa bộ dò tốt nhất (64,5\%) và cách chuyển lý tưởng (75,8\%) còn hơn 11 điểm. Tối ưu bộ phân loại trên cùng một vectơ không lấp được khoảng cách này; muốn tiến xa hơn cần thông tin mới, chẳng hạn nhiều câu có nhãn của đề đích hơn (Mục~\ref{sec:res-adaptive}) hoặc trạng thái ẩn của từng token.
-
-Hai tính chất khác của bộ dò quan trọng khi dùng làm cổng quyết định trong tác tử. Thứ nhất, trên 1.330 câu MMMU-Pro giữ riêng, đầu ra của bộ dò đã được hiệu chỉnh tốt mà không cần bước hiệu chỉnh riêng: sai số hiệu chỉnh kỳ vọng (ECE) là 0,046 với \DoSau{} và 0,040 với \DoTruoc{}. Chẳng hạn, trong nhóm câu được dự báo rủi ro 0,2--0,3, tỉ lệ sai thực tế là 27,9\%. Hiệu chỉnh Platt thêm vào lại làm kết quả kém đi. Thứ hai, \DoTruoc{} cho phép quyết định trước khi mô hình suy nghĩ. Nếu chuyển ngay 20\% câu rủi ro nhất sang Gemini, độ chính xác tăng từ 55,8\% lên 62,9\% (chuyển ngẫu nhiên: 61,0\%), và Qwen không phải sinh 22,8\% tổng số token suy nghĩ, vì các câu rủi ro cũng là các câu có chuỗi suy nghĩ dài. Trên đề tiếng Việt, với 200 câu tập \TapKT{} không có trong tập học, cùng bộ dò đạt AUROC 0,742; chuyển sớm 20\% câu nâng độ chính xác từ 68,0\% lên 78,0\% (chuyển ngẫu nhiên: 73,1\%) và bớt 35,6\% token suy nghĩ. Tuy vậy, xác suất trên đề tiếng Việt lệch hơn (ECE 0,130), nên nếu dùng ngưỡng xác suất cố định trên một bộ đề mới thì cần hiệu chỉnh lại ngưỡng trên dữ liệu của bộ đề đó. Chi phí của \DoTruoc{} chỉ là một lượt đọc đề và ảnh: trên MMMU-Pro, bước đọc đề mất trung bình 2,6 giây, so với 58,5 giây cho bước sinh lời giải. Bản thân phép chấm là một tích vô hướng, mất vài micro giây trên CPU. Bộ dò được xuất thành tệp trọng số nhỏ để gọi trực tiếp từ tác tử, không cần huấn luyện lại mô hình.
-
-\subsection{Đánh giá tổng hợp bằng các thước đo chuẩn}
-\label{sec:final-eval}
-
-Để so sánh với các công trình khác, tôi đánh giá lại các tín hiệu trên cả hai tập kiểm tra bằng ba nhóm thước đo chuẩn. Nhóm thứ nhất là các thước đo phát hiện câu sai và dự đoán có chọn lọc: AUROC, AURC và E-AURC~\cite{geifman2017selective}. AURC là diện tích dưới đường rủi ro--độ phủ khi giữ lại các câu ít rủi ro nhất trước; E-AURC là phần vượt so với thứ tự lý tưởng; cả hai càng nhỏ càng tốt. Nhóm thứ hai đo chất lượng xác suất: Brier, NLL và ECE. Nhóm thứ ba là các thước đo định tuyến của RouteLLM~\cite{ong2024routellm}: PGR là phần khoảng cách giữa mô hình yếu (Qwen) và mô hình mạnh (Gemini) được lấy lại, APGR là PGR trung bình trên các tỉ lệ gọi mô hình mạnh từ 10\% đến 100\%, và CPT(80\%) là tỉ lệ gọi mô hình mạnh tối thiểu để lấy lại 80\% khoảng cách. Chọn ngẫu nhiên cho APGR kỳ vọng 0,55 và CPT(80\%) bằng 80\%. Bảng~\ref{tab:final-eval} tóm tắt kết quả; đây là phân tích lại trên các tập đã chấm, không phải kiểm định mới.
-
-\begin{table}[H]
-\centering
-\caption{Các tín hiệu độ tin cậy theo thước đo chuẩn. VMMU: 200 câu tập \TapKT{}; MMMU-Pro: 1.330 câu giữ riêng. AURC, ECE, CPT càng nhỏ càng tốt}
-\label{tab:final-eval}
-\small
-\begin{tabular}{lcccc|cccc}
-\toprule
-& \multicolumn{4}{c|}{\textbf{VMMU (tiếng Việt)}} & \multicolumn{4}{c}{\textbf{MMMU-Pro (tiếng Anh)}} \\
-\textbf{Tín hiệu} & AUROC & AURC & ECE & APGR / CPT80 & AUROC & AURC & ECE & APGR / CPT80 \\
-\midrule
-Ngẫu nhiên & 0,500 & 0,320 & -- & 0,55 / 80\% & 0,500 & 0,442 & -- & 0,55 / 80\% \\
-Độ dài suy nghĩ & 0,777 & 0,175 & -- & 0,72 / 58\% & 0,637 & 0,340 & -- & 0,66 / 70\% \\
-$\pafter$ & 0,784 & 0,167 & 0,223 & 0,75 / 59\% & 0,697 & 0,300 & 0,352 & 0,69 / 65\% \\
-DeepConf thấp nhất & 0,657 & 0,231 & -- & 0,63 / 65\% & 0,701 & 0,272 & -- & 0,68 / 61\% \\
-\DoTruoc{} & 0,742 & 0,190 & 0,130 & 0,71 / 58\% & 0,703 & 0,281 & 0,040 & 0,64 / 67\% \\
-\DoSau{} & \textbf{0,824} & \textbf{0,136} & \textbf{0,113} & \textbf{0,80 / 35\%} & \textbf{0,756} & \textbf{0,243} & 0,046 & \textbf{0,70 / 58\%} \\
-Lý tưởng & 1,000 & 0,059 & -- & 0,95 / 21\% & 1,000 & 0,117 & -- & 0,99 / 21\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\DoSau{} tốt nhất về AUROC, AURC, APGR và CPT(80\%) ở cả hai tập. Ở các thước đo tại một điểm cắt, lợi thế không còn: chẳng hạn độ chính xác khi giữ 80\% câu ít rủi ro nhất là 78,1\% với \DoSau{}, so với 79,4\% với $\pafter$ trên VMMU. Trên đề tiếng Việt, \DoSau{} chỉ cần gọi Gemini cho 35\% số câu để lấy lại 80\% khoảng cách giữa hai mô hình, so với 59\% khi dùng $\pafter$. Trên MMMU-Pro, lợi thế khi định tuyến nhỏ hơn nhiều: APGR 0,70 so với 0,69 của $\pafter$, và hai khoảng tin cậy chồng lên nhau. Về xác suất, $\pafter$ tự tin quá mức (NLL 1,59 trên VMMU và 3,07 trên MMMU-Pro, so với 0,49 và 0,58 của \DoSau{}). Đầu ra của bộ dò hiệu chỉnh tốt trên MMMU-Pro (ECE 0,046) nhưng lệch hơn trên đề tiếng Việt (0,113); hiệu chỉnh lại bằng 100 câu tiếng Việt có nhãn chỉ giảm ECE xuống 0,092. Khoảng cách tới định tuyến lý tưởng vẫn lớn: APGR 0,80 so với 0,95 trên VMMU, và 0,70 so với 0,99 trên MMMU-Pro.
-
-Cuối cùng, tôi thử định tuyến hai tầng ở cùng ngân sách gọi Gemini: tầng một dùng \DoTruoc{} chuyển một nửa ngân sách ngay khi đọc đề, tầng hai dùng \DoSau{} chuyển nửa còn lại sau khi Qwen trả lời. Với ngân sách 30\% trên MMMU-Pro, độ chính xác giữ nguyên 67,7\% so với chỉ dùng \DoSau{}, nhưng Qwen bớt sinh 16,2\% token suy nghĩ. Trên VMMU, cách này đổi 1 điểm độ chính xác (85,5\% so với 86,5\%) lấy 26,7\% token. Đây là cấu hình nên dùng khi chi phí tính toán của mô hình nhỏ đáng kể.
-
-\subsection{Kiểm định \DoTruoc{} trên phần VMMU chưa dùng (đăng ký trước)}
-\label{sec:vmmu-pre}
-
-Tập \TapKT{} chỉ có 200 câu. VMMU còn 1.497 câu chưa từng dùng để học hay chọn bộ dò, và \DoTruoc{} chỉ cần một lượt đọc đề, không cần Qwen sinh lời giải. Vì vậy tôi dùng phần này làm một kiểm định mới, viết kế hoạch và mã phân tích trước khi trích trạng thái, và chấm đúng một lần. Bộ dò được giữ đóng băng. Đối chứng là hồi quy logistic trên môn học và độ dài câu lệnh, học trên các tập \TapPT{}, \TapCN{}, \TapKT{}, \TapCS{}. Hai giả thuyết là: (V1) AUROC của \DoTruoc{} cao hơn đối chứng; (V2) chuyển sớm 20\% câu rủi ro nhất sang Gemini cho độ chính xác cao hơn chuyển ngẫu nhiên cùng tỉ lệ. Hai giả thuyết được hiệu chỉnh Holm, khoảng tin cậy lấy bằng 2.000 lần bootstrap trên câu.
-
-Phần này \textbf{không phải mẫu ngẫu nhiên} của VMMU: tập \TapCS{} và \TapCN{} đã lấy đi nhiều câu Qwen sai, nên Qwen đúng 81,5\% trên phần còn lại. Phân tích chính loại 16 câu từng chạy qua hệ thống khác và 26 câu có đáp án chuẩn sai hoặc mơ hồ, còn 1.455 câu.
-
-Trước khi chạy hết, một cổng kiểm tra so điểm rủi ro trên 30 câu tập \TapKT{} với bản gốc. Hai lần đầu không đạt cổng. Nguyên nhân là một lỗi trong mã: khi chỉ đọc đề, phần đuôi bị ghép vào câu lệnh, nên token tại vị trí đọc khác với lúc học bộ dò. Sau khi sửa, cổng đạt (tương quan 0,999; chênh trung bình 0,006). Cả hai lần sửa đổi đều được ghi vào kế hoạch trước khi có dữ liệu kiểm tra.
-
-\begin{table}[H]
-\centering
-\caption{\DoTruoc{} trên 1.455 câu VMMU chưa dùng (đăng ký trước, chấm một lần). Ngoặc vuông là KTC 95\% bootstrap}
-\label{tab:vmmu-pre}
-\small
+\caption{Câu nghi đáp án sai (Qwen và Gemini cùng chọn một đáp án khác đáp án chuẩn)}
+\label{tab:keys}
 \begin{tabular}{lccc}
 \toprule
-& \textbf{\DoTruoc{}} & \textbf{Đối chứng môn + độ dài} & \textbf{Chênh lệch} \\
+\textbf{Bộ đề} & \textbf{Qwen bị tính sai} & \textbf{Câu nghi đáp án sai} & \textbf{Trong đó môn Hóa} \\
 \midrule
-AUROC (V1) & \textbf{0,742} & 0,658 & $+0{,}084$ [$+0{,}052$; $+0{,}117$] \\
-AURC (lý tưởng 0,018) & \textbf{0,089} & 0,113 & \\
-ECE & 0,206 & 0,327 & \\
-APGR / CPT(80\%) & \textbf{0,74 / 50\%} & 0,67 / 65\% & \\
-\midrule
-Chuyển sớm 20\%: độ chính xác (V2) & \textbf{86,9\%} & ngẫu nhiên 84,3\% & $+0{,}026$ [$+0{,}016$; $+0{,}038$] \\
+VMMU, \PhanCham{} & 101 & 9 (8,9\%) & -- \\
+MMMU-Pro, \PhanCham{} & 222 & 24 (10,8\%) & -- \\
+EXAMS-V, \PhanCham{} (500 câu) & 145 & 46 (32\%) & 39 \\
+EXAMS-V, \TapDuTru{} (695 câu) & 145 & 67 (46\%) & 49 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Cả hai giả thuyết đều đạt ($p_{\text{Holm}} < 0{,}001$). AUROC 0,742 trùng với con số trên 200 câu tập \TapKT{} (Bảng~\ref{tab:final-eval}), nay với khoảng tin cậy hẹp hơn nhiều. Chuyển sớm 10\%, 20\%, 30\% câu nâng độ chính xác từ 81,5\% lên 84,5\%, 86,9\%, 89,1\% (ngẫu nhiên: 82,9\%, 84,3\%, 85,7\%), đồng thời Qwen không phải sinh 14,8\%, 28,8\%, 40,2\% số token suy nghĩ. Khi giữ lại cả 1.497 câu, kết luận không đổi (AUROC 0,723 so với 0,634). Hai điểm yếu cần nói rõ. Thứ nhất, xác suất của bộ dò lệch nhiều trên phần đề dễ này (ECE 0,206): bộ dò xếp thứ tự tốt nhưng đánh giá rủi ro cao hơn thực tế, nên ngưỡng định tuyến phải chọn theo tỉ lệ ngân sách chứ không theo xác suất tuyệt đối. Thứ hai, AUROC khác nhau theo môn, từ 0,607 (Vật lý) đến 0,842 (IQ).
-
-\subsection{Trên trọn hai benchmark (thăm dò)}
-\label{sec:full-benchmark}
-
-Các kết quả trên được chấm trên những phần riêng của benchmark, vì bộ dò phải học từ câu có nhãn và không được chấm lại trên chính câu đó. Để có một con số cho trọn benchmark, tôi dùng kiểm định chéo 5 phần: chia benchmark thành 5 phần, học bộ dò (cùng công thức, cùng lớp) trên 4 phần và chấm phần còn lại, lặp lại 5 lần. Như vậy mỗi câu đều được chấm đúng một lần, bởi một bộ dò chưa thấy câu đó. \DoTruoc{} chỉ cần một lượt đọc đề nên có cho toàn bộ 2.548 câu VMMU và 1.730 câu MMMU-Pro. \DoSau{} cần lời giải đầy đủ, nên chỉ có cho trọn MMMU-Pro và 1.051 câu VMMU của các tập đã chạy lại, vốn thiên về câu khó. Đây là phân tích thăm dò, không đăng ký trước. Bảng~\ref{tab:full-benchmark} tóm tắt kết quả.
+\textbf{Từ chẩn đoán đến thiết kế tác tử.} Mỗi kết quả chẩn đoán quyết định một lựa chọn của tác tử (Bảng~\ref{tab:diag-design}). Điểm chung là: lỗi không sửa được bằng thông tin của chính mô hình, nên tác tử không tự sửa, mà nhận ra câu có thể sai rồi chọn hành động.
 
 \begin{table}[H]
 \centering
-\caption{\DoTruoc{} và \DoSau{} trên trọn benchmark, kiểm định chéo 5 phần (thăm dò). Đối chứng: môn học + độ dài đề. Ngẫu nhiên: APGR $\approx$ 0,55, CPT(80\%) = 80\%}
-\label{tab:full-benchmark}
-\small
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{llcccccc}
+\caption{Từ chẩn đoán lỗi đến thiết kế tác tử}
+\label{tab:diag-design}
+\begin{tabular}{L{6.8cm}L{7.4cm}}
 \toprule
-& & \multicolumn{2}{c}{\textbf{AUROC}} & & & \multicolumn{2}{c}{\textbf{Chuyển 20\%}} \\
-\cmidrule(lr){3-4}\cmidrule(lr){7-8}
-\textbf{Bộ dò} & \textbf{Dữ liệu} & bộ dò [KTC 95\%] & đối chứng & APGR & CPT(80\%) & bộ dò & ngẫu nhiên \\
+\textbf{Chẩn đoán cho thấy} & \textbf{Nên tác tử} \\
 \midrule
-\DoTruoc{} & VMMU, 2.548 câu & 0,752 [0,733; 0,771] & 0,638 & 0,71 & 53\% & 74,4\% & 71,2\% \\
-\DoTruoc{} & MMMU-Pro, 1.730 câu & 0,721 [0,698; 0,743] & 0,622 & 0,65 & 65\% & 63,1\% & 61,1\% \\
-\DoSau{} & MMMU-Pro, 1.730 câu & 0,777 [0,756; 0,799] & 0,622 & 0,71 & 55\% & 65,2\% & 61,1\% \\
-\DoSau{} & VMMU, 1.051 câu & 0,721 [0,691; 0,753] & 0,571 & 0,66 & 63\% & 59,5\% & 56,0\% \\
+Không cách sửa nào hơn chạy lại; biết loại lỗi không giúp chọn cách sửa & Không tự sửa; nhận ra câu có thể sai rồi gửi kiểm, từ chối hoặc bớt tính toán \\
+Lỗi lớn nhất là thiếu kiến thức (24/58), đọc sai chữ chỉ 1/58 & Nguồn kiểm phải có thêm kiến thức (Gemini), không phải công cụ nhìn (khớp với Mục~\ref{sec:res-external}) \\
+Che hình nhưng giữ nguyên lời giải đã viết: 97,4\% câu vẫn chốt cùng đáp án (Mục~\ref{sec:res-probe-sees}) & Đáp án do lời giải quyết định, nên đọc trạng thái lúc chốt đáp án (\DoSau{}) \\
+Lời giải dùng hết ngân sách là dấu hiệu lỗi mạnh & Dự báo trước khi nghĩ để cấp ngân sách suy nghĩ (\DoTruoc{}) \\
+Nhiều đáp án chuẩn sai & Nhãn để học và chấm tác tử phải được kiểm; nếu không sẽ có kết quả ``đạt'' giả (Mục~\ref{sec:res-keys}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Độ tin cậy đo từ bên trong mô hình (RQ2)}
+\label{sec:res-signals}
+
+\textbf{Lần chấm chính thức.} Bảng~\ref{tab:test} là kết quả trên 917 câu chưa từng dùng (VMMU 417, EXAMS-V 500), chấm một lần sau khi niêm phong. Mọi công cụ học lại trên \PhanHoc{} + \PhanChon{} với cấu hình đã chọn trên \PhanChon{}. Theo đáp án chuẩn gốc, Qwen sai 24,2\% câu VMMU và 29,0\% câu EXAMS-V.
+
+\begin{table}[H]
+\centering
+\caption{Tín hiệu tự đánh giá trên phần \PhanCham{}, chấm một lần (02/11/2026), theo đáp án chuẩn gốc. Hai bộ chính: VMMU + EXAMS-V, 917 câu}
+\label{tab:test}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+& \multicolumn{2}{c}{\textbf{AUROC}} & \multicolumn{2}{c}{\textbf{Hai bộ chính}} & \textbf{MMMU-Pro (phụ)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+\textbf{Phương pháp} & VMMU & EXAMS-V & AUROC / AURC & Đúng khi giữ 50\% & AUROC \\
+\midrule
+Số token & 0,662 & 0,523 & 0,577 / 0,236 & 0,766 & 0,630 \\
+Entropy kiểu DeepConf & 0,735 & 0,598 & 0,657 / 0,206 & 0,823 & 0,708 \\
+\DoTruoc{} & 0,765 & 0,655 & 0,661 / 0,187 & 0,821 & 0,712 \\
+Chữ của lời giải & 0,776 & 0,685 & 0,723 / 0,145 & 0,860 & 0,757 \\
+Tự chấm & 0,730 & 0,738 & 0,735 / 0,153 & 0,878 & 0,756 \\
+\DoSau{} lớp 16 (đăng ký cũ) & 0,777 & 0,734 & 0,716 / 0,143 & 0,858 & 0,757 \\
+\textbf{\DoSau{} lớp 24} & 0,784 & 0,741 & 0,743 / \textbf{0,132} & 0,880 & 0,767 \\
+\midrule
+Tác tử, không đọc lại & 0,804 & 0,659 & 0,707 / 0,174 & 0,858 & 0,760 \\
+Tác tử, một lượt đọc lại & 0,804 & 0,732 & 0,748 / 0,144 & 0,884 & 0,777 \\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-Kết quả trên trọn benchmark khớp với các phần riêng: \DoTruoc{} đạt 0,752 trên trọn VMMU, so với 0,742 trên 1.455 câu chưa dùng và 0,742 trên tập \TapKT{}. Trên MMMU-Pro, \DoSau{} đạt 0,777 và \DoTruoc{} đạt 0,721, cao hơn bản học chủ yếu trên VMMU (0,756 và 0,703), vì ở đây bộ dò học trên chính đề tiếng Anh. Chuyển 20\% câu ngay khi đọc đề giúp Qwen bớt 35,8\% token suy nghĩ trên VMMU và 24,3\% trên MMMU-Pro. Có một điểm cần nói rõ: ở điểm cắt 20\% trên MMMU-Pro, độ dài suy nghĩ cho độ chính xác 66,0\%, nhỉnh hơn \DoSau{} (65,2\%), dù AUROC của độ dài suy nghĩ thấp hơn nhiều (0,649). Lợi thế của bộ dò nằm ở thứ hạng trên toàn dải (AUROC, APGR), không phải ở mọi điểm cắt.
+\DoSau{} là công cụ đơn tốt nhất: AURC thấp nhất trên hai bộ chính, thấp hơn entropy 0,075 [0,044; 0,108] và số token 0,104 [0,074; 0,139]. Theo đáp án chuẩn gốc, entropy và số token giảm mạnh khi sang EXAMS-V (0,598 và 0,523), còn \DoSau{} và tự chấm giữ khoảng 0,74; Mục~\ref{sec:res-keys} cho thấy phần lớn mức giảm này là do đáp án chuẩn của EXAMS-V.
 
-\section{Dự báo lời giải không hội tụ và tác tử \KetHop{} (đăng ký trước)}
-\label{sec:res-runaway}
+\textbf{Giả thuyết 1 không đạt.} Tác tử một lượt đọc lại có AURC \emph{cao hơn} \DoSau{} 0,0118 [$-0{,}0032$; $+0{,}0302$], $p_{\text{Holm}} = 0{,}93$. Trên VMMU tác tử hơn (0,804 so với 0,784), nhưng trên EXAMS-V kém (0,732 so với 0,741). Lý do là các công cụ trùng nhiều thông tin: tương quan giữa điểm của chúng là 0,61--0,86, và bỏ bất kỳ công cụ nào trên \PhanChon{} chỉ đổi NLL tối đa 0,005.
 
-Mục này trình bày bốn họ giả thuyết đăng ký trước từ 22/10 đến 25/10 (Bảng~\ref{tab:hypotheses}). Mỗi họ được viết sau khi họ trước đã có kết quả, kể cả khi họ trước không đạt. Toàn bộ các lần chấm được liệt kê ở Bảng~\ref{tab:ledger} (Phụ lục).
-
-\subsection{Tín hiệu giữa lời giải không giúp dừng sớm}
-
-Ý tưởng ban đầu là theo dõi mô hình trong lúc nghĩ và dừng những lời giải đang đi lạc. Tôi trích trạng thái ẩn và ép mô hình trả lời tại các mốc 0, 256, 512, 1.024 và 2.048 token suy nghĩ trên 1.330 câu MMMU-Pro giữ riêng. Cả ba giả thuyết họ Dừng đều không đạt. Tại mốc 1.024, bộ dò đoán không hội tụ đạt AUROC 0,716, chưa hơn hộp đen một cách có ý nghĩa (0,685; chênh $+0{,}031$ [$-0{,}013$; $+0{,}077$], $p_{\text{Holm}} = 0{,}21$). Dừng và chuyển ở mốc này cũng không chính xác hơn hộp đen (63,7\% so với 64,8\%). Nếu ép trả lời giữa chừng, mô hình chỉ đúng khoảng 34\% ở \emph{mọi} mốc từ 0 đến 2.048 token. Trên 316 câu không hội tụ, ép trả lời ở 2.048 token đúng 22,2\%, kém đáp án cuối 9,2 điểm: các câu này chưa có đáp án dù đã nghĩ 2.048 token. Ngược lại, cũng trong bảng kết quả đó, bộ dò đọc \emph{trước khi nghĩ} lại đoán không hội tụ tốt hơn hộp đen rõ rệt (0,816 so với 0,733). Tín hiệu hữu ích nằm ở đề bài, không nằm ở đoạn đầu lời giải.
-
-\subsection{Dự báo không hội tụ trước khi nghĩ: lặp lại ở sáu bối cảnh}
-
-Quan sát trên mới là mô tả, nên tôi kiểm định nó trên các dữ liệu chưa ai phân tích theo nhãn không hội tụ (Bảng~\ref{tab:runaway-rep}). Bộ dò được học một lần trên đề tiếng Việt với lời giải tham lam, rồi áp nguyên lên các bối cảnh khác. Riêng mô hình 4B có bộ dò riêng, học trên 400 câu MMMU-Pro dùng để thử.
-
-\begin{table}[H]
-\centering
-\caption{AUROC đoán lời giải không hội tụ, bộ dò đọc trước khi nghĩ so với hộp đen (môn, độ dài đề, độ tự tin của câu trả lời thẳng). Mọi dòng là kiểm định đăng ký trước, chấm một lần}
-\label{tab:runaway-rep}
-\small
-\begin{tabular}{p{6.4cm}ccc}
-\toprule
-\textbf{Bối cảnh (số câu không hội tụ / tổng)} & \textbf{Bộ dò} & \textbf{Hộp đen} & \textbf{Chênh lệch [KTC 95\%]} \\
-\midrule
-Mô hình 4B, MMMU-Pro (118 / 400) & 0,840 & 0,774 & $+0{,}067$ [$+0{,}029$; $+0{,}109$] \\
-Lời dặn tiếng Anh, 8B (150 / 610) & 0,836 & 0,702 & $+0{,}134$ [$+0{,}096$; $+0{,}175$] \\
-Lấy mẫu, nhiệt độ 0,6 (48 / 490 cặp câu--lần giải) & 0,897 & 0,756 & $+0{,}141$ [$+0{,}034$; $+0{,}236$] \\
-Lấy mẫu, câu MMMU-Pro mới (24 / 240) & 0,919 & 0,816 & $+0{,}103$ [$+0{,}041$; $+0{,}164$] \\
-Lấy mẫu, câu MMMU-Pro mới (112 / 930) & 0,894 & 0,819 & $+0{,}075$ [$+0{,}041$; $+0{,}107$] \\
-Lấy mẫu, VMMU \TapKT{} (38 / 196) & 0,921 & 0,760 & $+0{,}161$ [$+0{,}096$; $+0{,}226$] \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Ở cả sáu bối cảnh, bộ dò hơn hộp đen và khoảng tin cậy không chứa 0. Bộ dò học trên lời giải tham lam vẫn đoán đúng khi mô hình giải mã theo cấu hình lấy mẫu mà Qwen khuyến cáo. Lấy mẫu làm số câu không hội tụ giảm gần một nửa (trên cùng 930 câu: 23,3\% xuống 12,0\%), nhưng không loại bỏ chúng. Về giá trị, chuyển sớm 25\% câu sang Gemini giúp tiết kiệm token rõ rệt khi giải mã tham lam (lời dặn tiếng Anh: còn 68,1\% so với 79,7\% của hộp đen, độ chính xác 68,2\% so với 66,1\%). Khi lấy mẫu, mức tiết kiệm không còn ý nghĩa thống kê (74,3\% so với 77,7\%, $p = 0{,}14$), vì câu không hội tụ hiếm hơn.
-
-\subsection{Nhãn không hội tụ có phải lặp thật?}
-
-Nhãn ``chạm ngân sách'' có thể chỉ phản ánh câu khó nên cần nghĩ lâu. Tôi đo văn bản suy nghĩ của ba nhóm lời giải (thăm dò). Với giải mã tham lam, lời giải chạm ngân sách là vòng lặp nguyên văn: ở 25\% cuối lời giải, trung vị 97,6\% số dòng (MMMU-Pro) và 88,7\% (VMMU) trùng một dòng trước đó. Ở lời giải dài nhưng kết thúc được, tỉ lệ này là 10,8\%, và ở lời giải bình thường là 0\%. Với giải mã lấy mẫu, lời giải chạm ngân sách hầu như không lặp nguyên văn (10,6\%). Đó là kiểu kiểm tra đi kiểm tra lại mà không chốt được đáp án. Dù thuộc kiểu nào, các lời giải này đều chỉ đúng 26--32\%, nên tôi gọi chung là \emph{không hội tụ}.
-
-\subsection{Kiểm định cuối: \KetHop{} so với \HanToken{} trên câu hỏi mới}
-
-Một hệ thống thực tế sẽ không để mô hình nghĩ hết 12.000 token mà đặt hạn token (Mục~\ref{sec:runaway-rw}). Phân tích thăm dò trên dữ liệu cũ cho thấy hạn token mạnh hơn chuyển sớm bằng bộ dò đơn thuần, nhưng kết hợp hai cách thì đỡ tốn hơn. Tôi đăng ký trước giả thuyết này và kiểm định trên 930 câu MMMU-Pro giữ riêng chưa từng chạy, cùng 196 câu VMMU \TapKT{} với một lần giải mới. Cấu hình là lấy mẫu theo khuyến cáo, chạy trên Kaggle, không gọi Gemini mới và không trích lại trạng thái ẩn. Thứ tự câu được xáo trộn cố định trước khi chạy để phần chạy kịp là mẫu ngẫu nhiên.
-
-\begin{table}[H]
-\centering
-\caption{Kiểm định đăng ký trước trên câu hỏi mới (Holm cho 3 giả thuyết, bootstrap 2.000 lần). Token đã dùng tính theo phần trăm tổng token khi nghĩ hết}
-\label{tab:fresh}
-\small
-\begin{tabular}{p{4.6cm}ccc}
-\toprule
-& \textbf{\KetHop{} / bộ dò} & \textbf{\HanToken{} / hộp đen} & \textbf{Chênh lệch [KTC 95\%]} \\
-\midrule
-Mới-1: token đã dùng (cùng 25,3\% lượt gọi Gemini) & \textbf{57,9\%} & 68,6\% & $-10{,}7$ điểm [$-12{,}8$; $-7{,}6$] \\
-Mới-1: độ chính xác (không kém quá 2 điểm) & 66,5\% & 66,6\% & $-0{,}1$ điểm [$-1{,}0$; $+0{,}5$] \\
-Mới-2: AUROC không hội tụ, MMMU-Pro & 0,894 & 0,819 & $+0{,}075$ [$+0{,}041$; $+0{,}107$] \\
-Mới-3: AUROC không hội tụ, VMMU & 0,921 & 0,760 & $+0{,}161$ [$+0{,}096$; $+0{,}226$] \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Cả ba giả thuyết đạt ($p_{\text{Holm}} < 0{,}001$). Trên VMMU, \KetHop{}(6.000) cũng bớt 11,2 điểm token với cùng độ chính xác (mô tả). Hình~\ref{fig:cost} cho thấy kết quả không phụ thuộc vào mức hạn: ở $X = 4.000$, 6.000 và 8.000, \KetHop{} luôn nằm bên trái \HanToken{} cùng lượt gọi, tức cùng độ chính xác nhưng ít thời gian nghĩ hơn. Quy ra thời gian với tốc độ sinh trung vị 18,8 token/giây trên Kaggle T4: để Qwen nghĩ hết mất trung bình 199 giây mỗi câu MMMU-Pro, \HanToken{} mất 136 giây, còn \KetHop{} mất 115 giây. Với đơn giá Gemini đo được (4,59 USD cho 1.000 lượt gọi), cả hai cách tốn như nhau, khoảng 1,16 USD cho 1.000 câu. So với để Qwen nghĩ hết, \KetHop{}(6.000) dùng ít hơn 42\% token và nâng độ chính xác từ 58,1\% lên 66,5\%.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth]{figures/chi_phi.pdf}
-\caption{Độ chính xác theo thời gian nghĩ trung bình mỗi câu. Mỗi điểm cam (\KetHop{} với $X = 4.000$, 6.000, 8.000) và điểm xanh cùng độ cao có cùng số lượt gọi Gemini (ghi cạnh điểm cam). Dữ liệu: kiểm định trên câu hỏi mới}
-\label{fig:cost}
-\end{figure}
-
-Phân tích lỗi (thăm dò) cho thấy tác tử được và mất ở đâu. Trên MMMU-Pro, 93 câu được chuyển trước khi nghĩ, trong đó 55 câu thật sự không hội tụ (59\%). Với 38 câu báo nhầm, Gemini vẫn đúng 31 câu. Trong số câu được chuyển, chỉ 4 câu Qwen đúng mà Gemini sai, còn 37 câu ngược lại. Bộ dò bỏ sót 57 câu không hội tụ; với các câu này, hạn token vẫn chặn chúng sau 6.000 token. Hai cơ chế vì vậy bổ sung cho nhau: bộ dò bắt sớm các câu dễ nhận ra, hạn token chặn phần còn lại. Trên VMMU, 16/20 câu được chuyển thật sự không hội tụ, và không câu nào bị chuyển nhầm từ đúng thành sai.
-
-\subsection{Bộ dò trên mô hình lượng tử hóa 4-bit (đăng ký trước)}
-\label{sec:res-quant}
-
-Bộ dò học trên trạng thái đọc bằng bản fp16, trong khi một tác tử triển khai thật sẽ đọc trạng thái ngay trong bản lượng tử hóa đang phục vụ. Tôi nạp lại Qwen3-VL-8B-Thinking ở dạng 4-bit NF4 (bitsandbytes), chỉ lượng tử hóa phần ngôn ngữ, giữ tháp thị giác ở fp16 như llama.cpp. Sau đó tôi đọc trạng thái trước khi nghĩ cho đúng các câu của kiểm định cuối, và áp nguyên bộ dò đã học trên fp16, không học lại. Cả ba giả thuyết họ Lượng tử đều đạt ($p_{\text{Holm}} < 0{,}001$). AUROC đoán không hội tụ trên MMMU-Pro mới là 0,895 so với 0,894 của fp16 (chênh $+0{,}001$ [$-0{,}008$; $+0{,}010$], trong lề không kém 0,03). Bộ dò vẫn hơn hộp đen đọc từ cùng bản 4-bit (0,814). \KetHop{}(6.000) dùng điểm 4-bit vẫn chỉ tốn 57,6\% token so với 68,6\% của \HanToken{} cùng lượt gọi, với độ chính xác chênh $-0{,}2$ điểm [$-1{,}0$; $+0{,}4$]. Trên VMMU, AUROC là 0,933. Trạng thái 4-bit gần với fp16 (cosine trung bình 0,93--0,996 tùy lớp), và nhóm 10\% câu bị chuyển trùng 82--85\% giữa hai bản. NF4 không giống hệt lược đồ Q4\_K\_M của llama.cpp, nên đây là phép thử độ bền với lượng tử hóa 4-bit, chưa phải đọc trực tiếp trong llama.cpp.
-
-\section{Tác tử \KeHoach{}: phát lại và chạy thật}
-\label{sec:res-agent}
-
-\subsection{Phát lại có kiểm soát (thăm dò)}
-
-Trước khi chạy thật, tôi phát lại \KeHoach{} trên các lời giải lấy mẫu đã ghi, với cách chia trung thực. Với mỗi tập thử (930 câu MMMU-Pro hoặc 196 câu VMMU của kiểm định cuối), bộ nhớ chỉ gồm các lời giải \emph{khác}, không có câu nào của tập thử. Giá $(V, R)$ cũng được hiệu chỉnh lại chỉ trên bộ nhớ đó, bằng cùng luật ở Mục~\ref{sec:agent-prices}. Đối chứng được chọn ngưỡng ngay trên tập thử, tức có lợi cho đối chứng: \HanToken{} và \KetHop{} cùng được đặt sao cho số lượt gọi Gemini bằng của tác tử. Phân tích này làm sau khi đã thấy dữ liệu E11, nên chỉ là thăm dò.
-
-\begin{table}[H]
-\centering
-\caption{\KeHoach{} so với hai cách đặt ngưỡng tay, cùng số lượt gọi Gemini (phát lại có kiểm soát, thăm dò). Token tính theo phần trăm token khi nghĩ hết}
-\label{tab:agent-replay}
-\small
-\begin{tabular}{llccc}
-\toprule
-\textbf{Tập thử} & \textbf{Chính sách} & \textbf{Độ chính xác} & \textbf{Token} & \textbf{Lượt gọi} \\
-\midrule
-MMMU-Pro (930) & \HanToken{} ($X' = 6.474$) & 0,658 & 75,3\% & 21,8\% \\
- & \KetHop{} ($X = 7.539$, chọn trên tập thử) & 0,658 & 63,5\% & 21,8\% \\
- & \KeHoach{} ($V = 16.000$, $R = 12.000$) & 0,654 & 63,0\% & 21,8\% \\
-\midrule
-VMMU (196) & \HanToken{} ($X' = 5.032$) & 0,806 & 60,1\% & 34,7\% \\
- & \KetHop{} ($X = 5.153$, chọn trên tập thử) & 0,806 & 49,9\% & 34,7\% \\
- & \KeHoach{} ($V = 32.000$, $R = 16.000$) & 0,837 & 36,8\% & 34,7\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Trên MMMU-Pro, \KeHoach{} dùng ít hơn \HanToken{} 12,3 điểm token [7,6; 16,1], với độ chính xác chênh $-0{,}004$ [$-0{,}014$; $+0{,}006$]. Kết quả này ngang \KetHop{} có ngưỡng chọn trên chính tập thử. Trên VMMU, bộ nhớ không có câu tiếng Việt nào, vậy mà tác tử vẫn bớt 23,3 điểm token [15,9; 31,0] so với \HanToken{} và 13 điểm so với \KetHop{}, đồng thời đúng hơn 3,1 điểm [$-0{,}5$; $+5{,}6$]. Kết quả không phụ thuộc vào một cặp giá. Ở hơn 40 cặp $(V, R)$ cho tỉ lệ gọi trong khoảng $(0; 100\%)$, tác tử ít token hơn \HanToken{} cùng lượt gọi ở 32/41 cặp trên MMMU-Pro và 34/42 cặp trên VMMU, với độ chính xác chênh từ $-1{,}0$ đến $+4{,}1$ điểm. So với \KetHop{} cùng lượt gọi, tác tử ít token hơn ở 23/41 cặp trên MMMU-Pro (gần như hòa) và 33/42 cặp trên VMMU. Hình~\ref{fig:agent} (phải) cho thấy cơ chế. Câu được tác tử đánh giá ít rủi ro được nghĩ tới 12.000 token. Ngân sách giảm dần theo rủi ro, và ở nhóm 10\% rủi ro cao nhất, 71\% số câu được chuyển ngay mà không nghĩ.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth]{figures/tac_tu.pdf}
-\caption{Trái: token suy nghĩ của ba chính sách ở cùng số lượt gọi Gemini, trong ngoặc là độ chính xác. Phải: ngân sách suy nghĩ trung bình mà \KeHoach{} tự cấp theo nhóm rủi ro không hội tụ (MMMU-Pro). Phát lại có kiểm soát, thăm dò}
-\label{fig:agent}
-\end{figure}
-
-Tác tử cũng tự dự báo kết quả của mình. Trên bộ nhớ đầy đủ, đánh giá bỏ-một-ra, dự báo độ chính xác khớp thực tế trên ba nguồn MMMU-Pro, chênh tối đa 2 điểm (E11: dự báo 0,687, thực tế 0,666), và dự báo tỉ lệ gọi chênh dưới 1 điểm. Trên VMMU, tác tử dự báo thấp hơn thực tế (0,717 so với 0,832), vì phần lớn các ca giống nhất trong bộ nhớ là câu MMMU-Pro, nơi Gemini đúng ít hơn. Nghĩa là tác tử thận trọng hơn cần thiết khi sang đề tiếng Việt.
-
-\subsection{Chạy thật lần 1 trên Kaggle (đăng ký trước)}
-\label{sec:res-agent-live}
-
-Lần chạy thật dùng 400 câu (196 câu VMMU, 204 câu MMMU-Pro) trên hai GPU T4 của Kaggle, với giá và bộ nhớ đóng băng từ trước. Kernel chạy 175,5 phút. Cả 400 câu đều xong, không có lỗi; cảm biến đọc hết hàng đợi rồi nhường GPU~1 cho máy chủ suy nghĩ thứ hai. Bảng~\ref{tab:agent-live} cho kết quả. Cả ba giả thuyết đăng ký trước đều đạt.
-
-\begin{table}[H]
-\centering
-\caption{\KeHoach{} chạy thật trên Kaggle T4 $\times$ 2, 400 câu, đăng ký trước (docs/agent\_live\_prereg.md). Các dòng đối chứng dùng lời giải E11 của cùng câu}
-\label{tab:agent-live}
-\small
-\begin{tabular}{llccc}
-\toprule
-\textbf{Bộ đề} & \textbf{Chính sách} & \textbf{Độ chính xác} & \textbf{Token/câu} & \textbf{Lượt gọi} \\
-\midrule
-VMMU (196) & \textbf{\KeHoach{} chạy thật} & 0,811 & 1.364 & 37,8\% \\
- & \KeHoach{} phát lại & 0,821 & 1.410 & 36,2\% \\
- & \HanToken{} cùng lượt gọi ($X' = 4.435$) & 0,821 & 2.588 & 37,8\% \\
- & \KetHop{} (6.000) & 0,811 & 2.516 & 31,1\% \\
- & Nghĩ hết & 0,638 & 4.671 & 0\% \\
-\midrule
-MMMU-Pro (204) & \textbf{\KeHoach{} chạy thật} & 0,696 & 1.537 & 23,0\% \\
- & \KeHoach{} phát lại & 0,681 & 1.699 & 25,0\% \\
- & \HanToken{} cùng lượt gọi ($X' = 6.658$) & 0,676 & 2.810 & 23,0\% \\
- & \KetHop{} (6.000) & 0,686 & 2.102 & 27,0\% \\
- & Nghĩ hết & 0,647 & 3.731 & 0\% \\
-\midrule
-Gộp (400) & \textbf{\KeHoach{} chạy thật} & 0,752 & 1.452 & 30,2\% \\
- & \HanToken{} cùng lượt gọi ($X' = 5.286$) & 0,752 & 2.674 & 30,2\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Chạy thật-1 đạt. Ở cùng 30,2\% lượt gọi Gemini, tác tử dùng 1.452 token mỗi câu, so với 2.674 của \HanToken{}: bớt 1.222 token [826; 1.619], tức 46\%, với độ chính xác bằng nhau (0,752; KTC 95\% của hiệu [$-0{,}028$; $+0{,}030$], cận dưới trên biên $-0{,}05$). Chạy thật-2 và Chạy thật-3 cũng đạt: tỉ số token chạy thật trên phát lại là 0,932 (KTC 90\% [0,860; 1,014]), và hiệu độ chính xác là $+0{,}002$ (KTC 90\% [$-0{,}020$; $+0{,}025$]). Như vậy kết quả phát lại ở mục trước không phải sản phẩm của việc mô phỏng; khi máy chủ thật dừng suy nghĩ ở ngân sách tác tử chọn, kết quả giữ nguyên. So với \KetHop{} (6.000), tác tử chạy thật bớt khoảng 45\% token trên VMMU với cùng độ chính xác, còn trên MMMU-Pro bớt 27\% token với ít lượt gọi hơn và độ chính xác cao hơn 1 điểm. Hai so sánh này mang tính mô tả, không đăng ký trước.
-
-Tác tử đã thật sự phân hóa từng câu. Nó hỏi Gemini ngay ở 109 câu, cho phép nghĩ tới 12.000 token ở 75 câu, và chọn các mức ở giữa cho 216 câu còn lại. Tự chẩn đoán chia 400 câu thành ``có thể không hội tụ'' (174), ``rủi ro thấp'' (122) và ``có thể sai'' (104). Đúng như đã ghi trong bản đăng ký, bước tự kiểm sau khi trả lời không chuyển câu nào, vì ở giá đã chọn $R > V$. Dự báo của tác tử về tỉ lệ gọi khớp thực tế (32,7\% so với 30,2\%). Dự báo về độ chính xác thấp hơn thực tế (0,708 so với 0,752), cùng chiều với hiện tượng đã thấy khi phát lại trên VMMU: tác tử thận trọng hơn cần thiết.
-
-Về thời gian thật, bước đọc đề và tự đánh giá trên GPU~1 mất trung vị 5,0 giây mỗi câu, và chạy song song với bước suy nghĩ. Một câu tốn trung bình 93 giây từ lúc lập kế hoạch tới lúc có đáp án, so với 236 giây khi nghĩ hết trên cùng câu, tức nhanh gấp khoảng 2,5 lần. Điểm rủi ro thô mà cảm biến tính trong lúc chạy trùng khớp với lần đọc ngoại tuyến (tương quan 1,000), nên cảm biến chạy thật đúng như khi phát lại.
-
-Lần chạy này vẫn có ba hạn chế, đều đã ghi sẵn trong bản đăng ký. Trạng thái được đọc bằng một bản 4-bit riêng trên GPU~1 chứ không lấy từ chính lần đọc đề của llama.cpp. Câu trả lời của Gemini là bản đã lưu, nên độ trễ của Gemini là độ trễ đã ghi lại. Giá của tác tử được chọn trên một bộ nhớ có chứa lời giải cũ của chính các câu đang thi. Lần chạy thứ hai gỡ cả ba hạn chế này.
-
-\subsection{Chạy thật lần 2: một máy chủ, Gemini thật, chia đôi chéo (đăng ký trước)}
-\label{sec:res-agent-live2}
-
-Lần 2 chạy trên toàn bộ 1.126 câu của kiểm định cuối, theo cách triển khai ở Mục~\ref{sec:agent-deploy}: trạng thái lấy từ chính máy chủ suy nghĩ, Gemini được gọi thật và mỗi câu do tác tử của nửa kia trả lời. Trước khi chạy, tôi đọc trạng thái gốc cho 2.781 câu của tập học và bộ nhớ (không lỗi). Bộ dò học lại trên trạng thái này giữ nguyên chất lượng: AUROC trên 1.496 lời giải bộ nhớ là 0,904 với $r_{\text{lặp}}$ (bản fp16: 0,905) và 0,697 với $r_{\text{sai}}$ (0,716), đạt cổng đặt trước (không kém quá 0,03). Trên 6 câu thử, trạng thái gốc của bản Q4\_K\_M có cosine 0,97--0,997 với trạng thái fp16 tùy lớp. Luật giá cũ tìm được giá ở cả hai nửa: $V = 4.000$, $R = 8.000$ và $V = 32.000$, $R = 16.000$. Hai tác tử được đóng băng (lưu mã băm) trước khi chạy.
-
-Cả 1.126 câu đều xong trong 362 phút, không lỗi. Tác tử gọi Gemini thật 305 lần, hết 2,64 USD. Bảng~\ref{tab:agent-live2} cho kết quả; cả ba giả thuyết đều đạt, nhưng độ chính xác thấp hơn đối chứng một cách có ý nghĩa.
-
-\begin{table}[H]
-\centering
-\caption{\KeHoach{} chạy thật lần 2 (hai GPU L4, 1.126 câu, đăng ký trước, docs/agent\_live2\_prereg.md). Dòng chạy thật chấm câu được chuyển bằng câu trả lời Gemini thật; các dòng còn lại dùng lời giải E11 và câu trả lời Gemini đã lưu của cùng câu}
-\label{tab:agent-live2}
-\small
-\begin{tabular}{llccc}
-\toprule
-\textbf{Bộ đề} & \textbf{Chính sách} & \textbf{Độ chính xác} & \textbf{Token/câu} & \textbf{Lượt gọi} \\
-\midrule
-VMMU (196) & \textbf{\KeHoach{} chạy thật} & 0,791 & 1.845 & 34,7\% \\
- & \KeHoach{} phát lại & 0,821 & 1.828 & 35,2\% \\
- & \HanToken{} cùng lượt gọi ($X' = 5.032$) & 0,806 & 2.808 & 34,7\% \\
- & \KetHop{} (6.000) & 0,811 & 2.516 & 31,1\% \\
- & Nghĩ hết (chỉ Qwen) & 0,638 & 4.671 & 0\% \\
- & Gemini mọi câu & 0,934 & 0 & 100\% \\
-\midrule
-MMMU-Pro (930) & \textbf{\KeHoach{} chạy thật} & 0,643 & 1.970 & 25,5\% \\
- & \KeHoach{} phát lại & 0,666 & 1.979 & 26,2\% \\
- & \HanToken{} cùng lượt gọi ($X' = 5.360$) & 0,668 & 2.563 & 25,5\% \\
- & \KetHop{} (6.000) & 0,663 & 2.167 & 25,2\% \\
- & Nghĩ hết (chỉ Qwen) & 0,581 & 3.747 & 0\% \\
- & Gemini mọi câu & 0,819 & 0 & 100\% \\
-\midrule
-Gộp (1.126) & \textbf{\KeHoach{} chạy thật} & 0,669 & 1.948 & 27,1\% \\
- & \KeHoach{} phát lại & 0,693 & 1.953 & 27,8\% \\
- & \HanToken{} cùng lượt gọi ($X' = 5.296$) & 0,694 & 2.608 & 27,1\% \\
- & Nghĩ hết (chỉ Qwen) & 0,591 & 3.908 & 0\% \\
- & Gemini mọi câu & 0,839 & 0 & 100\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Chạy thật-4 đạt. Ở cùng 27,1\% lượt gọi Gemini, tác tử dùng 1.948 token mỗi câu so với 2.608 của \HanToken{}, bớt 660 token [439; 850], tức 25\%. Độ chính xác là 0,669 so với 0,694: hiệu $-0{,}026$, KTC 95\% [$-0{,}045$; $-0{,}003$]. Cận dưới nằm trên biên $-0{,}05$ nên giả thuyết đạt, nhưng khoảng tin cậy không chứa 0, tức tác tử chạy thật \emph{kém hơn có ý nghĩa} khoảng 2,5 điểm. Chạy thật-5 đạt rất chặt: tỉ số token chạy thật trên phát lại là 0,998 (KTC 90\% [0,961; 1,037]). Chạy thật-6 đạt: hiệu độ chính xác với phát lại là $-0{,}024$ (KTC 90\% [$-0{,}042$; $-0{,}006$]), nằm trong $\pm 0{,}05$ nhưng cũng lệch hẳn về phía âm.
-
-Phần khoảng chênh cần được giải thích. Khi so cùng điều kiện (lời giải E11, Gemini đã lưu), chính sách của tác tử không kém đối chứng: phát lại đúng 0,693 so với 0,694 của \HanToken{}. Khoảng chênh vì vậy nằm ở dữ liệu của lần chạy chứ không ở quyết định. Phân tích sau khi chấm (thăm dò, \texttt{tables/viega/agent\_live2\_gap.md}) tách nó thành hai phần. Ở 785 câu cả chạy thật lẫn phát lại cùng giữ đáp án của Qwen, lời giải mới đúng 0,638 so với 0,669 của lời giải E11, đóng góp $-2{,}1$ điểm. Ở 277 câu cả hai cùng chuyển, Gemini thật đúng 0,736 so với 0,762 của câu trả lời đã lưu (trùng đáp án 84,5\%; 9 câu thật đúng mà bản lưu sai, 16 câu ngược lại; $p = 0{,}19$), đóng góp $-0{,}6$ điểm. Lời giải mới không dài hơn và không chạm ngân sách nhiều hơn: trên 916 câu có nghĩ, tỉ lệ xong trong ngân sách là 0,910 so với 0,906, và tỉ lệ ``xong và đúng'' là 0,576 so với 0,593 (hiệu $-0{,}016$ [$-0{,}040$; $+0{,}008$], không có ý nghĩa). Trên 284 câu chung với lần 1, lời giải lần 1 (T4) và lời giải E11 đúng như nhau (0,662), còn lời giải lần 2 (L4) thấp hơn 2,1 điểm, không có ý nghĩa. Tôi chưa thể tách phần do ngẫu nhiên của việc lấy mẫu khỏi phần có thể do môi trường mới (GPU L4, bộ đệm dùng chung của bản vá); điều đó cần thêm một lần chạy cả 1.126 câu trên L4. Dù vậy, cả hai nguồn đều tác động như nhau lên mọi chính sách dùng Qwen và Gemini, nên chúng không đổi kết luận về chính sách của tác tử.
-
-Dự báo của tác tử vẫn khớp về chi phí: tỉ lệ gọi dự báo 27,2\% so với thực tế 27,1\%. Độ chính xác dự báo 0,691 cao hơn thực tế 0,669 đúng bằng khoảng chênh vừa nêu, vì tác tử dự báo theo bộ nhớ gồm lời giải E11 và câu trả lời Gemini đã lưu. Điểm tự đánh giá đọc lúc chạy vẫn phân biệt được kết quả của lời giải chạy thật: AUROC 0,685 với $r_{\text{sai}}$ và 0,858 với $r_{\text{lặp}}$. Trên 400 câu chung, $r_{\text{lặp}}$ đọc từ máy chủ tương quan 0,951 với điểm của bản 4-bit đã hiệu chỉnh ở lần 1.
-
-Về thời gian thật, yêu cầu suy nghĩ dùng lại toàn bộ phần đề đã đọc ở yêu cầu tự đánh giá (trung vị 100\%), nên mỗi câu chỉ đọc đề một lần và không cần GPU thứ hai. Bước đọc đề và tự đánh giá mất trung vị 9,7 giây mỗi câu, kể cả thời gian mạng tới máy thuê; Gemini thật trả lời trung bình trong 20,6 giây. Một câu tốn trung bình 71 giây, so với 226 giây khi nghĩ hết trên cùng câu, tức nhanh gấp khoảng 3 lần. Hai GPU L4 xử lý 188 câu mỗi giờ.
-
-Câu hỏi của lần 2 vẫn là câu của kiểm định cuối, chỉ lời giải là mới; câu thật sự mới (đề năm 2026) chỉ có vài chục, không đủ để kiểm định. Tuy vậy, nhờ chia đôi chéo, không câu nào được trả lời bởi một tác tử có bộ nhớ hoặc giá từng thấy câu đó, và bộ dò chưa từng học trên câu nào của kiểm định cuối.
-
-\section{Tác tử tự thích nghi khi sang đề mới (thăm dò)}
-\label{sec:res-adaptive}
-
-Phần này là phân tích thăm dò, vì nhãn của 1.330 câu giữ riêng đã được dùng một lần để chấm Chính-1 và Chính-2. Hình~\ref{fig:adaptive} cho thấy AUROC của bộ dò tăng dần theo số câu có nhãn của đề mới.
+\textbf{Vì sao lớp 24, và một vectơ có đủ không.}
+\label{sec:res-layers}
+Hình~\ref{fig:layers} là AUROC của \DoSau{} ở cả 36 lớp, chỉ dùng phần \PhanHoc{}. Không có một ``lớp tốt nhất'' rõ rệt: các lớp giữa và sau tạo thành một vùng gần như phẳng. Luật đặt trước (Mục~\ref{sec:probe}) chọn lớp 24 cho cả hai vị trí đọc. Chọn lớp trên một nửa số đề rồi đo trên nửa kia chỉ mất trung bình 0,009, tức việc chọn lớp không thổi phồng kết quả đáng kể. Trên \PhanChon{}, lớp 24 đạt 0,802, hơn lớp 16 (đăng ký cũ) $+0{,}012$ [$-0{,}010$; $+0{,}033$].
 
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}
-\begin{axis}[width=12cm, height=6cm, xmode=log, log basis x=2, xmin=20, xmax=900,
-  xtick={25,50,100,200,400,800}, xticklabels={25,50,100,200,400,800},
-  ymin=0.66, ymax=0.78, xlabel={Số câu có nhãn của đề mới $n$ (thang log)}, ylabel={AUROC},
-  y tick label style={/pgf/number format/use comma, /pgf/number format/fixed, /pgf/number format/precision=2},
-  legend style={at={(0.5,-0.28)}, anchor=north, font=\small, legend columns=2, /tikz/every even column/.append style={column sep=0.4cm}}, tick label style={font=\small}, label style={font=\small}, axis lines*=left]
-\addplot[thick, mark=*] coordinates {(25,0.717) (50,0.723) (100,0.732) (200,0.741) (400,0.751) (800,0.761)};
-\addplot[thick, dashed, mark=square*] coordinates {(25,0.707) (50,0.713) (100,0.726) (200,0.740) (400,0.748) (800,0.757)};
-\addplot[thick, dotted] coordinates {(20,0.700) (900,0.700)};
-\addplot[thin, mark=none, gray] coordinates {(20,0.715) (900,0.715)};
-\legend{{Thích nghi (lớp 16, bản chính)}, {Thích nghi (lớp 12, phụ lục)}, {$\pafter$ (không học)}, {Đóng băng lớp 16 ($n=0$)}}
+\begin{axis}[width=13cm, height=6.2cm, xmin=0.5, xmax=36.5, ymin=0.72, ymax=0.82, xtick={1,6,12,16,20,24,28,32,36},
+  ylabel={AUROC trên \PhanHoc{} (học chéo)}, xlabel={Lớp của Qwen}, label style={font=\small}, tick label style={font=\small},
+  legend style={font=\small, at={(0.98,0.03)}, anchor=south east}, y tick label style={/pgf/number format/fixed, /pgf/number format/precision=2, /pgf/number format/use comma}]
+\fill[gray!15] (axis cs:12.5,0.72) rectangle (axis cs:13.5,0.82);
+\fill[gray!15] (axis cs:20.5,0.72) rectangle (axis cs:24.5,0.82);
+\addplot[black, thick, mark=*, mark size=0.9pt] coordinates {(1,.773)(2,.780)(3,.780)(4,.786)(5,.788)(6,.782)(7,.784)(8,.788)(9,.789)(10,.794)(11,.797)(12,.794)(13,.798)(14,.791)(15,.784)(16,.786)(17,.787)(18,.789)(19,.796)(20,.802)(21,.803)(22,.810)(23,.809)(24,.804)(25,.801)(26,.801)(27,.796)(28,.796)(29,.799)(30,.796)(31,.795)(32,.797)(33,.799)(34,.796)(35,.797)(36,.794)};
+\addplot[gray, thick, dashed, mark=square*, mark size=0.9pt] coordinates {(1,.751)(2,.761)(3,.778)(4,.769)(5,.767)(6,.761)(7,.763)(8,.757)(9,.763)(10,.774)(11,.774)(12,.781)(13,.794)(14,.799)(15,.794)(16,.776)(17,.766)(18,.771)(19,.771)(20,.765)(21,.785)(22,.790)(23,.777)(24,.770)(25,.757)(26,.754)(27,.749)(28,.748)(29,.750)(30,.745)(31,.745)(32,.745)(33,.746)(34,.741)(35,.736)(36,.738)};
+\draw[black, dashed] (axis cs:24,0.72)--(axis cs:24,0.82);
+\legend{MMMU-Pro (658 câu), VMMU (244 câu)}
 \end{axis}
 \end{tikzpicture}
-\caption{AUROC của bộ dò \DoSau{} khi học thêm $n$ câu có nhãn của MMMU-Pro, trung bình trên 50 hoán vị. Bộ dò đóng băng ở lớp 12 có AUROC 0,691.}
-\label{fig:adaptive}
+\caption{AUROC của \DoSau{} theo lớp, phần \PhanHoc{}. Vùng xám: các lớp không phân biệt được với lớp tốt nhất ở cả hai ngôn ngữ. Nét đứt dọc: lớp 24 được luật chọn}
+\label{fig:layers}
 \end{figure}
 
-Theo tiêu chí đặt trước, Thích nghi-1 không đạt: ở $n = 200$, mức tăng so với tác tử đóng băng chỉ là $+0{,}026$, nhỏ hơn ngưỡng $+0{,}05$. Thích nghi-2 đạt ngay tại $n = 0$, vì tác tử đóng băng (0,715) đã hơn $\pafter$ (0,700). Thích nghi-3 không đạt vì ngưỡng hiệu chỉnh trên VMMU tỏ ra quá thận trọng: tác tử chỉ giữ 18\% câu với sai số 17,5\%, và không hoán vị nào vượt mục tiêu.
+Thông tin dồn vào lúc chốt đáp án: ở lớp 24, đọc trước khi nghĩ cho 0,729 / 0,659 (MMMU-Pro / VMMU), ở giữa lời giải 0,727 / 0,668, ở lúc chốt đáp án 0,804 / 0,770. Tiêu chí đặt trước là một cách đọc khác phải thêm được ít nhất $+0{,}02$ AUROC ở cả hai ngôn ngữ; không cách nào đạt (trung bình nhiều lớp, ghép nhiều vị trí trong lời giải, bộ dò chú ý trên mọi token). Bộ dò chú ý trên mọi token (ý tưởng của ReLope~\cite{zeng2026relope}) từng trông hơn $+0{,}04$, nhưng chỉ vì nó được so trong không gian rút gọn 512 chiều; so với \DoSau{} đủ 4.096 chiều thì nó thua (0,827 so với 0,842).
 
-Sau khi chạy, tôi phát hiện một lỗi thiết kế trong bản đăng ký. Lớp 16 của bản chính được chọn bằng kiểm định chéo trên tập học có chứa câu pilot của MMMU-Pro. Tác tử gọi là ``đóng băng'' vì thế đã gián tiếp dùng thông tin của đề mới. Tôi chạy lại một phân tích độ nhạy với lớp 12, là lớp do kiểm định chéo chỉ trên VMMU chọn, và báo cáo cả hai bản. Ở bản phụ lục, AUROC tăng từ 0,691 (đóng băng) lên 0,740 ở $n = 200$, tức $+0{,}048$ [$+0{,}022$; $+0{,}069$]. Thích nghi-1 vẫn không đạt, dù rất sát ngưỡng. Bộ dò thích nghi vượt $\pafter$ từ $n = 25$. Ở $n \ge 200$, mọi cấu hình đều hội tụ về khoảng 0,74--0,76. Ở chế độ bảo đảm với $n = 800$, bộ dò giữ được 48\% số câu với sai số 23,4\%, trong khi $\pafter$ chỉ giữ được 13\%. Bộ dò chỉ học trên VMMU cũng nhạy với hệ số điều chuẩn. Hai giá trị $C$ gần như hòa nhau trong kiểm định chéo trên VMMU lại cho AUROC chuyển miền chênh nhau 0,05 (0,639 so với 0,690). Vài trăm câu có nhãn của đề mới loại bỏ được sự bất ổn này.
+\textbf{Bộ dò ``thấy'' gì.}
+\label{sec:res-probe-sees}
+Nếu bộ dò đọc cả hình lẫn chữ thì bỏ một trong hai phải làm giảm điểm. Trên 747 câu MMMU-Pro có ba phiên bản đầu vào, AUROC là 0,708 với chữ + hình, 0,647 khi chỉ có chữ và 0,650 khi chỉ có hình; loại hình (bảng, đồ thị, sơ đồ\dots) cũng đọc ra được từ trạng thái với AUROC 0,76--0,81. Trên 152 trang VMMU thật: trang gốc 0,721, che hình 0,702, chỉ giữ hình 0,652. Tuy vậy, khi che hình trong ảnh đề nhưng đưa lại nguyên lời giải mô hình đã viết, 97,4\% câu vẫn chốt cùng đáp án: đáp án được \emph{lời giải} quyết định, không phải do mô hình nhìn lại hình lúc chốt. Đọc trạng thái lúc chốt đáp án vì vậy là đúng chỗ, và một công cụ đo độ nhạy với hình không thêm gì cho bộ dò ($+0{,}000$ trên MMMU-Pro, $+0{,}002$ trên VMMU).
 
-\section{Thảo luận}
-\label{sec:discussion}
+\textbf{Cần bao nhiêu dữ liệu và học bao lâu (khám phá).} Bộ dò chỉ là một hồi quy logistic trên một vectơ 4.096 số cho mỗi lời giải; Qwen không bị huấn luyện lại. Học trên toàn bộ 2.293 lời giải của \PhanHoc{} + \PhanChon{} mất dưới 1 giây trên CPU máy tính xách tay. Phần tốn là tạo dữ liệu: mỗi lời giải mất khoảng 50 giây để sinh và 13 giây để đọc trạng thái trên 2 GPU T4, tức khoảng 40 giờ GPU cho cả tập. Khi học trên một phần dữ liệu (giữ nguyên cả đề, rút 5 lần cho mỗi cỡ) rồi chấm trên 917 câu \PhanCham{} với nhãn đã kiểm, AUROC là 0,732 với khoảng 100 lời giải, 0,746 với 460, 0,773 với 1.600 và 0,780 với toàn bộ, tức vẫn còn tăng. Môn chưa từng học thì kém hơn: Lái xe không có trong \PhanHoc{}, và trên 118 câu Lái xe của \PhanCham{}, \DoSau{} chỉ đạt 0,661, thấp nhất trong các môn.
 
-Với RQ1, câu trả lời ngắn gọn là mô hình cần hình nhưng đọc hình kém. Thay hình bằng mô tả bằng lời cải thiện độ chính xác trên tập \TapPT{} và trên các câu sai của tập \TapCS{}. Kết quả này cùng chiều với MMVP~\cite{tong2024eyes} và BlindTest~\cite{rahmanzadehgervi2024vision}: thông tin thị giác có trong ảnh, nhưng mô hình không chuyển đúng được thành dữ kiện để suy luận. Ví dụ ở câu sóng (Mục~\ref{sec:diag-problem}), mô hình không đọc đúng tỉ lệ trục. Dù vậy, khoảng một nửa số lỗi còn lại sau khi hình đã được mô tả, và theo phân tích chuỗi suy nghĩ, phần này chủ yếu do thiếu kiến thức. Các lỗi kiến thức tập trung ở Luật giao thông Việt Nam và quy ước chọn biểu đồ của môn Địa lý, là loại kiến thức đặc thù và có lẽ hiếm trong dữ liệu huấn luyện. Theo Kandpal và cộng sự~\cite{kandpal2023large}, đây đúng là loại kiến thức mô hình học kém. Tần suất này không đo trực tiếp được, vì báo cáo kỹ thuật của Qwen3-VL~\cite{bai2025qwen3vl} chỉ công bố trọng số, không công bố kho dữ liệu huấn luyện. Tôi thử một phép đo gián tiếp: đếm số lần xuất hiện của các cụm từ trong kho dữ liệu mở Dolma~\cite{soldaini2024dolma} bằng công cụ infini-gram~\cite{liu2024infinigram} (Bảng~\ref{tab:freq}).
+\textbf{Nguồn kiểm chứng chạy tại chỗ.}
+\label{sec:res-external}
+Vì các tín hiệu của Qwen trùng thông tin, tôi tìm thêm một nguồn kiểm chứng độc lập mà vẫn chạy tại chỗ được. Mỗi ý được thử trước trên \PhanHoc{} + \PhanChon{}, với cùng một điều kiện: thêm vào tác tử phải tăng AUROC ít nhất $+0{,}02$, khoảng tin cậy trên 0, và không bộ đề nào giảm quá 0,01 (Bảng~\ref{tab:external}).
 
 \begin{table}[H]
 \centering
-\caption{Số lần xuất hiện của một số cụm từ trong kho Dolma v1.7 (đếm bằng infini-gram ngày 19/10/2026)}
-\label{tab:freq}
-\small
-\begin{tabular}{lrlrl}
+\caption{Các nguồn kiểm chứng ngoài đã thử (hiệu AUROC khi thêm vào tác tử)}
+\label{tab:external}
+\begin{tabular}{L{4.4cm}L{6.8cm}L{3.0cm}}
 \toprule
-\textbf{Tiếng Việt} & \textbf{Số lần} & \textbf{Tiếng Anh} & \textbf{Số lần} & \textbf{Nhóm} \\
+\textbf{Nguồn} & \textbf{Kết quả} & \textbf{Kết luận} \\
 \midrule
-biển báo & 224 & traffic sign & 157.297 & mô hình hay sai \\
-luật giao thông & 65 & traffic law & 138.186 & mô hình hay sai \\
-vạch kẻ đường & 46 & road marking & 49.232 & mô hình hay sai \\
-biểu đồ miền & 1 & area chart & 37.477 & mô hình hay sai \\
-cơ cấu kinh tế & 46 & economic structure & 248.802 & mô hình hay sai \\
-quang hợp & 63 & photosynthesis & 2.544.426 & đối chiếu \\
-bước sóng & 135 & wavelength & 12.332.447 & đối chiếu \\
+Kiểm phép tính trong lời giải & AUROC 0,467 / 0,510 trên 1.745 lời giải & Loại \\
+Giám khảo khác họ (Granite) & $+0{,}001$ trên \PhanChon{} & Loại \\
+Qwen 2B / 4B làm bộ lọc & 0,685 / 0,703 so với 0,714 của 8B & Loại \\
+OCR (PaddleOCR-VL-1.6~\cite{zhang2026paddleocrvl16}) & $+0{,}058$ trên 96 câu thử; $+0{,}007$ [$-0{,}006$; $+0{,}020$] trên 504 câu \PhanChon{} & Không đạt \\
+Gemma 4 12B giải độc lập & $+0{,}071$ trên 139 câu \PhanChon{}; trên 200 câu \PhanCham{} không đổi ($p = 0{,}78$) & Không đạt \\
+VisualPRM-8B~\cite{wang2025visualprm} chấm từng bước & $-0{,}001$ [$-0{,}008$; $+0{,}007$] trên 504 câu \PhanChon{} & Không đạt \\
+Gemini Flash (thương mại) & ``Gemini khác Qwen'' một mình: 0,891 trên \PhanChon{} & Dùng làm hành động \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Kết quả cho thấy hai điều. Thứ nhất, kho dữ liệu mở gần như không có tiếng Việt: mọi cụm tiếng Việt, kể cả thuật ngữ phổ thông như ``quang hợp'', chỉ xuất hiện từ 1 đến 224 lần. Vì vậy phép đo này không phân biệt được kiến thức hiếm với kiến thức phổ biến \emph{trong tiếng Việt}; Qwen chắc chắn đã được huấn luyện trên nhiều tiếng Việt hơn Dolma. Thứ hai, ở các cụm tiếng Anh tương ứng, nhóm kiến thức mà mô hình hay sai xuất hiện ít hơn nhóm đối chiếu từ 10 đến hơn 300 lần. Kết quả này cùng chiều với giả thuyết kiến thức hiếm, nhưng chỉ là gợi ý: luật giao thông Việt Nam khác luật giao thông nói chung, và bảng chỉ có vài cặp từ do tôi chọn. Một phần không nhỏ số câu bị chấm sai lại là lỗi của bộ dữ liệu, nên độ chính xác trên VMMU cần được đọc kèm danh sách câu có đáp án đáng ngờ.
+Có hai bài học. Thứ nhất, kết quả trên mẫu nhỏ thường không lặp lại: OCR được $+0{,}058$ trên 96 câu nhưng chỉ $+0{,}007$ trên toàn bộ \PhanChon{}; Gemma được $+0{,}071$ trên 139 câu nhưng không đổi gì trên \PhanCham{}. Thứ hai, các mô hình mở chạy được tại chỗ đều yếu hơn Gemini rất xa trên câu khó: trong 200 câu khó nhất, Gemma không chốt được đáp án ở 29\% (VMMU) và 44\% (EXAMS-V) số câu; trên các câu VMMU nó chốt được, Gemma đúng 70,1\% so với 91,7\% của Gemini. Nguồn độc lập đủ mạnh duy nhất là mô hình thương mại, vì vậy nó nằm trong phần \emph{hành động}, không nằm trong phần \emph{tự đánh giá}.
 
-Với RQ2, không can thiệp nào dùng chính mô hình hơn được lần chạy lại một cách có ý nghĩa thống kê. Các can thiệp đưa thêm thông tin nhỉnh hơn chạy lại trên 65 câu sai, nhưng mức hơn không vững sau hiệu chỉnh, không phụ thuộc nhóm lỗi, và không lặp lại ở quy mô lớn (\TuMoTa{} trên 544 câu). Kết quả này khớp với các công trình về tự sửa lỗi. Huang và cộng sự~\cite{huang2024cannot} và khảo sát của Kamoi và cộng sự~\cite{kamoi2024when} đều thấy mô hình khó tự sửa lỗi suy luận khi không có phản hồi từ bên ngoài. Zhang và cộng sự~\cite{zhang2024small} cho thấy mô hình cỡ nhỏ chỉ tự sửa được khi có bộ kiểm định mạnh hơn hẳn. Qwen3-VL-8B thuộc đúng nhóm mô hình nhỏ đó, và mọi can thiệp ở đây đều chỉ dùng thông tin của chính nó. Kết quả của \NghiGapDoi{} cũng phù hợp với nhận xét rằng thêm tính toán lúc suy luận không giúp đều nhau ở mọi câu~\cite{snell2024scaling,chen2024overthinking}: ở những câu thiếu dữ kiện đọc từ hình, thêm 12.000 token chỉ làm vòng lặp dài thêm. Điều duy nhất cải thiện rõ độ chính xác là một nguồn bên ngoài, tức câu trả lời của Gemini cho những câu được chuyển. Bài học về phương pháp là: trên một tập toàn câu sai, chỉ chạy lại đã làm đúng 15--20\% số câu, nên thiếu đối chứng thì can thiệp nào cũng có thể trông như có hiệu quả. Chính tôi đã gặp điều này. Một thử nghiệm ban đầu, chạy qua API với cấu hình khác lần chạy gốc, sửa được 15/50 câu sai (30\%) bằng suy luận có cấu trúc. Khi chạy lại cùng cấu hình với lần gốc trên 65 câu sai của tập \TapPT{}, \KhungLL{} đúng 26,2\%, so với 15,4\% của chạy lại (+12/$-$5; $p = 0{,}14$), tức hơn khoảng 11 điểm và chưa có ý nghĩa thống kê.
+\section{Tác tử hành động theo độ tin cậy (RQ3)}
+\label{sec:res-actions}
 
-Với RQ3, trạng thái ẩn chứa nhiều thông tin về khả năng trả lời đúng hơn những gì mô hình bộc lộ ở đầu ra, tương tự quan sát của Burns và cộng sự~\cite{burns2023discovering} trên mô hình văn bản. Cần lưu ý rằng bộ dò chỉ cho thấy thông tin này giải mã được, không chứng minh mô hình dùng nó~\cite{belinkov2022probing}. Bộ dò hơn $\pafter$ trên hai mô hình, theo đúng giả thuyết đăng ký trước. Ngay trước khi suy nghĩ, bộ dò đã đạt mức tương đương $\pafter$, là tín hiệu chỉ có được sau khi mô hình đã suy nghĩ xong. Kết quả này cùng chiều với các quan sát trên mô hình văn bản~\cite{lugoloobi2026llms,dicicco2026code} và cho thấy điều tương tự trên VLM có chuỗi suy nghĩ dài. Trong ứng dụng, một tác tử chuyển tầng đơn giản đã nâng độ chính xác từ 68\% lên 81,5\% khi chỉ chuyển 20\% số câu. Điểm yếu chính của bộ dò là khả năng chuyển miền: cần vài trăm câu có nhãn của miền mới để bộ dò ổn định và để bảo đảm sai số còn hiệu lực.
+\textbf{Gửi kiểm bằng Gemini: giả thuyết 2 đạt.} Trên 417 câu VMMU, với ngân sách kiểm 30\% số câu, chọn câu theo độ bất định làm NLL của xác suất cuối thấp hơn chọn ngẫu nhiên $0{,}047$ [$0{,}014$; $0{,}072$], $p_{\text{Holm}} = 0{,}008$. Ở ngân sách 50\% là $-0{,}070$ [$-0{,}099$; $-0{,}031$]; ở 10\% chưa rõ ($-0{,}009$). Trên MMMU-Pro (phụ), NLL không hơn ngẫu nhiên ($+0{,}002$ ở 30\%). Bảng~\ref{tab:route} là độ chính xác khi chuyển thật $k\%$ câu rủi ro nhất sang câu trả lời của Gemini: kiểm một nửa số câu VMMU cho 92,8\%, gần mức của Gemini (95,0\%), trong khi chọn ngẫu nhiên chỉ được 85,3\%. Về chi phí, với giá hiện tại, một lượt Gemini (khoảng 0,0046 USD) rẻ hơn một lời giải Qwen trên GPU thuê (khoảng 0,0113 USD). Lý do dùng tác tử vì vậy không phải tiết kiệm tiền, mà là \emph{không phải gửi mọi đề ra ngoài} và chạy được tại chỗ.
 
-Kết quả về lời giải không hội tụ bổ sung một ý cho RQ3: thông tin hữu ích nằm ở đề bài, không nằm ở đoạn đầu lời giải. Trạng thái đọc trước khi nghĩ dự báo không hội tụ ổn định ở sáu bối cảnh (AUROC 0,84--0,92), trong khi trạng thái ở 256--2.048 token không hơn hộp đen. Một cách giải thích, chưa được kiểm chứng, là với đề thi dạng ảnh, việc mô hình có đọc ra được dữ kiện hay không đã được quyết định từ lúc đọc đề. Về ứng dụng, bộ dò không thay được hạn token, nhưng bổ sung cho nó: hạn token chặn mọi lời giải dài, còn bộ dò giúp khỏi đốt token cho những câu đã thấy trước là không hội tụ. Mức tiết kiệm 10,7 điểm nhỏ hơn con số 62--94\% mà Zhang và cộng sự~\cite{zhang2025stop} báo cáo, vì đối chứng ở đây là hạn token chứ không phải để mô hình nghĩ hết. So với nghĩ hết, \KetHop{} bớt 42\% token và tăng 8,4 điểm độ chính xác, nhưng phần tăng độ chính xác đến từ Gemini.
+\begin{table}[H]
+\centering
+\caption{Độ chính xác cuối khi chuyển $k\%$ câu rủi ro nhất sang Gemini (phần \PhanCham{})}
+\label{tab:route}
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{2}{c}{\textbf{VMMU (417 câu)}} & \multicolumn{2}{c}{\textbf{MMMU-Pro, phụ (500 câu)}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$k$ & Tác tử & Ngẫu nhiên & Tác tử & Ngẫu nhiên \\
+\midrule
+0\% (chỉ Qwen) & 75,8\% & 75,8\% & 55,6\% & 55,6\% \\
+10\% & 80,3\% & 77,7\% & 59,0\% & 58,5\% \\
+30\% & 86,6\% & 81,5\% & 68,2\% & 64,2\% \\
+50\% & 92,8\% & 85,3\% & 75,6\% & 70,0\% \\
+100\% (chỉ Gemini) & 95,0\% & 95,0\% & 84,0\% & 84,0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-Kết quả cần được đọc cùng một số giới hạn về tính hợp lệ. Về hiệu lực nội tại, các phân tích ở Mục~\ref{sec:res-viega-vmmu} được xây dựng trước khi có quy trình đăng ký trước đầy đủ. Chúng được bảo vệ bằng việc đóng băng luật trước khi xem tập \TapKT{}, nhưng tập \TapKT{} chỉ có 200 câu, nên sai số chuẩn khoảng $\pm$3 điểm. Về hiệu lực ngoại tại, tôi chỉ kiểm tra hai mô hình cùng họ Qwen3-VL và hai bộ đề trắc nghiệm. Lời giải được sinh bằng bản lượng tử hóa Q4 trên llama.cpp, còn trạng thái ẩn được đọc lại bằng bản fp16 trên thư viện transformers. Một tác tử triển khai thật cần đọc trạng thái ngay trong lúc chạy. Bộ dò giữ nguyên chất lượng trên trạng thái 4-bit NF4 (Mục~\ref{sec:res-quant}), nhưng việc đọc trực tiếp trong llama.cpp chưa được thử. Mức chuyển 10\% và hạn 6.000 token của \KetHop{} được chọn từ phân tích thăm dò trước khi đăng ký; câu VMMU trong kiểm định cuối không mới, chỉ lần giải là mới. Về đo lường, nhãn lỗi do một mô hình ngôn ngữ đề xuất và một người duyệt không mù, nên mức đồng ý cao chưa chứng minh được độ tin cậy liên người gán.
+\textbf{Từ chối có bảo đảm mức sai.}
+\label{sec:res-guarantee}
+Với ngưỡng Clopper--Pearson đặt trên điểm chéo của dữ liệu học, bảo đảm giữ được trên VMMU nhưng không giữ được trên EXAMS-V theo đáp án chuẩn gốc (Bảng~\ref{tab:guar}). Mục~\ref{sec:res-keys} đọc lại bảng này với nhãn đã kiểm.
+
+\begin{table}[H]
+\centering
+\caption{Từ chối có bảo đảm trên phần \PhanCham{}: tỉ lệ câu được giữ / tỉ lệ sai thực tế trong các câu được giữ. Chữ đậm: vượt mức cho phép}
+\label{tab:guar}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Mức sai cho phép} & \textbf{VMMU} & \textbf{EXAMS-V} & \textbf{MMMU-Pro (phụ)} \\
+\midrule
+10\% & 0,436 / 0,055 & 0,586 / \textbf{0,164} & 0,220 / 0,082 \\
+15\% & 0,559 / 0,082 & 0,726 / \textbf{0,201} & 0,310 / 0,129 \\
+20\% & 0,710 / 0,149 & 0,828 / \textbf{0,229} & 0,446 / \textbf{0,211} \\
+30\% & 0,875 / 0,192 & 0,952 / 0,277 & 0,712 / \textbf{0,343} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Cấp ngân sách suy nghĩ trước khi nghĩ.}
+\label{sec:res-runaway}
+Phần này được làm trước khi có bộ chuẩn, trên các tập riêng; mỗi giả thuyết được đăng ký trước và chấm một lần. Theo dõi mô hình \emph{trong lúc} nghĩ không giúp: ở mốc 1.024 token, bộ dò đoán lời giải không hội tụ chỉ đạt 0,716 so với 0,685 của tín hiệu đơn giản ($p_{\text{Holm}} = 0{,}21$). Ngược lại, \emph{trước khi nghĩ}, bộ dò đoán tốt hơn tín hiệu đơn giản ở cả sáu bối cảnh kiểm định (mô hình 4B, câu lệnh tiếng Anh, lấy mẫu ngẫu nhiên, câu MMMU-Pro mới, câu VMMU mới), với AUROC 0,836--0,921 và khoảng tin cậy của hiệu luôn trên 0. Trên 930 câu MMMU-Pro chưa từng chạy, \KetHop{}(6.000) dùng 57,9\% token so với 68,6\% của \HanToken{} ở cùng 25,3\% lượt gọi Gemini, với cùng độ chính xác (66,5\% so với 66,6\%); kết quả giữ nguyên khi trạng thái được đọc từ bản nén 4-bit.
+
+Tác tử \KeHoach{} được chạy thật hai lần theo bản đăng ký trước (Bảng~\ref{tab:live}). Lần 1 (400 câu): ở cùng 30,2\% lượt gọi, tác tử dùng 1.452 token mỗi câu so với 2.674 của \HanToken{}, tức bớt 46\%, với cùng độ chính xác 75,2\%. Lần 2 (1.126 câu, trạng thái đọc ngay trong máy chủ suy luận, Gemini gọi thật): bớt 25\% token (1.948 so với 2.608), nhưng độ chính xác thấp hơn 2,6 điểm [$-4{,}5$; $-0{,}3$], vẫn trong biên 5 điểm đã đăng ký. Phân tích sau khi chấm cho thấy khoảng chênh nằm ở dữ liệu của lần chạy (lời giải mới kém hơn 2,1 điểm, Gemini gọi thật kém bản đã lưu 0,6 điểm), không ở quyết định của tác tử: chạy lại quyết định trên cùng dữ liệu, tác tử đúng 0,693 so với 0,694 của \HanToken{}. Một câu tốn trung bình 71 giây, so với 226 giây khi để mô hình nghĩ hết.
+
+\begin{table}[H]
+\centering
+\caption{\KeHoach{} chạy thật, so với \HanToken{} có cùng số lượt gọi Gemini}
+\label{tab:live}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Lần chạy} & \textbf{Câu} & \textbf{Chính sách} & \textbf{Độ chính xác} & \textbf{Token/câu} & \textbf{Lượt gọi} \\
+\midrule
+Lần 1 & 400 & \KeHoach{} & 0,752 & 1.452 & 30,2\% \\
+ & & \HanToken{} & 0,752 & 2.674 & 30,2\% \\
+Lần 2 & 1.126 & \KeHoach{} & 0,669 & 1.948 & 27,1\% \\
+ & & \HanToken{} & 0,694 & 2.608 & 27,1\% \\
+ & & Chỉ Qwen, nghĩ hết & 0,591 & 3.908 & 0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Kiểm định xác nhận và đáp án chuẩn sai}
+\label{sec:res-reserve}
+
+Phần \PhanCham{} đã được mở sau ngày 02/11, nên mọi phân tích tiếp theo trên nó chỉ là khám phá. Để có một phép thử sạch, tôi dùng 697 câu EXAMS-V chưa từng dùng (tập \TapDuTru{}). Kế hoạch được viết và niêm phong trước khi có lời giải nào. Hai câu không có dấu ``\{'' ở vị trí đáp án (một lời giải bị cắt ở 12.000 token, một đáp án viết sai dạng), nên \DoSau{} không xác định; chúng được loại và ghi lại trước khi chấm. Trong trường hợp xấu nhất khi đưa hai câu này trở lại, ba hiệu dưới đây vẫn là $+0{,}26$, $+0{,}31$ và $+0{,}14$.
+
+\begin{table}[H]
+\centering
+\caption{Kiểm định xác nhận trên 695 câu \TapDuTru{} (07/11/2026), theo đáp án chuẩn gốc. Qwen sai 20,9\%. Học trên 3.710 câu đã có nhãn}
+\label{tab:reserve}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Phương pháp} & \textbf{AUROC} & \textbf{AURC} \\
+\midrule
+Số token & 0,515 & 0,231 \\
+Entropy kiểu DeepConf & 0,572 & 0,209 \\
+Tự chấm & 0,748 & 0,113 \\
+Chữ của lời giải & 0,785 & 0,094 \\
+\DoTruoc{} & 0,800 & 0,086 \\
+\DoSau{} & 0,848 & 0,066 \\
+\DoSau{}, học không có 500 câu EXAMS-V của \PhanCham{} & 0,694 & 0,137 \\
+Tác tử một lượt đọc lại & 0,849 & 0,066 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Ba giả thuyết chính đều đạt} ($p_{\text{Holm}} < 0{,}001$): \DoSau{} hơn entropy $+0{,}276$ [$+0{,}213$; $+0{,}341$], hơn số token $+0{,}333$ [$+0{,}262$; $+0{,}404$], và học có thêm 500 câu EXAMS-V cũ hơn không có $+0{,}154$ [$+0{,}108$; $+0{,}202$]. Bỏ 500 câu MMMU-Pro cũ thay vì EXAMS-V không đổi gì ($+0{,}001$), nên giả thuyết 3 đo giá trị của dữ liệu cùng nguồn đề chứ không phải của số câu. Câu trùng không giải thích được mức này: so ảnh và trạng thái ẩn rồi xem bằng mắt các cặp gần nhất chỉ thấy 7 câu dự trữ (1\%) có câu cùng đề bài trong 500 câu cũ. Tác tử vẫn không hơn \DoSau{} (hiệu AURC $-0{,}0006$ [$-0{,}0057$; $+0{,}0046$]), khớp với giả thuyết 1 không đạt.
+
+\textbf{Lặp lại giả thuyết 2 trên tiếng Anh không đạt.} Gemini được gọi cho cả 697 câu (2,22 USD) và đúng 85,9\% so với 79,1\% của Qwen. Chuyển 30\% câu rủi ro nhất cho độ chính xác 84,3\% so với 81,1\% khi chọn ngẫu nhiên, nhưng NLL của xác suất cuối lại \emph{tệ hơn} chọn ngẫu nhiên $0{,}034$ [$0{,}004$; $0{,}064$]. Về từ chối có bảo đảm: khi dữ liệu học đã có EXAMS-V, ngưỡng đặt trên dữ liệu học cho sai thực tế 5,9\% ở mức 10\% và 14,9\% ở mức 20\%, không cần chấm tay; khi bỏ EXAMS-V cũ khỏi dữ liệu học, mức 10\% bị vượt (13,1\%).
+
+\textbf{Đáp án chuẩn giải thích các kết quả lạ (khám phá).}
+\label{sec:res-keys}
+Hai kết quả trên khó giải thích: dữ liệu EXAMS-V cũ giúp tới $+0{,}154$ AUROC, và kiểm bằng Gemini làm xác suất cuối tệ đi. Cả hai đều chỉ về nhãn. Như ở Bảng~\ref{tab:keys}, câu nghi đáp án sai chỉ chiếm 9--11\% số câu Qwen bị tính sai trên VMMU và MMMU-Pro, nhưng tới 32--46\% trên EXAMS-V. Ở môn Hóa của tập dự trữ, Qwen bị tính sai 50\%; tính lại sau khi sửa đáp án chỉ còn 17\%. Bảng~\ref{tab:reread} và~\ref{tab:reserve-clean} tính lại các thước đo bằng điểm đã có, không học lại, với hai phiên bản nhãn sạch hơn.
+
+\begin{table}[H]
+\centering
+\caption{EXAMS-V phần \PhanCham{}, tính lại với nhãn sạch hơn (khám phá)}
+\label{tab:reread}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+& \textbf{Đáp án gốc} & \textbf{Sửa đáp án} & \textbf{Bỏ câu nghi ngờ} \\
+\midrule
+Số câu / Qwen sai & 500 / 0,290 & 481 / 0,166 & 435 / 0,184 \\
+Số token & 0,523 & 0,727 & 0,712 \\
+Entropy kiểu DeepConf & 0,598 & 0,790 & 0,784 \\
+Tự chấm & 0,738 & 0,789 & 0,804 \\
+\DoSau{} & 0,741 & 0,778 & 0,791 \\
+Tác tử một lượt đọc lại & 0,732 & 0,828 & 0,834 \\
+\midrule
+Từ chối ở mức 10 / 20 / 30\%: sai thực tế & 0,163 / 0,229 / 0,277 & 0,038 / 0,100 / 0,151 & 0,043 / 0,111 / 0,167 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Trên phần \PhanCham{}, ba kết luận đổi: entropy và số token \emph{không} hề giảm khi sang đề mới (entropy 0,598 $\to$ 0,790); khoảng cách giữa \DoSau{} và entropy trên EXAMS-V biến mất ($+0{,}143 \to -0{,}013$ [$-0{,}065$; $+0{,}044$]); và bảo đảm mức sai không còn bị vượt (ở mức 10\%, sai thực tế 16,3\% $\to$ 3,8\%). Giả thuyết 1 đổi chiều (tác tử có AURC thấp hơn \DoSau{} $0{,}0075$), nhưng khoảng tin cậy [$-0{,}0168$; $+0{,}0009$] vẫn chứa 0.
+
+\begin{table}[H]
+\centering
+\caption{Ba giả thuyết xác nhận trên \TapDuTru{}, tính lại với nhãn sạch hơn (khám phá)}
+\label{tab:reserve-clean}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+& \textbf{Đáp án gốc} & \textbf{Sửa đáp án} & \textbf{Bỏ câu nghi ngờ} \\
+\midrule
+Số câu / Qwen sai & 695 / 0,209 & 685 / 0,099 & 618 / 0,110 \\
+1. \DoSau{} $-$ entropy & $+0{,}276$ & $-0{,}002$ & $+0{,}047$ [$0{,}000$; $+0{,}099$] \\
+2. \DoSau{} $-$ số token & $+0{,}333$ & $+0{,}023$ & $+0{,}078$ [$+0{,}012$; $+0{,}149$] \\
+3. Có $-$ không có EXAMS-V cũ & $+0{,}154$ & $-0{,}041$ & $+0{,}000$ [$-0{,}023$; $+0{,}027$] \\
+AUROC tác tử / \DoSau{} & 0,849 / 0,848 & 0,845 / 0,808 & 0,877 / 0,851 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Trên tập dự trữ, giả thuyết 3 biến mất ($+0{,}154 \to +0{,}000$ hoặc $-0{,}041$); giả thuyết 1 và 2 co lại còn $+0{,}05$ và $+0{,}08$ khi bỏ câu nghi ngờ. Cơ chế của giả thuyết 3 thấy rõ khi tách từng nhóm câu: bộ dò học có EXAMS-V cũ nhận ra câu nghi đáp án sai với AUROC 0,832 (không có: 0,553), nhưng với câu Qwen sai thật thì hai bộ dò bằng nhau (0,851 và 0,851). Tức là 500 câu EXAMS-V cũ, vốn mang đáp án sai cùng kiểu, đã dạy bộ dò nhận ra \emph{những dạng đề có đáp án chuẩn sai}, chứ không dạy nó bắt lỗi của Qwen tốt hơn.
+
+Kiểm bằng Gemini không lặp lại được trên tiếng Anh cũng vì nhãn. Ở các câu Gemini chọn cùng đáp án với Qwen, Qwen vẫn bị tính sai 11,1\% trên tập dự trữ, so với 3,9\% (VMMU) và 9,8\% (MMMU-Pro) trong dữ liệu học của bộ gộp. Trong 30\% câu bất định nhất mà Gemini đồng ý, thực tế 34\% bị tính sai trong khi bộ gộp chỉ dự đoán 8\%: bộ gộp quá tự tin ở những câu có đáp án chuẩn sai, nên NLL tăng. Khi hiệu chỉnh lại bộ gộp trên chính EXAMS-V (học chéo hai nửa, không dùng Gemini để sửa nhãn), hiệu NLL đổi chiều: $-0{,}012$ [$-0{,}027$; $+0{,}004$].
+
+\section{Bộ chuẩn tổng hợp trên hai ngôn ngữ}
+\label{sec:res-final}
+
+Các bảng trên đến từ nhiều lần chấm với dữ liệu học và nhãn khác nhau. \emph{Bộ chuẩn 1.0} gộp tất cả lại thành một thang đo: học trên \PhanHoc{} + \PhanChon{} (VMMU 642 câu, MMMU-Pro 1.230 câu), chấm trên VMMU 417 câu và EXAMS-V 1.195 câu (500 câu \PhanCham{} và 695 câu \TapDuTru{}), với MMMU-Pro 500 câu làm cột phụ; cùng một quy trình cho mọi phương pháp, và một phiên bản nhãn. Nhãn là đáp án gốc, chỉ sửa ở những câu mà kiểm mù kết luận đáp án chuẩn sai: 6 câu VMMU \PhanCham{}, 103 câu EXAMS-V và 10 lời giải trong dữ liệu học; 1 câu hỏng bị bỏ. Nhãn của mọi bộ đều đã được mở, nên đây là bảng tổng hợp mô tả; kết quả xác nhận vẫn là hai lần chấm ở Mục~\ref{sec:res-signals} và~\ref{sec:res-reserve}. \emph{Tác tử 1.0} là bản một lượt đọc lại với năm công cụ (Mục~\ref{sec:head}).
+
+\begin{table}[H]
+\centering
+\caption{Bộ chuẩn 1.0: AUROC của tự đánh giá, nhãn đã kiểm. Gộp = VMMU + EXAMS-V, 1.612 câu, Qwen sai 17,5\%}
+\label{tab:final}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Phương pháp} & \textbf{VMMU} & \textbf{EXAMS-V} & \textbf{Gộp [KTC 95\%]} & \textbf{Hiệu với \DoSau{} [KTC 95\%]} & \textbf{AURC} & \textbf{MMMU-Pro (phụ)} \\
+\midrule
+Số token & 0,671 & 0,685 & 0,671 [0,627; 0,724] & $-0{,}136$ [$-0{,}170$; $-0{,}094$] & 0,125 & 0,630 \\
+Entropy kiểu DeepConf & 0,757 & 0,741 & 0,749 [0,715; 0,785] & $-0{,}059$ [$-0{,}086$; $-0{,}030$] & 0,093 & 0,708 \\
+\DoTruoc{} & 0,791 & 0,731 & 0,735 [0,699; 0,765] & $-0{,}072$ [$-0{,}112$; $-0{,}040$] & 0,085 & 0,713 \\
+Tự chấm & 0,749 & 0,789 & 0,780 [0,738; 0,820] & $-0{,}028$ [$-0{,}054$; $0{,}000$] & 0,081 & 0,756 \\
+Chữ của lời giải & 0,800 & 0,795 & 0,802 [0,773; 0,830] & $-0{,}006$ [$-0{,}031$; $+0{,}017$] & 0,064 & 0,757 \\
+\DoSau{} & 0,805 & 0,805 & 0,808 [0,778; 0,837] & -- & 0,060 & 0,769 \\
+\midrule
+Tác tử, không đọc lại & 0,831 & 0,795 & 0,808 [0,777; 0,836] & $+0{,}000$ [$-0{,}024$; $+0{,}023$] & 0,066 & 0,763 \\
+\textbf{Tác tử 1.0} & \textbf{0,829} & \textbf{0,830} & \textbf{0,832} [0,802; 0,861] & $\mathbf{+0{,}025}$ [$+0{,}011$; $+0{,}039$] & \textbf{0,057} & \textbf{0,781} \\
+\midrule
+Gemini khác Qwen$^{*}$ & 0,968 & 0,957 & 0,961 [0,947; 0,973] & & 0,029 & 0,907 \\
+\bottomrule
+\end{tabular}}\\[1mm]
+\raggedright\footnotesize $^{*}$Tham chiếu dùng mô hình ngoài; nhãn đã kiểm có lợi một phần cho tín hiệu này. Theo đáp án gốc, cột gộp là: \DoSau{} 0,747, tác tử 1.0 0,747, tự chấm 0,745, entropy 0,624, số token 0,557.
+\end{table}
+
+Trên nhãn đã kiểm, thứ hạng rõ ràng: số token và entropy kém nhất, \DoSau{} là công cụ đơn tốt nhất ở cả hai ngôn ngữ (0,805 và 0,805), và tác tử 1.0 hơn \DoSau{} $+0{,}025$ [$+0{,}011$; $+0{,}039$], với ECE 0,043. Tác tử cũng chuyển được giữa hai ngôn ngữ: chỉ học trên VMMU, nó đạt 0,816 trên EXAMS-V; chỉ học trên MMMU-Pro, nó đạt 0,814 trên VMMU; học trên cả hai, 0,830 và 0,829. Ở cùng hai hướng chuyển, \DoSau{} một mình đạt 0,810 và 0,752, còn entropy đạt 0,715 và 0,743.
+
+\textbf{Một mức AUROC nghĩa là gì cho quyết định.} Bảng~\ref{tab:auroc-meaning} đổi chênh lệch AUROC thành chênh lệch cụ thể: với cùng ngân sách gửi kiểm 30\% số câu, tác tử 1.0 bắt được 73\% số câu sai, so với 64\% của entropy và 30\% khi chọn ngẫu nhiên; khi chỉ giữ 70\% câu tự tin nhất, số câu sai lọt qua là 67 trên 1.000 câu được giữ, so với 90 của entropy và 175 khi không tự đánh giá.
+
+\begin{table}[H]
+\centering
+\caption{Một mức AUROC nghĩa là gì cho quyết định (bộ chuẩn 1.0, 1.612 câu, Qwen sai 17,5\%)}
+\label{tab:auroc-meaning}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Tín hiệu} & \textbf{AUROC} & \makecell{\textbf{Câu sai bắt được}\\\textbf{khi kiểm 30\%}} & \makecell{\textbf{Đúng khi}\\\textbf{giữ 70\%}} & \makecell{\textbf{Sai lọt}\\\textbf{/ 1.000 câu}} \\
+\midrule
+Không tự đánh giá & 0,500 & 30\% & 82,5\% & 175 \\
+Số token & 0,671 & 54\% & 88,4\% & 116 \\
+Entropy kiểu DeepConf & 0,749 & 64\% & 91,0\% & 90 \\
+\DoSau{} & 0,808 & 68\% & 92,1\% & 79 \\
+\textbf{Tác tử 1.0} & \textbf{0,832} & \textbf{73\%} & \textbf{93,3\%} & \textbf{67} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Hành động trên bộ chuẩn 1.0.} Bảng~\ref{tab:final-calls} cho biết phải gửi bao nhiêu phần trăm số câu cho Gemini để đạt một mức đúng. Để thu hẹp ba phần tư khoảng cách từ Qwen đến Gemini, tác tử chỉ cần gửi 39\% câu VMMU và 26\% câu EXAMS-V, so với 74--75\% nếu chọn ngẫu nhiên, tức số lượt gọi giảm từ một nửa đến hai phần ba. Khi kiểm 30\% số câu, chọn theo độ bất định làm NLL của xác suất cuối thấp hơn chọn ngẫu nhiên ở cả ba bộ ($-0{,}042$ VMMU, $-0{,}057$ EXAMS-V, $-0{,}013$ MMMU-Pro). Với ngưỡng Clopper--Pearson đặt trên \PhanHoc{} + \PhanChon{}, không chấm tay, bảo đảm mức sai giữ được ở VMMU (sai thực tế 3,7\% / 12,7\% / 17,9\% ở mức 10 / 20 / 30\%) và EXAMS-V (5,0\% / 10,5\% / 14,7\%), chỉ bị vượt ở MMMU-Pro (20,8\% và 34,7\% ở mức 20\% và 30\%). Kiểm mù 24 câu nghi sai của MMMU-Pro sau đó cho kết quả khác hẳn EXAMS-V: đáp án chuẩn sai 7 câu, đúng 3 câu, hỏng 5 câu (phần lớn do các phương án MMMU-Pro thêm vào, chẳng hạn thêm ``đốm vòng'' cạnh ``đốm'') và chưa chắc 9 câu. Sửa 7 nhãn và bỏ 5 câu hỏng chỉ đổi AUROC khoảng $+0{,}01$; bảo đảm ở mức 20\% không còn bị vượt (18,6\%) nhưng ở mức 30\% vẫn bị vượt (32,1\%), nên nhãn chỉ giải thích một phần (khám phá).
+
+\begin{table}[H]
+\centering
+\caption{Bộ chuẩn 1.0: phần trăm câu phải gửi Gemini để đạt một mức đúng (ít là tốt). Mức đúng ứng với thu hẹp 50\% hoặc 75\% khoảng cách từ Qwen đến Gemini. Trần: biết trước câu nào Qwen sai mà Gemini đúng}
+\label{tab:final-calls}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+\textbf{Bộ (Qwen $\to$ Gemini)} & \textbf{Mức đúng} & \textbf{Tác tử 1.0} & \textbf{\DoSau{}} & \textbf{Entropy} & \textbf{Số token} & \textbf{Ngẫu nhiên} & \textbf{Trần} \\
+\midrule
+VMMU (0,772 $\to$ 0,964) & 0,868 & 25\% & 24\% & 24\% & 33\% & 49\% & 10\% \\
+ & 0,916 & \textbf{39\%} & 44\% & 42\% & 58\% & 74\% & 14\% \\
+EXAMS-V (0,844 $\to$ 0,948) & 0,896 & \textbf{12\%} & 18\% & 15\% & 14\% & 50\% & 5\% \\
+ & 0,922 & \textbf{26\%} & 28\% & 32\% & 40\% & 75\% & 8\% \\
+MMMU-Pro (0,560 $\to$ 0,841) & 0,701 & 37\% & 35\% & 34\% & 36\% & 51\% & 14\% \\
+ & 0,771 & 53\% & 53\% & 60\% & 65\% & 74\% & 21\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\textbf{Tác tử đọc lỗi theo hành động (khám phá).}
+\label{sec:res-diag-action}
+Mỗi câu của bộ chuẩn 1.0 được xếp vào nhóm theo hành động xử lý được nó (Mục~\ref{sec:diag-action}), rồi xem tác tử 1.0 gán mức rủi ro thế nào cho từng nhóm (Bảng~\ref{tab:diag-action}). Tác tử xếp các nhóm đúng theo hành động: câu đúng và câu có đáp án chuẩn sai đều ở mức rủi ro thấp như nhau; câu cần gửi kiểm và câu cần từ chối ở mức cao. So với câu đúng, AUROC của tác tử là 0,817 (VMMU) và 0,849 (EXAMS-V) cho nhóm gửi kiểm, 0,953 và 0,779 cho nhóm từ chối. Chiều ngược lại cũng đúng: độ tin cậy của tác tử giúp tìm lỗi của bộ đề. Trong 290 câu EXAMS-V mà đáp án gốc chấm là sai, mức rủi ro \emph{thấp} của tác tử tách câu có đáp án chuẩn sai khỏi lỗi thật với AUROC 0,812 [0,759; 0,863]. Nói gọn: mô hình tự tin mà vẫn bị chấm sai thì nên nghi đáp án chuẩn. Cần thận trọng vì các câu có đáp án chuẩn sai được chọn từ những câu Qwen và Gemini cùng một đáp án, thường là câu dễ, nên một phần mức rủi ro thấp có thể đến từ độ dễ của câu.
+
+\begin{table}[H]
+\centering
+\caption{Tỉ lệ câu của mỗi nhóm nằm trong 30\% câu tác tử 1.0 cho là rủi ro nhất}
+\label{tab:diag-action}
+\begin{tabular}{L{6.6cm}cccc}
+\toprule
+& \multicolumn{2}{c}{\textbf{VMMU}} & \multicolumn{2}{c}{\textbf{EXAMS-V}} \\
+\textbf{Nhóm (hành động)} & \textbf{Câu} & \textbf{Rủi ro nhất} & \textbf{Câu} & \textbf{Rủi ro nhất} \\
+\midrule
+Mô hình đúng (giữ) & 316 & 21\% & 905 & 22\% \\
+Đáp án chuẩn sai, mô hình thực ra đúng (sửa nhãn) & 6 & 0\% & 103 & 22\% \\
+Sai, Gemini đúng (gửi kiểm) & 87 & 60\% & 142 & 80\% \\
+Sai, Gemini cũng sai (từ chối) & 8 & 100\% & 45 & 60\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Kiểm tra trên nhiều mô hình và so với self-consistency}
+\label{sec:res-multimodel}
+
+\textbf{Năm mô hình, ba họ.} Để xem kết luận có phụ thuộc vào Qwen3-VL-8B-Thinking không, cùng quy trình được chạy lại trên bốn mô hình nữa, theo kế hoạch niêm phong trước khi có lời giải nào của chúng: Qwen3-VL-4B-Thinking (cùng họ, nhỏ hơn), Qwen3-VL-8B-Instruct (cùng họ, không suy nghĩ dài), GLM-4.6V-Flash~\cite{glmv2025} (họ GLM, 9B, có suy nghĩ dài) và Ministral 3 8B Instruct~\cite{liu2026ministral} (họ Mistral, không suy nghĩ dài). Dữ liệu là 917 câu \PhanCham{} (VMMU 417 + EXAMS-V 500) với nhãn đã kiểm, cùng câu lệnh và cách lấy mẫu. Vì mô hình mới không có phần học riêng, mọi phương pháp, kể cả của 8B-Thinking để so được, học bằng kiểm định chéo 5 phần theo đề. Bộ dò đọc lớp ở cùng độ sâu tương đối với lớp 24/36 của Qwen: lớp 27/40 của GLM và lớp 23/34 của Ministral, chọn trước, không chọn lại. Mỗi mô hình kiểm ba giả thuyết (Holm trong từng mô hình): (1) \DoSau{} hơn entropy; (2) tác tử 1.0 không kém \DoSau{} quá 0,01 AUROC; (3) kiểm 30\% câu bằng Gemini theo độ bất định cho NLL thấp hơn kiểm ngẫu nhiên.
+
+Có ba điểm lệch so với kế hoạch, đều được ghi lại trước khi xem nhãn. Thứ nhất, mô hình không suy nghĩ dài khác họ ban đầu là Gemma 4 12B; máy chủ llama.cpp của nó hỏng ở cấu hình Kaggle, và khi chạy được thì Gemma viết phần trả lời rất dài (trung vị hơn 3.000 token, khoảng một phần ba chạm trần), nên không chạy kịp 917 câu và không đúng vai mô hình không suy nghĩ dài; nó được thay bằng Ministral, lời giải Gemma không được chấm. Thứ hai, 277 lời giải của GLM chỉ ghi một chữ cái phương án mà không có ngoặc nhọn theo câu lệnh; quy tắc đọc đáp án được bổ sung cho mọi mô hình: phần trả lời chỉ gồm một ký hiệu phương án thì đó là đáp án (quy tắc này không đổi câu nào của các mô hình khác). Thứ ba, câu không đọc được trạng thái ở vị trí đáp án (3 câu của 4B, 21 của Instruct, 1 của GLM, 23 của Ministral, phần lớn là câu không viết được đáp án) bị loại theo cùng quy tắc với tập dự trữ. Bảng~\ref{tab:mm} so năm mô hình trên đúng 870 câu mà cả năm đều có trạng thái.
+
+\begin{table}[H]
+\centering
+\caption{Năm mô hình trên cùng 870 câu \PhanCham{} (AUROC, nhãn đã kiểm) và phần trăm câu phải gửi Gemini để thu hẹp 75\% khoảng cách từ mô hình đến Gemini}
+\label{tab:mm}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Mô hình} & \textbf{Đúng} & \textbf{Entropy} & \textbf{\DoSau{}} & \textbf{Tác tử} & \textbf{Gửi Gemini: tác tử} & \textbf{Gửi Gemini: ngẫu nhiên} \\
+\midrule
+Qwen3-VL-8B-Thinking & 78,7\% & 0,747 & 0,808 & \textbf{0,816} & 38\% & 75\% \\
+Qwen3-VL-4B-Thinking & 68,7\% & 0,666 & 0,848 & \textbf{0,851} & 39\% & 75\% \\
+Qwen3-VL-8B-Instruct & 61,6\% & 0,549 & \textbf{0,816} & 0,806 & 44\% & 75\% \\
+GLM-4.6V-Flash & 67,1\% & 0,743 & 0,754 & \textbf{0,771} & 45\% & 75\% \\
+Ministral 3 8B Instruct & 50,5\% & 0,647 & 0,739 & \textbf{0,752} & 56\% & 75\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Ba giả thuyết đăng ký trước trên từng mô hình, mỗi mô hình trên toàn bộ câu của nó (hiệu [KTC 95\%]; p đã hiệu chỉnh Holm trong từng mô hình; \checkmark{} đạt, $\times$ không đạt)}
+\label{tab:mm-h}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Mô hình} & \textbf{Câu} & \textbf{(1) \DoSau{} $-$ entropy} & \textbf{(2) Tác tử $-$ \DoSau{}} & \textbf{(3) NLL bất định $-$ ngẫu nhiên} \\
+\midrule
+Qwen3-VL-8B-Thinking & 917 & $+0{,}070$ [$+0{,}026$; $+0{,}117$] \checkmark & $+0{,}009$ [$-0{,}010$; $+0{,}030$] \checkmark & $-0{,}038$ [$-0{,}067$; $-0{,}011$] \checkmark \\
+Qwen3-VL-4B-Thinking & 914 & $+0{,}183$ [$+0{,}129$; $+0{,}242$] \checkmark & $+0{,}003$ [$-0{,}006$; $+0{,}011$] \checkmark & $-0{,}044$ [$-0{,}072$; $-0{,}013$] \checkmark \\
+Qwen3-VL-8B-Instruct & 896 & $+0{,}265$ [$+0{,}222$; $+0{,}311$] \checkmark & $-0{,}009$ [$-0{,}018$; $+0{,}001$] $\times$ & $-0{,}028$ [$-0{,}054$; $-0{,}005$] \checkmark \\
+GLM-4.6V-Flash & 916 & $+0{,}015$ [$-0{,}016$; $+0{,}042$] $\times$ & $+0{,}016$ [$+0{,}002$; $+0{,}033$] \checkmark & $-0{,}046$ [$-0{,}069$; $-0{,}018$] \checkmark \\
+Ministral 3 8B Instruct & 894 & $+0{,}090$ [$+0{,}043$; $+0{,}143$] \checkmark & $+0{,}013$ [$-0{,}005$; $+0{,}029$] \checkmark & $-0{,}024$ [$-0{,}046$; $+0{,}001$] \checkmark \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Mười ba trên mười lăm kiểm định đạt (Bảng~\ref{tab:mm-h}). \DoSau{} là công cụ đơn tốt nhất ở cả năm mô hình, và tác tử gộp cao nhất ở bốn mô hình. Hai kiểm định không đạt cho thấy ranh giới của kết luận. Trên Instruct, mô hình phần lớn trả lời thẳng (trung vị 4 token), nên entropy gần như đoán mò (0,549) và các công cụ đọc lời giải hầu như không mang thông tin; gộp chúng chỉ thêm nhiễu, nên tác tử kém \DoSau{} một chút. Trên GLM, ngược lại, entropy tốt gần bằng \DoSau{} (0,743 so với 0,754), nên giả thuyết (1) không đạt; nhưng chính vì các công cụ bổ sung cho nhau, tác tử hơn \DoSau{} một cách có ý nghĩa ($+0{,}016$). Mức tự đánh giá trên hai họ mới (0,75--0,77) thấp hơn trên họ Qwen (0,80--0,85), và khoảng cách này không do chọn lớp: đọc ở lớp tốt nhất, chọn ngay trên dữ liệu chấm nên đã lạc quan, chỉ thêm $+0{,}007$ cho GLM và $+0{,}000$ cho Ministral (mô tả). Dù vậy, hành động vẫn có lợi rõ: để thu hẹp ba phần tư khoảng cách tới Gemini, tác tử chỉ cần gửi 45\% câu của GLM và 56\% câu của Ministral, so với 75\% khi chọn ngẫu nhiên; kiểm theo độ bất định tốt hơn kiểm ngẫu nhiên ở cả năm mô hình.
+
+Quy tắc đọc đáp án ảnh hưởng mạnh đến kết quả của GLM (phân tích độ nhạy). Nếu theo đúng chữ của kế hoạch, coi 277 câu chỉ ghi chữ cái là sai, độ chính xác của GLM tụt từ 67,4\% xuống 45,3\% và giả thuyết (1) trở thành đạt ($+0{,}082$) còn (2) và (3) không đạt: bộ dò nhận ra rất dễ những lời giải ghi đáp án sai khuôn, tức một lỗi trình bày. Đây là cùng bài học với đáp án chuẩn sai ở Mục~\ref{sec:res-keys}: nhãn ``sai'' không do mô hình giải sai có thể tạo ra kết quả đạt hay không đạt giả.
+
+Với từ chối có bảo đảm (ngưỡng Clopper--Pearson đặt trên bốn phần, áp cho phần còn lại; khám phá), sai thực tế không vượt mức cho phép ở các mức 10/20/30\% trên bốn mô hình; riêng Ministral ở mức 10\% chỉ giữ được 2\% số câu và sai 11,8\%, vì mô hình sai một nửa số câu nên gần như không còn câu đủ chắc để giữ. Xác suất của tác tử khớp tốt với thực tế trên cả năm mô hình (ECE 0,041--0,049).
+
+\textbf{So với self-consistency.}
+\label{sec:res-sc}
+Cách đo bất định phổ biến nhất với mô hình suy luận là giải nhiều lần rồi xem các đáp án có khớp nhau không (self-consistency~\cite{wang2022selfconsistency}). Cách này tốn $k$ lần giải, trong khi tác tử chỉ cần một lời giải và một lượt đọc lại. Kế hoạch so sánh được niêm phong trước khi sinh lời giải mới. Với mỗi câu VMMU của phần \PhanCham{}, Qwen3-VL-8B-Thinking giải thêm \emph{một} lần (cùng câu lệnh, cùng cách lấy mẫu, hạt ngẫu nhiên khác): 152 câu đầu theo thứ tự xáo cố định chạy ngày 10/11, 265 câu còn lại chạy ngày 14/11 theo một phụ lục kế hoạch viết trước, nên đủ 417 câu. Điểm rủi ro của self-consistency là tỉ lệ lời giải khác có đáp án khác đáp án được chấm. Đây là so sánh mô tả, không kiểm định giả thuyết (Bảng~\ref{tab:sc}).
+
+\begin{table}[H]
+\centering
+\caption{Tác tử 1.0 so với self-consistency (AUROC). Gộp = trung bình thứ hạng của hai điểm}
+\label{tab:sc}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Bộ, số lời giải} & \textbf{Câu} & \textbf{Self-consistency} & \textbf{Tác tử 1.0} & \textbf{Tác tử $-$ SC [KTC 95\%]} & \textbf{Gộp} & \textbf{Lời giải phải sinh} \\
+\midrule
+VMMU, 2 lời giải cùng câu lệnh & 417 & 0,691 & 0,829 & $+0{,}138$ [$+0{,}087$; $+0{,}194$] & 0,865 & 2 so với 1 \\
+VMMU, 3 lời giải$^{a}$ & 417 & 0,755 & 0,829 & $+0{,}074$ [$+0{,}027$; $+0{,}123$] & 0,870 & 3 so với 1 \\
+MMMU-Pro, 2 lời giải$^{b}$ & 484 & 0,684 & 0,784 & $+0{,}100$ [$+0{,}049$; $+0{,}149$] & 0,830 & 2 so với 1 \\
+MMMU-Pro, 5 lời giải & 46 & 0,794 & 0,754 & $-0{,}040$ [$-0{,}208$; $+0{,}130$] & 0,837 & 5 so với 1 \\
+\bottomrule
+\end{tabular}}\\[1mm]
+\raggedright\footnotesize $^{a}$Có một lời giải cũ của cùng mô hình với câu lệnh phiên bản trước. $^{b}$Dùng các lời giải có sẵn, thêm sau khi viết kế hoạch; nhãn gốc của MMMU-Pro.
+\end{table}
+
+Với cùng chi phí sinh thêm một lời giải, tác tử hơn self-consistency rõ rệt ở cả hai bộ ($+0{,}138$ trên VMMU, $+0{,}100$ trên MMMU-Pro), và vẫn hơn khi self-consistency có ba lời giải ($+0{,}074$, khoảng tin cậy không chứa 0). Kết quả trên 152 câu đầu ($+0{,}125$) và 265 câu sau ($+0{,}145$) cùng hướng. Self-consistency tốt lên khi có nhiều lời giải hơn: với 5 lời giải trên 46 câu MMMU-Pro, nó ngang tác tử (khoảng tin cậy rất rộng). Hai cách bổ sung cho nhau: gộp chúng luôn cho kết quả tốt nhất (0,830--0,870). Về thời gian, đo trên cùng phần cứng (2 GPU T4, 697 câu \TapDuTru{}): một lời giải mất trung bình 50 giây và một lượt đọc trạng thái 13 giây, nên tác tử tốn 63 giây mỗi câu (gấp 1,26 lần một lời giải), trong khi self-consistency với 2, 3 và 5 lời giải tốn 101, 151 và 252 giây. Lời giải thứ hai cũng cho biết nhóm \emph{lỗi ngẫu nhiên} của chẩn đoán theo hành động: trong 95 câu sai thật, 27 câu (28\%) giải lại thì đúng. Tác tử xếp 56\% số câu này vào 30\% rủi ro nhất, so với 66\% ở nhóm giải lại vẫn sai, nên độ tin cậy cho biết câu nào cần xử lý nhưng không phân biệt được câu nào chỉ cần giải lại.

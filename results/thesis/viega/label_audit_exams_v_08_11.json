@@ -1,0 +1,226 @@
+{
+ "mo_ta": "Kiểm tay 24 câu rút ngẫu nhiên (hạt 2026) trong 67 câu EXAMS-V dự trữ mà Qwen và Gemini trả lời giống nhau nhưng khác đáp án chuẩn. Người kiểm: trợ lý AI (Claude), 08/11/2026; tác giả cần xem lại. 'sai' = đáp án chuẩn sai, 'dung' = đáp án chuẩn đúng, 'tranh_cai' = có tranh cãi. Phương án thứ k trong ảnh không ghi chữ cái được hiểu là chữ cái thứ k.",
+ "tong": {
+  "sai": 20,
+  "dung": 2,
+  "tranh_cai": 2
+ },
+ "cau": [
+  {
+   "k": 0,
+   "sid": "EXAMSV_Chemistry_train_188bf4f6ba47",
+   "gold": "B",
+   "qwen_gemini": "A",
+   "subject": "Chemistry",
+   "ket_luan": "sai",
+   "ly_do": "NH4Cl + Ca(OH)2 cho NH3, làm quỳ đỏ ẩm hóa xanh: phương án 1"
+  },
+  {
+   "k": 1,
+   "sid": "EXAMSV_Chemistry_validation_e156844d310e",
+   "gold": "C",
+   "qwen_gemini": "A",
+   "subject": "Chemistry",
+   "ket_luan": "sai",
+   "ly_do": "Tốc độ thế nucleophin R-Cl < R-Br < R-I: phương án 1"
+  },
+  {
+   "k": 2,
+   "sid": "EXAMSV_Physics_test_7cadeadf4197",
+   "gold": "A",
+   "qwen_gemini": "C",
+   "subject": "Physics",
+   "ket_luan": "sai",
+   "ly_do": "t = μd/c = 1,5 × 4e-3 / 3e8 = 2e-11 s: (c)"
+  },
+  {
+   "k": 3,
+   "sid": "EXAMSV_Chemistry_validation_ebab1c8d5042",
+   "gold": "A",
+   "qwen_gemini": "C",
+   "subject": "Chemistry",
+   "ket_luan": "sai",
+   "ly_do": "Fe: [Ar] 4s2 3d6: phương án 3"
+  },
+  {
+   "k": 4,
+   "sid": "EXAMSV_Physics_test_cf006e465d52",
+   "gold": "C",
+   "qwen_gemini": "B",
+   "subject": "Physics",
+   "ket_luan": "tranh_cai",
+   "ly_do": "h tỉ lệ σ/ρ; σ giảm theo nhiệt độ nên cao nhất ở 0°C (b), nhưng đáp án sách (c) chỉ xét khối lượng riêng"
+  },
+  {
+   "k": 5,
+   "sid": "EXAMSV_Physics_test_bc8b987c9eff",
+   "gold": "B",
+   "qwen_gemini": "A",
+   "subject": "Physics",
+   "ket_luan": "sai",
+   "ly_do": "Độ dời vân tỉ lệ (μ−1): 0,5 → 0,75, μ = 1,75: (a)"
+  },
+  {
+   "k": 6,
+   "sid": "EXAMSV_Chemistry_validation_8b3d8eb7ccf3",
+   "gold": "C",
+   "qwen_gemini": "A",
+   "subject": "Chemistry",
+   "ket_luan": "sai",
+   "ly_do": "Mg + hơi nước cho MgO + H2: phương án 1"
+  },
+  {
+   "k": 7,
+   "sid": "EXAMSV_Chemistry_train_dc46cf87aeef",
+   "gold": "C",
+   "qwen_gemini": "D",
+   "subject": "Chemistry",
+   "ket_luan": "sai",
+   "ly_do": "CaCO3 nung cho CaO + CO2: phương án 4"
+  },
+  {
+   "k": 8,
+   "sid": "EXAMSV_Physics_test_a0071a74fb42",
+   "gold": "C",
+   "qwen_gemini": "A",
+   "subject": "Physics",
+   "ket_luan": "sai",
+   "ly_do": "Vào thủy tinh bước sóng giảm, tần số không đổi: (a)"
+  },
+  {
+   "k": 9,
+   "sid": "EXAMSV_Chemistry_train_56a1f1d42141",
+   "gold": "A",
+   "qwen_gemini": "D",
+   "subject": "Chemistry",
+   "ket_luan": "sai",
+   "ly_do": "Naphtalen có hai vòng benzen: phương án 4"
+  },
+  {
+   "k": 10,
+   "sid": "EXAMSV_Physics_test_94a48a29e239",
+   "gold": "B",
+   "qwen_gemini": "D",
+   "subject": "Physics",
+   "ket_luan": "sai",
+   "ly_do": "Tốc độ giảm nên gia tốc có thành phần tiếp tuyến; hướng mômen động lượng không đổi: (d)"
+  },
+  {
+   "k": 11,
+   "sid": "EXAMSV_Physics_test_84c09efe65c7",
+   "gold": "D",
+   "qwen_gemini": "C",
+   "subject": "Physics",
+   "ket_luan": "sai",
+   "ly_do": "Định luật Lenz: vòng B bị đẩy: (c)"
+  },
+  {
+   "k": 12,
+   "sid": "EXAMSV_Physics_test_8e8ff1c9147a",
+   "gold": "A",
+   "qwen_gemini": "D",
+   "subject": "Physics",
+   "ket_luan": "tranh_cai",
+   "ly_do": "Đáp án chính thức JEE là (a); xét cân bằng nhiệt trong lò thì (d) cũng có lý"
+  },
+  {
+   "k": 13,
+   "sid": "EXAMSV_Chemistry_train_217a8c6a7dcb",
+   "gold": "B",
+   "qwen_gemini": "C",
+   "subject": "Chemistry",
+   "ket_luan": "dung",
+   "ly_do": "Đáp án chính thức JEE 2008 là (B), khớp đáp án chuẩn; Qwen và Gemini cùng sai"
+  },
+  {
+   "k": 14,
+   "sid": "EXAMSV_Chemistry_validation_79d5d625af58",
+   "gold": "B",
+   "qwen_gemini": "D",
+   "subject": "Chemistry",
+   "ket_luan": "sai",
+   "ly_do": "MnO4- → Mn2+ là bị khử, +7 → +2: phương án 4"
+  },
+  {
+   "k": 15,
+   "sid": "EXAMSV_Chemistry_train_07833cac5a38",
+   "gold": "A",
+   "qwen_gemini": "C",
+   "subject": "Chemistry",
+   "ket_luan": "sai",
+   "ly_do": "V = nRT/P = 0,3 × 0,08206 × 293,15 / 0,75 = 9,62 L: phương án 3"
+  },
+  {
+   "k": 16,
+   "sid": "EXAMSV_Physics_train_98beaa4193eb",
+   "gold": "A",
+   "qwen_gemini": "D",
+   "subject": "Physics",
+   "ket_luan": "dung",
+   "ly_do": "Nổi một nửa: nước trong vỏ nhiều hơn nửa khi ρc < 0,5: (A), khớp đáp án chuẩn; hai mô hình cùng sai"
+  },
+  {
+   "k": 17,
+   "sid": "EXAMSV_Physics_validation_217327432af5",
+   "gold": "A",
+   "qwen_gemini": "B",
+   "subject": "Physics",
+   "ket_luan": "sai",
+   "ly_do": "ΔY/Y = 2Δd/d + Δl/l = 0,05 + 0,0625 ≈ 0,11, Y ≈ 2,0e11: (B)"
+  },
+  {
+   "k": 18,
+   "sid": "EXAMSV_Chemistry_train_3ddecee50ebf",
+   "gold": "B",
+   "qwen_gemini": "C",
+   "subject": "Chemistry",
+   "ket_luan": "sai",
+   "ly_do": "ΔHf(HBr) = −17,4 / 2 = −8,7 kJ: phương án 3"
+  },
+  {
+   "k": 19,
+   "sid": "EXAMSV_Chemistry_train_85f1bbaa46d1",
+   "gold": "B",
+   "qwen_gemini": "D",
+   "subject": "Chemistry",
+   "ket_luan": "sai",
+   "ly_do": "C4H10 (ankan) mọi C lai hóa sp3: phương án 4; C3H4 chắc chắn không"
+  },
+  {
+   "k": 20,
+   "sid": "EXAMSV_Chemistry_train_b95296f2ad2e",
+   "gold": "A",
+   "qwen_gemini": "C",
+   "subject": "Chemistry",
+   "ket_luan": "sai",
+   "ly_do": "HBr phân cực, có lực lưỡng cực–lưỡng cực: phương án 3"
+  },
+  {
+   "k": 21,
+   "sid": "EXAMSV_Physics_test_d8fc1c8a1d63",
+   "gold": "A",
+   "qwen_gemini": "C",
+   "subject": "Physics",
+   "ket_luan": "sai",
+   "ly_do": "Bảo toàn động lượng: hai mảnh bằng nhau bay ngược chiều, cùng tốc độ: (c)"
+  },
+  {
+   "k": 22,
+   "sid": "EXAMSV_Chemistry_train_a52706a0224c",
+   "gold": "B",
+   "qwen_gemini": "C",
+   "subject": "Chemistry",
+   "ket_luan": "sai",
+   "ly_do": "Xeton khó oxi hóa vì không có H gắn với nhóm cacbonyl: phương án 3"
+  },
+  {
+   "k": 23,
+   "sid": "EXAMSV_Chemistry_validation_7d509741a60f",
+   "gold": "B",
+   "qwen_gemini": "C",
+   "subject": "Chemistry",
+   "ket_luan": "sai",
+   "ly_do": "Chất nhận cặp electron là ankyl halua (phương án 3); NaCl là sản phẩm, không hợp lý"
+  }
+ ]
+}

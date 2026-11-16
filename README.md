@@ -3,59 +3,46 @@
 Bachelor thesis (VNU University of Engineering and Technology, 2026):
 *Nghiên cứu chẩn đoán lỗi và xây dựng tác tử tự đánh giá độ tin cậy cho mô hình suy luận đa phương thức trên đề thi tiếng Việt
 và tiếng Anh* — diagnosing the failures of a multimodal reasoning model on Vietnamese and English exam questions, and building
-an agent that assesses its own reliability.
+an agent that assesses the reliability of each of its answers and acts on it.
 
-**Model under study:** Qwen3-VL-8B-Thinking (GGUF Q4_K_M, llama.cpp); second model Qwen3-VL-4B-Thinking; external model
-Gemini 3.8 Flash. **Benchmarks:** VMMU (Vietnamese, 2,548 questions, each question rendered as one image;
-[Dang et al., arXiv:2508.13680](https://arxiv.org/abs/2508.13680), data [`anvo25/vmmu`](https://huggingface.co/datasets/anvo25/vmmu))
-and MMMU-Pro (English, vision setting).
+**Main model:** Qwen3-VL-8B-Thinking (GGUF Q4_K_M, llama.cpp b11053). **Checked on four more:** Qwen3-VL-4B-Thinking,
+Qwen3-VL-8B-Instruct, GLM-4.6V-Flash (thinking), Ministral 3 8B Instruct. **External model:** Gemini Flash (only as an action).
+**Benchmarks:** VMMU (Vietnamese, [arXiv:2508.13680](https://arxiv.org/abs/2508.13680)), MMMU-Pro vision and EXAMS-V (English),
+every question rendered as one image.
 
-## The research arc
+## Results in one page (final, 11/2026)
 
-1. **Diagnose, then repair (original plan, 09–10/2026).** Input-variant ladder, reruns and annotated reasoning traces show
-   the model *needs* the image but reads it poorly (human image descriptions: 63.3% → 71.0%, p = 0.023), the largest error
-   class is missing knowledge, and ~3.9% of VMMU items have a doubtful key or stem. **No in-model intervention** (think twice
-   as long, self-describe the image, structured reasoning, self-OCR, self-zoom, …) beat a plain rerun, and matching the
-   intervention to the error class did not help. These negatives are reported in full.
-2. **Know in advance which answers will be wrong.** A linear probe on hidden states ranks wrong answers better than the
-   model's own answer probability (AUROC 0.756 vs 0.697 on 1,330 held-out MMMU-Pro items), and already reaches 0.703
-   *before the model starts thinking*. Pre-registered and replicated: 0.742 vs 0.658 (subject + length control) on 1,455
-   unused VMMU items; 0.792 vs 0.706 on the 4B model. Routing the riskiest 20% to Gemini lifts VMMU accuracy 68.0% → 81.5%
-   with no correct answer lost.
-3. **Runaway reasoning.** About a quarter of the traces never converge (hit the 12,000-token budget, ~30% correct) yet
-   consume most of the tokens. The pre-thinking probe predicts them in all six tested settings (AUROC 0.84–0.92), including
-   sampled decoding; mid-trace signals do not help early stopping (all three hypotheses failed). On 930 fresh MMMU-Pro
-   items, *ViEGA-Kết hợp* (probe + token cap) uses 57.9% of the think-all tokens vs 68.6% for a token cap with the same
-   number of Gemini calls, at equal accuracy.
-4. **The final agent, *ViEGA-Kế hoạch*.** A utility-based agent with no hand-set thresholds: it scores the question before
-   thinking, retrieves the most similar of 1,496 graded episodes, and picks the action with the highest expected
-   utility — *ask Gemini now* or *think for at most b tokens*, with b chosen per question; then it self-checks and logs its
-   reasons. The only parameters are two prices, chosen on memory by a rule written in advance.
-   - Live run 1 (Kaggle 2×T4, 400 items, pre-registered): 1,452 vs 2,674 tokens/question for the matched token cap, same
-     accuracy (0.752), matches replay. 3/3 hypotheses pass.
-   - Live run 2 (Modal 2×L4, all 1,126 final-test items, pre-registered): hidden states come from the serving llama-server
-     itself (`patches/llama-b11053-viega-hidden.patch`, no second model), Gemini is called live, and memory/prices are
-     cross-fitted so no question is answered by an agent that has seen it. Tokens −25% vs the matched cap (1,948 vs 2,608),
-     replay ratio 0.998; accuracy 0.669 vs 0.694 — inside the pre-registered 5-point margin but **significantly lower**.
-     Exploratory decomposition: the gap comes from the new Qwen traces and the live Gemini answers, not from the agent's
-     decisions (on identical data the agent equals the cap, 0.693 vs 0.694). 3/3 hypotheses pass.
-
-Pre-registration ledger: 24 of 34 hypotheses pass; the failures are listed in the thesis appendix and in the slides.
+1. **Diagnosis (RQ1).** No in-model fix beat a plain rerun; the largest error class is missing knowledge. Part of the "errors"
+   are in the benchmark: a blind audit found the key wrong in 103 of 113 EXAMS-V items where Qwen and Gemini agree against it.
+   Errors are therefore sorted by the action that resolves them (relabel, retry, escalate, abstain).
+2. **Self-assessment (RQ2).** One benchmark split by exam, locked before scoring. A linear probe on the layer-24 state at the
+   answer brace (*Dò-sau*) is the best single signal (AUROC 0.808 on 1,612 audited items); the agent that pools five signals
+   reaches 0.832. Pre-registered test (02/11): the pooled agent did **not** beat the probe on the official keys.
+3. **Actions (RQ3).** Checking the most uncertain items with Gemini beats random checking (pre-registered, passed); closing
+   3/4 of the gap to Gemini needs 26–39% of the items instead of 74–75%; a budget planner read before thinking saves 46% of
+   tokens at equal accuracy in a live run; abstention with a Clopper–Pearson guarantee holds when calibration data match.
+4. **Confirmation and label noise.** On 695 untouched EXAMS-V items all three hypotheses passed, but the audit shows one
+   "pass" came from wrong keys, not from catching model errors.
+5. **Five models, three families (14–15/11).** Same 917 test items, same protocol, plans hashed before any trace:
+   13/15 pre-registered tests pass; *Dò-sau* is the best single signal on all five; on GLM and Ministral self-assessment is
+   weaker (0.75–0.77) but the agent still sends 45–56% of the items to Gemini instead of 75%. Deviations (Gemma 4 replaced,
+   a bare-letter answer rule for GLM) are logged in `docs/plan_khac_ho_14_11_lech.md`.
+6. **Against self-consistency.** On all 417 VMMU test items, one answer + one state read beats two sampled answers by
+   +0.138 AUROC and three by +0.074.
 
 ## Where to find things
 
 | What | Where |
 |---|---|
-| Thesis (LaTeX, Vietnamese) | `thesis/main.tex` → `thesis/main.pdf`; chapters in `thesis/content/` |
-| Progress-report slides 29/10, speaking script, Q&A | `thesis/slides/tien_do_29_10.{tex,pdf}`, `KICH_BAN_29_10.md`, `HOI_DAP_29_10.md` |
-| Pre-registrations (one per hypothesis family) | `docs/*_prereg.md`, `docs/*_FROZEN.md` |
-| Result tables (one per analysis) | `results/thesis/tables/viega/*.md` |
-| Per-question run outputs | `results/thesis/runs/E1…E11/` (map: thesis appendix, "Các thư mục đợt chạy") |
-| Live agent logs | `results/thesis/agent_live/`, `results/thesis/agent_live2/` (episodes, traces, Gemini spend) |
-| Frozen agents | `results/thesis/viega/agent/`, `results/thesis/viega/agent_native/` (+ `agent_live2/agent_native.sha256`) |
+| Thesis (LaTeX, Vietnamese, 60 pages) | `thesis/main.tex` → `thesis/main.pdf`; chapters in `thesis/content/`; references `thesis/refs.bib` |
+| Defence slides and speaking script | `thesis/slides/bao_ve.{tex,pdf}`, `thesis/slides/KICH_BAN_BAO_VE.md` |
+| Pre-registrations and logged deviations | `docs/` (`benchmark_02_11*`, `plan_da_mo_hinh*`, `plan_khac_ho_14_11*`, `plan_sc_*`, earlier `*_prereg.md`) |
+| Result tables (one per analysis) | `results/thesis/tables/viega/*.md` (final benchmark: `final_v1_08_11.md`; five models: `mm_14_11.md`, `extra_mm_14_11.md`, `layers_mm_15_11.md`; self-consistency: `sc_14_11.md`) |
+| Per-question run outputs | `results/thesis/runs/E*/` |
+| Scoring and Kaggle scripts | `scripts/` (`score_*`, `make_kaggle_*`, `extract_*`) |
 
-Main sources for the numbers above: `probe_night.md`, `vmmu_pre_routing.md`, `second_model.md`, `v1_test_T.md`, `runaway.md`,
-`fresh.md`, `agent.md`, `agent_live.md`, `agent_live2.md`, `agent_live2_gap.md` (all in `results/thesis/tables/viega/`).
+Hidden states, model weights, the benchmark images and Kaggle/Modal bundles are not in the repository (large or regenerable);
+`.gitignore` lists them.
 
 ## Code layout
 

@@ -138,6 +138,8 @@ def build_intervention(name: str, item: Item, tool_output: Optional[dict] = None
         text = (tool_output or {}).get("text", "").strip()
         body = f"{I3_TEXT_HEADER}\n{text}\n\n{item.prompt}"
         return Prompt(body, [item.page_image], "I3")
+    if name == "VW":  # đổi góc nhìn: text read by an outside OCR model, same page, same instruction
+        return Prompt(f"{I3_TEXT_HEADER}\n{(tool_output or {}).get('text', '').strip()}\n\n{item.prompt}", [item.page_image], "VW")
     if name == "I4":
         if crop is None:
             return Prompt(item.prompt, [item.page_image], "I4-fallback")

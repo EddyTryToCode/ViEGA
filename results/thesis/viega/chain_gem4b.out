@@ -1,0 +1,13 @@
+2026-11-14T07:28:02Z [vmmu-mm-gem4b] vmmu-mm-gem4b: hongminhquyn/vmmu-mm-gem4b has status "KernelWorkerStatus.COMPLETE"
+results/thesis/kaggle_out/vmmu-mm-gem4b/thesis_runs: merged 288 new records into /home/host/vmmu-thesis/ViEGA/results/thesis/runs
+2026-11-14T07:28:12Z [vmmu-mm-gem4b] gen gate gate_E20_thinking4b_SC1.json: {"run": "E20/thinking4b/SC1", "n": 30, "parsed": 30, "reasoning": 30, "ok": true}
+2026-11-14T07:28:12Z [vmmu-mm-gem4b] gen gate gate_E24_gemma4_SC1.json: {"run": "E24/gemma4/SC1", "n": 0, "parsed": 0, "reasoning": 0, "ok": false}
+2026-11-14T07:28:12Z [vmmu-mm-gem4b] E20/thinking4b/SC1: 917 traces
+2026-11-14T07:28:12Z [vmmu-mm-gem4b] gem: generation gate failed or missing, no states
+m4r 917 traces, 288 jobs (skipped 629 with states)
+Your private Dataset is being created. Please check progress at https://www.kaggle.com/datasets/hongminhquyn/vmmu-mms14-m4r-bundle
+Kernel version 1 successfully pushed.  Please check progress at https://www.kaggle.com/code/hongminhquyn/vmmu-mms14-m4r
+2026-11-14T07:59:03Z [vmmu-mm-gem4b] vmmu-mms14-m4r: hongminhquyn/vmmu-mms14-m4r has status "KernelWorkerStatus.COMPLETE"
+2026-11-14T07:59:38Z [vmmu-mm-gem4b] states gate m4r: {"n": 30, "brace": 30, "finite": 30, "toks": [" {"], "brace_ok": true, "finite_ok": true, "ok": true}
+2026-11-14T07:59:39Z [vmmu-mm-gem4b] states m4r: 288 files
+2026-11-14T07:59:39Z [vmmu-mm-gem4b] done

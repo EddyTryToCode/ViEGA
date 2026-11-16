@@ -1,0 +1,5 @@
+2026-11-14T21:06:11Z [finish] 2026-11-14T16:53:25Z [vmmu-mm-mis] states mis: 917 files 2026-11-14T21:03:49Z [glm-states] states glm: 917 files 
+[finish] GLM bare-letter items with states: 277 | frame used the letter: 277 | frame used '?': 0
+2026-11-14T21:10:34Z [finish] scored (main rule): exit 0
+2026-11-14T21:14:52Z [finish] scored (strict sensitivity): exit 0
+2026-11-14T21:14:52Z [finish] done: results/thesis/tables/viega/mm_14_11.md and mm_14_11_strict.md

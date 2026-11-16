@@ -1,0 +1,23 @@
+created_utc: '2026-11-08T05:23:47.481456+00:00'
+prompt_version: thesis-v1.0
+code_hash: 0d4fb0d3f3faa7b2
+model:
+  key: instruct
+  backend: llama_instruct
+  kind: llama_cpp
+  base_url: http://127.0.0.1:8080/v1,http://127.0.0.1:8081/v1
+  model_id: qwen3-vl-8b-instruct
+  params:
+    temperature: 0.0
+    top_p: 1.0
+    top_k: 40
+    seed: 3407
+    max_tokens: 4096
+  price_in_per_m: 0.0
+  price_out_per_m: 0.0
+  fallback_thinking_budget_tokens: null
+  max_concurrency: 4
+exp: E21
+intervention: SC1
+tool_model: null
+set: MI_1

@@ -11,7 +11,8 @@ Trong quá trình thực hiện đề tài, tôi đã sử dụng các công c�
 \textbf{AI là công cụ hỗ trợ thực hiện.} Tôi sử dụng trợ lý lập trình Claude Code (Anthropic) cho các việc sau:
 \begin{itemize}[leftmargin=1.2cm]
   \item Viết và sửa mã nguồn của bộ chạy thí nghiệm, kịch bản phân tích và kịch bản hạ tầng.
-  \item Đề xuất nhãn lỗi ban đầu theo codebook và kiểm tra lượt đầu đáp án chuẩn. Toàn bộ nhãn được tôi duyệt lại; các câu đáp án sai đều do tôi xác nhận (Mục~\ref{sec:annotation}, \ref{sec:gt-audit}).
+  \item Đề xuất nhãn lỗi ban đầu theo bộ quy tắc và kiểm tra lượt đầu đáp án chuẩn. Toàn bộ nhãn được tôi duyệt lại; các câu đáp án sai đều do tôi xác nhận (Mục~\ref{sec:annotation}, \ref{sec:gt-audit}).
+  \item Giải mù 167 câu nghi đáp án chuẩn sai (30 câu VMMU, 113 câu EXAMS-V, 24 câu MMMU-Pro; Mục~\ref{sec:gt-audit}); đáp án, độ tự tin và lý do từng câu lưu trong kho mã. \todo{tác giả tự kiểm lại các câu được sửa nhãn trước khi nộp}
   \item Tra cứu và kiểm chứng sự tồn tại của tài liệu tham khảo qua arXiv. Mọi tài liệu trong danh mục đều được kiểm tra tên, tác giả và năm.
   \item Soạn bản nháp đầu tiên của văn bản khóa luận dựa trên kết quả thí nghiệm của tôi. \todo{mô tả mức độ bạn đã tự viết lại, chỉnh sửa và kiểm tra từng chương}
 \end{itemize}
@@ -21,82 +22,26 @@ Thiết kế nghiên cứu, các quyết định phương pháp, việc chọn g
 \chapter{Tái lập kết quả}
 \label{app:repro}
 
-Toàn bộ mã nguồn, cấu hình, kết quả từng câu và các tệp đăng ký trước nằm trong kho mã của đề tài. \todo{đường dẫn GitHub công khai, nếu có}. Bảng~\ref{tab:repro} liệt kê nguồn của các kết quả chính. Tên tệp trong kho mã dùng mã ngắn đặt từ lúc làm thí nghiệm (ví dụ \texttt{v0}, \texttt{C3}); cột ``mã trong kho mã'' của Bảng~\ref{tab:names} cho tương ứng giữa mã này và tên dùng trong khóa luận.
-
-\begin{table}[H]
-\centering
-\caption{Nguồn của các kết quả chính trong kho mã}
-\label{tab:repro}
-\begin{tabular}{p{4.2cm}p{10.2cm}}
-\toprule
-\textbf{Kết quả} & \textbf{Tệp kế hoạch / bảng kết quả} \\
-\midrule
-Thang chẩn đoán, can thiệp & \texttt{results/thesis/runs/E1*, E2, E3}; \texttt{results/thesis/tables/viega/summary.md}, \texttt{interventions\_i134.md} \\
-Kiểm tra đáp án chuẩn & \texttt{results/thesis/tables/benchmark\_audit/} \\
-Phân tích lỗi & \texttt{results/thesis/labels/annotation\_final\_v2.csv}; \texttt{docs/annotation\_codebook\_v2.md} \\
-\VLuat{}, \VNhan{}, \VTuHoc{} & \texttt{docs/viega\_policy\_v0\_FROZEN.md}; \texttt{tables/viega/v1\_test\_T.md, v2.md, final\_guarantee.md} \\
-Tín hiệu trên MMMU-Pro (Chính-1, Chính-2) & \texttt{docs/probe\_plan\_FROZEN.md}; \texttt{tables/viega/probe\_night.md, probe\_extra.md} \\
-Mô hình thứ hai (Lặp-1, Lặp-2) & \texttt{docs/second\_model\_plan\_FROZEN.md}; \texttt{tables/viega/second\_model.md} \\
-Bỏ phiếu nhiều lời giải (Phiếu-1, Phiếu-2) & \texttt{docs/sc\_plan\_FROZEN.md}; \texttt{tables/viega/sc.md} \\
-Tự thích nghi (Thích nghi-1--3) & \texttt{docs/adaptive\_plan\_FROZEN.md}; \texttt{tables/viega/adaptive.md, adaptive\_vmmu\_layers.md} \\
-\DoTruoc{} trên VMMU chưa dùng & \texttt{docs/vmmu\_pre\_routing\_prereg.md} \\
-Dừng sớm (Dừng-1--3) & \texttt{docs/early\_stop\_prereg.md}; \texttt{tables/viega/early\_stop.md} \\
-Không hội tụ (Trước-1--4) & \texttt{docs/runaway\_prereg.md}; \texttt{tables/viega/runaway.md} \\
-Lấy mẫu (Mẫu-1, Mẫu-2) & \texttt{docs/sampling\_prereg.md}; \texttt{tables/viega/sampling.md} \\
-\KetHop{} trên câu mới (Mới-1--3) & \texttt{docs/fresh\_prereg.md}; \texttt{tables/viega/fresh.md}; mô tả thêm: \texttt{cost.md, hybrid\_errors.md, loop\_text.md}; demo phát lại: \texttt{scripts/demo\_agent.py} \\
-Bộ dò trên trạng thái 4-bit (Lượng tử-1--3) & \texttt{docs/quant\_prereg.md}; \texttt{tables/viega/quant.md} \\
-Can thiệp khi không biết câu sai (thăm dò) & \texttt{scripts/analyze\_gate\_interventions.py}; \texttt{tables/viega/gate\_interventions.md} \\
-Tác tử \KeHoach{}: dựng và hiệu chỉnh giá & \texttt{src/thesis/agent.py}; \texttt{scripts/build\_agent.py}; \texttt{tables/viega/} \texttt{agent\_calibration.md} \\
-Tác tử \KeHoach{}: phát lại có kiểm soát (thăm dò) & \texttt{scripts/analyze\_agent.py}; \texttt{tables/viega/agent.md} \\
-Tác tử \KeHoach{} chạy thật (Chạy thật-1--3) & \texttt{docs/agent\_live\_prereg.md}; \texttt{scripts/run\_agent\_live.py}, \texttt{agent\_sensor.py}, \texttt{src/thesis/agent\_live.py}; \texttt{tables/viega/agent\_live.md}; nhật ký: \texttt{results/thesis/agent\_live/episodes.jsonl} \\
-Tác tử \KeHoach{} chạy thật lần 2 (Chạy thật-4--6) & \texttt{docs/agent\_live2\_prereg.md}; \texttt{patches/llama-b11053-viega-hidden.patch}, \texttt{scripts/modal\_llama.py}, \texttt{extract\_native.py}, \texttt{build\_agent\_native.py}, \texttt{run\_agent\_live.py}, \texttt{analyze\_agent\_live2.py}; \texttt{tables/viega/agent\_native.md, agent\_live2.md}; phân rã khoảng chênh (thăm dò): \texttt{explore\_agent\_live2\_gap.py}, \texttt{agent\_live2\_gap.md}; nhật ký: \texttt{results/thesis/agent\_live2/} \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Kết quả từng câu nằm trong \texttt{results/thesis/runs/}, mỗi thư mục là một đợt chạy. Bảng~\ref{tab:runs} cho biết nội dung của từng thư mục.
-
-\begin{table}[H]
-\centering
-\caption{Các thư mục đợt chạy trong kho mã}
-\label{tab:runs}
-\small
-\begin{tabular}{p{2cm}p{12.2cm}}
-\toprule
-\textbf{Thư mục} & \textbf{Nội dung} \\
-\midrule
-\texttt{E1} & Thang biến thể trên tập \TapPT{} (210 câu) \\
-\texttt{E1F} & Thang biến thể trên tập \TapCS{} (200 câu) \\
-\texttt{E1R} & \ChayLai{} lần ba trên RTX 3090, tập \TapPT{} \\
-\texttt{E2} & \KhungLL{}, \TuMoTa{}, \NghiGapDoi{} trên tập \TapPT{}; \NhacChot{}, \TuDocChu{}, \TuPhongTo{} chạy bổ sung 19/10 (phân tích: \texttt{scripts/analyze\_i134.py}) \\
-\texttt{E3} & Tập \TapKT{} (200 câu) \\
-\texttt{E4} & MMMU-Pro 1.730 câu; câu trả lời của Gemini \\
-\texttt{E5} & Tập \TapCN{} (550 câu) \\
-\texttt{E6} & Thử nhỏ \NhoCauGiong{}, \NhoNgauNhien{} và lấy mẫu nhiều lời giải \\
-\texttt{E7} & Câu lệnh tiếng Anh \\
-\texttt{E8} & Mô hình thứ hai Qwen3-VL-4B-Thinking \\
-\texttt{E9} & Bỏ phiếu 5 lời giải \\
-\texttt{E10} & Một lần giải lấy mẫu (nhiệt độ 0,6) trên 240 câu MMMU-Pro mới \\
-\texttt{E11} & Một lần giải lấy mẫu trên 930 câu MMMU-Pro mới và 196 câu tập \TapKT{} (kiểm định Mới-1--3) \\
-Chạy thật & Tác tử \KeHoach{} hành động trực tiếp trên 196 câu tập \TapKT{} và 204 câu MMMU-Pro của kiểm định cuối, lời giải mới (seed 3410) (Chạy thật-1--3) \\
-Chạy thật lần 2 & Tác tử \KeHoach{} trên cả 1.126 câu của kiểm định cuối, hai GPU L4, trạng thái từ máy chủ suy nghĩ, Gemini thật, lời giải mới (seed 3411) (Chạy thật-4--6) \\
-\bottomrule
-\end{tabular}
-\end{table}
+Toàn bộ mã nguồn, cấu hình, kết quả từng câu và các tệp đăng ký trước nằm trong kho mã của đề tài. Kho mã: \url{https://github.com/EddyTryToCode/ViEGA}. Mỗi kết quả trong khóa luận có tệp kế hoạch, mã chấm và bảng kết quả tương ứng trong kho mã.
 
 \section*{Sổ cái các giả thuyết đăng ký trước}
 
-Bảng~\ref{tab:ledger} liệt kê mọi giả thuyết đăng ký trước được trình bày trong khóa luận, theo thứ tự thời gian, gồm cả những giả thuyết không đạt. Tổng cộng 21/31 giả thuyết đạt. Các họ từ Dừng đến Mới được viết nối tiếp nhau, mỗi họ sau khi họ trước có kết quả. Vì vậy, kết luận chính của Mục~\ref{sec:res-runaway} dựa vào họ Mới: dữ liệu của họ này được sinh sau khi kế hoạch và mã chấm đã đóng băng, và chưa từng được dùng để nghĩ ra giả thuyết.
+Bảng~\ref{tab:ledger} liệt kê mọi giả thuyết đăng ký trước được trình bày trong khóa luận, theo thứ tự thời gian, gồm cả những giả thuyết không đạt. Các họ từ Dừng đến Mới được viết nối tiếp nhau, mỗi họ sau khi họ trước có kết quả; kết luận chính của Mục~\ref{sec:res-runaway} dựa vào họ Mới, có dữ liệu sinh sau khi kế hoạch và mã chấm đã đóng băng. Từ 02/11, mọi giả thuyết được chấm trên bộ chuẩn (Mục~\ref{sec:bench}).
 
-\begin{table}[H]
-\centering
+{\small
+\begin{longtable}{L{1.6cm}L{2.4cm}L{7.0cm}L{2.6cm}}
 \caption{Sổ cái các giả thuyết đăng ký trước}
-\label{tab:ledger}
-\small
-\begin{tabular}{p{1.6cm}p{2.4cm}p{7.0cm}p{2.6cm}}
+\label{tab:ledger}\\
 \toprule
 \textbf{Ngày} & \textbf{Giả thuyết} & \textbf{Nội dung rút gọn} & \textbf{Kết quả} \\
 \midrule
+\endfirsthead
+\toprule
+\textbf{Ngày} & \textbf{Giả thuyết} & \textbf{Nội dung rút gọn} & \textbf{Kết quả} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
 09/10 & Chính-1 & \DoSau{} hơn $\pafter$ trên MMMU-Pro & Đạt \\
 09/10 & Chính-2 & \DoTruoc{} $\ge 0{,}62$ và hơn $\pdirect$ & Đạt \\
 10/10 & Lặp-1, Lặp-2 & Lặp lại Chính-1, Chính-2 trên mô hình 4B & Đạt cả hai \\
@@ -108,9 +53,17 @@ Kế hoạch phân tích & Can thiệp & Can thiệp khớp nhóm lỗi hồi ph
 23/10 & Trước-1--4 & Dự báo không hội tụ trước khi nghĩ: 4B, tiếng Anh, lấy mẫu; tiết kiệm token & Đạt cả bốn \\
 23/10 & Mẫu-1, Mẫu-2 & Dự báo không hội tụ trên câu mới khi lấy mẫu; tiết kiệm token & Đạt 1/2 \\
 25/10 & Mới-1--3 & \KetHop{} ít token hơn \HanToken{} cùng lượt gọi; dự báo không hội tụ trên MMMU-Pro và VMMU & Đạt cả ba \\
-26/10 & Lượng tử-1--3 & Bộ dò fp16 trên trạng thái 4-bit không kém fp16 quá 0,03; hơn hộp đen 4-bit; \KetHop{} 4-bit ít token hơn \HanToken{} & Đạt cả ba \\
-26/10 & Chạy thật-1--3 & \KeHoach{} chạy thật ít token hơn \HanToken{} cùng lượt gọi, không kém độ chính xác; khớp phát lại về token và độ chính xác & Đạt cả ba \\
+26/10 & Lượng tử-1--3 & Bộ dò fp16 trên trạng thái 4-bit không kém fp16 quá 0,03; hơn tín hiệu đơn giản trên bản 4-bit; \KetHop{} 4-bit ít token hơn \HanToken{} & Đạt cả ba \\
+26/10 & Chạy thật-1--3 & \KeHoach{} chạy thật ít token hơn \HanToken{} cùng lượt gọi, không kém độ chính xác; khớp lần chạy lại quyết định về token và độ chính xác & Đạt cả ba \\
 26/10 & Chạy thật-4--6 & Như Chạy thật-1--3, với trạng thái từ máy chủ suy nghĩ, Gemini thật, chia đôi chéo (1.126 câu) & Đạt cả ba (độ chính xác thấp hơn có ý nghĩa 2,6 điểm, trong biên) \\
-\bottomrule
-\end{tabular}
-\end{table}
+31/10 & Trước + entropy & \DoTruoc{} kèm entropy không kém \DoSau{} (câu VMMU mới) & Không đạt (sát nút, $-0{,}005$) \\
+02/11 & Giả thuyết 1 & Tác tử một lượt đọc có AURC thấp hơn \DoSau{}, \PhanCham{} VMMU + EXAMS-V & Không đạt \\
+02/11 & Giả thuyết 2 & Chọn câu kiểm Gemini theo độ bất định có NLL thấp hơn ngẫu nhiên, 30\%, VMMU & Đạt \\
+07/11 & Xác nhận 1--3 & Trên \TapDuTru{}: \DoSau{} hơn entropy, hơn số token; học có EXAMS-V cũ hơn không có & Đạt cả ba (giả thuyết 3: do đáp án chuẩn sai, Mục~\ref{sec:res-keys}) \\
+07/11 & Xác nhận, có điều kiện & Lặp lại giả thuyết 2 bằng tiếng Anh trên \TapDuTru{} & Không đạt \\
+07/11 & Cổng VisualPRM & Thêm VisualPRM vào tác tử tăng AUROC $\ge +0{,}02$ trên \PhanChon{} & Không đạt ($-0{,}001$) \\
+08/11 & Ba mô hình & Trên 8B-Thinking, 4B-Thinking, 8B-Instruct: \DoSau{} hơn entropy; tác tử không kém \DoSau{} quá 0,01; kiểm Gemini theo bất định hơn ngẫu nhiên & Đạt 8/9 (giả thuyết 2 trên Instruct không đạt) \\
+10/11 & Self-consistency & So tác tử với self-consistency trên VMMU (mô tả, không kiểm định) & 152 câu; tác tử $+0{,}125$ ở cùng chi phí hai lời giải \\
+14/11 & Khác họ & Như ``Ba mô hình'' trên GLM-4.6V-Flash và Ministral 3 8B Instruct; 4B chạy đủ 917 câu & GLM đạt 2/3 (giả thuyết 1 không đạt), Ministral đạt 3/3, 4B đạt 3/3 \\
+14/11 & Self-consistency, phần 2 & Lời giải thứ hai cho 265 câu VMMU còn lại (mô tả) & Đủ 417 câu; tác tử $+0{,}138$ \\
+\end{longtable}}

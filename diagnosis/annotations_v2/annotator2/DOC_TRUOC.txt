@@ -1,0 +1,9 @@
+GÁN NHÃN LỖI — NGƯỜI GÁN 2 (30 câu, khoảng 2–3 giờ, chia nhiều buổi được)
+
+1. Giải nén cả thư mục (đừng mở trực tiếp trong tệp zip).
+2. Mở index.html bằng Chrome hoặc Edge. Không cần mạng, không cần cài gì.
+3. Nhập tên của bạn ở ô "Tên" (luôn dùng đúng một tên). Hướng dẫn hiện ra ở lần mở đầu; mở lại bằng nút "Hướng dẫn".
+4. Nhãn tự lưu trong trình duyệt. Cuối mỗi buổi bấm "Xuất CSV" để có bản sao lưu.
+5. Xong 30 câu (thanh trên ghi "Xong 30/30"): bấm "Xuất CSV" và gửi lại tệp gan_nhan_<tên>_....csv.
+
+Xin gán độc lập: không hỏi người nhờ bạn về từng câu, không dùng AI, không xem nhãn của ai khác.

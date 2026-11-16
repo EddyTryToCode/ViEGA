@@ -1,76 +1,32 @@
 \chapter*{Danh mục thuật ngữ và tên gọi}
 \addcontentsline{toc}{chapter}{Danh mục thuật ngữ và tên gọi}
 
-\begin{center}
-\begin{tabular}{p{3.4cm}p{11cm}}
+{\small\setstretch{1.1}
+\begin{longtable}{L{3.4cm}L{11cm}}
 \toprule
 \textbf{Thuật ngữ} & \textbf{Ý nghĩa} \\
 \midrule
-VLM & Mô hình ngôn ngữ--thị giác (Vision--Language Model) \\
+\endhead
+\DoSau{}, \DoTruoc{} & Bộ dò đọc trạng thái ẩn lúc chốt đáp án / ngay khi vừa đọc đề \\
+\PhanHoc{}, \PhanChon{}, \PhanCham{} & Ba phần của bộ chuẩn: để học, để chọn cấu hình, để chấm một lần \\
+\TapDuTru{} & 697 câu EXAMS-V để dành cho kiểm định xác nhận \\
+AURC & Rủi ro trung bình khi trả lời dần từ câu tự tin nhất; thấp là tốt \\
+AUROC & Diện tích dưới đường cong ROC; 0,5 = đoán ngẫu nhiên, 1 = hoàn hảo \\
+Bộ dò (probe) & Bộ phân loại tuyến tính trên trạng thái ẩn của mô hình \\
+Chuyển tầng & Gửi câu hỏi sang mô hình mạnh hơn (\textit{escalation}) \\
+Clopper--Pearson & Cận tin cậy chính xác cho một tỉ lệ, dùng để đặt ngưỡng từ chối có bảo đảm \\
+Đáp án chuẩn & Đáp án do bộ dữ liệu cung cấp (\textit{ground truth}) \\
+Đăng ký trước & Giả thuyết, phép đo và tiêu chí được ghi thành tệp trước khi chạy và chỉ chấm một lần \\
+Điểm chéo & Điểm của một câu khi công cụ học trên các phần dữ liệu không chứa câu đó \\
+ECE, NLL & Độ khớp giữa xác suất dự đoán và tần suất sai thực tế \\
+Hết ngân sách & Đoạn suy nghĩ dùng hết 12.000 token mà chưa kết luận \\
+Kiểm toán & Chấm tay một số câu của bộ đề mới để đặt lại ngưỡng \\
+Lượt đọc lại & Đưa lời giải đã sinh vào lại mô hình (không sinh token mới) để đọc trạng thái ẩn \\
+McNemar & Kiểm định cho hai phương pháp trên cùng tập câu (dữ liệu ghép cặp) \\
 Mô hình suy luận & Mô hình sinh chuỗi suy nghĩ (\textit{thinking}) trước khi đưa ra đáp án \\
 Ngân sách suy nghĩ & Số token suy nghĩ tối đa (12.000) trước khi mô hình bị buộc trả lời \\
-Cạn ngân sách & Chuỗi suy nghĩ dùng hết 12.000 token mà chưa kết luận \\
-Đáp án chuẩn & Đáp án do bộ dữ liệu cung cấp (\textit{ground truth}) \\
-ViEGA & Tác tử tự đánh giá độ tin cậy và chuyển tầng do khóa luận xây dựng \\
-Chuyển tầng & Gửi câu hỏi sang mô hình mạnh hơn (\textit{escalation}) \\
-Bộ dò (probe) & Bộ phân loại tuyến tính trên trạng thái ẩn của mô hình \\
-AUROC & Diện tích dưới đường cong ROC; 0,5 = đoán ngẫu nhiên, 1 = hoàn hảo \\
-McNemar & Kiểm định cho hai phương pháp trên cùng tập câu (dữ liệu ghép cặp) \\
-Đăng ký trước & Giả thuyết, phép đo và tiêu chí được ghi thành tệp trước khi chạy và chỉ chấm một lần \\
+PPI & Suy luận nhờ dự đoán: dùng nhãn thay thế trên mọi câu, sửa lệch bằng ít nhãn thật \\
+Self-consistency & Giải nhiều lần rồi xem các đáp án có khớp nhau không; độ bất đồng dùng làm điểm rủi ro \\
+VLM & Mô hình ngôn ngữ--thị giác (Vision--Language Model) \\
 \bottomrule
-\end{tabular}
-\end{center}
-
-Khóa luận không dùng mã một chữ cái cho các khái niệm riêng của đề tài. Mỗi biến thể, tập dữ liệu, can thiệp, phiên bản tác tử và bộ dò có một tên ngắn tự giải thích, in bằng \ten{kiểu chữ này}. Bảng~\ref{tab:names} liệt kê các tên đó. Cột cuối chỉ dùng khi tra tệp trong kho mã.
-
-\begin{table}[H]
-\centering
-\caption{Tên gọi dùng trong khóa luận}
-\label{tab:names}
-\small
-\begin{tabular}{p{2.3cm}p{3.2cm}p{7.2cm}p{1.6cm}}
-\toprule
-\textbf{Nhóm} & \textbf{Tên} & \textbf{Ý nghĩa} & \textbf{Mã trong kho mã} \\
-\midrule
-Thang biến thể & \Goc{} & Ảnh trang đề, lần chạy gốc & C0 \\
-(Mục~\ref{sec:ladder}) & \ChayLai{} & Như \Goc{}, chạy lại lần hai; mốc so sánh chính & C0$'$ \\
- & \TachChu{} & Chữ của đề dạng văn bản + ảnh chỉ còn hình & C1 \\
- & \TachChuMoTa{} & Như \TachChu{}, thêm mô tả hình bằng lời & C2 \\
- & \MoTaThayAnh{} & Chữ của đề + mô tả hình, không có ảnh & C3 \\
- & \BoHinh{} & Chỉ chữ của đề, không có thông tin hình & C4 \\
-\midrule
-Tập dữ liệu & \TapPT{} & 210 câu VMMU có mô tả hình do người viết & H \\
-(Bảng~\ref{tab:datasets}) & \TapKT{} & 200 câu VMMU giữ riêng để kiểm tra tác tử & T \\
- & \TapCS{} & 200 câu Qwen làm sai, phân tầng theo môn và loại hình & F \\
- & \TapCN{} & 550 câu VMMU cạn ngân sách & X \\
- & \TapMP{} & 150 câu MMMU-Pro & M \\
-\midrule
-Can thiệp & \ChayLai{} & Đối chứng chung (xem trên) & I0 \\
-(Bảng~\ref{tab:all-interventions}) & \NhacChot{} & Chỉ nhắc kiểm tra và chốt đáp án & I1 \\
- & \KhungLL{} & Khung bằng chứng $\to$ lập luận $\to$ đáp án & I2, P2 \\
- & \TuDocChu{} & Mô hình tự đọc chữ trong ảnh rồi trả lời & I3 \\
- & \TuPhongTo{} & Tự khoanh vùng, phóng to rồi trả lời & I4 \\
- & \TuMoTa{} & Mô hình tự mô tả ảnh rồi giải trên mô tả & I5 \\
- & \HoiGemini{} & Câu trả lời của Gemini (tham chiếu) & I6 \\
- & \NghiGapDoi{} & Ngân sách suy nghĩ 24.000 thay vì 12.000 token & I7 \\
- & \NhoCauGiong{} & Đưa câu tương tự đã giải vào câu lệnh & I8 \\
- & \NhoNgauNhien{} & Như trên, câu chọn ngẫu nhiên (đối chứng) & I9 \\
-\midrule
-Tác tử & \VLuat{} & Chuyển câu khi cạn ngân sách & V0 \\
-(Mục~\ref{sec:versions}) & \VNhan{} & Bộ ước lượng học từ đáp án đúng & V1 \\
- & \VTuHoc{} & Học từ việc khớp với Gemini, không cần đáp án & V2 \\
- & \VDo{} & Dùng bộ dò trạng thái ẩn & probe \\
-\midrule
-Tín hiệu & \DoTruoc{} & Bộ dò đọc trạng thái trước khi mô hình suy nghĩ & pre \\
-(Mục~\ref{sec:probe}) & \DoGiua{} & Bộ dò ở giữa chuỗi suy nghĩ & r50 \\
- & \DoSau{} & Bộ dò ngay trước chữ cái đáp án & end \\
- & $\pdirect$ & Xác suất đáp án khi trả lời ngay, chưa suy nghĩ & p\_direct \\
- & $\pafter$ & Xác suất đáp án sau khi đã suy nghĩ & p\_after \\
-\midrule
-Giả thuyết & Chính-1, Chính-2 & Hai giả thuyết chính về bộ dò & H1, H2 \\
-(Bảng~\ref{tab:hypotheses}) & Lặp-1, Lặp-2 & Lặp lại hai giả thuyết chính trên mô hình 4B & H1b, H2b \\
- & Phiếu-1, Phiếu-2 & So với bỏ phiếu 5 lời giải & H3, H4 \\
- & Thích nghi-1--3 & Tự thích nghi khi sang đề mới (thăm dò) & A1--A3 \\
-\bottomrule
-\end{tabular}
-\end{table}
+\end{longtable}}

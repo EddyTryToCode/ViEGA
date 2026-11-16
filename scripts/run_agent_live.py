@@ -78,7 +78,8 @@ async def main_async(a) -> None:
         probes, planner, cfg = ag.load_agent(Path(a.agent_dir))
         planner_of = lambda s: planner
     items = data.load_items([s for s in queue_ids if s not in done])
-    params = {"temperature": 0.6, "top_p": 0.95, "top_k": 40, "seed": a.seed, "thinking_budget_tokens": 12000}
+    cap = max((agents[0][1] if a.cross_fit else planner).grid)   # the memory's token cap (12,000 for both live runs)
+    params = {"temperature": 0.6, "top_p": 0.95, "top_k": 40, "seed": a.seed, "thinking_budget_tokens": cap}
     headers = {}
     if a.sense == "server":
         tok = os.environ.get("VIEGA_LLAMA_TOKEN") or (Path(__file__).resolve().parents[2] / "ext" / ".viega_llama_token").read_text().strip()

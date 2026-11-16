@@ -12,6 +12,9 @@ and saves out/<run-tag>/<sid>.npz with
 Usage: python3 extract_states.py <jobs.jsonl> <out_dir> <shard> <n_shards> [--model PATH] [--limit N] [--pre-only] [--device auto]
   --pre-only : read only the prompt (no trace); saves H[pre] only ([1 x L x 4096]) - enough for Dò-trước
   --device auto : spread the model over all visible GPUs (8B fp16 does not fit one 15 GB T4)
+  --pool : (with --pre-only) also save P [2 x L x 4096] fp16 = mean over the image tokens / over the other prompt tokens
+           at each layer (docs/plan_30_10.md, B1; ReLope-style pooled readout, cheap version)
+  --blank : replace the page image with a white image of the same size (docs/plan_30_10.md, B2)
   jobs.jsonl lines: {"run": "E4/thinking/C0", "sid": "...", "frame": "Đáp án: {"}
 """
 import argparse
@@ -63,13 +66,15 @@ def text_layers(model):
     return lm.layers
 
 
-def build_inputs(proc, item, reasoning, frame, llama_prompt_tokens, pre_only=False):
+def build_inputs(proc, item, reasoning, frame, llama_prompt_tokens, pre_only=False, blank=False):
     img = Image.open(io.BytesIO(item.page_image)).convert("RGB")
+    if blank:
+        img = Image.new("RGB", img.size, "white")
     msgs = [{"role": "user", "content": [{"type": "image"}, {"type": "text", "text": item.prompt}]}]
     prefix = proc.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)  # ends with "<think>\n"
     # pre_only: the prompt alone. Appending the suffix to an empty trace would merge "<think>\n" + "\n</think>" into a
     # "\n\n" token, so `pre` would sit on a different token than in the full trace (gate failures 20/10)
-    suffix = "" if pre_only else "\n</think>\n\n" + frame
+    suffix = "" if pre_only else os.environ.get("VIEGA_THINK_CLOSE", "\n</think>\n\n") + frame  # instruct models: VIEGA_THINK_CLOSE="\n"
     kw = {}
     if llama_prompt_tokens:  # match the image-token budget llama.cpp used (32x32 px per merged token)
         n_text = len(proc.tokenizer(prefix.replace("<|image_pad|>", ""))["input_ids"]) - 2  # -"<think>\n"-ish slack
@@ -89,16 +94,21 @@ def build_inputs(proc, item, reasoning, frame, llama_prompt_tokens, pre_only=Fal
 
 
 @torch.no_grad()
-def extract(model, proc, enc, pos, n_pre, n_reason, device, chunk=1024):
+def extract(model, proc, enc, pos, n_pre, n_reason, device, chunk=1024, pool=False):
     layers = text_layers(model)
     in_dev = "cuda:0" if device == "auto" else device
     want = torch.tensor([pos[p] for p in POS], device=in_dev)
-    grabbed = {}
+    grabbed, pooled = {}, {}
+    is_img = enc["input_ids"][0] == proc.tokenizer.convert_tokens_to_ids("<|image_pad|>")
+    in_prompt = torch.arange(is_img.shape[0]) < n_pre
 
     def hook(idx):
         def f(_m, _inp, out):
             h = out[0] if isinstance(out, (tuple, list)) else out
             grabbed[idx] = h[0, want.to(h.device)].float().cpu()
+            if pool:
+                m_img, m_txt = is_img.to(h.device), (in_prompt.to(h.device) & ~is_img.to(h.device))
+                pooled[idx] = torch.stack([h[0, m_img].float().mean(0), h[0, m_txt].float().mean(0)]).cpu()
         return f
 
     hs = [layers[L - 1].register_forward_hook(hook(L)) for L in LAYERS]
@@ -128,7 +138,8 @@ def extract(model, proc, enc, pos, n_pre, n_reason, device, chunk=1024):
     for ch in LETTERS:
         t = proc.tokenizer.convert_tokens_to_ids(ch)
         letters[ch] = float(pl[t]) if t is not None and t >= 0 else 0.0
-    return H.half().numpy(), tok.half().numpy(), letters
+    P = torch.stack([pooled[L] for L in LAYERS], 1).half().numpy() if pool else None  # [2, L, d]
+    return H.half().numpy(), tok.half().numpy(), letters, P
 
 
 def main():
@@ -137,6 +148,7 @@ def main():
     ap.add_argument("--model", default="Qwen/Qwen3-VL-8B-Thinking"); ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--device", default="cuda"); ap.add_argument("--dtype", default="bfloat16")
     ap.add_argument("--pre-only", action="store_true")
+    ap.add_argument("--pool", action="store_true"); ap.add_argument("--blank", action="store_true")
     a = ap.parse_args()
     jobs = [json.loads(l) for l in open(a.jobs) if l.strip()]
     jobs = [j for i, j in enumerate(jobs) if i % a.n_shards == a.shard]
@@ -158,8 +170,8 @@ def main():
         item = data.load_items([j["sid"]])[j["sid"]]
         try:
             reasoning = "" if a.pre_only else (r.get("reasoning_content") or "")
-            enc, pos, n_pre, n_reason, n_img = build_inputs(proc, item, reasoning, j["frame"], r.get("prompt_tokens"), a.pre_only)
-            H, tok, letters = extract(model, proc, enc, pos, n_pre, n_reason, a.device)
+            enc, pos, n_pre, n_reason, n_img = build_inputs(proc, item, reasoning, j["frame"], r.get("prompt_tokens"), a.pre_only, a.blank)
+            H, tok, letters, P = extract(model, proc, enc, pos, n_pre, n_reason, a.device, pool=a.pool)
             if a.pre_only:  # causal model: H at `pre` does not depend on anything after it
                 H, tok, letters = H[:1], tok[:0], {}
         except Exception as e:  # OOM or a bad item: log, skip, keep going (the night runs unattended)
@@ -169,10 +181,12 @@ def main():
             continue
         meta = {"sid": j["sid"], "run": j["run"], "pos": pos, "n_pre": n_pre, "n_reason": n_reason, "n_img_hf": n_img,
                 "llama_prompt_tokens": r.get("prompt_tokens"), "llama_completion_tokens": r.get("completion_tokens"),
-                "parsed_answer": r.get("parsed_answer"), "correct": bool(r.get("is_correct")), "layers": LAYERS, "ks": KS}
+                "parsed_answer": r.get("parsed_answer"), "correct": bool(r.get("is_correct")), "layers": LAYERS, "ks": KS,
+                "blank": a.blank, "pool": a.pool}
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         tmp = dst + ".tmp.npz"
-        np.savez_compressed(tmp, H=H, tok=tok, letters=json.dumps(letters), meta=json.dumps(meta))
+        extra = {"P": P} if P is not None else {}
+        np.savez_compressed(tmp, H=H, tok=tok, letters=json.dumps(letters), meta=json.dumps(meta), **extra)
         os.replace(tmp, dst)
         done += 1
         ntok += int(enc["input_ids"].shape[1])

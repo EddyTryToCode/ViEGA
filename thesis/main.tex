@@ -1,7 +1,25 @@
-% Khóa luận tốt nghiệp — BẢN NHÁP DEMO LẦN 1 (12/10/2026)
+% Khóa luận tốt nghiệp — bản 12/11/2026
 % Dựa trên mẫu Format_KLTN (Trường ĐH Công nghệ, ĐHQGHN) và tài liệu "Một số gợi ý về trình bày khóa luận tốt nghiệp".
 % Biên dịch: pdflatex main && bibtex main && pdflatex main && pdflatex main   (hoặc: latexmk -pdf main)
-\documentclass[13pt, oneside]{book}
+\documentclass[12pt, oneside]{book}
+
+% Cỡ chữ thân bài 13pt theo quy định. Lớp book chỉ có 10/11/12pt, nên đặt lại toàn bộ thang cỡ chữ
+% quanh 13pt để tiêu đề, bảng, chú thích và công thức cân đối với thân bài.
+\makeatletter
+\renewcommand\normalsize{\@setfontsize\normalsize{13}{15.6}%
+  \abovedisplayskip 10\p@ \@plus3\p@ \@minus6\p@ \abovedisplayshortskip \z@ \@plus3\p@
+  \belowdisplayshortskip 6\p@ \@plus3\p@ \@minus3\p@ \belowdisplayskip \abovedisplayskip \let\@listi\@listI}
+\renewcommand\small{\@setfontsize\small{11.5}{14}}
+\renewcommand\footnotesize{\@setfontsize\footnotesize{11}{13}}
+\renewcommand\scriptsize{\@setfontsize\scriptsize{9}{11}}
+\renewcommand\tiny{\@setfontsize\tiny{7}{8}}
+\renewcommand\large{\@setfontsize\large{14}{17}}
+\renewcommand\Large{\@setfontsize\Large{15}{18}}
+\renewcommand\LARGE{\@setfontsize\LARGE{18}{22}}
+\renewcommand\huge{\@setfontsize\huge{20}{25}}
+\renewcommand\Huge{\@setfontsize\Huge{24}{30}}
+\makeatother
+\normalsize
 
 \setcounter{secnumdepth}{4}
 \setcounter{tocdepth}{2}
@@ -14,6 +32,7 @@
 % Thụt dòng đầu của đoạn văn bản 1 cm
 \setlength{\parindent}{1cm}
 \setlength{\leftmargini}{1.5cm}
+\setlength{\emergencystretch}{3em}
 
 \usepackage{setspace}
 \renewcommand{\baselinestretch}{1.3}
@@ -23,15 +42,29 @@
 \usepackage{graphicx}
 \usepackage[utf8]{vietnam}
 \usepackage{times}
+% Công thức và chữ số trong công thức cũng dùng Times, cùng font với thân bài
+\usepackage{mathptmx}
+% Dấu ngoặc, dấu bằng, dấu cộng và dấu phẩy thập phân trong công thức cũng lấy từ Times
+\DeclareSymbolFont{timesrm}{OT1}{ptm}{m}{n}
+\DeclareMathSymbol{,}{\mathpunct}{operators}{"2C}
+\DeclareMathDelimiter{(}{\mathopen}{timesrm}{"28}{largesymbols}{"00}
+\DeclareMathDelimiter{)}{\mathclose}{timesrm}{"29}{largesymbols}{"01}
+\DeclareMathDelimiter{[}{\mathopen}{timesrm}{"5B}{largesymbols}{"02}
+\DeclareMathDelimiter{]}{\mathclose}{timesrm}{"5D}{largesymbols}{"03}
+\DeclareMathSymbol{=}{\mathrel}{timesrm}{"3D}
+\DeclareMathSymbol{+}{\mathbin}{timesrm}{"2B}
 \usepackage{tikz}
 \usetikzlibrary{calc,positioning,arrows.meta,shapes.geometric}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
 \usepackage{multido}
 \usepackage{booktabs}
+\usepackage{longtable}
 \usepackage{multirow}
 \usepackage{amsmath, amssymb, amsfonts, amsthm}
 \usepackage{array}
+% Ô bảng dạng đoạn văn căn trái, tránh khoảng trắng giãn khi chữ bị dàn đều hai bên
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \usepackage{epstopdf}
 \usepackage{url}
 \usepackage{mathrsfs}
@@ -57,7 +90,7 @@
 \makeatother
 
 \usepackage{caption}
-\DeclareCaptionFont{mysize}{\fontsize{13}{13}\selectfont}
+\DeclareCaptionFont{mysize}{\fontsize{13}{15.6}\selectfont}
 \captionsetup{font=mysize}
 % Tiêu đề hình đặt dưới hình (có dấu chấm cuối); tiêu đề bảng đặt trên bảng (không chấm cuối) — theo mục 8.4 của tài liệu hướng dẫn
 \captionsetup[figure]{position=bottom, labelfont=bf, textfont=normalfont, labelsep=period, name=Hình}
@@ -67,12 +100,12 @@
   {\topsep}{\topsep}{\itshape}{\parindent}{\bfseries}{.}{5pt plus 1pt minus 1pt}{}
 \theoremstyle{plainindent}
 \newtheorem{defn}{Định nghĩa}[chapter]
-\renewcommand{\footnotesize}{\fontsize{11pt}{13pt}\selectfont}
 
-% Bảng và hình dùng cỡ chữ nhỏ hơn thân bài (mục 8.2 của tài liệu hướng dẫn)
+% Bảng dùng cỡ chữ nhỏ hơn thân bài một chút (11,5pt; mục 8.2 của tài liệu hướng dẫn)
 \AtBeginEnvironment{tabular}{\small}
 
 \usepackage[hidelinks,unicode]{hyperref}
+\urlstyle{same}
 
 % Ghi chú cho bản nháp: chỗ sinh viên cần tự điền hoặc tự kiểm tra lại
 \newcommand{\todo}[1]{\textcolor{red}{[CẦN BỔ SUNG: #1]}}
@@ -86,15 +119,15 @@
 
 \begin{document}
 
-\input{content/cover}
+{\input{content/cover}}
 \clearpage
-\input{content/cover2}
+{\input{content/cover2}}
 \clearpage
-\input{content/loi_cam_on}
+{\input{content/loi_cam_on}}
 \clearpage
-\input{content/tom_tat}
+{\input{content/tom_tat}}
 \clearpage
-\input{content/loi_cam_doan}
+{\input{content/loi_cam_doan}}
 \clearpage
 
 \pagenumbering{roman}
@@ -105,6 +138,7 @@
 \clearpage
 
 \pagestyle{fancy}
+\normalsize
 \pagenumbering{arabic}
 \setcounter{page}{1}
 \input{content/chuong1}
@@ -121,8 +155,8 @@
 \clearpage
 
 \addcontentsline{toc}{chapter}{Tài liệu tham khảo}
-% unsrt: đánh số theo thứ tự xuất hiện lần đầu (mục 8.3 của tài liệu hướng dẫn)
-\bibliographystyle{unsrt}
+% plain: xếp theo ABC họ tác giả (Quy định thực hiện KLTN, Phụ lục 07)
+\bibliographystyle{plain}
 \bibliography{refs}
 
 \appendix

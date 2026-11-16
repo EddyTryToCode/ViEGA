@@ -1,286 +1,147 @@
-\chapter{Tác tử ViEGA tự đánh giá độ tin cậy bằng tín hiệu nội tại}
+\chapter{Tác tử tự đánh giá độ tin cậy và bộ chuẩn đánh giá}
 \label{chap:viega}
 
-Chương này mô tả tác tử ViEGA, dùng để trả lời RQ3. Tác tử để mô hình mở trả lời trước, ước lượng rủi ro của câu trả lời đó, rồi quyết định giữ lại hay chuyển câu hỏi sang mô hình mạnh hơn. Khung dự đoán có chọn lọc, thuật toán SGR, các tín hiệu độ tin cậy và ý tưởng bộ dò tuyến tính đều kế thừa từ các công trình ở Chương~\ref{chap:background}. Phần tôi xây dựng là cách đọc trạng thái ẩn ở nhiều vị trí trong chuỗi suy nghĩ của một VLM, phép so sánh có đăng ký trước giữa bộ dò và các tín hiệu khác, hai chế độ ra quyết định, và các phiên bản tác tử học từ kinh nghiệm. Bản cuối \KeHoach{} (Mục~\ref{sec:agent-final}) là một tác tử đầy đủ: nó tự đánh giá độ tin cậy trước khi nghĩ, lập kế hoạch ngân sách suy nghĩ cho từng câu dựa trên bộ nhớ các ca đã chấm, gọi công cụ, tự kiểm sau khi trả lời và ghi lại lý do của mọi quyết định.
+Chẩn đoán ở Mục~\ref{sec:res-rq1} cho thấy lỗi của mô hình không sửa được ngay lúc suy luận, chỉ xử lý được khi có nguồn bên ngoài. Vì vậy, việc cần làm là biết \emph{câu nào} không đáng tin để gọi nguồn ngoài, từ chối, hoặc bớt tính toán cho câu đó. Chương này mô tả tác tử làm việc đó và bộ chuẩn dùng để đánh giá nó. Phần kế thừa gồm các tín hiệu độ tin cậy đã công bố (Mục~\ref{sec:uq}) và các cách đặt ngưỡng có bảo đảm (Mục~\ref{sec:selective}). Phần của khóa luận là cách ghép chúng thành một tác tử cho VLM có suy nghĩ dài, luật chọn lớp đặt trước, và một bộ chuẩn chia theo đề để mọi phương pháp được so trên cùng các câu.
 
-\section{Định nghĩa bài toán}
+\section{Bài toán và kiến trúc tác tử}
 \label{sec:viega-problem}
+\label{sec:arch}
 
-Có hai mô hình: mô hình mở $f$ (Qwen3-VL-8B-Thinking) chạy trên máy tự triển khai với chi phí biên gần bằng không, và mô hình mạnh $g$ (Gemini Flash) tính tiền theo lượt gọi. Với mỗi câu hỏi $x$, tác tử tính điểm rủi ro $r(x)$ từ thông tin của $f$, rồi chọn một trong hai hành động: \textsc{Giữ} (trả lời $f(x)$) hoặc \textsc{Chuyển} (trả lời $g(x)$). Độ chính xác của tác tử với ngưỡng $\tau$ là
-\begin{equation}
-\mathrm{Acc}(\tau) = \frac{1}{n}\sum_{i=1}^n \Big( \mathbb{1}[r_i \le \tau]\,\mathbb{1}[f(x_i) = y_i] + \mathbb{1}[r_i > \tau]\,\mathbb{1}[g(x_i) = y_i] \Big),
-\end{equation}
-còn chi phí tỉ lệ với số câu bị chuyển $1 - \phi(\tau)$. Tác tử chạy ở một trong hai chế độ. Ở \emph{chế độ ngân sách}, người dùng cho trước tỉ lệ chuyển tối đa $b$, ví dụ 20\%, và tác tử chuyển $b$ câu có rủi ro cao nhất. Ở \emph{chế độ bảo đảm}, người dùng cho trước mục tiêu sai số $r^*$ trên các câu được giữ; tác tử chọn $\tau$ bằng SGR (Mục~\ref{sec:selective}) trên một tập hiệu chỉnh có nhãn, sao cho với xác suất ít nhất $1 - \delta$ sai số này không vượt $r^*$. Cả hai chế độ đều cần một điểm rủi ro xếp câu sai lên trước câu đúng, nên AUROC là thước đo chính khi so các tín hiệu.
+Tác tử nhận một câu hỏi $x$ và không biết đáp án chuẩn. Nó chỉ thấy những gì có được lúc chạy: trạng thái ẩn, các token đã sinh, câu trả lời của Qwen và, nếu muốn, câu trả lời của một mô hình bên ngoài có tính phí. Từ đó nó tính một xác suất sai $\hat p(x) \in [0, 1]$ cho nhãn $y(x)$ của Công thức~\eqref{eq:label}, rồi chọn hành động. Một xác suất sai tốt phải \emph{xếp hạng} được câu sai trên câu đúng (đo bằng AUROC, AURC) và \emph{khớp} tần suất sai thực tế (đo bằng ECE, NLL); các thước đo được định nghĩa ở Mục~\ref{sec:stats} và Mục~\ref{sec:bench}.
 
-Lấy ví dụ trên 200 câu VMMU giữ riêng, Qwen đúng 68\% và Gemini đúng 93,5\%. Nếu chọn ngẫu nhiên 20\% câu để chuyển, kỳ vọng độ chính xác chỉ tăng khoảng 5 điểm, vì phần lớn câu bị chuyển là câu Qwen đã làm đúng. Nếu điểm rủi ro xếp đúng các câu Qwen sai lên đầu, cùng tỉ lệ chuyển 20\% có thể sửa gần như toàn bộ số câu sai mà Gemini làm đúng.
-
-\section{Kiến trúc tác tử}
-\label{sec:viega-arch}
-
-Hình~\ref{fig:viega} mô tả luồng xử lý của ViEGA. Bộ dò \DoTruoc{} cho phép quyết định ngay sau khi mô hình đọc đề, trước khi sinh hàng nghìn token suy nghĩ. Câu nào bị chuyển ở bước này thì mô hình mở không phải suy nghĩ cho câu đó nữa.
-
-\begin{figure}[H]
-\centering
-\begin{tikzpicture}[node distance=0.55cm and 0.7cm, every node/.style={font=\small},
-  box/.style={draw, rounded corners, align=center, minimum height=0.9cm, text width=2.6cm, fill=gray!8},
-  dec/.style={draw, diamond, aspect=2.2, align=center, inner sep=1pt, fill=gray!15, font=\footnotesize},
-  arr/.style={-{Stealth[length=2.2mm]}, thick}, lab/.style={font=\footnotesize, fill=white, inner sep=1pt}]
-\node[box] (in) {Ảnh trang đề\\+ câu lệnh};
-\node[box, right=of in] (read) {Qwen đọc đề\\(prefill)};
-\node[dec, right=of read] (d1) {rủi ro trước\\$> \tau_{\text{trước}}$?};
-\node[box, right=1.2cm of d1] (esc) {\textsc{Chuyển}\\sang Gemini};
-\node[box, below=1.1cm of d1] (think) {Qwen suy nghĩ\\và trả lời};
-\node[dec, right=1.2cm of think] (d2) {rủi ro sau\\$> \tau$?};
-\node[box, below=0.9cm of d2] (keep) {\textsc{Giữ}\\đáp án Qwen};
-\node[box, below=0.9cm of think] (mem) {Bộ nhớ kinh nghiệm (\VTuHoc{})};
-\draw[arr] (in) -- (read);
-\draw[arr] (read) -- (d1);
-\draw[arr] (d1) -- node[lab, above]{có} (esc);
-\draw[arr] (d1) -- node[lab, right]{không} (think);
-\draw[arr] (think) -- (d2);
-\draw[arr] (d2) -- node[lab, right]{có} (esc);
-\draw[arr] (d2) -- node[lab, right]{không} (keep);
-\draw[arr, dashed] (esc.east) -- ++(0.5,0) |- ($(keep.south)+(0,-0.5)$) -| (mem.south);
-\draw[arr, dashed] (mem) -- (think);
-\end{tikzpicture}
-\caption{Luồng quyết định của tác tử ViEGA. Đường nét đứt chỉ có ở phiên bản \VTuHoc{}: mỗi lần chuyển, tác tử ghi lại việc đáp án Qwen có khớp với Gemini không và dùng các kinh nghiệm này để cập nhật bộ ước lượng rủi ro.}
-\label{fig:viega}
-\end{figure}
-
-\section{Các tín hiệu độ tin cậy được so sánh}
-\label{sec:signals}
-
-Bảng~\ref{tab:signals} liệt kê các tín hiệu được so sánh trên cùng một tập câu. Mọi tín hiệu chỉ dùng thông tin có được lúc suy luận.
-
-\begin{table}[H]
-\centering
-\caption{Các tín hiệu độ tin cậy được so sánh}
-\label{tab:signals}
-\begin{tabular}{p{2.6cm}p{7.4cm}p{4.4cm}}
-\toprule
-\textbf{Nhóm} & \textbf{Tín hiệu} & \textbf{Chi phí thêm} \\
-\midrule
-Hộp đen & Độ dài suy nghĩ; tự báo tin cậy 0--100~\cite{tian2023just}; P(True)~\cite{kadavath2022language} & Không / 1 lượt ngắn \\
-Xác suất & $\pafter$, $\pdirect$ (Công thức~\ref{eq:pafter}); entropy đáp án khi không suy nghĩ & 1 lượt đọc, không sinh \\
-Thị giác & Điểm thông tin ảnh: chênh entropy đáp án giữa ảnh trắng và ảnh thật (bản rút gọn của VAUQ~\cite{park2026vauq}) & 2 lượt đọc \\
-Chuỗi token & DeepConf: trung bình, đuôi, 10\% nhóm thấp nhất, nhóm thấp nhất~\cite{fu2025deep}; NLL và entropy trung bình~\cite{malinin2021uncertainty} & Đọc lại chuỗi suy nghĩ \\
-Nhiều lời giải & Mức bất đồng và entropy đáp án giữa 5 lời giải~\cite{wang2022selfconsistency} & $\times$5 lượt sinh \\
-Nội tại & Bộ dò tuyến tính tại 5 vị trí (Mục~\ref{sec:probe}) & 1 lượt đọc \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Tín hiệu $\pafter$ được tính bằng cách đưa lại cho mô hình ảnh, câu hỏi, chuỗi suy nghĩ của chính nó và phần mở đầu ``\texttt{Đáp án: \{}''. Sau đó, tôi đọc xác suất của chữ cái mà mô hình đã chọn. Tín hiệu $\pdirect$ làm tương tự nhưng chèn một chuỗi suy nghĩ rỗng, để đo độ tin cậy khi mô hình chưa suy luận. Phiên bản Thinking bỏ qua tùy chọn tắt suy nghĩ của mẫu hội thoại; tôi chỉ phát hiện điều này sau một lần thử sai, và cách làm đúng là điền sẵn cặp thẻ \texttt{<think></think>} rỗng.
-
-\section{Bộ dò trạng thái ẩn}
-\label{sec:probe}
-
-Mô hình sinh lời giải bằng llama.cpp với trọng số lượng tử hóa 4 bit, nên không đọc được trạng thái ẩn trong lúc sinh. Tôi cho phiên bản gốc bf16 của mô hình (thư viện Hugging Face Transformers) \emph{đọc lại} đúng chuỗi mà nó đã sinh, gồm ảnh, câu lệnh, chuỗi suy nghĩ và phần mở đầu ``\texttt{Đáp án: \{}''. Việc đọc lại chỉ cần một lượt tính xuôi, không sinh token mới. Tôi lấy vectơ trạng thái ẩn tại 8 lớp (6, 12, \dots, 36) và 5 vị trí. Vị trí \emph{trước} là token cuối của câu lệnh, ngay trước khi suy nghĩ; bộ dò ở đây gọi là \DoTruoc{}. Ba vị trí giữa nằm ở 25\%, 50\% và 75\% chuỗi suy nghĩ; bộ dò ở mốc 50\% gọi là \DoGiua{}. Vị trí \emph{sau} là ngay trước chữ cái đáp án, tức sau khi đã suy nghĩ xong; bộ dò ở đây gọi là \DoSau{}. Hai tên \DoTruoc{} và \DoSau{} được đặt song song với $\pdirect$ và $\pafter$ ở Mục~\ref{sec:signals}: mỗi bộ dò được so với tín hiệu xác suất có ở cùng thời điểm. Để chắc rằng việc đọc lại khớp với lần sinh, tôi đặt một cổng kiểm tra cho từng câu: chữ cái có xác suất cao nhất ở vị trí \emph{sau} phải trùng với đáp án đã sinh, và số token của câu lệnh phải lệch không quá 2\% so với llama.cpp.
-
-Hình~\ref{fig:probe-build} tóm tắt cách dựng bộ dò.
-
-\begin{figure}[H]
-\centering
-\begin{tikzpicture}[node distance=0.45cm and 0.45cm, every node/.style={font=\small},
-  box/.style={draw, rounded corners, align=center, minimum height=1cm, text width=3.1cm, fill=gray!8},
-  arr/.style={-{Stealth[length=2.2mm]}, thick}]
-\node[box] (gen) {\textbf{1. Sinh lời giải}\\llama.cpp, 4 bit\\ảnh + câu lệnh $\to$ suy nghĩ $\to$ đáp án};
-\node[box, right=of gen] (read) {\textbf{2. Đọc lại}\\bản bf16 đọc đúng chuỗi đã sinh (1 lượt tính xuôi)};
-\node[box, right=of read] (vec) {\textbf{3. Lấy vectơ}\\8 lớp $\times$ 5 vị trí\\mỗi vectơ $d = 4096$};
-\node[box, below=0.8cm of vec] (std) {\textbf{4. Chuẩn hóa}\\trừ trung bình, chia độ lệch chuẩn từng chiều};
-\node[box, left=of std] (lr) {\textbf{5. Hồi quy logistic}\\nhãn ``Qwen sai''\\điều chuẩn L2 mạnh};
-\node[box, left=of lr] (out) {\textbf{6. Điểm rủi ro}\\$r(x) \in [0,1]$\\một tích vô hướng};
-\draw[arr] (gen) -- (read); \draw[arr] (read) -- (vec); \draw[arr] (vec) -- (std);
-\draw[arr] (std) -- (lr); \draw[arr] (lr) -- (out);
-\end{tikzpicture}
-\caption{Các bước dựng bộ dò. Bước 2 cần thiết vì phần mềm sinh lời giải không trả ra trạng thái ẩn. Lớp và hệ số điều chuẩn được chọn bằng kiểm định chéo 5 phần trên tập học.}
-\label{fig:probe-build}
-\end{figure}
-
-Với mỗi vị trí, bộ dò là hồi quy logistic có chuẩn hóa và điều chuẩn L2 (Công thức~\ref{eq:probe}), với nhãn là ``đáp án sai''. Lớp $\ell$ và hệ số $C \in \{10^{-4}, \dots, 1\}$ được chọn bằng kiểm định chéo 5 phần trên tập học, theo AUROC. Tập học chính gồm 1.160 câu: 400 câu MMMU-Pro dùng để thử, 210 câu tập \TapPT{} và 550 câu tập \TapCN{} của VMMU. Tập học không bao giờ chứa câu của tập kiểm tra. Kiểm định chéo chọn lớp 28 cho \DoTruoc{} và lớp 16 cho \DoSau{}, cả hai với $C = 10^{-3}$, tức điều chuẩn rất mạnh so với số chiều 4.096.
-
-Các lựa chọn thiết kế bám theo khuyến nghị của các công trình về bộ dò ở Mục~\ref{sec:uq}. Bộ dò là tuyến tính và được điều chuẩn mạnh để nó không tự học tác vụ~\cite{hewitt2019designing}. Thay cho tác vụ đối chứng, tôi so \DoTruoc{} với một bộ ước lượng chỉ dùng độ dài câu lệnh và môn học: nếu bộ dò chỉ học lại những đặc điểm bề mặt này thì hai bên sẽ ngang nhau. Bộ dò chỉ được dùng để \emph{dự báo}; khóa luận không kết luận rằng mô hình dùng thông tin này khi trả lời~\cite{belinkov2022probing}.
-
-Để xem bộ dò có dùng được khi không có đáp án đúng hay không, tôi huấn luyện thêm một bộ dò \DoSau{} với nhãn giả ``$\pafter$ thấp hơn trung vị'', theo ý tưởng của SEP~\cite{kossen2024semantic}.
-
-Khi đã có trạng thái ẩn, việc tính điểm rủi ro chỉ là một tích vô hướng $O(d)$ với $d = 4096$. Chi phí chính là lượt đọc lại. Với \DoTruoc{}, lượt đọc này trùng với bước đọc đề mà mô hình vẫn phải làm, nên gần như không tốn thêm.
-
-\section{Các phiên bản của tác tử}
-\label{sec:versions}
-
-Tác tử được xây dựng dần qua sáu phiên bản. Tên mỗi phiên bản cho biết nó dựa vào đâu để đánh giá rủi ro: một luật, một bộ học có nhãn, kinh nghiệm tự thu thập, bộ dò trạng thái ẩn, bộ dò kết hợp hạn token, hoặc kế hoạch lập từ bộ nhớ. Bốn phiên bản đầu được mô tả dưới đây, hai phiên bản cuối ở Mục~\ref{sec:hybrid} và Mục~\ref{sec:agent-final}. Phiên bản nào cũng được đóng băng trước khi chấm trên tập kiểm tra.
-
-Phiên bản \VLuat{} là một luật: chuyển câu khi mô hình cạn ngân sách suy nghĩ. Luật này được rút ra từ phân tích trên tập \TapPT{} và không có tham số học.
-
-Phiên bản \VNhan{} là hồi quy logistic trên các tín hiệu hộp đen có sẵn lúc suy luận: logarit số token suy nghĩ, cờ cạn ngân sách, logarit độ dài câu lệnh, logarit độ dài đầu ra, cờ đáp án dạng số và môn học. \VNhan{} học trên VMMU (trừ tập \TapKT{} và các câu có đáp án sai), có dùng đáp án đúng.
-
-Phiên bản \VTuHoc{} học từ kinh nghiệm mà không cần đáp án đúng. Các câu đến lần lượt theo dòng. Với mỗi câu, tác tử quyết định \emph{trước}, rồi mới học. Mỗi lần chuyển sang Gemini, tác tử ghi vào bộ nhớ kinh nghiệm các tín hiệu của câu, quyết định, đáp án của hai mô hình và việc hai đáp án có khớp nhau không. Nhãn ``không khớp với Gemini'' được dùng thay cho nhãn ``sai''. Cứ sau 100 câu, tác tử học lại bộ ước lượng rủi ro trên 500 kinh nghiệm gần nhất. Tác tử cũng chuyển ngẫu nhiên 5\% số câu để thăm dò, tránh trường hợp chỉ học từ những câu nó đã chọn chuyển.
-
-Phiên bản \VDo{} dùng bộ dò trạng thái ẩn (Mục~\ref{sec:probe}) làm điểm rủi ro: \DoTruoc{} để quyết định sớm, hoặc \DoSau{} để quyết định sau khi mô hình đã trả lời.
-
-\section{Phiên bản \KetHop{}: dự báo lời giải không hội tụ trước khi nghĩ}
-\label{sec:hybrid}
-
-Phân tích ở Chương~\ref{chap:experiments} cho thấy hai điều dẫn tới phiên bản cuối. Thứ nhất, các can thiệp ngay trong mô hình chỉ có lợi khi đã biết trước câu nào sai; khi phải áp lên câu mới, chúng sửa được bao nhiêu câu thì làm hỏng bấy nhiêu. Hành động duy nhất có lợi ròng rõ ràng là chuyển câu sang một mô hình mạnh hơn. Thứ hai, khoảng một phần tư số câu dùng hết ngân sách 12.000 token, và những câu này chiếm phần lớn tổng token suy nghĩ trong khi chỉ đúng khoảng 30\%.
-
-Tôi gọi một lời giải là \emph{không hội tụ} nếu nó dùng từ 11.900 token trở lên, tức chạm ngân sách. Với giải mã tham lam, đó là vòng lặp nguyên văn; với giải mã lấy mẫu, đó chủ yếu là kiểm tra đi kiểm tra lại mà không chốt được (Mục~\ref{sec:res-runaway}). Bộ dò không hội tụ có cùng dạng với Công thức~\ref{eq:probe}, đọc trạng thái ẩn ở token cuối của đề, trước khi mô hình sinh token suy nghĩ đầu tiên. Bộ dò học trên 1.251 câu (400 câu MMMU-Pro dùng để thử và các tập VMMU \TapPT{}, \TapCN{}, \TapCS{}) với nhãn không hội tụ của lời giải tham lam. Lớp được chọn bằng kiểm định chéo 5 phần, và $C = 10^{-3}$.
-
-Đối chứng là \HanToken{}($X$): mô hình nghĩ tối đa $X$ token; câu chưa xong thì dừng và chuyển sang Gemini, tính đủ $X$ token đã dùng. Tác tử \KetHop{}($X$) thêm một bước trước đó: đọc đề, chuyển ngay sang Gemini $10\%$ câu có điểm không hội tụ cao nhất mà không nghĩ token nào, rồi áp \HanToken{}($X$) cho các câu còn lại. Để so công bằng, \HanToken{} được đặt ngưỡng $X'$ sao cho số lượt gọi Gemini đúng bằng của \KetHop{}($X$). Ngưỡng $X'$ được chọn ngay trên dữ liệu kiểm tra, tức có lợi cho phía đối chứng. Như vậy, mọi khác biệt về token đến từ chỗ \KetHop{} không phải đốt $X'$ token cho những câu nó đã nhận ra sẽ không hội tụ.
-
-\section{Bản cuối \KeHoach{}: tác tử tự đánh giá, lập kế hoạch và gọi công cụ}
-\label{sec:agent-final}
-
-\KetHop{} còn hai hằng số do tôi đặt sau khi thăm dò: chuyển 10\% câu và hạn 6.000 token. Nó cũng đối xử với mọi câu còn lại như nhau. Bản cuối \KeHoach{} bỏ cả hai hằng số. Thay vào đó, với từng câu, tác tử tự quyết định có nghĩ hay không và được nghĩ bao lâu, dựa trên độ tin cậy nó tự đánh giá được và trên những gì đã xảy ra với các câu tương tự trước đây. Theo cách phân loại của Russell và Norvig~\cite{russell2021aima}, đây là một \emph{tác tử dựa trên độ hữu ích có khả năng học}: nó cảm nhận môi trường qua cảm biến, hành động qua công cụ, chọn hành động có độ hữu ích kỳ vọng cao nhất, và dựa vào kinh nghiệm đã tích lũy. Bảng~\ref{tab:agent-parts} liệt kê các thành phần, Hình~\ref{fig:agent-loop} là vòng lặp cho một câu hỏi.
-
-\begin{table}[H]
-\centering
-\caption{Các thành phần của tác tử \KeHoach{}}
-\label{tab:agent-parts}
-\small
-\begin{tabular}{p{2.6cm}p{11.6cm}}
-\toprule
-\textbf{Thành phần} & \textbf{Trong \KeHoach{}} \\
-\midrule
-Môi trường & Một câu hỏi thi dạng ảnh trang đề kèm câu lệnh; đáp án đúng không được biết \\
-Cảm biến & (1) Qwen đọc đề một lượt; hai bộ dò trên trạng thái ẩn của token cuối của đề cho $r_{\text{lặp}}$ (rủi ro lời giải không hội tụ) và $r_{\text{sai}}$ (rủi ro đáp án sai). (2) Bộ đếm token khi Qwen đang nghĩ. (3) Bộ tự kiểm sau khi Qwen trả lời \\
-Hành động, công cụ & \textsc{Suy nghĩ}($b$): Qwen chạy cục bộ nghĩ tối đa $b$ token, $b \in \{1.000, 2.000, \dots, 12.000\}$; \textsc{Hỏi Gemini}: gọi mô hình mạnh bên ngoài; \textsc{Giữ}: nộp đáp án của Qwen \\
-Mục tiêu & Tối đa hóa $U = V \cdot \mathbb{1}[\text{đúng}] - (\text{số token suy nghĩ}) - R \cdot \mathbb{1}[\text{gọi Gemini}]$ \\
-Bộ nhớ & 1.496 lời giải lấy mẫu đã chấm (E9, E10, E11), mỗi lời giải lưu $(r_{\text{lặp}}, r_{\text{sai}})$, số token, Qwen đúng hay sai, Gemini đúng hay sai \\
-Nhật ký & Mỗi bước được ghi kèm thời điểm: điểm tự đánh giá, độ hữu ích kỳ vọng của từng hành động, dự báo của tác tử về độ chính xác, token và khả năng gọi ngoài, tự chẩn đoán, kết quả từng công cụ \\
-\bottomrule
-\end{tabular}
-\end{table}
+Hình~\ref{fig:arch} là kiến trúc tác tử. Tác tử tự đánh giá ở hai thời điểm. \emph{Trước khi nghĩ}, khi Qwen vừa đọc xong đề, một bộ dò đọc trạng thái ẩn ở token cuối của đề. Tín hiệu này không tốn thêm gì và dùng để quyết định có nên để Qwen nghĩ không, và nghĩ bao lâu. \emph{Sau khi trả lời}, năm công cụ đọc lời giải và trạng thái lúc chốt đáp án; một bộ gộp đưa điểm của chúng về một xác suất sai, dùng để quyết định giữ câu trả lời, gửi cho nguồn ngoài kiểm tra, hay từ chối.
 
 \begin{figure}[H]
 \centering
 \resizebox{\linewidth}{!}{%
-\begin{tikzpicture}[node distance=0.5cm and 0.45cm, every node/.style={font=\small},
-  box/.style={draw, rounded corners, align=center, minimum height=0.9cm, text width=2.7cm, fill=gray!8},
-  dec/.style={draw, diamond, aspect=2.2, align=center, inner sep=1pt, fill=gray!15, font=\footnotesize},
-  arr/.style={-{Stealth[length=2.2mm]}, thick}, lab/.style={font=\footnotesize, fill=white, inner sep=1pt}]
-\node[box, text width=2.1cm] (in) {Ảnh trang đề\\+ câu lệnh};
-\node[box, right=of in] (sense) {\textbf{1. Tự đánh giá}\\Qwen đọc đề;\\$r_{\text{lặp}}, r_{\text{sai}}$};
-\node[box, right=of sense] (plan) {\textbf{2. Lập kế hoạch}\\200 ca gần nhất\\$\to b^*$};
-\node[box, above=0.5cm of plan, text width=2.4cm] (mem) {Bộ nhớ: 1.496 ca};
-\node[dec, right=0.6cm of plan] (d0) {$b^* = 0$?};
-\node[box, right=0.9cm of d0, fill=gray!20, text width=2.1cm] (gem) {\textsc{Hỏi Gemini}};
-\node[box, below=1.1cm of d0] (think) {\textbf{3. Suy nghĩ}($b^*$)\\Qwen, đếm token};
-\node[dec, left=0.6cm of think] (d1) {xong trước\\$b^*$?};
-\node[box, left=0.6cm of d1] (check) {\textbf{4. Tự kiểm}\\$V\hat p_{\text{đúng}} \ge V\hat p_{\text{G}} - R$?};
-\node[box, left=0.6cm of check, fill=gray!20, text width=2.1cm] (keep) {\textsc{Giữ}\\đáp án Qwen};
-\draw[arr] (in) -- (sense);
-\draw[arr] (sense) -- (plan);
-\draw[arr, dashed] (mem) -- (plan);
-\draw[arr] (plan) -- (d0);
-\draw[arr] (d0) -- node[lab, above]{có} (gem);
-\draw[arr] (d0) -- node[lab, right]{không} (think);
-\draw[arr] (think) -- (d1);
-\draw[arr] (d1) -- node[lab, above]{có} (check);
-\draw[arr] (check) -- node[lab, above]{có} (keep);
-\draw[arr] (d1.south) -- ++(0,-0.45) -| node[lab, pos=0.3, below]{không: dừng ở $b^*$} ([xshift=3mm]gem.south);
-\draw[arr] (check.south) -- ++(0,-0.95) -| node[lab, pos=0.15, below]{không} ([xshift=-3mm]gem.south);
+\begin{tikzpicture}[font=\small,
+  box/.style={draw, rounded corners, align=center, inner sep=3pt, minimum height=0.9cm, fill=gray!8},
+  sen/.style={draw, rounded corners, align=left, inner sep=3pt, text width=4.1cm, fill=gray!3, font=\footnotesize},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[box] (img) at (0,0) {Ảnh trang đề\\+ câu lệnh};
+\node[box, right=0.6cm of img] (read) {Qwen đọc đề};
+\node[box, right=0.6cm of read] (think) {Qwen nghĩ\\(trung vị $\approx$2.000 token)};
+\node[box, right=0.6cm of think] (ans) {Chốt\\``Đáp án: \{X\}''};
+\draw[arr] (img)--(read); \draw[arr] (read)--(think); \draw[arr] (think)--(ans);
+\node[sen, below=0.7cm of read, xshift=-1.2cm] (s1) {\textbf{\DoTruoc{}}: trạng thái lớp 24 ở token cuối của đề. Không tốn thêm.};
+\node[sen, below=0.7cm of think] (s2) {\textbf{Entropy token}, \textbf{chữ của lời giải}, \textbf{số token}: đọc từ lúc sinh. Không tốn thêm.};
+\node[sen, below=0.7cm of ans, xshift=1.6cm] (s3) {\textbf{\DoSau{}} (lớp 24 ở dấu ``\{''), \textbf{tự chấm} (hỏi lại ``đúng hay sai''): một lượt đọc lại.};
+\draw[arr, dashed] (read.south)--(s1.north); \draw[arr, dashed] (think.south)--(s2.north); \draw[arr, dashed] (ans.south)--(s3.north);
+\node[box, fill=gray!20, below=0.9cm of s1, text width=4.2cm] (bud) {\textbf{Trước khi nghĩ}: cấp ngân sách suy nghĩ hoặc chuyển ngay (\KeHoach{})};
+\node[box, fill=gray!20, below=2.2cm of s2, xshift=1.6cm, text width=5.2cm] (head) {\textbf{Bộ gộp}: hồi quy logistic trên điểm của các công cụ $\Rightarrow$ xác suất sai $\hat p$};
+\draw[arr, gray] (s1.south)--(bud.north);
+\draw[arr, gray] (s1.south east)--(head.north west); \draw[arr, gray] (s2.south)--(head.north); \draw[arr, gray] (s3.south)--(head.north east);
+\node[box, below=0.7cm of head, xshift=-4.3cm, text width=3.2cm] (d1) {\textbf{Giữ} câu trả lời\\nếu $\hat p$ thấp};
+\node[box, below=0.7cm of head, text width=3.6cm] (d2) {\textbf{Kiểm bằng nguồn ngoài}\\cho $k\%$ câu rủi ro nhất};
+\node[box, below=0.7cm of head, xshift=4.3cm, text width=3.2cm] (d3) {\textbf{Từ chối}\\theo mức sai cho phép};
+\foreach \d in {d1,d2,d3} \draw[arr] (head)--(\d);
 \end{tikzpicture}}
-\caption{Vòng lặp của tác tử \KeHoach{} cho một câu hỏi. Mọi bước đều ghi vào nhật ký. Với giá đã chọn ($R > V$), bước tự kiểm luôn giữ đáp án (Mục~\ref{sec:agent-prices})}
-\label{fig:agent-loop}
+\caption{Kiến trúc tác tử tự đánh giá độ tin cậy: tự đánh giá ở hai thời điểm, bộ gộp và các hành động}
+\label{fig:arch}
 \end{figure}
 
-\subsection{Lập kế hoạch từ bộ nhớ}
+Tác tử của khóa luận là một tác tử dựa trên độ hữu ích: nó cảm nhận câu hỏi qua các cảm biến (các công cụ tự đánh giá), ước lượng kết quả của từng hành động, rồi chọn hành động có lợi nhất trong ngân sách cho trước. Mô hình bên ngoài (Gemini Flash) chỉ là một \emph{công cụ được gọi}; phần tự đánh giá chỉ dùng tín hiệu của chính Qwen.
 
-Sau khi đọc đề, tác tử có điểm tự đánh giá $(r_{\text{lặp}}, r_{\text{sai}})$ của câu $x$. Nó tìm trong bộ nhớ $k = 200$ ca có điểm gần nhất, đo bằng khoảng cách Euclid giữa các logit đã chuẩn hóa. Gọi tập này là $N_k(x)$. Mỗi ca $j$ lưu số token $T_j$ mà lời giải đã dùng, $q_j$ (Qwen đúng) và $g_j$ (Gemini đúng). Độ hữu ích nếu ca $j$ được xử lý bằng hành động $a$ là
-\begin{align}
-u_j(\textsc{Hỏi Gemini}) &= V g_j - R, \\
-u_j(\textsc{Suy nghĩ}(b)) &= \mathbb{1}[T_j \le b]\,\big(s_j - T_j\big) + \mathbb{1}[T_j > b]\,\big(V g_j - R - b\big),
-\end{align}
-trong đó $s_j = V q_j$ nếu bước tự kiểm giữ đáp án và $s_j = V g_j - R$ nếu không. Tác tử chọn
-\begin{equation}
-b^* = \arg\max_{a} \frac{1}{k}\sum_{j \in N_k(x)} u_j(a),
-\label{eq:agent-plan}
-\end{equation}
-với $b^* = 0$ nghĩa là hỏi Gemini ngay mà không nghĩ. Ý tưởng cấp tính toán lúc suy luận theo độ khó của từng câu đã có ở Snell và cộng sự~\cite{snell2024scaling}. Điểm khác ở đây là độ khó được ước lượng từ trạng thái ẩn trước khi nghĩ, và tác tử có thêm lựa chọn nhờ một mô hình bên ngoài, có tính giá. Như vậy, câu có rủi ro không hội tụ thấp được nghĩ đến 12.000 token, câu rủi ro trung bình được cấp ngân sách vừa phải, còn câu mà các ca giống nó thường không hội tụ thì được chuyển ngay. Cũng từ $N_k(x)$, tác tử tự dự báo độ chính xác, số token và khả năng phải gọi ngoài của chính nó với hành động đã chọn. Dự báo này được ghi vào nhật ký và đối chiếu với thực tế ở Chương~\ref{chap:experiments}.
+\section{Các công cụ tự đánh giá và bộ gộp}
+\label{sec:versions}
+\label{sec:probe}
+\label{sec:head}
 
-Bước tự kiểm dùng một hồi quy logistic học trên các ca đã xong trong bộ nhớ, ước lượng $\hat p_{\text{đúng}}$ từ số token đã dùng, $r_{\text{lặp}}$ và $r_{\text{sai}}$. Tác tử giữ đáp án nếu $V \hat p_{\text{đúng}} \ge V \hat p_{\text{G}} - R$, với $\hat p_{\text{G}}$ là tỉ lệ Gemini đúng trong $N_k(x)$. Tác tử cũng ghi một dòng tự chẩn đoán: rủi ro nào trội hơn (không hội tụ hay sai) và nằm ở phân vị nào trong bộ nhớ.
-
-\subsection{Giá thay cho ngưỡng}
-\label{sec:agent-prices}
-
-Hai tham số còn lại là \emph{giá}, không phải ngưỡng kỹ thuật: $V$ là giá trị của một câu đúng và $R$ là giá của một lượt gọi ra ngoài, cả hai quy ra token suy nghĩ. Nếu chỉ tính tiền thì khó biện minh cho việc tự chạy Qwen: Gemini Flash đúng nhiều hơn, mỗi lượt chỉ tốn khoảng 0,005 USD (Mục~\ref{sec:res-runaway}) và trả lời nhanh hơn nhiều so với vài phút suy nghĩ của Qwen trên T4. Lý do dùng mô hình mở là quyền riêng tư của đề thi, khả năng chạy không cần mạng và hạn mức API. $R$ chính là cách quy những lý do này ra cùng đơn vị. Tôi chọn $(V, R)$ chỉ trên bộ nhớ, bằng một luật viết trước: đánh giá bỏ-một-ra trên lưới giá, giữ các cặp có tỉ lệ gọi Gemini trong khoảng $25\% \pm 2$ điểm và độ chính xác không thấp hơn \HanToken{} có cùng số lượt gọi, rồi lấy cặp ít token nhất. Luật này cho $V = 4.000$ và $R = 8.000$. Với $R > V$, bước tự kiểm không bao giờ chuyển câu (ngưỡng giữ âm). Bước này chỉ có tác dụng khi người vận hành coi trọng độ chính xác hơn, tức $V$ lớn so với $R$.
-
-\subsection{Các công cụ đã thử}
-\label{sec:agent-tools}
-
-Tác tử chỉ có hai công cụ là suy nghĩ cục bộ và hỏi Gemini. Đây là kết quả của việc đo, không phải do thiếu công cụ. Bảng~\ref{tab:agent-tools} tổng hợp các công cụ tôi đã thử ở Chương~\ref{chap:experiments}, đánh giá trong tình huống của tác tử, tức khi chưa biết câu nào sai.
+Bảng~\ref{tab:tools} liệt kê các công cụ. Mỗi công cụ được cài theo đúng bài gốc và cho một điểm rủi ro; điểm cao nghĩa là dễ sai. Số token là mốc rẻ nhất mà mọi phương pháp phải vượt.
 
 \begin{table}[H]
 \centering
-\caption{Các công cụ đã thử và giá trị đo được khi chưa biết câu nào sai}
-\label{tab:agent-tools}
-\small
-\begin{tabular}{p{3.3cm}p{8.0cm}p{2.6cm}}
+\caption{Các công cụ tự đánh giá của tác tử}
+\label{tab:tools}
+\begin{tabular}{L{3.3cm}L{5.3cm}L{3.3cm}L{2.3cm}}
 \toprule
-\textbf{Công cụ} & \textbf{Kết quả} & \textbf{Trong tác tử} \\
+\textbf{Công cụ} & \textbf{Cách tính} & \textbf{Ý tưởng từ} & \textbf{Chi phí thêm} \\
 \midrule
-\textsc{Suy nghĩ}($b$) & Qwen đúng 58--64\% khi nghĩ hết; câu không hội tụ chỉ đúng khoảng 30\% & Có, $b$ do tác tử chọn \\
-\textsc{Hỏi Gemini} & Gemini đúng 82\% (MMMU-Pro) và 93\% (VMMU Kiểm tra) & Có, với giá $R$ \\
-\NghiGapDoi{} & Không hơn \ChayLai{} trên câu sai (Mục~\ref{sec:res-interv}) & Không \\
-\TuMoTa{} & Áp cho mọi câu: sửa 17 / hỏng 26 câu (VMMU Kiểm tra), 77 / 89 (MMMU-Pro) & Không \\
-\MoTaThayAnh{} (máy viết) & Ròng $+18$ câu trên tập \TapPT{} nhưng $-2$ trên tập \TapKT{} & Không (không ổn định) \\
-\TuDocChu{}, \TuPhongTo{}, \KhungLL{}, \NhacChot{} & Không hơn \ChayLai{} trên 65 câu sai & Không \\
-\NhoCauGiong{} & Không hơn \NhoNgauNhien{} & Không \\
-Trả lời ngay, không nghĩ & 46,5\% so với 68,0\% khi nghĩ (VMMU Kiểm tra) & Không \\
-Can thiệp chỉ trên câu bộ dò cho là rủi ro & Thay đổi độ chính xác từ $-3$ đến $+0{,}5$ điểm & Không \\
+Số token & $\log(1 + \text{số token suy nghĩ})$ & Mốc đơn giản & Không \\
+Entropy kiểu DeepConf & Độ tự tin theo cửa sổ trượt trên log-xác suất các token & DeepConf~\cite{fu2025deep} & Không \\
+Chữ của lời giải & Hồi quy logistic trên tần suất từ (TF-IDF) của 6.000 ký tự cuối đoạn suy nghĩ & Dấu hiệu do dự, lặp lại & Không \\
+\DoTruoc{} & Bộ dò trên trạng thái lớp 24, ở token cuối của đề & \cite{lugoloobi2026llms,zeng2026relope} & Không \\
+\DoSau{} & Bộ dò trên trạng thái lớp 24, ở dấu ``\{'' của đáp án & \cite{azaria2023internal} & Một lượt đọc lại \\
+Tự chấm & Hỏi lại ``đáp án trên đúng hay sai'', đọc xác suất ``đúng'' & P(True)~\cite{kadavath2022language} & Một lượt đọc lại \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Hiệu chỉnh cảm biến}
+\textbf{Lượt đọc lại.} Lời giải được sinh bằng bản nén 4-bit (Q4\_K\_M) của Qwen trên llama.cpp. \DoSau{} và tự chấm cần một \emph{lượt đọc lại}: lời giải đã sinh được đưa lại vào Qwen bản đầy đủ để lấy trạng thái ở dấu ``\{'' và xác suất của câu hỏi tự chấm. Một lượt đọc lại rẻ hơn nhiều so với một lần giải, vì không phải sinh token mới. Các công cụ đã thử nhưng bị loại được trình bày ở Mục~\ref{sec:res-external}.
 
-Bộ nhớ được xây từ điểm của trạng thái fp16, nhưng khi chạy thật, trạng thái được đọc từ bản lượng tử hóa 4-bit NF4. Điểm của bản 4-bit giữ nguyên thứ hạng (tương quan logit 0,97 với $r_{\text{lặp}}$ và 0,95 với $r_{\text{sai}}$), nên AUROC không đổi (Mục~\ref{sec:res-quant}). Tuy vậy, điểm bị lệch đều xuống, khoảng $-0{,}35$ và $-0{,}93$ trên thang logit. Một tác tử dựa vào mức điểm tuyệt đối như \KeHoach{} vì thế sẽ coi câu dễ hơn thực tế. Ở lần chạy thử trên dữ liệu giả, nó dự báo độ chính xác MMMU-Pro 0,785 trong khi thực tế là 0,691. Tác tử chuẩn hóa điểm 4-bit về thang fp16 bằng trung bình và độ lệch chuẩn của logit trên 1.126 câu có cả hai loại trạng thái. Bước này chỉ dùng trạng thái, không dùng nhãn.
+\textbf{Bộ dò và cách chọn lớp.} Bộ dò là hồi quy logistic có điều chuẩn trên vectơ trạng thái đã chuẩn hóa (Công thức~\ref{eq:probe}), với $C = 10^{-3}$, và luôn được so với các đối chứng đơn giản: xáo trộn nhãn, tỉ lệ sai theo môn, và số token. Qwen có 36 lớp. Nếu chọn lớp theo điểm trên dữ liệu kiểm tra thì kết quả sẽ bị thổi phồng, nên lớp được chọn bằng một luật viết trước, chỉ dùng phần \PhanHoc{}:
+\begin{enumerate}[leftmargin=1.2cm]
+  \item Với mỗi ngôn ngữ (MMMU-Pro, VMMU), lấy tập các lớp không phân biệt được với lớp tốt nhất: hiệu AUROC so với lớp tốt nhất có cận trên 95\% không dưới 0.
+  \item Nếu lớp đã đăng ký từ trước nằm trong cả hai tập thì giữ; nếu không, lấy lớp chung có AUROC trung bình cao nhất.
+\end{enumerate}
 
-\subsection{Triển khai chạy thật}
-\label{sec:agent-deploy}
+\textbf{Bộ gộp.} Bộ gộp là một hồi quy logistic trên điểm của các công cụ:
+\begin{equation}
+\hat p(x) = \sigma\Big(\beta_0 + \sum_{k} \beta_k\, s_k(x)\Big).
+\label{eq:head}
+\end{equation}
+Để bộ gộp không học trên những điểm đã quá khớp, mỗi điểm $s_k$ trên dữ liệu học là \emph{điểm chéo}: chia dữ liệu học thành 5 phần theo đề, công cụ học trên 4 phần rồi chấm phần còn lại. Trên dữ liệu đánh giá, công cụ học trên toàn bộ dữ liệu học. Có hai bản: \emph{không đọc lại} (ba công cụ không tốn thêm và \DoTruoc{}) và \emph{một lượt đọc lại} (thêm \DoSau{} và tự chấm). Khi đã có câu trả lời của Gemini, bản \emph{có Gemini} thêm đặc trưng $g(x) = \mathbb{1}[\text{Gemini khác Qwen}]$.
 
-Tác tử chạy trên hai GPU T4 của Kaggle. GPU 1 chạy tiến trình cảm nhận: Qwen3-VL-8B-Thinking NF4 đọc đề theo thứ tự hàng đợi và ghi điểm tự đánh giá, trung vị 5 giây mỗi câu khi chạy thật. GPU 0 chạy llama.cpp với bản Q4\_K\_M để suy nghĩ. Ngân sách $b^*$ được truyền làm số token tối đa của yêu cầu, nên máy chủ dừng đúng ở $b^*$ token. Khi đã đọc hết hàng đợi, GPU 1 chuyển thành máy chủ suy nghĩ thứ hai. Công cụ Gemini trả về câu trả lời Gemini 3.8 Flash đã lưu cho đúng câu đó, kèm độ trễ đã ghi, để khóa API không phải gửi lên máy thuê. Cùng một mã \texttt{ViEGAAgent} chạy cả khi phát lại lẫn khi chạy thật. Trên máy chủ giả phát lại lời giải đã ghi, hai cách chạy cho quyết định trùng nhau ở 30/30 câu.
+\section{Ba hành động của tác tử}
+\label{sec:actions}
+\label{sec:budget}
+\label{sec:hybrid}
+\label{sec:route}
+\label{sec:guarantee}
 
-Lần chạy thật thứ hai bỏ cả bản 4-bit riêng lẫn bước hiệu chỉnh cảm biến. Tôi vá máy chủ llama.cpp (bản b11053) để nó trả về trạng thái các lớp 6--32 của token cuối của đề ngay trong lần đọc đề. Mỗi câu gồm hai yêu cầu tới cùng một máy chủ: yêu cầu đầu chỉ đọc đề và sinh 1 token, trả về trạng thái để tác tử tự đánh giá; yêu cầu sau là bước suy nghĩ với ngân sách $b^*$, dùng lại phần đề đã đọc trong bộ đệm của máy chủ nên không phải đọc lại. Bộ dò và bộ nhớ được học lại trên trạng thái gốc này của bản Q4\_K\_M, nên điểm tự đánh giá cùng thang với bộ nhớ và không cần hiệu chỉnh. Hai máy chủ chạy trên hai GPU L4 thuê theo giờ (Modal), truy cập bằng một mã ngẫu nhiên. Điều phối, bộ dò và lời gọi Gemini 3.8 Flash \emph{thật} chạy trên máy cục bộ, nên khóa API không rời máy. Để không câu nào được trả lời bởi một tác tử có bộ nhớ hoặc giá từng thấy câu đó, 1.126 câu của kiểm định cuối được chia đôi ngẫu nhiên trong từng bộ đề; mỗi nửa do một tác tử trả lời, với bộ nhớ không chứa lời giải nào của nửa ấy và giá chọn lại trên bộ nhớ đó.
+\textbf{Trước khi nghĩ: cấp ngân sách suy nghĩ.} Khoảng một phần tư lời giải của Qwen trên VMMU nghĩ tới trần 12.000 token mà không đi đến kết luận; các lời giải này chiếm phần lớn số token và chỉ đúng khoảng 30\%. Tôi gọi một lời giải là \emph{không hội tụ} khi nó dùng từ 11.900 token trở lên. Một bộ dò cùng dạng với \DoTruoc{}, học với nhãn không hội tụ, cho điểm $r_{\text{lặp}}$ ngay khi Qwen vừa đọc đề; một bộ dò thứ hai cho điểm sai $r_{\text{sai}}$. Đối chứng là \HanToken{}($X$): nghĩ tối đa $X$ token, chưa xong thì chuyển sang Gemini. \KetHop{}($X$) chuyển ngay 10\% câu có $r_{\text{lặp}}$ cao nhất rồi áp \HanToken{}($X$) cho phần còn lại. Bản cuối, \KeHoach{}, bỏ hai hằng số này. Với câu $x$, nó tìm $k = 200$ câu gần nhất trong bộ nhớ các lời giải đã chấm (theo cặp điểm $(r_{\text{lặp}}, r_{\text{sai}})$), rồi chọn ngân sách
+\begin{align}
+b^* &= \arg\max_{b \in \{0, 1.000, \dots, 12.000\}} \frac{1}{k}\sum_{j \in N_k(x)} u_j(b), \label{eq:agent-plan}\\
+u_j(b) &= \mathbb{1}[T_j \le b]\,(V q_j - T_j) + \mathbb{1}[T_j > b]\,(V g_j - R - b), \nonumber
+\end{align}
+trong đó $T_j$ là số token câu $j$ đã dùng, $q_j$ và $g_j$ cho biết Qwen và Gemini có đúng không, còn $V$ (giá trị một câu đúng) và $R$ (giá một lượt gọi ngoài) được quy ra token. $b^* = 0$ nghĩa là hỏi Gemini ngay. $(V, R)$ được chọn chỉ trên bộ nhớ, bằng một luật viết trước: giữ các cặp có tỉ lệ gọi Gemini $25\% \pm 2$ điểm và độ chính xác không thấp hơn \HanToken{} cùng số lượt gọi, rồi lấy cặp dùng ít token nhất. Ý tưởng cấp tính toán theo độ khó của từng câu đã có ở Snell và cộng sự~\cite{snell2024scaling}; điểm khác là độ khó được đọc từ trạng thái ẩn trước khi nghĩ, và tác tử có thêm lựa chọn gọi một mô hình ngoài có tính giá.
 
-\section{Tự thích nghi khi sang đề thi mới}
-\label{sec:adaptive}
+\textbf{Sau khi trả lời: gửi kiểm theo ngân sách.} Với ngân sách $k\%$, tác tử gửi $k\%$ câu rủi ro nhất cho Gemini và lấy câu trả lời của Gemini ở các câu đó. Phép thử chính đo \emph{độ tin cậy cuối}: ở câu được kiểm, xác suất sai lấy từ bộ gộp có Gemini; ở câu không kiểm, lấy từ bộ gộp chỉ dùng tín hiệu của Qwen. Chọn câu kiểm theo độ bất định (xác suất gần 0,5 nhất) được so với chọn ngẫu nhiên cùng số câu, bằng hiệu NLL: nếu độ tin cậy tự đánh giá có ích, kiểm đúng chỗ phải làm xác suất cuối khớp thực tế hơn kiểm ngẫu nhiên. Độ chính xác cuối khi chuyển $k\%$ câu rủi ro nhất được báo kèm.
 
-Một bộ dò học trên đề tiếng Việt có thể kém đi khi dùng trên đề tiếng Anh. Tôi mô phỏng tình huống tác tử nhận dần đáp án đúng của đề mới, ví dụ sau mỗi kỳ chấm, và tự học lại. Tôi hoán vị ngẫu nhiên 1.330 câu MMMU-Pro giữ riêng 50 lần. Trong mỗi hoán vị, 830 câu đầu là dòng câu có phản hồi và 500 câu cuối là tập đánh giá cố định. Với $n \in \{0, 25, 50, 100, 200, 400, 800\}$, tác tử học lại trên VMMU cộng $n$ câu đầu của dòng. Tôi so sánh ba phiên bản: tác tử đóng băng ($n = 0$), tác tử chỉ học trên đề mới và tín hiệu $\pafter$ không học. Ở chế độ bảo đảm, ngưỡng được hiệu chỉnh lại trên chính $n$ câu đã có nhãn.
+\textbf{Sau khi trả lời: từ chối có bảo đảm mức sai.} Cho một mức sai cho phép $\alpha$, tác tử chỉ trả lời các câu có $\hat p \le \tau$ và từ chối phần còn lại. Ngưỡng $\tau$ được chọn trên một tập hiệu chỉnh có nhãn: đó là ngưỡng lớn nhất mà cận trên Clopper--Pearson~\cite{clopper1934use} 95\% của tỉ lệ sai trong các câu được giữ không vượt $\alpha$ (cần ít nhất 30 câu được giữ), theo tinh thần của SGR~\cite{geifman2017selective}. Bảo đảm này chỉ đúng khi tập hiệu chỉnh và câu mới cùng phân bố. Khi gặp một bộ đề mới, có hai cách. Cách thứ nhất là \emph{kiểm toán}: chấm tay $m$ câu ngẫu nhiên của bộ đề mới rồi đặt lại ngưỡng trên chính $m$ câu đó. Cách thứ hai là \emph{kiểm toán nhờ dự đoán} (PPI~\cite{angelopoulos2023ppi}): dùng $f_i = \mathbb{1}[\text{Gemini khác Qwen}]$ làm nhãn thay thế trên mọi câu, rồi sửa lệch bằng $m$ câu chấm tay. Với tập câu được giữ $K(\tau)$ và tập câu chấm tay $L$,
+\begin{align}
+\hat R(\tau) &= \frac{1}{|K|}\sum_{i \in K} f_i + \frac{1}{|K \cap L|}\sum_{j \in K \cap L} (y_j - f_j), \label{eq:ppi}\\
+\bar R(\tau) &= \hat R(\tau) + 1{,}645\sqrt{\frac{\widehat{\mathrm{Var}}(f)}{|K|} + \frac{\widehat{\mathrm{Var}}(y - f)}{|K \cap L|}}, \nonumber
+\end{align}
+và $\tau$ là ngưỡng lớn nhất có $\bar R(\tau) \le \alpha$. Khi Gemini thường đúng, phần dư $y - f$ dao động ít hơn nhiều so với $y$, nên cần ít nhãn người hơn. Đổi lại, cận trên chỉ đúng gần đúng, và phải có câu trả lời Gemini cho mọi câu.
 
-\section{Giao thức đăng ký trước và các giả thuyết}
+\textbf{Không có ngưỡng chỉnh tay.} Người dùng chỉ đặt mục tiêu (ngân sách gửi kiểm $k$, mức sai cho phép $\alpha$, giá trị $V$ và $R$). Mọi thứ còn lại (lớp, công cụ, ngưỡng) được chọn bằng các luật viết trước trên \PhanHoc{} và \PhanChon{}.
+
+\section{Bộ chuẩn đánh giá và giao thức đăng ký trước}
+\label{sec:bench}
 \label{sec:prereg}
 
-Các giả thuyết trong Bảng~\ref{tab:hypotheses} được ghi vào tệp kế hoạch trước khi chạy. Thời điểm commit của từng tệp kế hoạch được ghi trong kho mã. Các kế hoạch viết từ 20/10 trở đi (kiểm định trên VMMU chưa dùng và các họ từ \emph{Dừng} đến \emph{Chạy thật}) chỉ được commit sau khi chạy, nên với các họ này chỉ có thời điểm ghi tệp, nhật ký chạy và, ở lần chạy thật thứ hai, mã băm của tác tử đóng băng để đối chiếu. Tên giả thuyết cho biết họ của nó: \emph{Chính} là hai giả thuyết chính, \emph{Lặp} là phần lặp lại trên mô hình thứ hai, \emph{Phiếu} là so sánh với bỏ phiếu nhiều lời giải, \emph{Thích nghi} là phần thăm dò về tự thích nghi. Năm họ sau được đăng ký từ 22/10 đến 26/10, mỗi họ viết sau khi họ trước đã có kết quả: \emph{Dừng} là dừng sớm bằng tín hiệu giữa lời giải, \emph{Trước} là dự báo không hội tụ trước khi nghĩ, \emph{Mẫu} là giải mã lấy mẫu, \emph{Mới} là kiểm định cuối trên câu hỏi mới, và \emph{Lượng tử} là phép thử độ bền khi đọc trạng thái từ bản 4-bit. Họ cuối cùng, \emph{Chạy thật}, kiểm định tác tử \KeHoach{} khi chạy thật: lần 1 (Chạy thật-1--3) trên Kaggle, lần 2 (Chạy thật-4--6) với trạng thái đọc từ chính máy chủ suy nghĩ, Gemini gọi thật và chia đôi chéo; cả hai đăng ký ngày 26/10, lần 2 viết sau khi lần 1 đã có kết quả. Mỗi giả thuyết có tiêu chí đạt rõ ràng và được chấm đúng một lần. Kiểm định một phía dùng bootstrap ghép cặp, và các giả thuyết trong cùng một họ được hiệu chỉnh Holm.
+Các thí nghiệm ban đầu đo mỗi phương pháp trên một tập câu khác nhau, nên số liệu không so được với nhau. Từ ngày 01/11/2026, mọi phương pháp được làm lại trên \emph{một} bộ chuẩn (Bảng~\ref{tab:bench}).
 
 \begin{table}[H]
 \centering
-\caption{Các giả thuyết đăng ký trước}
-\label{tab:hypotheses}
-\begin{tabular}{p{2.2cm}p{7.9cm}p{4.4cm}}
+\caption{Bộ chuẩn đánh giá (khóa ngày 02/11/2026)}
+\label{tab:bench}
+\label{tab:datasets}
+\begin{tabular}{L{2.3cm}L{3.4cm}L{3.4cm}L{5.0cm}}
 \toprule
-\textbf{Tên} & \textbf{Phát biểu} & \textbf{Dữ liệu} \\
+\textbf{Phần} & \textbf{Tiếng Anh} & \textbf{Tiếng Việt} & \textbf{Dùng để} \\
 \midrule
-Chính-1 & AUROC của \DoSau{} lớn hơn của $\pafter$ & 1.330 câu MMMU-Pro, mô hình 8B \\
-Chính-2 & \DoTruoc{} đạt AUROC $\ge 0{,}62$ và lớn hơn $\pdirect$ & như trên \\
-Lặp-1, Lặp-2 & Lặp lại Chính-1, Chính-2 trên mô hình thứ hai & 400 câu MMMU-Pro, mô hình 4B \\
-Phiếu-1 & \DoSau{} không kém mức bất đồng của 5 lời giải (lề $-0{,}03$) & 120 câu MMMU-Pro \\
-Phiếu-2 & Bỏ phiếu 5 lời giải chính xác hơn giải một lần & như trên \\
-Thích nghi-1--3 & Tự thích nghi có ích ở $n = 200$; bắt kịp $\pafter$ với $n \le 400$; giữ bảo đảm khi lệch miền (thăm dò) & 50 hoán vị của 1.330 câu \\
-\midrule
-Dừng-1--3 & Trạng thái giữa lời giải (1.024 token) đoán không hội tụ tốt hơn hộp đen; dừng và chuyển ở 1.024 token chính xác hơn hộp đen; ép trả lời ở 2.048 token không kém đáp án cuối quá 5 điểm & 1.330 câu MMMU-Pro, 8B \\
-Trước-1--4 & Bộ dò trước khi nghĩ đoán không hội tụ tốt hơn hộp đen trên mô hình 4B, lời dặn tiếng Anh, lời giải lấy mẫu; chuyển sớm 25\% tiết kiệm token mà không kém quá 2 điểm & 400 / 610 / 490 câu \\
-Mẫu-1--2 & Như Trước-3 trên câu mới; chuyển sớm 25\% tiết kiệm token so với hộp đen & 240 câu MMMU-Pro mới \\
-Mới-1--3 & \KetHop{}(6.000) dùng ít token hơn \HanToken{} cùng lượt gọi và không kém quá 2 điểm; bộ dò đoán không hội tụ tốt hơn hộp đen trên MMMU-Pro và VMMU & 930 câu MMMU-Pro mới, 196 câu VMMU \\
-Lượng tử-1--3 & Bộ dò học trên fp16, áp lên trạng thái 4-bit NF4: không kém fp16 quá 0,03; hơn hộp đen 4-bit; \KetHop{} vẫn ít token hơn \HanToken{} & như Mới-1--3 \\
-Chạy thật-1--3 & \KeHoach{} chạy thật dùng ít token mỗi câu hơn \HanToken{} cùng lượt gọi, độ chính xác không kém quá 5 điểm; token và độ chính xác khi chạy thật khớp phát lại (trong $\pm 15\%$ và $\pm 0{,}05$) & 196 câu VMMU + 204 câu MMMU-Pro, lời giải mới \\
-Chạy thật-4--6 & Như Chạy thật-1--3, với trạng thái đọc từ chính máy chủ suy nghĩ, Gemini gọi thật (câu được chuyển chấm bằng câu trả lời thật), bộ nhớ và giá chia đôi chéo & 1.126 câu của kiểm định cuối, lời giải mới \\
+\PhanHoc{} & MMMU-Pro 930 & VMMU 436 (141 đề) & Học bộ dò, bộ gộp \\
+\PhanChon{} & MMMU-Pro 300 & VMMU 206 (85 đề) & Chọn lớp, công cụ, ngưỡng \\
+\PhanCham{} & EXAMS-V 500 & VMMU 417 (114 đề) & Chấm một lần \\
+ & MMMU-Pro 500 (phụ) & & So sánh thêm \\
+\TapDuTru{} & EXAMS-V 697 & & Kiểm định xác nhận \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\section{Phân tích, đánh giá phương pháp}
+\textbf{Dữ liệu.} VMMU có 2.548 câu thi Việt Nam thuộc bảy môn; MMMU-Pro bản \emph{vision} có 1.730 câu trình độ đại học; EXAMS-V có 1.197 câu tiếng Anh (Hóa, Lý, Sinh, Khoa học) chưa từng dùng trong lúc phát triển. Mọi câu EXAMS-V đều là ảnh chụp đề. 500 câu được chọn cho phần \PhanCham{} theo luật viết trước: lấy hết 175 câu có hình vẽ (đồ thị, sơ đồ, bảng), còn lại lấy các câu ảnh chỉ có chữ, chia đều theo môn; 697 câu còn lại được để dành làm \TapDuTru{}.
 
-ViEGA không huấn luyện lại mô hình, và bộ dò chỉ là một vectơ trọng số nên dễ triển khai, dễ kiểm tra. Khi tập hiệu chỉnh và dữ liệu mới cùng phân bố, chế độ bảo đảm cho một cam kết có số liệu về sai số.
+\textbf{Chia theo đề.} Một đề VMMU không bao giờ nằm ở hai phần. Việc chia làm bằng mã, không chọn tay: mỗi đề nhận một số giả ngẫu nhiên cố định tính từ mã đề, rồi 40\% số đề vào \PhanCham{}, 24\% vào \PhanChon{}, 36\% vào \PhanHoc{}. Với MMMU-Pro, các câu đã dùng trong lúc phát triển vào \PhanHoc{}; các câu còn lại được xếp ngẫu nhiên cố định: 500 câu đầu vào \PhanCham{} (phần phụ, vì MMMU-Pro đã được dùng nhiều trước đó), 300 câu tiếp vào \PhanChon{}, phần còn lại vào \PhanHoc{}. Cách chia này ngẫu nhiên theo đề, \emph{không} cân theo môn hay độ khó, nên các phần lệch nhau: môn Lái xe chỉ có ở \PhanCham{} (28\% số câu VMMU của phần này), còn tỉ lệ Qwen sai trên VMMU là 33\% ở \PhanHoc{}, 29\% ở \PhanChon{} và 24\% ở \PhanCham{}. Chia theo đề là cần thiết vì các câu cùng đề giống nhau về trình bày và chủ đề: khi chia theo câu, \DoSau{} trên VMMU trông như đạt 0,824, khi chia theo đề chỉ còn 0,799. 1.038 câu VMMU đã dùng trong lúc phát triển nhưng thuộc đề của \PhanCham{} bị bỏ hẳn, nên 417 câu \PhanCham{} VMMU chưa từng có lời giải.
 
-Bộ dò cần truy cập trạng thái ẩn, nên với mô hình đóng chỉ có API thì chỉ dùng được các tín hiệu hộp đen như ở \VNhan{} và \VTuHoc{}. Bộ dò cũng cần dữ liệu có nhãn, và như Chương~\ref{chap:experiments} sẽ cho thấy, bộ dò học trên đề tiếng Việt chuyển sang đề tiếng Anh không ổn định. Khi phân bố đề thay đổi, bảo đảm của SGR mất hiệu lực và phải hiệu chỉnh lại ngưỡng trên dữ liệu mới.
+\textbf{Thước đo.} Thước đo chính là AUROC. Nó đo đúng việc tác tử cần làm là xếp câu đáng ngờ lên đầu; nó không phụ thuộc ngưỡng (ngưỡng được đặt sau, theo ngân sách hoặc mức sai cho phép) và không phụ thuộc tỉ lệ sai, nên so được giữa các bộ đề và mô hình có độ chính xác rất khác nhau. Đi kèm là AURC (rủi ro trung bình khi trả lời dần từ câu tự tin nhất; càng thấp càng tốt~\cite{geifman2017selective}), độ chính xác khi chỉ giữ 50\%, 70\% hoặc 90\% câu tự tin nhất, và ECE, NLL cho mức khớp của xác suất. Khoảng tin cậy lấy mẫu lại theo đề (VMMU) hoặc theo câu (các bộ không có mã đề).
+
+\textbf{Đăng ký trước.} Mọi lựa chọn (lớp, công cụ, hệ số điều chuẩn, ngân sách, giả thuyết, phép kiểm định) được làm chỉ trên \PhanHoc{} và \PhanChon{}, ghi vào một tệp kế hoạch và niêm phong cùng mã chấm, bảng chia và lời giải trước khi xem nhãn của \PhanCham{}; mã chấm từ chối chạy lần hai. Có hai lần chấm chính thức:
+\begin{itemize}
+  \item \textbf{Chấm phần \PhanCham{}} (02/11/2026), hai giả thuyết, hiệu chỉnh Holm. \emph{Giả thuyết 1}: tác tử một lượt đọc lại có AURC thấp hơn \DoSau{} trên VMMU + EXAMS-V. \emph{Giả thuyết 2}: với ngân sách 30\% trên VMMU, chọn câu kiểm theo độ bất định cho NLL thấp hơn chọn ngẫu nhiên.
+  \item \textbf{Kiểm định xác nhận trên \TapDuTru{}} (07/11/2026), lời giải mới sinh, học trên mọi câu đã có nhãn. Ba giả thuyết, Holm: \DoSau{} có AUROC cao hơn entropy kiểu DeepConf (1) và số token (2); \DoSau{} học có thêm 500 câu EXAMS-V của \PhanCham{} có AUROC cao hơn khi không có (3). Thêm một phần có điều kiện: lặp lại giả thuyết 2 trên tiếng Anh.
+\end{itemize}
+Mọi điểm lệch so với kế hoạch được ghi lại có ngày. Mọi phân tích làm sau khi đã xem nhãn được ghi rõ là \emph{khám phá}. Sổ ghi đầy đủ các giả thuyết ở Phụ lục~\ref{app:repro}.
+
+Thiết kế này có ba điểm mạnh: mọi phương pháp được so trên cùng các câu với cùng thước đo; lựa chọn được niêm phong trước khi chấm; và một tập dự trữ chưa từng dùng cho phép kiểm định lại. Đổi lại có ba giới hạn: \DoSau{} cần một lượt đọc lại bằng bản đầy đủ của mô hình; bảo đảm mức sai cần dữ liệu hiệu chỉnh cùng phân bố, điều hiếm khi có ở bộ đề mới; và nhãn phụ thuộc đáp án chuẩn. Chương~\ref{chap:experiments} cho thấy giới hạn thứ ba quan trọng hơn dự kiến.
