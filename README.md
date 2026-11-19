@@ -170,6 +170,21 @@ barely writes a solution (Instruct), entropy has nothing to measure and pooling 
 as good as the probe. Self-assessment is weaker outside the Qwen family, and reading the best layer instead of the
 pre-set one gains at most +0.007, so the gap is the model's, not the probe's.
 
+### 6. Is an agent needed, or would a fixed rule do?
+
+Each action can be done by a fixed rule, and those rules are the baselines. Honest answer from the data: most of the gain
+comes from the self-assessment signal itself, not from the agent framing.
+
+| Decision | Fixed rule | Rule + probe | Agent |
+|---|---|---|---|
+| Check with Gemini (share of questions to close 3/4 of the gap, VMMU / EXAMS-V) | random: 74% / 75% | send top-k by the probe: 44% / 28% | **39% / 26%** |
+| Thinking budget, MMMU-Pro (tokens vs thinking to the end, same Gemini calls; replay) | token cap: 75.3% | 63.5% | **63.0%** |
+| Thinking budget, VMMU (same, replay) | token cap: 60.1% | 49.9% | **36.8%** (and 83.7% vs 80.6% correct) |
+
+Adding the probe to a simple rule already beats the token-only rule by a wide margin. The agent adds clearly on the VMMU
+budget and on pooled confidence (+0.025 AUROC), only a little on checking. Its practical value is that no threshold has
+to be hand-tuned per exam set and one estimate drives all three actions.
+
 ## What did not work
 
 Reported in full in the thesis, because they shaped the design:
