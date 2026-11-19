@@ -33,7 +33,7 @@ Mô hình chính là Qwen3-VL-8B-Thinking~\cite{bai2025qwen3vl}, chạy bằng l
 \end{tabular}
 \end{table}
 
-\textbf{Lỗi lớn nhất là thiếu kiến thức.} Trong 100 câu sai được phân tích, 32 câu bị loại (12 câu do đề hoặc đáp án có vấn đề, 20 câu không đủ căn cứ). Trên 58 câu còn lại (Bảng~\ref{tab:failures}), thiếu kiến thức và đọc sai hình chiếm 43 câu; đọc sai chữ chỉ 1 câu. Ngoài ra, lời giải dùng hết ngân sách là một dấu hiệu lỗi mạnh: trong 860 câu lần chạy gốc làm sai, 401 câu (46,6\%) dùng hết 12.000 token; các câu dùng hết ngân sách chỉ đúng 38,1\%, so với 75,8\% ở các câu còn lại.
+\textbf{Lỗi lớn nhất là thiếu kiến thức.} Trong 100 câu sai được phân tích, 42 câu không đưa vào phân tích chính: 12 câu không phải lỗi của mô hình (đáp án chuẩn sai hoặc đề có vấn đề), 20 câu không đủ căn cứ để xác định loại lỗi, 8 câu có đáp án chuẩn chưa được kiểm chứng và 2 câu người duyệt đánh dấu là mơ hồ. Trên 58 câu còn lại (Bảng~\ref{tab:failures}), thiếu kiến thức và đọc sai hình chiếm 43 câu; đọc sai chữ chỉ 1 câu. Ngoài ra, lời giải dùng hết ngân sách là một dấu hiệu lỗi mạnh. Trong lần chạy gốc trên toàn bộ 2.548 câu VMMU (đúng 66,3\%), 648 lời giải (25\%) dùng hết 12.000 token; các lời giải này chỉ đúng 38,1\%, so với 75,8\% ở 1.900 lời giải còn lại, và chiếm 401 trong 860 câu sai (46,6\%).
 
 \begin{table}[H]
 \centering
@@ -75,7 +75,7 @@ Khác & 3 & Suy ra đúng kết luận nhưng ghi nhầm chữ cái đáp án \\
 \end{tabular}
 \end{table}
 
-\textbf{Một phần ``lỗi'' nằm ở bộ đề.} Trên VMMU, trong 169 câu cả Qwen lẫn Gemini cùng sai, ít nhất 94 câu có đáp án hoặc đề đáng ngờ, khoảng 3,9\% toàn bộ bộ đề. Kiểm mù các câu nghi đáp án sai của bộ chuẩn cho kết quả rất khác nhau giữa các bộ đề (Bảng~\ref{tab:keys}). Trên EXAMS-V, trong 113 câu nghi sai, đáp án chuẩn sai ở 103 câu, đúng ở 2 câu (cả hai mô hình cùng sai thật) và chưa chắc ở 8 câu (đề có hai phương án đúng hoặc đáp án chính thức gây tranh cãi). Ví dụ: nung CaCO$_3$ cho CaO + CO$_2$ nhưng đáp án chuẩn chọn ``CaO + CO''; MnO$_4^-$ thành Mn$^{2+}$ là bị khử nhưng đáp án chuẩn chọn ``bị oxi hóa''. Phần lớn là câu Hóa dạng trang trình chiếu, các phương án không ghi chữ cái. Đáp án chuẩn được lấy nguyên từ bản phát hành của EXAMS-V, và hai lần tải độc lập khớp nhau ở cả 1.197 câu, nên lỗi không do khâu chuyển dữ liệu. Trên VMMU, trong 30 câu nghi sai, đáp án chuẩn sai 15 câu, đúng 5 câu, hỏng 1 câu và chưa chắc 9 câu: Gemini đồng ý với Qwen mà vẫn sai ở 5/21 câu kết luận được, nên không thể sửa nhãn chỉ dựa vào Gemini. Sửa nhãn hay bỏ các câu nghi ngờ cho kết quả gần như nhau (trên tập dự trữ, \DoSau{} học lại trên nhãn đã sửa đạt 0,869, bỏ hẳn các câu nghi ngờ đạt 0,867).
+\textbf{Một phần ``lỗi'' nằm ở bộ đề.} Trên VMMU, trong 169 câu cả Qwen lẫn Gemini cùng sai, ít nhất 94 câu có đáp án hoặc đề đáng ngờ (3,7\% toàn bộ 2.548 câu); cộng thêm ước tính cho các câu ngoài nhóm này, tỉ lệ là khoảng 3,9\%. Kiểm mù các câu nghi đáp án sai của bộ chuẩn cho kết quả rất khác nhau giữa các bộ đề (Bảng~\ref{tab:keys}). Trên EXAMS-V, trong 113 câu nghi sai, đáp án chuẩn sai ở 103 câu, đúng ở 2 câu (cả hai mô hình cùng sai thật) và chưa chắc ở 8 câu (đề có hai phương án đúng hoặc đáp án chính thức gây tranh cãi). Ví dụ: nung CaCO$_3$ cho CaO + CO$_2$ nhưng đáp án chuẩn chọn ``CaO + CO''; MnO$_4^-$ thành Mn$^{2+}$ là bị khử nhưng đáp án chuẩn chọn ``bị oxi hóa''. Phần lớn là câu Hóa dạng trang trình chiếu, các phương án không ghi chữ cái. Đáp án chuẩn được lấy nguyên từ bản phát hành của EXAMS-V, và hai lần tải độc lập khớp nhau ở cả 1.197 câu, nên lỗi không do khâu chuyển dữ liệu. Trên VMMU, trong 30 câu nghi sai, đáp án chuẩn sai 15 câu, đúng 5 câu, hỏng 1 câu và chưa chắc 9 câu: Gemini đồng ý với Qwen mà vẫn sai ở 5/21 câu kết luận được, nên không thể sửa nhãn chỉ dựa vào Gemini. Sửa nhãn hay bỏ các câu nghi ngờ cho kết quả gần như nhau (trên tập dự trữ, \DoSau{} học lại trên nhãn đã sửa đạt 0,869, bỏ hẳn các câu nghi ngờ đạt 0,867).
 
 \begin{table}[H]
 \centering
@@ -204,7 +204,7 @@ Có hai bài học. Thứ nhất, kết quả trên mẫu nhỏ thường không
 \section{Tác tử hành động theo độ tin cậy (RQ3)}
 \label{sec:res-actions}
 
-\textbf{Gửi kiểm bằng Gemini: giả thuyết 2 đạt.} Trên 417 câu VMMU, với ngân sách kiểm 30\% số câu, chọn câu theo độ bất định làm NLL của xác suất cuối thấp hơn chọn ngẫu nhiên $0{,}047$ [$0{,}014$; $0{,}072$], $p_{\text{Holm}} = 0{,}008$. Ở ngân sách 50\% là $-0{,}070$ [$-0{,}099$; $-0{,}031$]; ở 10\% chưa rõ ($-0{,}009$). Trên MMMU-Pro (phụ), NLL không hơn ngẫu nhiên ($+0{,}002$ ở 30\%). Bảng~\ref{tab:route} là độ chính xác khi chuyển thật $k\%$ câu rủi ro nhất sang câu trả lời của Gemini: kiểm một nửa số câu VMMU cho 92,8\%, gần mức của Gemini (95,0\%), trong khi chọn ngẫu nhiên chỉ được 85,3\%. Về chi phí, với giá hiện tại, một lượt Gemini (khoảng 0,0046 USD) rẻ hơn một lời giải Qwen trên GPU thuê (khoảng 0,0113 USD). Lý do dùng tác tử vì vậy không phải tiết kiệm tiền, mà là \emph{không phải gửi mọi đề ra ngoài} và chạy được tại chỗ.
+\textbf{Gửi kiểm bằng Gemini: giả thuyết 2 đạt.} Trên 417 câu VMMU, với ngân sách kiểm 30\% số câu, chọn câu theo độ bất định làm NLL của xác suất cuối thấp hơn chọn ngẫu nhiên: hiệu NLL (bất định $-$ ngẫu nhiên) là $-0{,}047$ [$-0{,}072$; $-0{,}014$], $p_{\text{Holm}} = 0{,}008$. Ở ngân sách 50\% hiệu là $-0{,}070$ [$-0{,}099$; $-0{,}031$]; ở 10\% chưa rõ ($-0{,}009$). Trên MMMU-Pro (phụ), NLL không hơn ngẫu nhiên ($+0{,}002$ ở 30\%). Bảng~\ref{tab:route} là độ chính xác khi chuyển thật $k\%$ câu rủi ro nhất sang câu trả lời của Gemini: kiểm một nửa số câu VMMU cho 92,8\%, gần mức của Gemini (95,0\%), trong khi chọn ngẫu nhiên chỉ được 85,3\%. Về chi phí, với giá hiện tại, một lượt Gemini (khoảng 0,0046 USD) rẻ hơn một lời giải Qwen trên GPU thuê (khoảng 0,0113 USD). Lý do dùng tác tử vì vậy không phải tiết kiệm tiền, mà là \emph{không phải gửi mọi đề ra ngoài} và chạy được tại chỗ.
 
 \begin{table}[H]
 \centering
@@ -247,7 +247,7 @@ Với ngưỡng Clopper--Pearson đặt trên điểm chéo của dữ liệu h�
 
 \textbf{Cấp ngân sách suy nghĩ trước khi nghĩ.}
 \label{sec:res-runaway}
-Phần này được làm trước khi có bộ chuẩn, trên các tập riêng; mỗi giả thuyết được đăng ký trước và chấm một lần. Theo dõi mô hình \emph{trong lúc} nghĩ không giúp: ở mốc 1.024 token, bộ dò đoán lời giải không hội tụ chỉ đạt 0,716 so với 0,685 của tín hiệu đơn giản ($p_{\text{Holm}} = 0{,}21$). Ngược lại, \emph{trước khi nghĩ}, bộ dò đoán tốt hơn tín hiệu đơn giản ở cả sáu bối cảnh kiểm định (mô hình 4B, câu lệnh tiếng Anh, lấy mẫu ngẫu nhiên, câu MMMU-Pro mới, câu VMMU mới), với AUROC 0,836--0,921 và khoảng tin cậy của hiệu luôn trên 0. Trên 930 câu MMMU-Pro chưa từng chạy, \KetHop{}(6.000) dùng 57,9\% token so với 68,6\% của \HanToken{} ở cùng 25,3\% lượt gọi Gemini, với cùng độ chính xác (66,5\% so với 66,6\%); kết quả giữ nguyên khi trạng thái được đọc từ bản nén 4-bit.
+Phần này được làm trước khi có bộ chuẩn, trên các tập riêng; mỗi giả thuyết được đăng ký trước và chấm một lần. Theo dõi mô hình \emph{trong lúc} nghĩ không giúp: ở mốc 1.024 token, bộ dò đoán lời giải không hội tụ chỉ đạt 0,716 so với 0,685 của tín hiệu đơn giản ($p_{\text{Holm}} = 0{,}21$). Ngược lại, \emph{trước khi nghĩ}, bộ dò đoán tốt hơn tín hiệu đơn giản ở cả sáu bối cảnh kiểm định (mô hình 4B, câu lệnh tiếng Anh, hai lượt giải mã lấy mẫu trên câu cũ và câu mới, câu MMMU-Pro mới, câu VMMU mới), với AUROC 0,836--0,921 và khoảng tin cậy của hiệu luôn trên 0. Trên 930 câu MMMU-Pro chưa từng chạy, \KetHop{}(6.000) dùng 57,9\% token so với 68,6\% của \HanToken{} ở cùng 25,3\% lượt gọi Gemini, với cùng độ chính xác (66,5\% so với 66,6\%); kết quả giữ nguyên khi trạng thái được đọc từ bản nén 4-bit.
 
 Tác tử \KeHoach{} được chạy thật hai lần theo bản đăng ký trước (Bảng~\ref{tab:live}). Lần 1 (400 câu): ở cùng 30,2\% lượt gọi, tác tử dùng 1.452 token mỗi câu so với 2.674 của \HanToken{}, tức bớt 46\%, với cùng độ chính xác 75,2\%. Lần 2 (1.126 câu, trạng thái đọc ngay trong máy chủ suy luận, Gemini gọi thật): bớt 25\% token (1.948 so với 2.608), nhưng độ chính xác thấp hơn 2,6 điểm [$-4{,}5$; $-0{,}3$], vẫn trong biên 5 điểm đã đăng ký. Phân tích sau khi chấm cho thấy khoảng chênh nằm ở dữ liệu của lần chạy (lời giải mới kém hơn 2,1 điểm, Gemini gọi thật kém bản đã lưu 0,6 điểm), không ở quyết định của tác tử: chạy lại quyết định trên cùng dữ liệu, tác tử đúng 0,693 so với 0,694 của \HanToken{}. Một câu tốn trung bình 71 giây, so với 226 giây khi để mô hình nghĩ hết.
 
@@ -303,7 +303,7 @@ Hai kết quả trên khó giải thích: dữ liệu EXAMS-V cũ giúp tới $+
 
 \begin{table}[H]
 \centering
-\caption{EXAMS-V phần \PhanCham{}, tính lại với nhãn sạch hơn (khám phá)}
+\caption{EXAMS-V phần \PhanCham{}, tính lại với nhãn sạch hơn (khám phá). Cột ``Đáp án gốc'' được tính lại bằng cùng quy trình với hai cột còn lại, nên có thể lệch 0,001 so với lần chấm chính thức (Bảng~\ref{tab:guar}: 0,164 ở mức 10\%)}
 \label{tab:reread}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{lccc}
@@ -322,7 +322,7 @@ Từ chối ở mức 10 / 20 / 30\%: sai thực tế & 0,163 / 0,229 / 0,277 & 
 \end{tabular}}
 \end{table}
 
-Trên phần \PhanCham{}, ba kết luận đổi: entropy và số token \emph{không} hề giảm khi sang đề mới (entropy 0,598 $\to$ 0,790); khoảng cách giữa \DoSau{} và entropy trên EXAMS-V biến mất ($+0{,}143 \to -0{,}013$ [$-0{,}065$; $+0{,}044$]); và bảo đảm mức sai không còn bị vượt (ở mức 10\%, sai thực tế 16,3\% $\to$ 3,8\%). Giả thuyết 1 đổi chiều (tác tử có AURC thấp hơn \DoSau{} $0{,}0075$), nhưng khoảng tin cậy [$-0{,}0168$; $+0{,}0009$] vẫn chứa 0.
+Trên phần \PhanCham{}, ba kết luận đổi: entropy và số token \emph{không} hề giảm khi sang đề mới (entropy 0,598 $\to$ 0,790); khoảng cách giữa \DoSau{} và entropy trên EXAMS-V biến mất ($+0{,}143 \to -0{,}013$ [$-0{,}065$; $+0{,}044$]); và bảo đảm mức sai không còn bị vượt (ở mức 10\%, sai thực tế 16,4\% $\to$ 3,8\%). Giả thuyết 1 đổi chiều (tác tử có AURC thấp hơn \DoSau{} $0{,}0075$), nhưng khoảng tin cậy [$-0{,}0168$; $+0{,}0009$] vẫn chứa 0.
 
 \begin{table}[H]
 \centering

@@ -159,7 +159,7 @@ Mọi phương pháp so trên cùng một bộ dữ liệu chia theo đề; kế
 \end{tabular}}\\[2mm]
 \textbf{Quy tắc chia} (viết trước, chạy bằng mã, không chọn tay; \emph{ngẫu nhiên theo đề, không cân theo môn hay độ khó}, xem \hyperlink{bk-mix}{DP~27}):
 \begin{itemize}
-\item \textbf{VMMU}: mỗi \emph{đề thi} nhận một số ngẫu nhiên cố định tính từ mã đề: 40\% số đề vào \Cham{}, 24\% vào \Chon{}, 36\% vào \Hoc{}. \Cham{} chỉ giữ câu \emph{chưa từng được giải} lúc phát triển.
+\item \textbf{VMMU}: mỗi \emph{đề thi} nhận một số ngẫu nhiên cố định tính từ mã đề, xếp theo ngưỡng 40/24/36\% cho \Cham{}/\Chon{}/\Hoc{} (468 đề $\to$ 200/114/154 đề). \Cham{} chỉ giữ câu \emph{chưa từng được giải} lúc phát triển.
 \item \textbf{MMMU-Pro}: câu đã dùng khi thăm dò vào \Hoc{}; câu còn lại xếp ngẫu nhiên cố định: 500 \Cham{} phụ, 300 \Chon{}, 130 \Hoc{}.
 \item \textbf{EXAMS-V} (chưa từng dùng): mọi câu đều là ảnh đề; 500 câu \Cham{} = cả 175 câu có hình vẽ trong đề (đồ thị, sơ đồ) + câu chỉ có chữ chia đều theo môn; 697 câu còn lại để dành.
 \end{itemize}

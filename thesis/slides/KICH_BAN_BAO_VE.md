@@ -44,7 +44,7 @@ Mỗi trang: **câu mở** → 1–2 con số → **câu chuyển**. Tự nói �
 - Phương pháp ba bước: chẩn đoán, xây dựng, đánh giá; mọi thứ trên một bộ chuẩn khóa trước khi chấm.
 
 **4. Dữ liệu.**
-- Ba bộ đề. VMMU chia **theo đề thi** bằng số ngẫu nhiên cố định: 40% số đề vào Chấm, 24% vào Chọn, 36% vào Học.
+- Ba bộ đề. VMMU chia **theo đề thi** bằng số ngẫu nhiên cố định: ngưỡng 40/24/36% số đề cho Chấm/Chọn/Học (468 đề → 200/114/154 đề).
 - "Không chọn tay câu nào; chia theo đề để bộ dò không nhớ đề: chia theo câu thì trông như 0,824, theo đề chỉ còn 0,799."
 - Nếu bị hỏi về độ khó và môn: DP 27.
 
