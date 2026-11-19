@@ -156,15 +156,15 @@ Hình~\ref{fig:layers} là AUROC của \DoSau{} ở cả 36 lớp, chỉ dùng p
 \begin{axis}[width=13cm, height=6.2cm, xmin=0.5, xmax=36.5, ymin=0.72, ymax=0.82, xtick={1,6,12,16,20,24,28,32,36},
   ylabel={AUROC trên \PhanHoc{} (học chéo)}, xlabel={Lớp của Qwen}, label style={font=\small}, tick label style={font=\small},
   legend style={font=\small, at={(0.98,0.03)}, anchor=south east}, y tick label style={/pgf/number format/fixed, /pgf/number format/precision=2, /pgf/number format/use comma}]
-\fill[gray!15] (axis cs:12.5,0.72) rectangle (axis cs:13.5,0.82);
-\fill[gray!15] (axis cs:20.5,0.72) rectangle (axis cs:24.5,0.82);
-\addplot[black, thick, mark=*, mark size=0.9pt] coordinates {(1,.773)(2,.780)(3,.780)(4,.786)(5,.788)(6,.782)(7,.784)(8,.788)(9,.789)(10,.794)(11,.797)(12,.794)(13,.798)(14,.791)(15,.784)(16,.786)(17,.787)(18,.789)(19,.796)(20,.802)(21,.803)(22,.810)(23,.809)(24,.804)(25,.801)(26,.801)(27,.796)(28,.796)(29,.799)(30,.796)(31,.795)(32,.797)(33,.799)(34,.796)(35,.797)(36,.794)};
-\addplot[gray, thick, dashed, mark=square*, mark size=0.9pt] coordinates {(1,.751)(2,.761)(3,.778)(4,.769)(5,.767)(6,.761)(7,.763)(8,.757)(9,.763)(10,.774)(11,.774)(12,.781)(13,.794)(14,.799)(15,.794)(16,.776)(17,.766)(18,.771)(19,.771)(20,.765)(21,.785)(22,.790)(23,.777)(24,.770)(25,.757)(26,.754)(27,.749)(28,.748)(29,.750)(30,.745)(31,.745)(32,.745)(33,.746)(34,.741)(35,.736)(36,.738)};
+\fill[vaqua!14] (axis cs:12.5,0.72) rectangle (axis cs:13.5,0.82);
+\fill[vaqua!14] (axis cs:20.5,0.72) rectangle (axis cs:24.5,0.82);
+\addplot[vblue, thick, mark=*, mark size=0.9pt] coordinates {(1,.773)(2,.780)(3,.780)(4,.786)(5,.788)(6,.782)(7,.784)(8,.788)(9,.789)(10,.794)(11,.797)(12,.794)(13,.798)(14,.791)(15,.784)(16,.786)(17,.787)(18,.789)(19,.796)(20,.802)(21,.803)(22,.810)(23,.809)(24,.804)(25,.801)(26,.801)(27,.796)(28,.796)(29,.799)(30,.796)(31,.795)(32,.797)(33,.799)(34,.796)(35,.797)(36,.794)};
+\addplot[vorange, thick, dashed, mark=square*, mark size=0.9pt] coordinates {(1,.751)(2,.761)(3,.778)(4,.769)(5,.767)(6,.761)(7,.763)(8,.757)(9,.763)(10,.774)(11,.774)(12,.781)(13,.794)(14,.799)(15,.794)(16,.776)(17,.766)(18,.771)(19,.771)(20,.765)(21,.785)(22,.790)(23,.777)(24,.770)(25,.757)(26,.754)(27,.749)(28,.748)(29,.750)(30,.745)(31,.745)(32,.745)(33,.746)(34,.741)(35,.736)(36,.738)};
 \draw[black, dashed] (axis cs:24,0.72)--(axis cs:24,0.82);
 \legend{MMMU-Pro (658 câu), VMMU (244 câu)}
 \end{axis}
 \end{tikzpicture}
-\caption{AUROC của \DoSau{} theo lớp, phần \PhanHoc{}. Vùng xám: các lớp không phân biệt được với lớp tốt nhất ở cả hai ngôn ngữ. Nét đứt dọc: lớp 24 được luật chọn}
+\caption{AUROC của \DoSau{} theo lớp, phần \PhanHoc{}. Vùng tô xanh nhạt: các lớp không phân biệt được với lớp tốt nhất ở cả hai ngôn ngữ. Nét đứt dọc: lớp 24 được luật chọn}
 \label{fig:layers}
 \end{figure}
 

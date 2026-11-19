@@ -15,8 +15,8 @@ Hình~\ref{fig:arch} là kiến trúc tác tử. Tác tử tự đánh giá ở 
 \centering
 \resizebox{\linewidth}{!}{%
 \begin{tikzpicture}[font=\small,
-  box/.style={draw, rounded corners, align=center, inner sep=3pt, minimum height=0.9cm, fill=gray!8},
-  sen/.style={draw, rounded corners, align=left, inner sep=3pt, text width=4.1cm, fill=gray!3, font=\footnotesize},
+  box/.style={draw=vblue!70!black, rounded corners, align=center, inner sep=3pt, minimum height=0.9cm, fill=vblue!8},
+  sen/.style={draw=vorange!80!black, rounded corners, align=left, inner sep=3pt, text width=4.1cm, fill=vorange!8, font=\footnotesize},
   arr/.style={-{Stealth[length=2mm]}, thick}]
 \node[box] (img) at (0,0) {Ảnh trang đề\\+ câu lệnh};
 \node[box, right=0.6cm of img] (read) {Qwen đọc đề};
@@ -27,13 +27,13 @@ Hình~\ref{fig:arch} là kiến trúc tác tử. Tác tử tự đánh giá ở 
 \node[sen, below=0.7cm of think] (s2) {\textbf{Entropy token}, \textbf{chữ của lời giải}, \textbf{số token}: đọc từ lúc sinh. Không tốn thêm.};
 \node[sen, below=0.7cm of ans, xshift=1.6cm] (s3) {\textbf{\DoSau{}} (lớp 24 ở dấu ``\{''), \textbf{tự chấm} (hỏi lại ``đúng hay sai''): một lượt đọc lại.};
 \draw[arr, dashed] (read.south)--(s1.north); \draw[arr, dashed] (think.south)--(s2.north); \draw[arr, dashed] (ans.south)--(s3.north);
-\node[box, fill=gray!20, below=0.9cm of s1, text width=4.2cm] (bud) {\textbf{Trước khi nghĩ}: cấp ngân sách suy nghĩ hoặc chuyển ngay (\KeHoach{})};
-\node[box, fill=gray!20, below=2.2cm of s2, xshift=1.6cm, text width=5.2cm] (head) {\textbf{Bộ gộp}: hồi quy logistic trên điểm của các công cụ $\Rightarrow$ xác suất sai $\hat p$};
-\draw[arr, gray] (s1.south)--(bud.north);
-\draw[arr, gray] (s1.south east)--(head.north west); \draw[arr, gray] (s2.south)--(head.north); \draw[arr, gray] (s3.south)--(head.north east);
-\node[box, below=0.7cm of head, xshift=-4.3cm, text width=3.2cm] (d1) {\textbf{Giữ} câu trả lời\\nếu $\hat p$ thấp};
-\node[box, below=0.7cm of head, text width=3.6cm] (d2) {\textbf{Kiểm bằng nguồn ngoài}\\cho $k\%$ câu rủi ro nhất};
-\node[box, below=0.7cm of head, xshift=4.3cm, text width=3.2cm] (d3) {\textbf{Từ chối}\\theo mức sai cho phép};
+\node[box, draw=vaqua!70!black, fill=vaqua!18, below=0.9cm of s1, text width=4.2cm] (bud) {\textbf{Trước khi nghĩ}: cấp ngân sách suy nghĩ hoặc chuyển ngay (\KeHoach{})};
+\node[box, fill=vblue!22, below=2.2cm of s2, xshift=1.6cm, text width=5.2cm] (head) {\textbf{Bộ gộp}: hồi quy logistic trên điểm của các công cụ $\Rightarrow$ xác suất sai $\hat p$};
+\draw[arr, vorange!80!black] (s1.south)--(bud.north);
+\draw[arr, vorange!80!black] (s1.south east)--(head.north west); \draw[arr, vorange!80!black] (s2.south)--(head.north); \draw[arr, vorange!80!black] (s3.south)--(head.north east);
+\node[box, draw=vaqua!70!black, fill=vaqua!14, below=0.7cm of head, xshift=-4.3cm, text width=3.2cm] (d1) {\textbf{Giữ} câu trả lời\\nếu $\hat p$ thấp};
+\node[box, fill=vblue!14, below=0.7cm of head, text width=3.6cm] (d2) {\textbf{Kiểm bằng nguồn ngoài}\\cho $k\%$ câu rủi ro nhất};
+\node[box, draw=vorange!80!black, fill=vorange!14, below=0.7cm of head, xshift=4.3cm, text width=3.2cm] (d3) {\textbf{Từ chối}\\theo mức sai cho phép};
 \foreach \d in {d1,d2,d3} \draw[arr] (head)--(\d);
 \end{tikzpicture}}
 \caption{Kiến trúc tác tử tự đánh giá độ tin cậy: tự đánh giá ở hai thời điểm, bộ gộp và các hành động}

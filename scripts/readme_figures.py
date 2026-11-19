@@ -63,15 +63,18 @@ def routing(mode):
 
 def signals(mode):
     # thesis Table "Bộ chuẩn 1.0: AUROC của tự đánh giá" (results/thesis/tables/viega/final_v1_08_11.md), 1,612 audited items
-    t = THEME[mode]
-    rows = [("Thinking length (tokens)", .671), ("Pre-thinking probe", .735), ("Token entropy (DeepConf)", .749), ("Self-grading P(True)", .780),
-            ("Text of the reasoning (TF-IDF)", .802), ("Answer-time probe (Dò-sau)", .808), ("Agent: pooled signals", .832)]
-    fig, ax = plt.subplots(figsize=(8, 4.2), dpi=200); fig.subplots_adjust(left=0.34, right=0.95, top=0.78, bottom=0.2); frame(ax, t)
+    # colour = what the signal reads (same colours as the five-model figure): output = slot 3, hidden state = slot 2, agent = slot 1
+    t = THEME[mode]; fam = {"out": t["s3"], "state": t["s2"], "agent": t["s1"]}
+    rows = [("Thinking length (tokens)", .671, "out"), ("Pre-thinking probe (Dò-trước)", .735, "state"), ("Token entropy (DeepConf)", .749, "out"), ("Self-grading P(True)", .780, "out"),
+            ("Text of the reasoning (TF-IDF)", .802, "out"), ("Answer-time probe (Dò-sau)", .808, "state"), ("Agent: pooled signals", .832, "agent")]
+    fig, ax = plt.subplots(figsize=(8, 4.6), dpi=200); fig.subplots_adjust(left=0.34, right=0.95, top=0.80, bottom=0.25); frame(ax, t)
     ax.set_xlim(0.5, 0.87); ax.set_ylim(-0.6, len(rows) - 0.4); ax.set_yticks(range(len(rows))); ax.set_yticklabels([r[0] for r in rows], color=t["ink2"])
-    for i, (lab, v) in enumerate(rows):
-        hbar(ax, i, 0.5, v, 0.56, t["s1"] if i == len(rows) - 1 else (t["s2"] if "Dò-sau" in lab else t["muted"]), t)
-        ax.text(v + 0.004, i, f"{v:.3f}", va="center", ha="left", fontsize=9.5, color=t["ink"] if i >= len(rows) - 2 else t["ink2"], fontweight="bold" if i == len(rows) - 1 else "normal")
+    for i, (lab, v, f) in enumerate(rows):
+        hbar(ax, i, 0.5, v, 0.56, fam[f], t)
+        ax.text(v + 0.004, i, f"{v:.3f}", va="center", ha="left", fontsize=9.5, color=t["ink"], fontweight="bold" if f == "agent" else "normal")
     ax.set_xticks([0.5, 0.6, 0.7, 0.8]); ax.set_xticklabels(["0.5\n(chance)", "0.6", "0.7", "0.8"]); ax.set_xlabel("AUROC: how well the score ranks wrong answers above right ones", color=t["muted"], labelpad=6)
+    handles = [Rectangle((0, 0), 1, 1, color=fam[k]) for k in ("agent", "state", "out")]
+    ax.legend(handles, ["Agent (pools all signals)", "Reads the hidden state", "Reads the output"], loc="upper center", bbox_to_anchor=(0.32, -0.2), ncol=3, frameon=False, labelcolor=t["ink2"], fontsize=9)
     title(fig, "Reading the model's hidden state beats reading its output", "Self-assessment signals on 1,612 unseen exam questions (VMMU + EXAMS-V, audited keys)", t)
     fig.savefig(OUT / f"signals_{mode}.png", facecolor=t["surface"]); plt.close(fig)
 

@@ -1,5 +1,6 @@
 % Danh mục tài liệu tham khảo (24 bài). Mỗi bài đã được đối chiếu mã arXiv, tên bài và tác giả đầu
-% qua API của arXiv ngày 12/11/2026; DOI và ACL Anthology được kiểm tra là mở đúng bài.
+% qua API của arXiv ngày 12/11/2026; nơi đăng chính thức (hội nghị, tạp chí, tên bài đã đổi) đối chiếu lại ngày 19/11/2026
+% qua Semantic Scholar, kỷ yếu ICLR/NeurIPS/PMLR, ACL Anthology, OpenReview và trang dự án.
 % Kiểu plain xếp theo ABC họ tác giả (Quy định thực hiện KLTN).
 
 @article{angelopoulos2023ppi,
@@ -13,12 +14,13 @@
   note    = {\url{https://doi.org/10.1126/science.adi6000}}
 }
 
-@article{azaria2023internal,
-  title   = {The Internal State of an {LLM} Knows When It's Lying},
-  author  = {Azaria, Amos and Mitchell, Tom},
-  journal = {arXiv preprint arXiv:2304.13734},
-  year    = {2023},
-  note    = {\url{https://arxiv.org/abs/2304.13734}}
+@inproceedings{azaria2023internal,
+  title     = {The Internal State of an {LLM} Knows When It's Lying},
+  author    = {Azaria, Amos and Mitchell, Tom},
+  booktitle = {Findings of the Association for Computational Linguistics: EMNLP 2023},
+  pages     = {967--976},
+  year      = {2023},
+  note      = {\url{https://aclanthology.org/2023.findings-emnlp.68/}}
 }
 
 @article{bai2025qwen3vl,
@@ -32,17 +34,20 @@
 @article{chen2023frugalgpt,
   title   = {{FrugalGPT}: How to Use Large Language Models While Reducing Cost and Improving Performance},
   author  = {Chen, Lingjiao and Zaharia, Matei and Zou, James},
-  journal = {arXiv preprint arXiv:2305.05176},
-  year    = {2023},
-  note    = {\url{https://arxiv.org/abs/2305.05176}}
+  journal = {Transactions on Machine Learning Research},
+  year    = {2024},
+  note    = {\url{https://openreview.net/forum?id=cSimKw5p6R}}
 }
 
-@article{chen2024overthinking,
-  title   = {Do {NOT} Think That Much for 2+3=? {On} the Overthinking of o1-Like {LLMs}},
-  author  = {Chen, Xingyu and others},
-  journal = {arXiv preprint arXiv:2412.21187},
-  year    = {2024},
-  note    = {\url{https://arxiv.org/abs/2412.21187}}
+@inproceedings{chen2024overthinking,
+  title     = {Do {NOT} Think That Much for 2+3=? {On} the Overthinking of Long Reasoning Models},
+  author    = {Chen, Xingyu and others},
+  booktitle = {Proceedings of the 42nd International Conference on Machine Learning (ICML)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {267},
+  pages     = {9487--9499},
+  year      = {2025},
+  note      = {\url{https://proceedings.mlr.press/v267/chen25bx.html}}
 }
 
 @article{clopper1934use,
@@ -56,12 +61,12 @@
   note    = {\url{https://doi.org/10.1093/biomet/26.4.404}}
 }
 
-@article{dang2025vmmu,
-  title   = {{VMMU}: A {Vietnamese} Multitask Multimodal Understanding and Reasoning Benchmark},
-  author  = {Dang, Vy Tuong and others},
-  journal = {arXiv preprint arXiv:2508.13680},
-  year    = {2025},
-  note    = {\url{https://arxiv.org/abs/2508.13680}}
+@inproceedings{dang2025vmmu,
+  title     = {{VMMU}: A {Vietnamese} Multitask Multimodal Understanding and Reasoning Benchmark},
+  author    = {Dang, Vy Tuong and Vo, An and Villa-Cueva, Emilio and Tau, Quang and Dm, Duc and Solorio, Thamar and Kim, Daeyoung},
+  booktitle = {Findings of the Association for Computational Linguistics: AACL-IJCNLP 2026},
+  year      = {2026},
+  note      = {\url{https://arxiv.org/abs/2508.13680}}
 }
 
 @inproceedings{das2024examsv,
@@ -72,20 +77,21 @@
   note      = {\url{https://aclanthology.org/2024.acl-long.420/}}
 }
 
-@article{fu2025deep,
-  title   = {Deep Think with Confidence},
-  author  = {Fu, Yichao and others},
-  journal = {arXiv preprint arXiv:2508.15260},
-  year    = {2025},
-  note    = {\url{https://arxiv.org/abs/2508.15260}}
+@inproceedings{fu2025deep,
+  title     = {Deep Think with Confidence},
+  author    = {Fu, Yichao and Wang, Xuewei and Zhang, Hao and Tian, Yuandong and Zhao, Jiawei},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2026},
+  note      = {\url{https://arxiv.org/abs/2508.15260}}
 }
 
-@article{geifman2017selective,
-  title   = {Selective Classification for Deep Neural Networks},
-  author  = {Geifman, Yonatan and El-Yaniv, Ran},
-  journal = {arXiv preprint arXiv:1705.08500},
-  year    = {2017},
-  note    = {\url{https://arxiv.org/abs/1705.08500}}
+@inproceedings{geifman2017selective,
+  title     = {Selective Classification for Deep Neural Networks},
+  author    = {Geifman, Yonatan and El-Yaniv, Ran},
+  booktitle = {Advances in Neural Information Processing Systems 30 (NIPS 2017)},
+  pages     = {4878--4887},
+  year      = {2017},
+  note      = {\url{https://arxiv.org/abs/1705.08500}}
 }
 
 @inproceedings{huang2024cannot,
@@ -130,20 +136,20 @@
   note      = {\url{https://arxiv.org/abs/2103.14749}}
 }
 
-@article{qiao2024prism,
-  title   = {Prism: A Framework for Decoupling and Assessing the Capabilities of {VLMs}},
-  author  = {Qiao, Yuxuan and others},
-  journal = {arXiv preprint arXiv:2406.14544},
-  year    = {2024},
-  note    = {\url{https://arxiv.org/abs/2406.14544}}
+@inproceedings{qiao2024prism,
+  title     = {Prism: A Framework for Decoupling and Assessing the Capabilities of {VLMs}},
+  author    = {Qiao, Yuxuan and others},
+  booktitle = {Advances in Neural Information Processing Systems 37 (NeurIPS 2024)},
+  year      = {2024},
+  note      = {\url{https://arxiv.org/abs/2406.14544}}
 }
 
-@article{snell2024scaling,
-  title   = {Scaling {LLM} Test-Time Compute Optimally can be More Effective than Scaling Model Parameters},
-  author  = {Snell, Charlie and Lee, Jaehoon and Xu, Kelvin and Kumar, Aviral},
-  journal = {arXiv preprint arXiv:2408.03314},
-  year    = {2024},
-  note    = {\url{https://arxiv.org/abs/2408.03314}}
+@inproceedings{snell2024scaling,
+  title     = {Scaling {LLM} Test-Time Compute Optimally Can be More Effective than Scaling Parameters for Reasoning},
+  author    = {Snell, Charlie and Lee, Jaehoon and Xu, Kelvin and Kumar, Aviral},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2025},
+  note      = {\url{https://arxiv.org/abs/2408.03314}}
 }
 
 @inproceedings{wang2022selfconsistency,
@@ -166,8 +172,9 @@
   title     = {{MMMU-Pro}: A More Robust Multi-discipline Multimodal Understanding Benchmark},
   author    = {Yue, Xiang and others},
   booktitle = {Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (ACL)},
+  pages     = {15134--15186},
   year      = {2025},
-  note      = {\url{https://arxiv.org/abs/2409.02813}}
+  note      = {\url{https://aclanthology.org/2025.acl-long.736/}}
 }
 
 @article{zeng2026relope,

@@ -77,7 +77,18 @@ flowchart LR
     HEAD -- "low risk" --> KEEP["Keep the answer"]
     HEAD -- "riskiest k%" --> GEM["Check with Gemini"]
     HEAD -- "above threshold" --> ABS["Abstain with a guaranteed error rate"]
+
+    classDef model fill:#cde2fb,stroke:#2a78d6,stroke-width:1.5px,color:#0b0b0b
+    classDef sensor fill:#fbe0d3,stroke:#eb6834,stroke-width:1.5px,color:#0b0b0b
+    classDef decide fill:#d3f1e5,stroke:#1baf7a,stroke-width:1.5px,color:#0b0b0b
+    classDef head fill:#9ec5f4,stroke:#1c5cab,stroke-width:2px,color:#0b0b0b
+    class Q,R,T,A,GEM model
+    class PRE,TOOLS,ABS sensor
+    class BUD,KEEP decide
+    class HEAD head
 ```
+
+<sub>Blue: the model and the external check · orange: what the agent reads about itself (and abstaining) · green: decisions that keep the work local.</sub>
 
 The agent never retrains the model. It assesses itself at two moments:
 
