@@ -75,6 +75,9 @@ def run_model(rows, prefix, exp, key, need_reason, name_='SC1', min_parsed=.6):
 """
 
 
+SC19_HOURS = 3.9  # Kaggle quota left on 19/11: 4 h 17 min; stop new chunks in time to save the outputs
+
+
 def rows_for(ids, subj):
     return [{"sample_id": s, "set": "", "subject": subj[s], "visual_type": "", "question_type": "", "baseline_correct": "", "stratum": subj[s], "inclusion_prob": ""} for s in ids]
 
@@ -87,18 +90,30 @@ def main():
     rest4b = [s for s in order if s not in done4b]; assert len(rest4b) == 917 - len(done4b), len(rest4b)
     json.dump(rest4b, open(ROOT / "results/thesis/viega/mm_rest4b_14_11.json", "w"))
     plans = {"glm": [("glm", order)], "gem4b": [("gem", order), ("4b", rest4b)], "gem": [("gem", order)], "mis": [("mis", order)], "sc2": [("8b", json.load(open(ROOT / "results/thesis/viega/sc2_rest_14_11.json")))]}  # sc2: docs/plan_sc_14_11.md  # "gem": rerun 14/11 after the gem4b servers crashed (docs/plan_khac_ho_14_11_lech.md)
+    # sc19 (docs/plan_sc_19_11.md): k = 2 and 3 on all 917 Chấm items, k = 5 on the first 200 of the fixed order; done items are skipped
+    def done(k):
+        out = set()
+        for f in (ROOT / "results/thesis/runs/E22/thinking" / f"SC{k}").glob("predictions*.jsonl"):
+            out |= {json.loads(l)["sample_id"] for l in open(f)}
+        return out
+    d2, d3, d4, d5 = done(2), done(3), done(4), done(5); sub = order[:200]
+    plans["sc19"] = [("8b", [x for x in order if x.startswith("EXAMSV") and x not in d2], "SC2"), ("8b", [x for x in order if x not in d3], "SC3"),
+                     ("8b", [x for x in sub if x not in d4], "SC4"), ("8b", [x for x in sub if x not in d5], "SC5")]
+    plans["sc19"] = [st for st in plans["sc19"] if st[1]]
     for tag, steps in plans.items():
         if len(sys.argv) > 1 and tag not in sys.argv[1:]:
             continue
         first = M[steps[0][0]]
         cfg = CONFIG.replace("DEADLINE_HOURS = 11.3", "DEADLINE_HOURS = 6.0") if tag == "sc2" else CONFIG
+        if tag == "sc19":
+            cfg = CONFIG.replace("DEADLINE_HOURS = 11.3", f"DEADLINE_HOURS = {SC19_HOURS}")
         cfg = cfg.format(parallel=first["parallel"], ctx=first["ctx"], repo=first["repo"], f0=first["files"][0], f1=first["files"][1])
         q = QUEUE % (GLM_ENTRY, MIS_ENTRY)
-        for i, (m, ids) in enumerate(steps):
-            s = M[m]
-            if i > 0:
+        for i, st in enumerate(steps):
+            m, ids = st[0], st[1]; s = M[m]; name = st[2] if len(st) > 2 else s.get("name", "SC1"); prefix = f"{name}_" if len(st) > 2 else s["prefix"]
+            if i > 0 and m != steps[i - 1][0]:
                 q += f"\nswitch({s['repo']!r}, {s['files'][0]!r}, {s['files'][1]!r}, {s['parallel']}, {s['ctx']})"
-            q += f"\nrun_model({rows_for(ids, subj)!r}, {s['prefix']!r}, {s['exp']!r}, {s['key']!r}, {s['need_reason']}, {s.get('name', 'SC1')!r}, {.8 if s.get('name') == 'SC2' else .6})"
+            q += f"\nrun_model({rows_for(ids, subj)!r}, {prefix!r}, {s['exp']!r}, {s['key']!r}, {s['need_reason']}, {name!r}, {.6 if name == 'SC1' else .8})"
         title = f"vmmu-mm-{tag}"; KD = ROOT / f"kaggle_kernel_mm{tag}"; KD.mkdir(exist_ok=True)
         body = [copy.deepcopy(base["cells"][i]) for i in range(2, 12)]
         if first.get("fa") == "off":  # Gemma: big micro-batch for its non-causal image tokens; flash attention on (off pads the V cache -> OOM), 2 slots
@@ -108,7 +123,7 @@ def main():
         json.dump({"cells": cells, "metadata": base["metadata"], "nbformat": 4, "nbformat_minor": 5}, open(KD / f"{title}.ipynb", "w"), ensure_ascii=False, indent=1)
         json.dump({"id": f"hongminhquyn/{title}", "title": title, "code_file": f"{title}.ipynb", "language": "python", "kernel_type": "notebook", "is_private": True, "enable_gpu": True, "enable_internet": True,
                    "machine_shape": "NvidiaTeslaT4", "dataset_sources": ["hongminhquyn/vmmu-mm-bundle"], "kernel_sources": [], "competition_sources": []}, open(KD / "kernel-metadata.json", "w"), indent=1)
-        print(title, [(m, len(ids)) for m, ids in steps])
+        print(title, [(st[0], len(st[1])) + tuple(st[2:]) for st in steps])
 
 
 if __name__ == "__main__":
