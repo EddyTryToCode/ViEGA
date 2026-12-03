@@ -1,0 +1,59 @@
+so,sid,nhom,dap_an_chuan,qwen,gemini,kiem_mu_truoc,ket_luan_truoc,ly_do_truoc
+1,EXAMSV_Chemistry_train_ded88e95fc02,2,C,,,,,
+2,EXAMSV_Chemistry_train_6d53d58e109a,2,B,,,,,
+3,EXAMSV_Chemistry_train_89b617186517,2,A,,,,,
+4,EXAMSV_Chemistry_train_4fb50f7c475c,1+2,C,A,A,A,ĐÁP ÁN CHUẨN SAI,mất electron 4s và 3d dẫn tới nhiều số oxi hóa
+5,EXAMSV_Chemistry_train_a610e906b190,1,A,D,D,D,ĐÁP ÁN CHUẨN SAI,2NH3 + H2SO4 → (NH4)2SO4
+6,EXAMSV_Chemistry_train_6ffceed67c0d,1,A,C,C,C,ĐÁP ÁN CHUẨN SAI,"2SO3 ⇌ 2SO2 + O2: vế phải nhiều mol khí hơn, tăng áp suất dịch trái"
+7,EXAMSV_Chemistry_train_6c6e8c9b2691,2,B,,,,,
+8,EXAMSV_Chemistry_train_6b8a33f80d86,2,B,,,,,
+9,EXAMSV_Chemistry_validation_4aa9697fc7d6,2,C,,,,,
+10,EXAMSV_Chemistry_train_ddf18fcc9489,2,D,,,,,
+11,EXAMSV_Chemistry_train_a52706a0224c,1,B,C,C,C,ĐÁP ÁN CHUẨN SAI,xeton không có H gắn trực tiếp với nhóm cacbonyl
+12,EXAMSV_Chemistry_train_4b66655ccc7b,2,B,,,,,
+13,EXAMSV_Chemistry_train_4f3129c66799,1,B,C,C,C,ĐÁP ÁN CHUẨN SAI,"muối điazoni thủy phân cho phenol (khí thoát ra là N2, đề ghi H2)"
+14,EXAMSV_Chemistry_train_4b5831f7eedd,1,B,D,D,D,ĐÁP ÁN CHUẨN SAI,Fe: [Ar] 4s² 3d⁶
+15,EXAMSV_Chemistry_validation_50596a9769df,2,B,,,,,
+16,EXAMSV_Chemistry_train_777191aab3e7,1,C,B,B,B,ĐÁP ÁN CHUẨN SAI,hỗn hợp nitro hóa tạo NO2+
+17,EXAMSV_Chemistry_validation_09d2f1eb1ed3,1,A,D,D,C,ĐÁP ÁN CHUẨN SAI,"phản ứng tỏa nhiệt, giảm số mol khí: nhiệt độ thấp, áp suất cao, xúc tác sắt theo Le Chatelier"
+18,EXAMSV_Chemistry_train_1f8a71142f89,1,B,A,A,A,ĐÁP ÁN CHUẨN SAI,"pH = 7,64 ⇒ pOH = 6,36"
+19,EXAMSV_Chemistry_train_4350812d6488,1,C,D,D,D,ĐÁP ÁN CHUẨN SAI,"liên kết σ xen phủ trục, π xen phủ bên"
+20,EXAMSV_Chemistry_train_a92163affb0d,1,C,B,B,B,ĐÁP ÁN CHUẨN SAI,SO2 là oxit axit
+21,EXAMSV_Chemistry_train_af1f0d189b6c,1,B,C,C,C,ĐÁP ÁN CHUẨN SAI,"khe năng lượng Ge nhỏ (đúng); trong chất rắn các mức tách thành vùng, không phải vô cùng hẹp (mệnh đề 2 sai)"
+22,EXAMSV_Chemistry_validation_7db1a128908c,2,A,B,B,B,ĐÁP ÁN CHUẨN SAI,"muối nitrat là chất oxi hóa, duy trì sự cháy"
+23,EXAMSV_Chemistry_validation_343eecbc13a6,2,D,,,,,
+24,EXAMSV_Chemistry_train_af4a9506ed8e,2,B,,,,,
+25,EXAMSV_Chemistry_train_be427feb0306,2,D,B,B,B,ĐÁP ÁN CHUẨN SAI,Mg(OH)2 (bazơ) + khí NH3
+26,EXAMSV_Chemistry_train_9a3acf8e442b,2,B,,,,,
+27,EXAMSV_Chemistry_train_73617ecde54e,1,D,B,B,B,ĐÁP ÁN CHUẨN SAI,Mn2+ (d5) bền hơn Mn3+
+28,EXAMSV_Chemistry_train_994375e142c3,1+2,B,C,C,C,ĐÁP ÁN CHUẨN SAI,muối benzenđiazoni + nước → phenol + N2
+29,EXAMSV_Chemistry_train_7c2c63619318,2,C,,,,,
+30,EXAMSV_Chemistry_train_1a62fad30c99,2,D,B,B,B,ĐÁP ÁN CHUẨN SAI,"TNT: CH3 ở C1, NO2 ở 2, 4, 6 (hình 2)"
+31,EXAMSV_Chemistry_train_d213dc90a4ff,1,A,C,C,C,ĐÁP ÁN CHUẨN SAI,"DDT là thuốc trừ sâu tích lũy sinh học, bị cấm"
+32,EXAMSV_Chemistry_train_7ff6d77b93e7,1,B,A,A,A,ĐÁP ÁN CHUẨN SAI,Mn3+: [Ar] 3d4
+33,EXAMSV_Chemistry_train_b8d86f68e50a,2,C,,,,,
+34,EXAMSV_Chemistry_validation_804349c9e27f,2,B,,,,,
+35,EXAMSV_Chemistry_validation_58c9d6ca4f85,1,B,D,D,D,ĐÁP ÁN CHUẨN SAI,"CH3–CF=CF–CH3: mỗi C nối đôi có hai nhóm khác nhau, có đồng phân hình học"
+36,EXAMSV_Chemistry_train_4359ab9baf2b,1,C,B,B,B,ĐÁP ÁN CHUẨN SAI,nguyên tố chuyển tiếp có nhiều số oxi hóa
+37,EXAMSV_Chemistry_validation_1ecf5cc9fc70,1,C,D,D,D,ĐÁP ÁN CHUẨN SAI,năng lượng ion hóa giảm xuống dưới nhóm vì electron xa hạt nhân hơn
+38,EXAMSV_Chemistry_validation_e156844d310e,1,C,A,A,A,ĐÁP ÁN CHUẨN SAI,khả năng tách: R–Cl < R–Br < R–I
+39,EXAMSV_Chemistry_train_30e408b3b6a2,1,D,B,B,B,ĐÁP ÁN CHUẨN SAI,"C2H6: mọi C lai hóa sp3, tứ diện"
+40,EXAMSV_Chemistry_train_188bf4f6ba47,1,B,A,A,A,ĐÁP ÁN CHUẨN SAI,NH3 làm quỳ đỏ ẩm hóa xanh
+41,EXAMSV_Chemistry_validation_d1c4b6bdd00a,1,B,A,A,C,ĐÁP ÁN CHUẨN SAI,"phenol có tính axit, không bazơ, sát khuẩn, phản ứng với Na: dòng 3"
+42,EXAMSV_Chemistry_train_dccf2ac225a8,2,A,,,,,
+43,EXAMSV_Chemistry_train_d45a90168e54,2,C,,,,,
+44,EXAMSV_Chemistry_train_69258f136974,2,B,,,,,
+45,EXAMSV_Chemistry_validation_0a4674b56538,1,D,B,B,B,ĐÁP ÁN CHUẨN SAI,FeCl3 tạo Cl+ làm tác nhân electrophin
+46,EXAMSV_Chemistry_train_2c4203b9a091,1,B,A,A,A,ĐÁP ÁN CHUẨN SAI,phần kỵ nước (A) là gốc hiđrocacbon C17H35
+47,EXAMSV_Chemistry_train_f020a16da4b0,2,A,,,,,
+48,EXAMSV_Chemistry_train_553d7b419b5f,1,B,A,A,A,ĐÁP ÁN CHUẨN SAI,"Mg3N2 + 6H2O → 3Mg(OH)2 + 2NH3: khí amoniac, dung dịch bazơ"
+49,EXAMSV_Chemistry_validation_a919ca324cc8,2,B,,,,,
+50,EXAMSV_Chemistry_train_b5316db0dde8,2,A,,,,,
+51,EXAMSV_Chemistry_validation_ea2fac22b15c,2,C,D,D,D,ĐÁP ÁN CHUẨN SAI,điaxit + điancol trùng ngưng tạo polieste
+52,EXAMSV_Chemistry_validation_f53186266040,2,C,,,,,
+53,EXAMSV_Chemistry_train_b6c03d1cb01a,1,C,A,A,A,ĐÁP ÁN CHUẨN SAI,"nHCl = 0,0015 ⇒ nCa(OH)2 = 0,00075 ⇒ 0,0375 M"
+54,EXAMSV_Chemistry_train_534926b9dd9c,1,C,A,A,A,ĐÁP ÁN CHUẨN SAI,độ âm điện giảm xuống dưới nhóm vì nguyên tử lớn dần
+55,EXAMSV_Chemistry_train_5e0774e9a111,2,D,,,,,
+56,EXAMSV_Chemistry_train_247ecbbcf78a,1,C,D,D,D,ĐÁP ÁN CHUẨN SAI,"cộng hưởng: mọi liên kết C–C trong benzen dài bằng nhau, trung gian giữa đơn và đôi"
+57,EXAMSV_Chemistry_train_0def6d0cc6bb,1,D,B,B,B,ĐÁP ÁN CHUẨN SAI,"metan tham gia phản ứng cháy (không cộng, không hiđro hóa)"
+58,EXAMSV_Chemistry_train_e538710069c9,2,D,,,,,

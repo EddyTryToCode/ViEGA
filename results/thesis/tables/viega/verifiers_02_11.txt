@@ -1,0 +1,54 @@
+arith: items with >=1 equation M/V [0.363, 0.45] mean eq 9.8 items with wrong eq 409 of 1745
+  M error rate: wrong-eq items 0.37 n 273 | none-wrong with eq 0.293 n 174 | no eq 0.501 n 783
+  V error rate: wrong-eq items 0.272 n 136 | none-wrong with eq 0.229 n 96 | no eq 0.261 n 283
+arithmetic: share of wrong equations         M n=1230 0.466 | V n=515 0.514
+arithmetic: any wrong                        M n=1230 0.467 | V n=515 0.510
+   add-on arith share: Val 504 (train 1230) agent 0.810 -> 0.810 diff +0.000 [-0.000;+0.000]
+
+paired runs: AUROC of disagreement, within rows that have the run
+E1/thinking/C1__human                        M n=0 - | V n=96 0.775
+   disagree rate 0.292   add-on E1/thinking/C1__human: too few, train 62 val 34
+E1/thinking/C2__human                        M n=0 - | V n=96 0.744
+   disagree rate 0.302   add-on E1/thinking/C2__human: too few, train 62 val 34
+E1/thinking/C3__auto                         M n=0 - | V n=92 0.806
+   disagree rate 0.239   add-on E1/thinking/C3__auto: too few, train 60 val 32
+E1/thinking/C3__human                        M n=0 - | V n=96 0.724
+   disagree rate 0.24   add-on E1/thinking/C3__human: too few, train 62 val 34
+E1/thinking/C4__human                        M n=0 - | V n=96 0.555
+   disagree rate 0.458   add-on E1/thinking/C4__human: too few, train 62 val 34
+E10/thinking/SC1                             M n=144 0.694 | V n=0 -
+   disagree rate 0.306   add-on E10/thinking/SC1: Val 50 (train 94) agent 0.732 -> 0.727 diff -0.005 [-0.042;+0.037]
+E11/thinking/SC1                             M n=583 0.692 | V n=78 0.664
+   disagree rate 0.281   add-on E11/thinking/SC1: Val 243 (train 418) agent 0.797 -> 0.806 diff +0.009 [-0.017;+0.034]
+E14/thinking/VW                              M n=290 0.646 | V n=252 0.729
+   disagree rate 0.282   add-on E14/thinking/VW: too few, train 59 val 483
+E15/gemma4/SC1                               M n=50 0.823 | V n=43 1.000
+   disagree rate 0.312   add-on E15/gemma4/SC1: too few, train 2 val 91
+E1R/thinking/C0                              M n=0 - | V n=96 0.643
+   disagree rate 0.198   add-on E1R/thinking/C0: too few, train 62 val 34
+E2/thinking/I3                               M n=0 - | V n=46 0.699
+   disagree rate 0.391   add-on E2/thinking/I3: too few, train 31 val 15
+E2/thinking/I4                               M n=0 - | V n=44 0.707
+   disagree rate 0.341   add-on E2/thinking/I4: too few, train 30 val 14
+E2/thinking/I5                               M n=0 - | V n=96 0.683
+   disagree rate 0.323   add-on E2/thinking/I5: too few, train 62 val 34
+E3/thinking/C3__auto                         M n=0 - | V n=76 0.722
+   disagree rate 0.342   add-on E3/thinking/C3__auto: too few, train 44 val 32
+E3/thinking/I5                               M n=0 - | V n=79 0.763
+   disagree rate 0.342   add-on E3/thinking/I5: too few, train 46 val 33
+E4/gemini_flash/C0                           M n=1220 0.895 | V n=0 -
+   disagree rate 0.423   add-on E4/gemini_flash/C0: Val 300 (train 920) agent 0.762 -> 0.892 diff +0.130 [+0.090;+0.178]
+E4/thinking/I5                               M n=382 0.641 | V n=0 -
+   disagree rate 0.647   add-on E4/thinking/I5: Val 86 (train 296) agent 0.725 -> 0.731 diff +0.006 [-0.032;+0.047]
+E7/thinking/EN                               M n=243 0.599 | V n=96 0.695
+   disagree rate 0.263   add-on E7/thinking/EN: Val 120 (train 219) agent 0.782 -> 0.781 diff -0.001 [-0.006;+0.004]
+E8/thinking4b/C0                             M n=638 0.672 | V n=0 -
+   disagree rate 0.384   add-on E8/thinking4b/C0: Val 86 (train 552) agent 0.745 -> 0.731 diff -0.013 [-0.047;+0.017]
+E9/thinking/SC1                              M n=82 0.547 | V n=0 -
+   disagree rate 0.232   add-on E9/thinking/SC1: too few, train 51 val 31
+E9/thinking/SC2                              M n=74 0.548 | V n=0 -
+   disagree rate 0.297   add-on E9/thinking/SC2: too few, train 48 val 26
+E9/thinking/SC3                              M n=74 0.527 | V n=0 -
+   disagree rate 0.216   add-on E9/thinking/SC3: too few, train 48 val 26
+E9/thinking/SC4                              M n=74 0.588 | V n=0 -
+   disagree rate 0.284   add-on E9/thinking/SC4: too few, train 48 val 26

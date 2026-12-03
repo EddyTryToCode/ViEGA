@@ -1,56 +1,20 @@
-% Tên tác tử: đổi ở MỘT chỗ này, áp cho cả khóa luận lẫn slide
-\newcommand{\TenTacTu}{tác tử}
-% Tên gọi chuẩn, dùng chung cho khóa luận (main.tex) và slide (slides/slides.tex).
-% Đổi tên ở đây là đổi ở mọi nơi. Cột "mã cũ" chỉ để tra tệp kết quả trong kho mã.
-% Tên gọi in cùng font với thân bài (không dùng font không chân)
+% Tên gọi chuẩn, dùng chung cho khóa luận (main.tex) và slide (slides/bao_ve.tex).
+% Đổi tên ở đây là đổi ở mọi nơi. Tên gọi in cùng phông với thân bài.
 \providecommand{\ten}[1]{#1}
 
-% Thang biến thể đầu vào                                   % mã cũ
-\newcommand{\Goc}{\ten{Gốc}}                               % C0
-\newcommand{\ChayLai}{\ten{Chạy lại}}                      % C0' (= can thiệp I0)
-\newcommand{\TachChu}{\ten{Tách chữ}}                      % C1
-\newcommand{\TachChuMoTa}{\ten{Tách chữ + mô tả}}          % C2
-\newcommand{\MoTaThayAnh}{\ten{Mô tả thay ảnh}}            % C3
-\newcommand{\BoHinh}{\ten{Bỏ hình}}                        % C4
+% Hai bộ dò trạng thái ẩn và hai tín hiệu xác suất đáp án đi cặp với chúng
+\newcommand{\DoTruoc}{\ten{Dò-trước}}      % đọc ở token cuối của đề, trước khi nghĩ
+\newcommand{\DoSau}{\ten{Dò-sau}}          % đọc ở dấu { của đáp án, lúc chốt
+\newcommand{\pafter}{p_{\text{sau}}}
+\newcommand{\pdirect}{p_{\text{trước}}}
 
-% Tập dữ liệu (viết "tập \TapPT")
-\newcommand{\TapPT}{\ten{Phát triển}}                      % H, 210 câu
-\newcommand{\TapKT}{\ten{Kiểm tra}}                        % T, 200 câu
-\newcommand{\TapCS}{\ten{Câu sai}}                         % F, 200 câu
-\newcommand{\TapCN}{\ten{Cạn ngân sách}}                   % X, 550 câu
-\newcommand{\TapMP}{\ten{MMMU-150}}                        % M, 150 câu
+% Các chính sách cấp ngân sách suy nghĩ
+\newcommand{\HanToken}{\ten{Hạn token}}    % nghĩ tối đa X token, chưa xong thì gọi kiểm
+\newcommand{\KetHop}{\ten{Kết hợp}}        % gọi kiểm ngay 10% câu có r_cạn cao nhất, rồi áp Hạn token
+\newcommand{\KeHoach}{\ten{Tác tử Kế hoạch}} % chọn ngân sách theo lợi ích kỳ vọng từ bộ nhớ lời giải
 
-% Can thiệp lúc suy luận (kế hoạch có 10 mã I0--I9; xem Bảng tab:all-interventions)
-\newcommand{\NhacChot}{\ten{Nhắc chốt đáp án}}            % I1 (chạy bổ sung 19/10)
-\newcommand{\KhungLL}{\ten{Khung lập luận}}                % I2 (thử nghiệm đầu: P2)
-\newcommand{\TuDocChu}{\ten{Tự đọc chữ}}                  % I3 (hủy 07/10, chạy bổ sung 19/10)
-\newcommand{\TuPhongTo}{\ten{Tự phóng to}}                % I4 (hủy 07/10, chạy bổ sung 19/10)
-\newcommand{\TuMoTa}{\ten{Tự mô tả ảnh}}                   % I5
-\newcommand{\HoiGemini}{\ten{Hỏi Gemini}}                 % I6 (có sẵn, làm tham chiếu)
-\newcommand{\NghiGapDoi}{\ten{Nghĩ gấp đôi}}               % I7
-\newcommand{\NhoCauGiong}{\ten{Nhớ câu giống}}            % I8
-\newcommand{\NhoNgauNhien}{\ten{Nhớ ngẫu nhiên}}          % I9 (đối chứng của I8)
-
-% Phiên bản tác tử
-\newcommand{\VLuat}{\ten{Tác tử Luật}}                      % V0
-\newcommand{\VNhan}{\ten{Tác tử Nhãn}}                      % V1
-\newcommand{\VTuHoc}{\ten{Tác tử Tự học}}                   % V2
-\newcommand{\VDo}{\ten{Tác tử Dò}}                          % probe
-
-% Bộ dò trạng thái ẩn và hai tín hiệu xác suất đi cặp với nó
-\newcommand{\DoTruoc}{\ten{Dò-trước}}                      % probe@pre
-\newcommand{\DoGiua}{\ten{Dò-giữa}}                        % probe@r50
-\newcommand{\DoSau}{\ten{Dò-sau}}                          % probe@end
-\newcommand{\pafter}{p_{\text{sau}}}                       % p_after
-\newcommand{\pdirect}{p_{\text{trước}}}                    % p_direct
-
-% Chính sách tiết kiệm suy nghĩ (đăng ký trước 25/10, docs/fresh_prereg.md)
-\newcommand{\HanToken}{\ten{Hạn token}}                    % token cap: nghĩ tối đa X token, chưa xong thì chuyển Gemini
-\newcommand{\KetHop}{\ten{Tác tử Kết hợp}}                  % hybrid: bộ dò chuyển 10% câu trước khi nghĩ + Hạn token
-\newcommand{\KeHoach}{\ten{Tác tử Kế hoạch}}                % bản cuối: tác tử dựa trên độ hữu ích, lập kế hoạch ngân sách từ bộ nhớ (docs/agent_live_prereg.md)
-
-% Bộ chuẩn 02/11 (docs/benchmark_02_11.md) và tập dự trữ 07/11
-\newcommand{\PhanHoc}{\ten{Học}}                           % train
-\newcommand{\PhanChon}{\ten{Chọn}}                         % val
-\newcommand{\PhanCham}{\ten{Chấm}}                         % test
-\newcommand{\TapDuTru}{\ten{Dự trữ}}                       % reserve EXAMS-V 697 câu (E17)
+% Các phần của bộ chuẩn đánh giá
+\newcommand{\PhanHoc}{\ten{Học}}
+\newcommand{\PhanChon}{\ten{Chọn}}
+\newcommand{\PhanCham}{\ten{Chấm}}
+\newcommand{\TapDuTru}{\ten{Dự trữ}}       % 697 câu EXAMS-V để dành cho kiểm định xác nhận

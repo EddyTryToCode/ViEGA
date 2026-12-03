@@ -1,0 +1,63 @@
+% Kiểu hình dùng chung cho khóa luận (main.tex) và slide (slides/bao_ve.tex).
+% Mỗi hình nằm trong một tệp hinh/<ten>.tex chỉ chứa tikzpicture, được \input vào cả hai nơi,
+% nên chữ trong hình luôn cùng phông với tài liệu chứa nó.
+\usetikzlibrary{calc,positioning,arrows.meta,shapes.geometric,fit,backgrounds,decorations.pathreplacing,bending,chains}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+% Chiều cao một ô biểu đồ; slide đặt lại nhỏ hơn trước khi \input.
+\providecommand{\caobieudo}{4.6cm}
+\providecommand{\rongbieudo}{5.0cm}
+% Bảng màu đã kiểm tra mù màu (dataviz, thứ tự cố định): xanh = tác tử, cam = đối chứng, lục lam = thứ ba.
+\definecolor{vblue}{HTML}{2A78D6}
+\definecolor{vorange}{HTML}{EB6834}
+\definecolor{vaqua}{HTML}{1BAF7A}
+\definecolor{vyellow}{HTML}{EDA100}
+\definecolor{vink}{HTML}{0B0B0B}
+\definecolor{vsub}{HTML}{52514E}
+\definecolor{vmuted}{HTML}{898781}
+\definecolor{vgrid}{HTML}{E1E0D9}
+\definecolor{vaxis}{HTML}{C3C2B7}
+\definecolor{vbluebg}{HTML}{E8F1FC}
+\definecolor{vorangebg}{HTML}{FDEDE6}
+\definecolor{vaquabg}{HTML}{E3F6EF}
+\definecolor{vgraybg}{HTML}{F3F2EE}
+% Sơ đồ: khối bo góc nhẹ, viền mảnh, chữ đen; màu chỉ để phân nhóm.
+\tikzset{
+  khoi/.style={rectangle, rounded corners=2pt, draw=vaxis, line width=0.6pt, fill=white, text=vink,
+               align=center, inner sep=4pt, minimum height=8mm, font=\small},
+  khoixanh/.style={khoi, draw=vblue, fill=vbluebg},
+  khoicam/.style={khoi, draw=vorange, fill=vorangebg},
+  khoilam/.style={khoi, draw=vaqua, fill=vaquabg},
+  khoixam/.style={khoi, draw=vaxis, fill=vgraybg},
+  quyet/.style={diamond, aspect=2.2, draw=vsub, line width=0.6pt, fill=white, align=center, inner sep=1pt, font=\small},
+  mui/.style={-{Stealth[length=2.2mm]}, line width=0.7pt, draw=vsub},
+  muixanh/.style={mui, draw=vblue},
+  muicam/.style={mui, draw=vorange},
+  nhan/.style={font=\footnotesize, text=vsub, align=center},
+  nhom/.style={rectangle, rounded corners=3pt, draw=vaxis, dashed, line width=0.5pt, inner sep=6pt},
+  tieude/.style={font=\footnotesize\bfseries, text=vsub},
+  % Mũi tên chuẩn theo skill tikz-figure-code: chỉ đổi độ dày, đầu mũi tự theo
+  ten/.style={-{Stealth[length=5pt 1.5, width'=0pt 0.6, sep=0pt 0.5]}, line width=0.9pt, shorten >=2pt, shorten <=1pt, color=vsub},
+  tenngan/.style={-{Stealth[length=3pt 1.0, width'=0pt 0.5, sep=0pt 0.3]}, line width=0.8pt, shorten >=1pt, color=vsub},
+  tennhanh/.style={-{Stealth[length=5pt 1.5, width'=0pt 0.6, sep=0pt 0.5]}, line width=0.9pt, shorten >=2pt, shorten <=0pt, color=vsub},
+  vung/.style={rectangle, rounded corners=4pt, draw=vaxis, line width=0.6pt, inner sep=7pt},
+  nhanvung/.style={font=\footnotesize, text=vsub, fill=white, inner sep=2pt, anchor=west},
+}
+% Biểu đồ: lưới mảnh, trục nhạt, nét 1.2pt, điểm đánh dấu đặc.
+\pgfplotsset{
+  kieuchung/.style={
+    axis line style={vaxis, line width=0.5pt}, tick style={vaxis}, major grid style={vgrid, line width=0.4pt},
+    tick label style={font=\footnotesize, text=vsub}, label style={font=\small, text=vink},
+    legend style={draw=none, fill=none, font=\footnotesize, text=vink}, legend cell align=left,
+    every axis plot/.append style={line width=1.2pt}, title style={font=\small\bfseries, text=vink},
+    /pgf/number format/use comma, /pgf/number format/1000 sep={.},
+    scale only axis, axis x line*=bottom, axis y line*=left, xmajorgrids,
+  },
+  ngang/.style={kieuchung, xbar, y dir=reverse, ytick=data, ytick style={draw=none}, y axis line style={draw=none},
+    enlarge y limits={abs=0.6}, bar width=6.5pt, xmin=0},
+  doc/.style={kieuchung, ymajorgrids, xmajorgrids=false},
+  dongxanh/.style={vblue, mark=*, mark size=1.8pt, mark options={fill=vblue, draw=white, line width=0.4pt}},
+  dongcam/.style={vorange, mark=square*, mark size=1.7pt, mark options={fill=vorange, draw=white, line width=0.4pt}},
+  donglam/.style={vaqua, mark=triangle*, mark size=2.1pt, mark options={fill=vaqua, draw=white, line width=0.4pt}},
+  dongxam/.style={vmuted, mark=none, line width=0.9pt},
+}

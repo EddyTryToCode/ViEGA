@@ -1,0 +1,28 @@
+% Cấu trúc chung của VLM sinh từng token. h^(l): trạng thái ẩn sau khối l ở vị trí đang xét (Qwen3-VL-8B: L = 36, d = 4.096).
+\begin{tikzpicture}[x=1cm, y=1cm]
+\tikzset{k/.style={khoixam, minimum width=1.3cm, minimum height=1.0cm, inner sep=2pt}}
+\node[khoixam, text width=2.0cm] (I) at (1.15, 0.75) {Ảnh trang đề};
+\node[khoixam, text width=2.0cm] (P) at (1.15, -0.75) {Câu lệnh};
+\node[khoixanh, text width=2.3cm] (V) at (4.0, 0.75) {Mã hóa ảnh\\\footnotesize và lớp chiếu};
+\node[khoixanh, text width=2.3cm] (W) at (4.0, -0.75) {Tách từ\\\footnotesize và nhúng};
+\draw[mui] (I) -- (V); \draw[mui] (P) -- (W);
+\coordinate (h0) at (5.95, 0);
+\draw[mui] (V.east) -| ($(h0)+(0,0.12)$); \draw[mui] (W.east) -| ($(h0)+(0,-0.12)$);
+\node[k] (B1) at (7.15, 0) {Khối 1};
+\node[k] (B2) at (9.15, 0) {Khối 2};
+\node[font=\small] (dots) at (10.6, 0) {$\cdots$};
+\node[k] (BL) at (12.0, 0) {Khối $L$};
+\node[khoilam, text width=1.75cm] (O) at (14.25, 0) {Lớp\\đầu ra};
+\draw[mui] (h0) -- (B1); \draw[mui] (B1) -- (B2); \draw[mui] (B2) -- (dots); \draw[mui] (dots) -- (BL); \draw[mui] (BL) -- (O);
+\foreach \p/\n in {5.95/0, 8.15/1, 10.05/2, 12.95/L} {
+  \fill[vblue] (\p, 0) circle (2.2pt);
+  \node[font=\footnotesize, text=vblue, anchor=south] at (\p, 0.55) {$\mathbf h^{(\n)}$};
+  \draw[vblue, line width=0.4pt] (\p, 0.08) -- (\p, 0.55);
+}
+\node[font=\small] (N) at (14.25, -1.6) {token kế tiếp};
+\draw[mui] (O) -- (N);
+\draw[mui, densely dashed] (N.west) -- (5.95, -1.6) -- (5.95, -0.3);
+\node[nhan, anchor=south] at (9.6, -1.6) {nối vào dãy rồi sinh tiếp};
+\draw[decorate, decoration={brace, amplitude=4pt}, vsub] (6.45, 1.15) -- (12.65, 1.15)
+  node[midway, above=5pt, nhan] {mô hình ngôn ngữ: $L$ khối Transformer};
+\end{tikzpicture}

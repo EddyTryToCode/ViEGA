@@ -1,0 +1,17 @@
+% Tệp thử: xem riêng một hình với đúng phông và cỡ chữ của khóa luận.
+% Dùng: pdflatex "\def\hinh{kien_truc}\input{thu}"
+\documentclass[12pt]{article}
+\makeatletter
+\renewcommand\normalsize{\@setfontsize\normalsize{13}{15.6}}
+\renewcommand\small{\@setfontsize\small{11.5}{14}}
+\renewcommand\footnotesize{\@setfontsize\footnotesize{11}{13}}
+\renewcommand\scriptsize{\@setfontsize\scriptsize{9}{11}}
+\makeatother
+\usepackage[paperwidth=16.6cm,paperheight=26cm,margin=0.3cm]{geometry}
+\usepackage[utf8]{vietnam}\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}\usepackage{tikz,pgfplots}
+\input{kieu_hinh}
+\pagestyle{empty}
+\begin{document}\normalsize
+\noindent\begin{minipage}{16cm}\centering\input{\hinh}\end{minipage}
+\end{document}

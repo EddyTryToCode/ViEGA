@@ -1,6 +1,7 @@
 % Khóa luận tốt nghiệp — bản 12/11/2026
 % Dựa trên mẫu Format_KLTN (Trường ĐH Công nghệ, ĐHQGHN) và tài liệu "Một số gợi ý về trình bày khóa luận tốt nghiệp".
 % Biên dịch: pdflatex main && bibtex main && pdflatex main && pdflatex main   (hoặc: latexmk -pdf main)
+\RequirePackage{fix-cm}
 \documentclass[12pt, oneside]{book}
 
 % Cỡ chữ thân bài 13pt theo quy định. Lớp book chỉ có 10/11/12pt, nên đặt lại toàn bộ thang cỡ chữ
@@ -59,13 +60,9 @@
 \DeclareMathSymbol{=}{\mathrel}{timesrm}{"3D}
 \DeclareMathSymbol{+}{\mathbin}{timesrm}{"2B}
 \usepackage{tikz}
-% Màu cho hình (cùng bảng màu đã kiểm tra cho người mù màu; chỉ tô nhạt, chữ vẫn đen nên in trắng đen vẫn đọc được)
-\definecolor{vblue}{HTML}{2A78D6}
-\definecolor{vorange}{HTML}{EB6834}
-\definecolor{vaqua}{HTML}{1BAF7A}
-\usetikzlibrary{calc,positioning,arrows.meta,shapes.geometric}
 \usepackage{pgfplots}
-\pgfplotsset{compat=1.18}
+\input{hinh/kieu_hinh}
+\providecommand{\tikzsetnextfilename}[1]{}% bản cục bộ không vẽ sẵn hình
 \usepackage{multido}
 \usepackage{booktabs}
 \usepackage{longtable}
@@ -76,10 +73,27 @@
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \usepackage{epstopdf}
 \usepackage{url}
-\usepackage{mathrsfs}
 \usepackage{etoolbox}
+\apptocmd{\thebibliography}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}{}{}
 \usepackage{makecell}
 \usepackage{float}
+\usepackage{flafter}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\floatname{algorithm}{Thuật toán}
+\renewcommand{\listalgorithmname}{Danh sách thuật toán}
+\renewcommand{\algorithmicrequire}{\textit{Đầu vào:}}
+\renewcommand{\algorithmicensure}{\textit{Đầu ra:}}
+\renewcommand{\algorithmicif}{\textbf{nếu}}
+\renewcommand{\algorithmicthen}{\textbf{thì}}
+\renewcommand{\algorithmicelse}{\textbf{ngược lại}}
+\renewcommand{\algorithmicfor}{\textbf{với mỗi}}
+\renewcommand{\algorithmicdo}{\textbf{làm}}
+\renewcommand{\algorithmicreturn}{\textbf{trả về}}
+\algrenewtext{EndIf}{\textbf{hết nếu}}
+\algrenewtext{EndFor}{\textbf{hết với}}
+\makeatletter\@addtoreset{algorithm}{chapter}\makeatother
+\renewcommand{\thealgorithm}{\thechapter.\arabic{algorithm}}
 \usepackage{enumitem}
 \setlist{itemsep=2pt, topsep=4pt}
 
@@ -160,15 +174,11 @@
 \clearpage
 \input{content/chuong5}
 \clearpage
-\input{content/chuong6}
-\clearpage
 
 \addcontentsline{toc}{chapter}{Tài liệu tham khảo}
 % plain: xếp theo ABC họ tác giả (Quy định thực hiện KLTN, Phụ lục 07)
 \bibliographystyle{plain}
-\bibliography{refs}
+{\small\setstretch{1.15}\bibliography{refs}}
 
-\appendix
-\input{content/phu_luc}
 
 \end{document}

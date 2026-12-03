@@ -1,0 +1,21 @@
+% Ví dụ minh họa dự đoán có chọn lọc: 20 câu xếp theo điểm rủi ro tăng dần, 5 câu sai ở vị trí 11, 15, 17, 19, 20.
+% Giữ 14 câu đầu: độ phủ 14/20, sai trong phần giữ 1/14. AUROC = 67/75 (đếm cặp sai-đúng).
+\begin{tikzpicture}[x=1cm, y=1cm]
+\foreach \k in {1,...,20} {
+  \pgfmathsetmacro{\x}{0.7*\k}
+  \ifnum\k=11 \def\sai{1}\else\ifnum\k=15 \def\sai{1}\else\ifnum\k=17 \def\sai{1}\else\ifnum\k=19 \def\sai{1}\else\ifnum\k=20 \def\sai{1}\else\def\sai{0}\fi\fi\fi\fi\fi
+  \if\sai1 \draw[vorange, line width=1.6pt] (\x-0.14, -0.14) -- (\x+0.14, 0.14) (\x-0.14, 0.14) -- (\x+0.14, -0.14);
+  \else \fill[vaqua] (\x, 0) circle (0.13); \fi
+}
+\draw[mui] (0.35, -0.5) -- (14.4, -0.5);
+\node[nhan, anchor=north west] at (0.35, -0.55) {điểm rủi ro $r(x)$ tăng dần};
+\draw[vblue, line width=1.0pt] (10.15, -0.5) -- (10.15, 0.3);
+\node[font=\footnotesize, text=vblue, anchor=north] at (10.15, -0.55) {ngưỡng $\tau$};
+\draw[decorate, decoration={brace, amplitude=5pt}, vsub] (0.5, 0.35) -- (9.95, 0.35)
+  node[midway, above=6pt, nhan] {giữ 14 câu: độ phủ $\phi = 14/20$, sai trong phần giữ $R = 1/14$};
+\draw[decorate, decoration={brace, amplitude=5pt}, vsub] (10.35, 0.35) -- (14.2, 0.35)
+  node[midway, above=6pt, nhan] {từ chối 6 câu};
+\fill[vaqua] (5.6, -1.55) circle (0.11); \node[nhan, anchor=west] at (5.8, -1.55) {trả lời đúng};
+\draw[vorange, line width=1.5pt] (8.3, -1.67) -- (8.54, -1.43) (8.3, -1.43) -- (8.54, -1.67);
+\node[nhan, anchor=west] at (8.7, -1.55) {trả lời sai};
+\end{tikzpicture}

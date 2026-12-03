@@ -1,0 +1,16 @@
+% (a) Loại lỗi trên 58 câu sai có đáp án đã kiểm; (b) tỉ lệ câu sai thành đúng trên 65 câu sai của tập Phát triển,
+% so với chạy lại 15,4%. Nguồn: bảng phân bố lỗi và bảng các cách sửa của bản khóa luận trước (results/thesis).
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=3.55cm}, ngang, width=4.3cm, height=\caobieudo]
+\nextgroupplot[title={Loại lỗi trên 58 câu sai}, xmax=28, xlabel={số câu}, xtick={0,10,20},
+  ytick={1,...,6}, yticklabels={Thiếu kiến thức, Đọc sai hình, Không hội tụ, Suy luận sai, Đọc sai chữ, Khác},
+  nodes near coords, nodes near coords style={font=\footnotesize, text=vsub}]
+\addplot[fill=vblue, draw=none] coordinates {(24,1) (19,2) (8,3) (3,4) (1,5) (3,6)};
+\nextgroupplot[title={Câu sai thành đúng, 65 câu}, xmax=36, xlabel={\% số câu sai}, xtick={0,10,20,30},
+  ytick={1,...,5}, yticklabels={Tự đọc chữ, Tự phóng to, Tự mô tả ảnh, Khung lập luận, Nhắc chốt đáp án},
+  legend style={at={(0.98,0.03)}, anchor=south east}]
+\addplot[fill=vblue, draw=none, bar shift=0pt, forget plot] coordinates {(30.8,1) (29.2,2) (29.2,3) (26.2,4) (16.9,5)};
+\draw[vorange, line width=1.3pt] (axis cs:15.4,0.45) -- (axis cs:15.4,5.55);
+\addlegendimage{legend image code/.code={\draw[vorange, line width=1.3pt] (0.1cm,-0.13cm) -- (0.1cm,0.13cm);}}\addlegendentry{chạy lại}
+\end{groupplot}
+\end{tikzpicture}

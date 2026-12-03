@@ -1,0 +1,31 @@
+% Workflow xử lý một câu (Thuật toán 3.1 và 3.2). Ngân sách b* trong lưới B; k câu gần nhất trong bộ nhớ.
+\begin{tikzpicture}[node distance=6mm and 6mm, b/.style={text width=2.5cm, font=\footnotesize, minimum height=1.1cm, execute at begin node={\hyphenpenalty=10000}},
+  q/.style={quyet, aspect=2.4, font=\footnotesize, inner sep=0.5pt}]
+% Hàng 1: trước khi nghĩ
+\node[khoixam, b] (A) {Qwen đọc đề};
+\node[khoixanh, b, right=of A] (B) {Dò-trước cho $r_{\text{cạn}}$, $r_{\text{sai}}$};
+\node[khoilam, b, right=of B] (C) {Chọn $b^*$ từ $k$ câu gần nhất};
+\node[q, right=of C] (Q1) {$b^* = 0$?};
+\foreach \u/\v in {A/B, B/C, C/Q1} \draw[ten] (\u) -- (\v);
+% Hàng 2: suy nghĩ và tự đánh giá
+\node[khoixam, b, below=12mm of C] (D) {Qwen suy nghĩ tối đa $b^*$ token};
+\node[q, left=of D] (Q2) {Chốt kịp?};
+\node[khoixanh, b, left=of Q2] (E) {Tự đánh giá: xác suất sai $\hat p$};
+\draw[ten] (Q1.south) |- node[nhan, pos=0.25, right] {không} (D.east);
+\draw[ten] (D) -- (Q2); \draw[ten] (Q2) -- node[nhan, above] {có} (E);
+% Hàng 3: quyết định sau khi trả lời
+\node[q, below=12mm of E] (Q3) {Lợi ích\\lớn nhất?};
+\node[khoilam, b, right=of Q3] (K) {Giữ đáp án của Qwen};
+\node[khoicam, b, right=of K] (G) {Gọi Gemini kiểm};
+\node[khoilam, b, right=of G] (T) {Từ chối, chuyển cho người};
+\draw[ten] (E) -- (Q3);
+\draw[ten] (Q3) -- (K);
+\draw[ten] (Q3.south) -- ++(0,-4mm) -| (G.south);
+\draw[ten] (Q3.south) -- ++(0,-4mm) -| (T.south);
+% Các nhánh sang Gemini sớm
+\draw[ten] (Q1.east) -- ++(5mm,0) node[nhan, above, pos=0.6] {có} |- ($(G.north)+(0,5mm)$) -- (G.north);
+\draw[ten] (Q2.south) |- node[nhan, pos=0.2, right] {không} ($(G.north west)+(0,2.5mm)$) -- ($(G.north west)+(3mm,2.5mm)$) -- ($(G.north west)+(3mm,0)$);
+% Nhãn thời điểm
+\node[tieude, anchor=south west] at ($(A.north west)+(0,1mm)$) {Trước khi nghĩ, Thuật toán 3.1};
+\node[tieude, anchor=north west] at ($(Q3.south west)+(0,-6mm)$) {Sau khi trả lời, Thuật toán 3.2};
+\end{tikzpicture}

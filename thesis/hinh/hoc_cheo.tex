@@ -1,0 +1,26 @@
+% Học chéo theo đề để có điểm công cụ không quá khớp cho bộ gộp. 5 phần theo đề, dữ liệu học = Học + Chọn.
+\begin{tikzpicture}[x=1cm, y=1cm]
+\foreach \hang in {1,...,5} {
+  \pgfmathsetmacro{\y}{-(\hang-1)*0.62}
+  \foreach \cot in {1,...,5} {
+    \pgfmathsetmacro{\x}{(\cot-1)*0.62}
+    \ifnum\hang=\cot \fill[vorangebg] (\x, \y) rectangle ++(0.56, 0.5); \draw[vorange, line width=0.5pt] (\x, \y) rectangle ++(0.56, 0.5);
+    \else \fill[vbluebg] (\x, \y) rectangle ++(0.56, 0.5); \draw[vblue, line width=0.5pt] (\x, \y) rectangle ++(0.56, 0.5); \fi
+  }
+  \node[nhan, anchor=west] at (3.12, \y+0.25) {lượt \hang};
+}
+\node[tieude, anchor=south west] at (0, 0.6) {Dữ liệu học, 5 phần theo đề};
+\fill[vbluebg] (0, -3.25) rectangle ++(0.4, 0.3); \draw[vblue] (0, -3.25) rectangle ++(0.4, 0.3);
+\node[nhan, anchor=west] at (0.45, -3.1) {phần để công cụ học};
+\fill[vorangebg] (0, -3.75) rectangle ++(0.4, 0.3); \draw[vorange] (0, -3.75) rectangle ++(0.4, 0.3);
+\node[nhan, anchor=west] at (0.45, -3.6) {phần để công cụ chấm};
+\node[khoixanh, text width=3.9cm] (S) at (6.55, -0.6) {Điểm chéo $s_k(x)$\\\footnotesize chấm bởi công cụ chưa thấy câu đó};
+\node[khoixanh, text width=2.6cm] (H) at (10.6, -0.6) {Học bộ gộp\\\footnotesize các hệ số $\beta_k$};
+\node[khoixam, text width=3.9cm] (T) at (6.55, -2.5) {Điểm trên đề mới\\\footnotesize công cụ học trên mọi dữ liệu học};
+\node[khoilam, text width=2.1cm] (P) at (13.85, -1.55) {Xác suất sai\\$\hat p(x)$};
+\draw[mui] (4.15, -0.6) -- (S.west);
+\draw[mui] (S) -- (H);
+\draw[mui] (H.east) -| ($(P.north)+(-0.5,0)$);
+\draw[mui] (T.east) -| ($(P.south)+(-0.5,0)$);
+\node[nhan, anchor=south] at (10.55, -2.5) {áp hệ số đã học};
+\end{tikzpicture}

@@ -1,0 +1,44 @@
+\chapter{Giới thiệu}
+\label{chap:intro}
+
+\section{Đặt vấn đề}
+
+Mô hình ngôn ngữ--thị giác, viết tắt là VLM, có thể nhận ảnh chụp một câu trong đề thi gồm phần dẫn, hình vẽ và các phương án, rồi chọn đáp án. Các phiên bản có bước suy luận còn viết một đoạn suy nghĩ dài hàng nghìn token trước khi trả lời. Qwen3-VL-8B-Thinking~\cite{bai2025qwen3vl} là một mô hình mở như vậy và đủ nhỏ để chạy trên một hoặc hai GPU phổ thông. Với các ứng dụng giáo dục như luyện đề hay hỗ trợ chấm bài, chạy mô hình tại chỗ có hai lợi ích rõ ràng. Hệ thống không phụ thuộc vào dịch vụ bên ngoài, và đề thi chưa công bố hay bài làm của học sinh không phải rời khỏi máy.
+
+Điểm yếu của mô hình mở là tỉ lệ trả lời sai còn khá cao, trong khi mô hình không cho biết câu nào có thể đang sai. Trên các câu chưa từng dùng của khóa luận, Qwen3-VL-8B-Thinking làm đúng 75,8\% câu trong đề thi Việt Nam của bộ VMMU~\cite{dang2025vmmu} và 55,6\% câu trong đề đại học tiếng Anh của bộ MMMU-Pro~\cite{yue2024mmmupro}. Gemini Flash, một mô hình thương mại, làm đúng 95,0\% và 84,0\% trên cùng các câu, nhưng muốn dùng thì phải gửi đề ra ngoài. Xác suất mà chính Qwen gán cho đáp án của mình cũng không đủ để nhận ra câu đáng ngờ. Trên 1.330 câu MMMU-Pro, xác suất này chỉ tách câu sai khỏi câu đúng ở mức AUROC 0,697, trong khi đoán mò cho 0,5 và phân biệt hoàn hảo cho 1.
+
+Câu hỏi thực tế vì vậy là làm sao biết câu trả lời nào của mô hình mở có thể đang sai, để chỉ gửi những câu đó cho một mô hình mạnh hơn hoặc cho người kiểm tra. Đã có nhiều cách đo độ tin cậy: độ dài lời giải, entropy của token, hỏi lại mô hình, giải nhiều lần, hay đọc trạng thái ẩn bằng bộ dò. Các cách này phần lớn được thử trên mô hình chỉ có văn bản, và mỗi công trình chỉ so với vài cách khác trên một tập câu riêng. Với VLM có đoạn suy nghĩ dài đọc đề thi in trong ảnh, nhất là đề tiếng Việt, chưa có phép so sánh nào trên cùng các câu. Thêm vào đó, mọi phép đo về việc mô hình sai đều dựa vào đáp án chuẩn của bộ đề, mà đáp án chuẩn cũng có thể sai.
+
+Một hướng tự nhiên là tìm nguyên nhân lỗi rồi sửa ngay lúc suy luận. Khảo sát ban đầu của khóa luận cho thấy hướng này không hiệu quả: không cách sửa nào tốt hơn một lần chạy lại đơn giản. Nguyên nhân là loại lỗi phổ biến nhất là thiếu kiến thức, và mô hình không tự bù được phần kiến thức còn thiếu. Từ đó, khóa luận chuyển trọng tâm sang việc nhận ra câu trả lời không đáng tin rồi chọn hành động phù hợp, và xây dựng một tác tử làm việc đó.
+
+\section{Mục tiêu và câu hỏi nghiên cứu}
+
+Khóa luận có hai mục tiêu, theo đúng tên đề tài. Mục tiêu thứ nhất là chẩn đoán lỗi: tìm xem lỗi nằm ở mô hình hay ở bộ đề, lỗi của mô hình có sửa được ngay lúc suy luận không, và mỗi loại lỗi cần hành động nào để xử lý. Kết quả chẩn đoán không đứng thành một phần riêng. Chúng là cơ sở cho các quyết định thiết kế ở Mục~\ref{sec:design}, và được báo cáo cùng các thực nghiệm khác ở Chương~\ref{chap:experiments}. Mục tiêu thứ hai là xây dựng một tác tử tự đánh giá độ tin cậy của từng câu trả lời mà một VLM có bước suy luận đưa ra trên đề thi tiếng Việt và tiếng Anh. Tác tử dùng độ tin cậy đó để chọn hành động. Ba câu hỏi nghiên cứu là:
+\begin{enumerate}[label=Câu hỏi \arabic*., leftmargin=2.4cm]
+  \item Chỉ dùng thông tin bên trong mô hình, độ tin cậy của từng câu trả lời ước lượng được tốt tới đâu, và tín hiệu nào tốt nhất khi so trên cùng các câu?
+  \item Dùng độ tin cậy đó để cấp ngân sách suy nghĩ, gửi câu cho mô hình mạnh hơn kiểm tra và từ chối trả lời có tốt hơn cách làm đơn giản không?
+  \item Kết luận có còn đúng khi đổi bộ đề, đổi mô hình, và khi đáp án chuẩn của bộ đề có sai sót không?
+\end{enumerate}
+
+Đối tượng nghiên cứu là độ tin cậy của câu trả lời của VLM có bước suy luận khi giải đề thi trắc nghiệm in trong ảnh. Mô hình chính là Qwen3-VL-8B-Thinking. Để kiểm tra kết luận có phụ thuộc vào mô hình hay không, khóa luận lặp lại thực nghiệm trên bốn mô hình khác. Hai mô hình cùng họ là Qwen3-VL-4B-Thinking và Qwen3-VL-8B-Instruct. Hai mô hình khác họ là GLM-4.6V-Flash, có suy nghĩ dài, và Ministral 3 8B Instruct, không suy nghĩ dài.
+
+Dữ liệu gồm ba bộ đề có câu hỏi in trong ảnh: VMMU bằng tiếng Việt, MMMU-Pro bản chụp cả đề và EXAMS-V~\cite{das2024examsv} bằng tiếng Anh. Khóa luận không huấn luyện lại mô hình. Mọi tín hiệu tự đánh giá được đọc từ chính mô hình trong lúc mô hình giải đề, và bộ dò chỉ là một bộ phân loại tuyến tính học trên trạng thái ẩn. Gemini Flash chỉ là một nguồn kiểm tra mà tác tử có thể gọi, không tham gia vào phần tự đánh giá. Mọi thực nghiệm chạy trên một hoặc hai GPU phổ thông.
+
+\section{Phương pháp và đóng góp}
+
+Mọi phương pháp được đánh giá trên cùng một bộ chuẩn chia theo đề thi. Phần Học dùng để học, phần Chọn dùng để chọn cấu hình, còn phần Chấm chỉ được chấm một lần sau khi mọi lựa chọn đã được ghi lại và niêm phong. Sau đó, 697 câu EXAMS-V chưa từng dùng, gọi là tập Dự trữ, được dành cho một lần kiểm định xác nhận. Các giả thuyết chính được viết ra trước khi chạy và kiểm định có hiệu chỉnh cho nhiều phép so. Phân tích nào làm sau khi đã xem kết quả đều được ghi rõ là khám phá. Song song với đó, các đáp án chuẩn đáng ngờ được giải lại mà người giải không biết đáp án gốc.
+
+Khóa luận có năm đóng góp chính:
+\begin{enumerate}[leftmargin=1.2cm]
+  \item Một tác tử tự đánh giá cho VLM có suy nghĩ dài. Tác tử đọc trạng thái ẩn trước khi nghĩ và lúc chốt đáp án, gộp với các tín hiệu từ lời giải thành một xác suất sai. Xác suất này được dùng chung cho ba hành động mà không cần ngưỡng chỉnh tay.
+  \item Một phép so sánh các tín hiệu tự đánh giá trên cùng các câu ở hai ngôn ngữ. Bộ dò đọc trạng thái lúc chốt đáp án là tín hiệu đơn tốt nhất với AUROC 0,808, và tác tử đạt 0,832. Kết luận giữ trên năm mô hình thuộc ba họ với 13 trên 15 kiểm định đăng ký trước đạt. Trên 917 câu mới, tác tử hơn cách giải nhiều lần rồi so đáp án 0,134 AUROC khi so với hai lời giải và 0,074 khi so với ba lời giải, trong khi chỉ tốn khoảng 1,26 lần một lời giải.
+  \item Bằng chứng rằng độ tin cậy giúp hành động tốt hơn. Để thu hẹp ba phần tư khoảng cách độ chính xác tới Gemini, tác tử chỉ cần gửi 26--39\% số câu, so với 74--75\% khi chọn ngẫu nhiên. Khi chạy thật, việc cấp ngân sách suy nghĩ ngay lúc vừa đọc đề bớt 46\% token mà giữ nguyên độ chính xác ở lần thứ nhất. Ở lần thứ hai, tác tử bớt 25\% token với độ chính xác thấp hơn 2,6 điểm, vẫn trong biên 5 điểm đã đăng ký.
+  \item Một kết quả về chất lượng đáp án chuẩn. Trong 113 câu EXAMS-V mà Qwen và Gemini cùng chọn một đáp án khác đáp án chuẩn, 103 câu thực ra có đáp án chuẩn sai. Nhãn sai này đủ để tạo ra một kết quả kiểm định đạt giả, nên việc kiểm tra đáp án chuẩn cần đi trước kết luận về lỗi của mô hình.
+  \item Một câu trả lời có số liệu cho câu hỏi tác tử khác gì quy tắc ngưỡng. Ở chi phí cố định, quy tắc có ngưỡng dò kỹ làm được như tác tử, đúng như lý thuyết quyết định dự đoán. Khi chi phí thay đổi, tác tử tự suy ngưỡng và hơn quy tắc giữ ngưỡng cũ từ 0,018 đến 0,044 lợi ích mà không cần nhãn mới. Biến thể giải lại tại chỗ trước khi gọi kiểm không vượt được quy tắc dò kỹ trong phép thử đăng ký trước.
+\end{enumerate}
+
+Về khoa học, khóa luận so sánh các tín hiệu tự đánh giá trên VLM có suy nghĩ dài với đề tiếng Việt, trên cùng câu và cùng thước đo, kèm cả các kết quả âm. Về thực tiễn, một hệ thống luyện đề hay hỗ trợ chấm bài dùng mô hình mở có thể dùng tác tử để chỉ gửi phần câu đáng ngờ cho mô hình mạnh hơn hoặc cho người.
+
+\section{Bố cục của khóa luận}
+
+Chương~\ref{chap:background} trình bày cơ sở lý thuyết: VLM có bước suy luận, các cách ước lượng độ tin cậy, khái niệm tác tử và ra quyết định theo độ tin cậy, cùng các thước đo và kiểm định thống kê. Chương~\ref{chap:method} mô tả tác tử tự đánh giá độ tin cậy ở dạng tổng quát: kiến trúc ba tầng, các tín hiệu tự đánh giá, cách gộp tín hiệu và cách chọn hành động. Chương~\ref{chap:experiments} trình bày dữ liệu, bộ chuẩn đánh giá, các thông số cụ thể và toàn bộ thực nghiệm, từ khảo sát lỗi ban đầu đến ba câu hỏi nghiên cứu. Chương~\ref{chap:conclusion} tổng kết kết quả, nêu hạn chế và hướng phát triển.

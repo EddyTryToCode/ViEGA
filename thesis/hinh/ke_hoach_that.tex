@@ -1,0 +1,13 @@
+% Tác tử Kế hoạch chạy thật, so với Hạn token cùng số lượt gọi Gemini. Token suy nghĩ trung bình mỗi câu; số ở đầu cột: độ chính xác.
+% Lần 1: 400 câu, 30,2% lượt gọi: 1.452 (0,752) / 2.674 (0,752). Lần 2: 1.126 câu, 27,1%: 1.948 (0,669) / 2.608 (0,694); nghĩ hết 3.908 (0,591).
+\begin{tikzpicture}
+\begin{axis}[ngang, width=8.0cm, height=3.4cm, xmax=4900, xlabel={token suy nghĩ trung bình mỗi câu}, bar width=8pt,
+  ytick={1,2,3,4.4,5.4}, yticklabels={{Lần 1: Tác tử Kế hoạch}, {Lần 1: Hạn token}, {}, {Lần 2: Tác tử Kế hoạch}, {Lần 2: Hạn token}},
+  extra y ticks={6.4}, extra y tick labels={{Lần 2: chỉ Qwen, nghĩ hết}}, extra y tick style={ytick style={draw=none}},
+  xtick={0,1000,2000,3000,4000}, enlarge y limits={abs=0.55},
+  nodes near coords, point meta=explicit symbolic, nodes near coords style={font=\footnotesize, text=vsub, anchor=west}]
+\addplot[fill=vblue, draw=none, bar shift=0pt] coordinates {(1452,1) [đúng 75,2\%] (1948,4.4) [đúng 66,9\%]};
+\addplot[fill=vorange, draw=none, bar shift=0pt] coordinates {(2674,2) [đúng 75,2\%] (2608,5.4) [đúng 69,4\%]};
+\addplot[fill=vmuted, draw=none, bar shift=0pt] coordinates {(3908,6.4) [đúng 59,1\%]};
+\end{axis}
+\end{tikzpicture}

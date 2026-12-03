@@ -1,0 +1,17 @@
+\thispagestyle{empty}
+\begin{center}
+\fontsize{13pt}{1pt}\selectfont
+    \textbf{TÓM TẮT}
+\end{center}
+
+{\fontsize{12pt}{16pt}\selectfont
+Mô hình ngôn ngữ--thị giác mã nguồn mở có bước suy luận, như Qwen3-VL-8B-Thinking, đọc được đề thi in trong ảnh và chạy được tại chỗ, nhưng vẫn trả lời sai một phần đáng kể số câu mà không cho biết câu nào có thể sai. Đã có nhiều cách đo độ tin cậy của câu trả lời, nhưng chưa được so trên cùng các câu với mô hình suy nghĩ dài và đề thi tiếng Việt. Các phép đo này cũng thường coi đáp án chuẩn của bộ đề là đúng. Khóa luận chẩn đoán lỗi của mô hình trên đề thi tiếng Việt và tiếng Anh, rồi xây dựng một tác tử tự đánh giá độ tin cậy của từng câu trả lời.
+
+Trên một mẫu khảo sát nhỏ, lỗi của mô hình chủ yếu là thiếu kiến thức và hiểu sai hình, và không cách sửa ngay lúc suy luận nào vượt được một lần chạy lại một cách đáng tin cậy. Một phần lỗi nằm ở bộ đề: trong 113 câu EXAMS-V mà Qwen và Gemini cùng chọn một đáp án khác đáp án chuẩn, người giải mù kết luận 103 câu có đáp án chuẩn sai. Người giải mù chủ yếu là trợ lý AI, nên kết luận này cần chuyên gia môn học xác nhận. Nhãn sai như vậy đã làm một giả thuyết được kết luận là đạt chỉ vì nhãn sai.
+
+Từ đó, tác tử được thiết kế để nhận ra câu đáng ngờ thay vì tự sửa. Tầng giám sát đọc trạng thái ẩn của Qwen trước khi nghĩ và lúc chốt đáp án, gộp với các tín hiệu từ lời giải thành một xác suất sai. Tầng điều khiển dùng xác suất đó để cấp ngân sách suy nghĩ, gọi Gemini kiểm tra câu đáng ngờ, hoặc từ chối trả lời với mức sai được bảo đảm. Ngưỡng của mỗi hành động được suy ra từ chi phí hoặc từ mức sai cho phép. Mọi phương pháp được so trên cùng một bộ chuẩn hai ngôn ngữ, với giả thuyết được khóa bằng mã băm trước khi chấm.
+
+Theo đáp án gốc, bộ dò đọc trạng thái lúc chốt đáp án là công cụ được học tốt nhất, nhưng xác suất mà mô hình gán cho đáp án đạt mức tương đương trên VMMU và EXAMS-V. Giả thuyết rằng gộp nhiều tín hiệu tốt hơn bộ dò không đạt; gộp chỉ hơn trên nhãn đã kiểm, là kết quả mô tả. Dùng độ tin cậy, tác tử giảm khoảng một nửa đến hai phần ba số câu phải gửi Gemini so với chọn ngẫu nhiên, và khi chạy thật bớt 25--46\% token suy nghĩ, dù ở lần chạy thứ hai độ chính xác thấp hơn 2,6 điểm. Ở chi phí cố định, một quy tắc ngưỡng dùng cùng tín hiệu làm được như tác tử; tác tử hơn khi chi phí thay đổi vì suy lại ngưỡng từ chi phí mới mà không cần nhãn mới. Các kết luận về hành động giữ trên năm mô hình thuộc ba họ, còn bộ dò cần nhãn của chính bộ đề để chuyển tốt sang bộ đề hay môn mới. Kết quả cho thấy một hệ thống luyện đề dùng mô hình mở có thể chỉ gửi phần câu đáng ngờ cho mô hình mạnh hơn hoặc cho người, và việc kiểm tra đáp án chuẩn phải đi trước mọi kết luận về lỗi của mô hình.
+
+Từ khóa: mô hình ngôn ngữ--thị giác, chẩn đoán lỗi, ước lượng độ tin cậy, bộ dò trạng thái ẩn, tác tử, đề thi tiếng Việt
+}

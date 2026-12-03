@@ -1,0 +1,15 @@
+% Độ chính xác cuối khi chuyển k% câu rủi ro nhất (tác tử) hoặc k% câu ngẫu nhiên sang Gemini, phần Chấm.
+% VMMU 417 câu: 75,8 / 80,3 / 86,6 / 92,8 / 95,0 và ngẫu nhiên 75,8 / 77,7 / 81,5 / 85,3 / 95,0.
+% MMMU-Pro 500 câu (phụ): 55,6 / 59,0 / 68,2 / 75,6 / 84,0 và 55,6 / 58,5 / 64,2 / 70,0 / 84,0.
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=1.4cm}, doc, width=5.9cm, height=\caobieudo,
+  xmin=0, xmax=100, xtick={0,10,30,50,100}, xlabel={\% số câu gọi kiểm}]
+\nextgroupplot[title={VMMU, 417 câu}, ymin=74, ymax=97, ylabel={độ chính xác cuối, \%}, legend style={at={(0.98,0.03)}, anchor=south east}]
+\addplot[dongxanh] coordinates {(0,75.8) (10,80.3) (30,86.6) (50,92.8) (100,95.0)};
+\addplot[dongcam] coordinates {(0,75.8) (10,77.7) (30,81.5) (50,85.3) (100,95.0)};
+\legend{tác tử chọn, chọn ngẫu nhiên}
+\nextgroupplot[title={MMMU-Pro, 500 câu}, ymin=54, ymax=86]
+\addplot[dongxanh] coordinates {(0,55.6) (10,59.0) (30,68.2) (50,75.6) (100,84.0)};
+\addplot[dongcam] coordinates {(0,55.6) (10,58.5) (30,64.2) (50,70.0) (100,84.0)};
+\end{groupplot}
+\end{tikzpicture}

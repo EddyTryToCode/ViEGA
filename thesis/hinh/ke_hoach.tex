@@ -1,0 +1,23 @@
+% Tác tử Kế hoạch cấp ngân sách suy nghĩ cho từng câu (Công thức 3.x). Tham số: 200 câu gần nhất,
+% b* trong {0, 1.000, ..., 12.000}; lời giải không xong trong b* token thì chuyển Gemini.
+\begin{tikzpicture}[x=1cm, y=1cm]
+\def\ca{1.6} \def\cb{5.35} \def\cc{9.1} \def\cd{12.85}
+\tikzset{w/.style={text width=3.1cm}, q/.style={quyet, aspect=2.6, font=\footnotesize, inner sep=0.5pt}}
+\node[khoixam, w] (A) at (\ca, 0) {Qwen đọc đề};
+\node[khoixanh, w] (B) at (\cb, 0) {Dò-trước\\\footnotesize điểm $r_{\text{lặp}}$ và $r_{\text{sai}}$};
+\node[khoixanh, w] (C) at (\cc, 0) {Bộ nhớ lời giải\\\footnotesize 200 câu gần nhất};
+\node[khoilam, w] (D) at (\cd, 0) {Chọn $b^*$\\\footnotesize lợi ích lớn nhất};
+\draw[mui] (A) -- (B); \draw[mui] (B) -- (C); \draw[mui] (C) -- (D);
+\node[q] (Q1) at (\ca, -2.1) {$b^* = 0$?};
+\node[khoixam, w] (T) at (\cb, -2.1) {Qwen suy nghĩ\\\footnotesize tối đa $b^*$ token};
+\node[q] (Q2) at (\cc, -2.1) {Chốt trước $b^*$?};
+\node[khoilam, text width=2.4cm] (K) at (13.2, -2.1) {Dùng đáp án\\của Qwen};
+\draw[mui] (D.south) -- ++(0, -0.5) -| (Q1.north);
+\draw[mui] (Q1) -- node[nhan, above] {không} (T);
+\draw[mui] (T) -- (Q2);
+\draw[mui] (Q2) -- node[nhan, above] {có} (K);
+\node[khoicam, w] (G1) at (\ca, -4.0) {Hỏi Gemini ngay\\\footnotesize không tốn token};
+\node[khoicam, w] (G2) at (\cc, -4.0) {Chuyển Gemini\\\footnotesize đã tốn $b^*$ token};
+\draw[mui] (Q1) -- node[nhan, right] {có} (G1);
+\draw[mui] (Q2) -- node[nhan, right] {không} (G2);
+\end{tikzpicture}

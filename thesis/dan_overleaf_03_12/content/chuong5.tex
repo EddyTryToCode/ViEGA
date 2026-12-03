@@ -1,0 +1,20 @@
+\chapter{Kết luận}
+\label{chap:conclusion}
+
+\section{Kết quả đạt được}
+
+Khóa luận đã chẩn đoán lỗi và xây dựng một tác tử tự đánh giá độ tin cậy cho mô hình suy luận đa phương thức trên đề thi tiếng Việt và tiếng Anh. Bốn câu hỏi nghiên cứu được trả lời như sau.
+
+Về chẩn đoán, lỗi nằm ở cả mô hình và bộ đề. Lỗi thật của mô hình chủ yếu do thiếu kiến thức và hiểu sai hình, và không cách sửa ngay lúc suy luận nào hơn rõ một lần chạy lại. Ở EXAMS-V, câu nghi đáp án sai chiếm khoảng một phần ba đến gần một nửa số câu Qwen bị chấm sai, còn ở VMMU chưa tới một phần mười. Một chuyên gia hóa học đã xác nhận kết luận của lần giải mù trên một mẫu 30 câu Hóa. Mỗi nhóm lỗi ứng với một hành động: giữ, sửa nhãn, gọi kiểm hoặc từ chối.
+
+Về tự đánh giá, theo đáp án gốc, tín hiệu tốt nhất trên mỗi tập chấm đạt AUROC khoảng 0,75 đến 0,78. Mức 0,85 trên tập \TapDuTru{} phần lớn đến từ nhãn. Bộ dò đọc trạng thái lúc chốt đáp án là công cụ được học tốt nhất, nhưng chưa vượt xác suất mà mô hình gán cho đáp án trên VMMU và EXAMS-V. Gộp nhiều tín hiệu chỉ hơn bộ dò trên nhãn đã kiểm, và giả thuyết đăng ký trước về điều này không đạt. Bộ dò cũng cần nhãn của chính bộ đề khi chuyển sang bộ đề mới.
+
+Về hành động, độ tin cậy có ích rõ nhất khi dùng để chọn câu gọi kiểm, với số lượt gọi giảm khoảng một nửa đến hai phần ba so với chọn ngẫu nhiên. Khi chạy thật, cấp ngân sách theo độ tin cậy bớt token suy nghĩ, nhưng ở lần chạy thứ hai độ chính xác thấp hơn 2,6 điểm. Ở chi phí cố định, một quy tắc ngưỡng dùng cùng tín hiệu làm được như tác tử. Lợi thế riêng của tác tử là tự đặt lại ngưỡng khi chi phí thay đổi.
+
+Về độ vững, các kết luận về hành động giữ trên năm mô hình thuộc ba họ, và bộ gộp hơn self-consistency với hai hoặc ba lời giải. Ngược lại, thứ tự giữa các tín hiệu tốt nhất đổi theo phiên bản nhãn, và nhãn sai đã tạo ra một kết quả kiểm định đạt giả. Bài học về phương pháp là với bài toán đoán lỗi, kiểm tra đáp án chuẩn phải đi trước mọi kết luận.
+
+\section{Hạn chế và hướng phát triển}
+
+Hạn chế lớn nhất nằm ở nhãn. Chỉ những câu mà Qwen và Gemini cùng chọn một đáp án khác đáp án chuẩn mới được kiểm, nên nhãn đã kiểm thiên về phía có lợi cho Qwen. Người giải mù chủ yếu là trợ lý AI. Một chuyên gia hóa học đã xác nhận kết luận này trên một mẫu 30 câu Hóa, nhưng các môn khác của EXAMS-V chưa được chuyên gia kiểm. Mẫu ngẫu nhiên của chuyên gia cũng cho thấy khoảng 30\% câu Hóa có đáp án chuẩn sai, nhiều hơn số câu bộ lọc bắt được, nên nhãn đã kiểm vẫn còn sót lỗi. Về giao thức, các phép thử sau lần chấm chính thức dùng lại phần \PhanCham{} đã mở nhãn. Về hệ thống, \KeHoach{} và các quyết định sau khi trả lời được đánh giá riêng, chưa chạy trọn quy trình ba tầng trên cùng các câu. Về mức tổng quát, khóa luận chỉ dùng ba bộ đề trắc nghiệm và một nguồn kiểm là Gemini. Bộ dò cần nhãn của chính bộ đề hay môn mới, và cần thêm một lượt đọc lại bằng bản đầy đủ của mô hình.
+
+Từ các hạn chế trên, khóa luận đề xuất bốn hướng phát triển. Thứ nhất, mở rộng việc kiểm đáp án chuẩn cùng chuyên gia sang các môn Lý, Sinh và Khoa học, và sang những câu mà bộ lọc hiện tại bỏ sót. Thứ hai, chạy trọn quy trình ba tầng trên một tập câu mới. Thứ ba, đọc trạng thái lúc chốt đáp án ngay trong máy chủ suy luận để bỏ lượt đọc lại. Thứ tư, thay Gemini bằng một mô hình mở đủ mạnh khi có, để toàn bộ hệ thống chạy tại chỗ.

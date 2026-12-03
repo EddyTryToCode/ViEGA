@@ -1,0 +1,30 @@
+% Bộ chuẩn đánh giá: nguồn đề x phần dữ liệu (số câu), và trình tự chấm. Số liệu khớp Mục 3.6:
+% Học MMMU-Pro 930, VMMU 436 câu/141 đề; Chọn 300, 206/85; Chấm EXAMS-V 500, VMMU 417/114, MMMU-Pro 500 phụ; Dự trữ EXAMS-V 697.
+\begin{tikzpicture}[x=1cm, y=1cm]
+\def\xa{3.95} \def\xb{7.0} \def\xc{10.05} \def\xd{13.1}
+\tikzset{o/.style={rectangle, rounded corners=2pt, minimum width=2.8cm, minimum height=0.78cm, align=center, font=\small, line width=0.5pt},
+  hoc/.style={o, fill=vbluebg, draw=vblue}, cham/.style={o, fill=vaquabg, draw=vaqua},
+  dutru/.style={o, fill=vorangebg, draw=vorange}, phu/.style={o, fill=vgraybg, draw=vaxis, text=vsub}}
+\foreach \x/\nhanA/\nhanB in {\xa/Học/{học bộ dò, bộ gộp}, \xb/Chọn/{chọn cấu hình}, \xc/Chấm/{chấm một lần}, \xd/Dự trữ/{kiểm định xác nhận}}
+  \node[align=center, font=\small] at (\x, 0) {\nhanA\\[-1pt]{\footnotesize\color{vsub}\nhanB}};
+\foreach \y/\nhanA/\nhanB in {-1.15/MMMU-Pro/tiếng Anh, -2.1/VMMU/tiếng Việt, -3.05/EXAMS-V/tiếng Anh}
+  \node[align=right, anchor=east, font=\small] at (2.45, \y) {\nhanA\\[-1pt]{\footnotesize\color{vsub}\nhanB}};
+\node[hoc] at (\xa, -1.15) {930 câu};
+\node[hoc] at (\xb, -1.15) {300 câu};
+\node[phu] at (\xc, -1.15) {500 câu, cột phụ};
+\node[hoc] at (\xa, -2.1) {436 câu, 141 đề};
+\node[hoc] at (\xb, -2.1) {206 câu, 85 đề};
+\node[cham] at (\xc, -2.1) {417 câu, 114 đề};
+\node[cham] at (\xc, -3.05) {500 câu};
+\node[dutru] at (\xd, -3.05) {697 câu};
+\draw[vaxis, line width=0.4pt] (2.55, -0.55) -- (14.55, -0.55);
+% trình tự chấm
+\node[tieude, anchor=west] at (0.0, -3.95) {Trình tự chấm};
+\tikzset{b/.style={khoi, text width=2.55cm, font=\footnotesize, minimum height=0.95cm}}
+\node[b, khoixanh, font=\footnotesize] (P1) at (1.4, -4.95) {Chọn cấu hình\\trên Học, Chọn};
+\node[b, khoixam, font=\footnotesize] (P2) at (4.35, -4.95) {Niêm phong\\kế hoạch};
+\node[b, khoilam, font=\footnotesize] (P3) at (7.3, -4.95) {Chấm một lần\\phần Chấm};
+\node[b, khoicam, font=\footnotesize] (P4) at (10.25, -4.95) {Xác nhận\\trên Dự trữ};
+\node[b, khoi, font=\footnotesize] (P5) at (13.2, -4.95) {Phân tích thêm\\là khám phá};
+\draw[mui] (P1) -- (P2); \draw[mui] (P2) -- (P3); \draw[mui] (P3) -- (P4); \draw[mui] (P4) -- (P5);
+\end{tikzpicture}

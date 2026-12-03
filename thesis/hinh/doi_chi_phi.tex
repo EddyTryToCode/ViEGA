@@ -1,0 +1,15 @@
+% Tác tử suy ngưỡng từ chi phí so với bộ định tuyến dò ngưỡng trên nhãn (results/thesis/tables/viega/agent_vs_rules_21_11.md).
+% Hiệu lợi ích tác tử − bộ định tuyến, khoảng 5%–95% của 50 lần chia đôi. Cùng chi phí: −0,0039, −0,0041, +0,0011, +0,0022.
+% Đổi chi phí (dò -> dùng): 0,05->0,3 +0,0437; 0,3->0,05 +0,0301; 0,1->0,3 +0,0183; 0,3->0,1 +0,0179.
+\begin{tikzpicture}
+\begin{axis}[kieuchung, width=7.4cm, height=4.6cm, y dir=reverse, ytick={1,...,8}, ytick style={draw=none},
+  y axis line style={draw=none}, enlarge y limits={abs=0.5}, xmin=-0.015, xmax=0.08, xlabel={lợi ích của tác tử trừ bộ định tuyến},
+  xtick={0,0.02,0.04,0.06}, scaled x ticks=false, xticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
+  yticklabels={{cùng chi phí 0,05}, {cùng chi phí 0,1}, {cùng chi phí 0,2}, {cùng chi phí 0,3}, {dò 0,05, dùng 0,3}, {dò 0,3, dùng 0,05}, {dò 0,1, dùng 0,3}, {dò 0,3, dùng 0,1}}]
+\draw[vmuted, line width=0.6pt] (axis cs:0,0.5) -- (axis cs:0,8.5);
+\addplot[only marks, mark=square*, mark size=2.2pt, color=vmuted, error bars/.cd, x dir=both, x explicit, error bar style={line width=0.8pt, vmuted}]
+  coordinates {(-0.0039,1) += (0.0054,0) -= (0.0058,0) (-0.0041,2) += (0.0036,0) -= (0.0031,0) (0.0011,3) += (0.0054,0) -= (0.0041,0) (0.0022,4) += (0.0069,0) -= (0.0037,0)};
+\addplot[only marks, mark=*, mark size=2.4pt, color=vblue, error bars/.cd, x dir=both, x explicit, error bar style={line width=0.9pt, vblue}]
+  coordinates {(0.0437,5) += (0.0312,0) -= (0.0272,0) (0.0301,6) += (0.0186,0) -= (0.0157,0) (0.0183,7) += (0.0109,0) -= (0.0121,0) (0.0179,8) += (0.0139,0) -= (0.0131,0)};
+\end{axis}
+\end{tikzpicture}

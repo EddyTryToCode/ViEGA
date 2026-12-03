@@ -1,0 +1,13 @@
+% Từ chối có bảo đảm trên phần Chấm, đáp án chuẩn gốc: sai thực tế trong phần câu được giữ theo mức sai cho phép.
+% VMMU 0,055/0,082/0,149/0,192; EXAMS-V 0,164/0,201/0,229/0,277; MMMU-Pro (phụ) 0,082/0,129/0,211/0,343 ở mức 10/15/20/30%.
+\begin{tikzpicture}
+\begin{axis}[doc, width=6.4cm, height=\caobieudo, xmin=8, xmax=32, ymin=0, ymax=36, xtick={10,15,20,30}, ytick={0,10,20,30},
+  xlabel={mức sai cho phép $\alpha$, \%}, ylabel={sai thực tế trong phần giữ, \%}, xmajorgrids,
+  legend style={at={(1.04,0.5)}, anchor=west}]
+\addplot[dongxam, densely dashed, forget plot] coordinates {(8,8) (32,32)};
+\addplot[dongxanh] coordinates {(10,5.5) (15,8.2) (20,14.9) (30,19.2)};
+\addplot[donglam] coordinates {(10,16.4) (15,20.1) (20,22.9) (30,27.7)};
+\addplot[dongcam] coordinates {(10,8.2) (15,12.9) (20,21.1) (30,34.3)};
+\legend{VMMU, EXAMS-V, MMMU-Pro}
+\end{axis}
+\end{tikzpicture}

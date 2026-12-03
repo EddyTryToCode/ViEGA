@@ -1,0 +1,14 @@
+% Bộ chuẩn 1.0: tỉ lệ câu của mỗi nhóm nằm trong 30% câu tác tử 1.0 cho là rủi ro nhất.
+% VMMU: đúng 21% (316 câu), đáp án chuẩn sai 0% (6), gửi kiểm 60% (87), từ chối 100% (8).
+% EXAMS-V: 22% (905), 22% (103), 80% (142), 60% (45). Vạch dọc: 30% nếu xếp ngẫu nhiên.
+\begin{tikzpicture}
+\begin{axis}[ngang, width=7.6cm, height=4.6cm, xmax=112, xlabel={\% số câu của nhóm nằm trong 30\% rủi ro nhất}, bar width=6pt,
+  ytick={1,...,4}, yticklabels={{Mô hình đúng}, {Đáp án chuẩn sai}, {Sai, Gemini đúng}, {Sai, Gemini cũng sai}},
+  enlarge y limits={abs=0.55}, xtick={0,30,60,90}, legend style={at={(1.03,0.5)}, anchor=west}, reverse legend,
+  nodes near coords, nodes near coords style={font=\footnotesize, text=vsub}]
+\addplot[fill=vaqua, draw=none] coordinates {(22,1) (22,2) (80,3) (60,4)};
+\addplot[fill=vblue, draw=none] coordinates {(21,1) (0,2) (60,3) (100,4)};
+\draw[vmuted, densely dashed, line width=0.8pt] (axis cs:30,0.45) -- (axis cs:30,4.55);
+\legend{EXAMS-V, VMMU}
+\end{axis}
+\end{tikzpicture}

@@ -75,7 +75,7 @@ def run_model(rows, prefix, exp, key, need_reason, name_='SC1', min_parsed=.6):
 """
 
 
-SC19_HOURS = 3.9  # Kaggle quota left on 19/11: 4 h 17 min; stop new chunks in time to save the outputs
+SC19_HOURS = 11.3  # quota restored 21/11; two kernels in parallel (Kaggle allows 2 GPU sessions)
 
 
 def rows_for(ids, subj):
@@ -100,12 +100,20 @@ def main():
     plans["sc19"] = [("8b", [x for x in order if x.startswith("EXAMSV") and x not in d2], "SC2"), ("8b", [x for x in order if x not in d3], "SC3"),
                      ("8b", [x for x in sub if x not in d4], "SC4"), ("8b", [x for x in sub if x not in d5], "SC5")]
     plans["sc19"] = [st for st in plans["sc19"] if st[1]]
+    # 21/11: split over two parallel kernels, disjoint items, same plan. Measured 95 s per solution on 19/11, so one week covers ~850:
+    # sc19a finishes k = 2 on all 917 first, then SC3 from the tail of the order; sc19b runs SC3 from the head (the 200 used for k = 5).
+    plans["sc19a"] = [st for st in [("8b", [x for x in order if x.startswith("EXAMSV") and x not in d2], "SC2"),
+                                    ("8b", [x for x in order[600:] if x not in d3], "SC3")] if st[1]]
+    # 21/11 (docs/plan_sc_19_11_lech.md, mục 4): bỏ SC4, SC5; chỉ k = 2 và k = 3 trên đủ 917 câu
+    plans["sc19b"] = [st for st in [("8b", [x for x in order[:600] if x not in d3], "SC3")] if st[1]]
+    # 21/11 tối: sc19a xếp hàng hơn 3 giờ; sc19c gom mọi câu SC3 còn thiếu vào một kernel mới
+    plans["sc19c"] = [st for st in [("8b", [x for x in order if x not in d3], "SC3")] if st[1]]
     for tag, steps in plans.items():
         if len(sys.argv) > 1 and tag not in sys.argv[1:]:
             continue
         first = M[steps[0][0]]
         cfg = CONFIG.replace("DEADLINE_HOURS = 11.3", "DEADLINE_HOURS = 6.0") if tag == "sc2" else CONFIG
-        if tag == "sc19":
+        if tag.startswith("sc19"):
             cfg = CONFIG.replace("DEADLINE_HOURS = 11.3", f"DEADLINE_HOURS = {SC19_HOURS}")
         cfg = cfg.format(parallel=first["parallel"], ctx=first["ctx"], repo=first["repo"], f0=first["files"][0], f1=first["files"][1])
         q = QUEUE % (GLM_ENTRY, MIS_ENTRY)

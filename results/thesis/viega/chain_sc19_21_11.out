@@ -1,0 +1,12 @@
+2026-11-21T12:23:23Z sc19a hongminhquyn/vmmu-mm-sc19a has status "KernelWorkerStatus.COMPLETE"
+sc19a SC2 mới 382
+sc19a SC3 mới 120
+2026-11-21T12:23:36Z sc19a gate {"run": "E22/thinking/SC2", "n": 30, "parsed": 30, "reasoning": 30, "ok": true}
+2026-11-21T12:23:36Z sc19a gate {"run": "E22/thinking/SC3", "n": 30, "parsed": 30, "reasoning": 30, "ok": true}
+2026-11-21T12:33:00Z sc19b hongminhquyn/vmmu-mm-sc19b has status "KernelWorkerStatus.COMPLETE"
+sc19b SC3 mới 532
+2026-11-21T12:33:10Z sc19b gate {"run": "E22/thinking/SC3", "n": 30, "parsed": 30, "reasoning": 30, "ok": true}
+2026-11-21T12:33:10Z SC2: 917 lời giải
+2026-11-21T12:33:10Z SC3: 652 lời giải
+2026-11-21T12:33:10Z SC4: 0 lời giải
+2026-11-21T12:33:10Z SC5: 0 lời giải

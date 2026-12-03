@@ -1,0 +1,20 @@
+% Các họ tín hiệu tự đánh giá theo thời điểm có được (trục), chi phí thêm (hàng xám) và công cụ tương ứng của khóa luận (hàng lục).
+\begin{tikzpicture}[x=1cm, y=1cm]
+\def\w{2.62cm}
+\draw[mui, line width=0.9pt] (0.05, 0) -- (15.3, 0);
+\foreach \x/\nhanA in {1.55/vừa đọc xong đề, 4.55/trong lúc suy nghĩ, 7.55/lúc chốt đáp án, 12.05/sau khi trả lời}
+  {\fill[vsub] (\x, 0) circle (1.8pt); \node[nhan, anchor=south] at (\x, 0.08) {\nhanA};}
+\tikzset{s/.style={khoixanh, text width=\w, font=\footnotesize, minimum height=1.05cm, anchor=north},
+         c/.style={khoixam, text width=\w, font=\footnotesize, minimum height=1.05cm, anchor=north},
+         t/.style={khoilam, text width=\w, font=\footnotesize, minimum height=1.05cm, anchor=north}}
+\foreach \x/\nhanA/\nhanB/\nhanC in {
+  1.55/{Trạng thái ẩn\\ở cuối đề}/{không tốn thêm}/{Dò-trước},
+  4.55/{Độ dài lời giải,\\entropy token}/{không tốn thêm}/{Số token,\\entropy, chữ},
+  7.55/{Trạng thái ẩn,\\xác suất đáp án}/{một lượt đọc lại}/{Dò-sau},
+  10.55/{Hỏi lại mô hình\\đúng hay sai}/{một lượt đọc lại}/{Tự chấm},
+  13.7/{Giải nhiều lần,\\hỏi mô hình khác}/{$k$ lần giải\\hoặc gọi ngoài}/{Self-consistency,\\Gemini}} {
+  \ifdim\x pt>13pt \def\w{2.95cm}\fi \node[s] at (\x, -0.3) {\nhanA};
+  \node[c] at (\x, -1.55) {\nhanB};
+  \node[t] at (\x, -2.8) {\nhanC};
+}
+\end{tikzpicture}

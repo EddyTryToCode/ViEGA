@@ -1,0 +1,197 @@
+\chapter{Cơ sở lý thuyết và các nghiên cứu liên quan}
+\label{chap:background}
+
+Chương này trình bày các kiến thức nền và các nghiên cứu liên quan. Mục~\ref{sec:vlm} mô tả cách một VLM có bước suy luận sinh câu trả lời và khái niệm trạng thái ẩn. Mục~\ref{sec:benchmarks} phát biểu nhãn đúng sai của một câu trả lời và vấn đề đáp án chuẩn sai. Mục~\ref{sec:uq} trình bày các họ tín hiệu ước lượng độ tin cậy. Mục~\ref{sec:selective} trình bày khái niệm tác tử và các cách ra quyết định theo độ tin cậy. Mục~\ref{sec:stats} định nghĩa các thước đo và phép kiểm định. Mục~\ref{sec:position} phân tích các nghiên cứu liên quan và chỉ ra khoảng trống nghiên cứu.
+
+\section{Mô hình ngôn ngữ--thị giác có bước suy luận}
+\label{sec:vlm}
+
+\subsection{Mô hình Transformer và mô hình ngôn ngữ--thị giác}
+
+Các mô hình ngôn ngữ lớn hiện nay dựa trên kiến trúc Transformer~\cite{vaswani2017attention}. Văn bản được tách thành dãy token, mỗi token được nhúng thành một vectơ $\mathbf h^{(0)}_t \in \mathbb R^d$. Mô hình gồm $L$ khối xếp chồng. Mỗi khối cập nhật vectơ của từng vị trí bằng một lớp chú ý và một mạng truyền thẳng. Vectơ $\mathbf h^{(\ell)}_t$ sau khối thứ $\ell$ ở vị trí $t$ là trạng thái ẩn. Lớp đầu ra biến trạng thái ở lớp cuối thành phân bố xác suất cho token kế tiếp:
+\begin{equation}
+P_\theta\big(w_{t+1} \mid w_{1}, \dots, w_t\big) = \mathrm{softmax}\big(\mathbf W_{o}\, \mathbf h^{(L)}_t\big).
+\label{eq:next}
+\end{equation}
+Mô hình sinh văn bản bằng cách lấy một token từ phân bố này, nối vào dãy rồi lặp lại; nhiệt độ và ngưỡng top-$p$ điều khiển cách lấy token, và nhiệt độ bằng 0 tương ứng với việc luôn chọn token có xác suất lớn nhất.
+
+Một VLM mở rộng mô hình ngôn ngữ để đọc được ảnh~\cite{liu2023llava,bai2025qwen3vl}. Bộ mã hóa ảnh chia ảnh thành các ô nhỏ và biến mỗi ô thành một vectơ; một lớp chiếu đưa các vectơ này về cùng không gian với token chữ. Mô hình ngôn ngữ sau đó xử lý một dãy chung gồm token ảnh và token chữ qua cùng các khối. Hình~\ref{fig:vlm} tóm tắt cấu trúc này: ảnh và câu lệnh được biến thành vectơ, đi qua các khối Transformer rồi tới lớp đầu ra. Mỗi chấm xanh là trạng thái ẩn sau một khối, và đường nét đứt cho thấy token vừa sinh được nối vào dãy.
+
+\begin{figure}[tbp]
+\centering
+\tikzsetnextfilename{kl-hinh0}
+\input{hinh/vlm}
+\caption[Cấu trúc chung của một VLM sinh từng token]{Cấu trúc chung của một VLM sinh từng token. Ảnh và câu lệnh được biến thành một dãy vectơ chung, đi qua $L$ khối Transformer. Chấm xanh là trạng thái ẩn sau mỗi khối, loại thông tin mà các bộ dò ở Chương~\ref{chap:method} đọc.}
+\label{fig:vlm}
+\end{figure}
+
+\subsection{Mô hình có bước suy luận và ngân sách suy nghĩ}
+
+Mô hình có bước suy luận được huấn luyện để viết một đoạn suy nghĩ trước khi trả lời; với Qwen3-VL-Thinking, đoạn này nằm giữa hai thẻ \verb|<think>| và \verb|</think>|. Cách huấn luyện phổ biến là học tăng cường với phần thưởng kiểm tra được, chẳng hạn thưởng khi đáp án cuối đúng, như ở DeepSeek-R1~\cite{deepseek2025r1}. Qua đó mô hình học được việc thử nhiều hướng giải, tự kiểm tra và sửa giữa chừng, nên đoạn suy nghĩ thường dài hàng nghìn token.
+
+Dùng thêm tính toán lúc suy luận không phải lúc nào cũng có lợi. Lợi ích của tính toán thêm thay đổi mạnh theo độ khó của câu~\cite{snell2024scaling}, và mô hình có thể dùng nhiều token cho câu dễ mà không chính xác hơn~\cite{chen2024overthinking}. Với một số câu khó, mô hình nghĩ rất lâu mà không đi đến kết luận. Vì vậy khi triển khai, độ dài đoạn suy nghĩ thường bị giới hạn bằng một ngân sách suy nghĩ; khi chạm giới hạn, hệ thống chèn thẻ đóng và buộc mô hình trả lời ngay.
+
+\section{Nhãn đúng sai và chất lượng đáp án chuẩn}
+\label{sec:benchmarks}
+
+Xét một câu trắc nghiệm được đưa vào mô hình dưới dạng ảnh chụp trang đề, ký hiệu là $x$. Mô hình viết đoạn suy nghĩ $z$ rồi chốt đáp án $\hat a$. Bộ đề cung cấp đáp án chuẩn $a^\star$ cho mỗi câu, và nhãn của câu là
+\begin{equation}
+y(x) = \mathbb{1}\big[\hat a \neq a^\star\big],
+\label{eq:label}
+\end{equation}
+tức $y = 1$ khi câu trả lời bị chấm sai. Đây là đại lượng mà mọi công cụ tự đánh giá cố gắng dự đoán.
+
+Nhãn ở Công thức~\eqref{eq:label} chỉ đúng khi đáp án chuẩn đúng. Northcutt và cộng sự~\cite{northcutt2021pervasive} ước tính trung bình ít nhất 3,3\% nhãn trong tập kiểm tra của mười bộ dữ liệu phổ biến bị sai, đủ để đảo thứ hạng của các mô hình. Với bài toán tự đánh giá, hậu quả còn trực tiếp hơn: một câu có đáp án chuẩn sai mà mô hình làm đúng sẽ bị tính là sai, nên công cụ tự đánh giá bị phạt đúng vào lúc công cụ đó đoán đúng. Phương pháp học tự tin~\cite{northcutt2021confident} tìm nhãn đáng ngờ dựa trên sự đồng thuận của các bộ dự đoán độc lập.
+
+\section{Ước lượng độ tin cậy của câu trả lời}
+\label{sec:uq}
+
+\subsection{Điểm rủi ro, khả năng xếp hạng và hiệu chuẩn}
+
+Một điểm rủi ro $r(x)$ là một số thực tính từ những thông tin có được lúc suy luận, không dùng đáp án chuẩn; điểm tốt cho câu bị chấm sai điểm cao hơn câu được chấm đúng. Có hai yêu cầu khác nhau đối với điểm rủi ro. Yêu cầu thứ nhất là khả năng xếp hạng, tức đưa câu sai lên trước câu đúng. Yêu cầu thứ hai là hiệu chuẩn: khi điểm được hiểu là xác suất sai $\hat p(x)$, trong các câu có $\hat p \approx p$ thì tỉ lệ sai thực tế cũng phải xấp xỉ $p$:
+\begin{equation}
+P\big(y = 1 \mid \hat p(x) = p\big) = p \quad \text{với mọi } p \in [0, 1].
+\label{eq:calib}
+\end{equation}
+Guo và cộng sự~\cite{guo2017calibration} cho thấy mạng nơ-ron hiện đại thường xếp hạng tốt nhưng quá tự tin, nên xác suất của chúng cần được hiệu chuẩn lại trước khi dùng để ra quyết định.
+
+\subsection{Các họ tín hiệu tự đánh giá}
+
+Các tín hiệu tự đánh giá khác nhau ở thời điểm có được trong một lần giải và ở chi phí tính toán thêm. Hình~\ref{fig:signals} xếp các tín hiệu theo hai trục này.
+
+\begin{figure}[tbp]
+\centering
+\tikzsetnextfilename{kl-hinh1}
+\input{hinh/tin_hieu}
+\caption[Các họ tín hiệu tự đánh giá theo thời điểm]{Các họ tín hiệu tự đánh giá theo thời điểm có được trong một lần giải. Hàng xanh là loại tín hiệu, hàng xám là chi phí thêm, hàng lục là công cụ tương ứng trong khóa luận.}
+\label{fig:signals}
+\end{figure}
+
+Họ thứ nhất chỉ dựa vào văn bản mà mô hình sinh ra, gồm đoạn suy nghĩ và đáp án. Tín hiệu đơn giản nhất là độ dài đoạn suy nghĩ, vì lời giải dài thường gặp ở câu khó. Kadavath và cộng sự~\cite{kadavath2022language} đề xuất hỏi lại mô hình xem đáp án của chính mô hình có đúng không, rồi đọc xác suất mà mô hình trả lời ``đúng''. Cũng có thể đọc xác suất mà mô hình gán cho chính đáp án, sau khi suy nghĩ hoặc khi trả lời thẳng không suy nghĩ:
+\begin{equation}
+\pafter(x) = P_\theta\big(\hat a \mid x, z\big), \qquad \pdirect(x) = P_\theta\big(\hat a \mid x\big),
+\label{eq:pafter}
+\end{equation}
+với điểm rủi ro tương ứng là $1 - \pafter$ và $1 - \pdirect$.
+
+Họ thứ hai dùng xác suất của từng token trong lời giải. Entropy của phân bố ở Công thức~\eqref{eq:next} cao nghĩa là mô hình phân vân giữa nhiều token. DeepConf~\cite{fu2025deep} định nghĩa độ tự tin của token thứ $i$ là trung bình âm log-xác suất của $k$ token có xác suất lớn nhất tại vị trí đó. Phần lời giải kém tự tin nhất được dùng để loại lời giải kém khi giải nhiều lần.
+
+Họ thứ ba dùng nhiều lần giải. Self-consistency~\cite{wang2022selfconsistency} cho mô hình giải $m$ lần độc lập rồi chọn đáp án xuất hiện nhiều nhất, và mức bất đồng giữa các lời giải là một điểm rủi ro tự nhiên. Một cách đo đơn giản là tỉ lệ lời giải thêm có đáp án khác đáp án của lời giải thứ nhất:
+\begin{equation}
+r_{\text{SC}}(x) = \frac{1}{m - 1}\sum_{j=2}^{m} \mathbb{1}\big[\hat a_j \neq \hat a_1\big].
+\label{eq:sc}
+\end{equation}
+Điểm này dễ hiểu nhưng chi phí tăng tuyến tính theo $m$, và khi $m$ nhỏ điểm này chỉ nhận vài giá trị rời rạc.
+
+Họ thứ tư dựa vào trạng thái ẩn. Bộ dò tuyến tính~\cite{alain2017probes} là một bộ phân loại tuyến tính học trên vectơ $\mathbf h = \mathbf h^{(\ell)}_t$ của một lớp; nếu bộ dò dự đoán tốt một tính chất thì tính chất đó đọc ra được từ trạng thái bằng một phép chiếu tuyến tính. Bộ dò hồi quy logistic có dạng
+\begin{equation}
+r(x) = \sigma\!\left(\mathbf{w}^\top \tilde{\mathbf h} + b\right), \quad \tilde{\mathbf h} = \frac{\mathbf{h} - \boldsymbol{\mu}}{\boldsymbol{s}},
+\qquad
+\min_{\mathbf{w}, b} \; \sum_i \log\!\big(1 + e^{-\tilde{y}_i (\mathbf{w}^\top \tilde{\mathbf{h}}_i + b)}\big) + \frac{1}{2C}\lVert \mathbf{w} \rVert_2^2,
+\label{eq:probe}
+\end{equation}
+trong đó $\boldsymbol{\mu}$ và $\boldsymbol{s}$ là trung bình và độ lệch chuẩn từng chiều trên dữ liệu học, $\tilde{y}_i = +1$ nếu câu $i$ sai và $-1$ nếu đúng, còn $C$ là hệ số điều chuẩn. Vì vectơ trạng thái có hàng nghìn chiều trong khi dữ liệu học thường chỉ có vài nghìn câu, bộ dò cần được giữ ở dạng tuyến tính và điều chuẩn mạnh. Kết quả của bộ dò chỉ cho biết thông tin nào đọc ra được từ trạng thái ẩn, chứ không chứng minh mô hình thực sự dùng thông tin đó khi trả lời.
+
+\section{Tác tử và ra quyết định theo độ tin cậy}
+\label{sec:selective}
+\label{sec:runaway-rw}
+
+\subsection{Tác tử ra quyết định theo lợi ích kỳ vọng}
+
+Theo Russell và Norvig~\cite{russell2021aima}, một tác tử cảm nhận môi trường qua các cảm biến và tác động lên môi trường qua các hành động; một tác tử hợp lý chọn hành động có kết quả kỳ vọng tốt nhất dựa trên những gì đã cảm nhận được. Khi cảm biến là các tín hiệu tự đánh giá $\mathbf s(x)$ và $U(a, y)$ là lợi ích của hành động $a$ khi nhãn thật là $y$, tác tử chọn
+\begin{equation}
+a^*(x) = \arg\max_{a} \; \mathbb E\big[U(a, y) \mid \mathbf s(x)\big]
+= \arg\max_{a} \Big[\hat p(x)\, U(a, 1) + \big(1 - \hat p(x)\big)\, U(a, 0)\Big].
+\label{eq:eu}
+\end{equation}
+Lợi ích kỳ vọng chỉ được tính đúng khi $\hat p$ được hiệu chuẩn theo Công thức~\eqref{eq:calib}. Tác tử theo nghĩa này là một bộ ra quyết định có ước lượng xác suất rõ ràng, khác với các hệ thống dùng mô hình ngôn ngữ để tự lập kế hoạch nhiều bước.
+
+Chow~\cite{chow1970optimum} chỉ ra một hệ quả của Công thức~\eqref{eq:eu}. Khi xác suất hậu nghiệm đã biết, quy tắc tối ưu để chấp nhận hay từ chối một dự đoán là so xác suất đó với một ngưỡng do các chi phí quyết định. Vì thế, khi chỉ có một bước quyết định, chính sách tối ưu của một tác tử hợp lý có dạng ngưỡng.
+
+Khoa học nhận thức cung cấp một khung để mô tả việc tự đánh giá. Theo Nelson và Narens~\cite{nelson1990metamemory}, siêu nhận thức gồm hai luồng thông tin giữa tầng đối tượng, nơi nhiệm vụ được thực hiện, và tầng trên. Luồng giám sát đưa thông tin từ tầng đối tượng lên tầng trên, chẳng hạn cảm giác đã biết hay chưa biết câu trả lời. Luồng điều khiển đưa quyết định từ tầng trên xuống, chẳng hạn học thêm, dừng lại hay hỏi người khác.
+
+\subsection{Dự đoán có chọn lọc và bảo đảm mức sai}
+
+Trong dự đoán có chọn lọc~\cite{geifman2017selective}, hệ thống chỉ giữ câu trả lời khi điểm rủi ro không vượt ngưỡng $\tau$; các câu còn lại bị từ chối hoặc được chuyển cho bên khác. Hai đại lượng cần cân bằng là độ phủ, tức tỉ lệ câu được giữ, và sai số chọn lọc, tức tỉ lệ sai trong các câu được giữ:
+\begin{equation}
+\phi(\tau) = \frac{1}{n}\sum_{i=1}^{n} \mathbb{1}[r_i \le \tau],
+\qquad
+R(\tau) = \frac{\sum_i \mathbb{1}[r_i \le \tau]\, y_i}{\sum_i \mathbb{1}[r_i \le \tau]}.
+\label{eq:selective}
+\end{equation}
+Hạ ngưỡng làm giảm sai số trong phần được giữ nhưng cũng làm giảm độ phủ; điểm rủi ro càng tốt thì càng giảm được nhiều sai số mà chỉ mất ít độ phủ.
+
+Thuật toán SGR~\cite{geifman2017selective} chọn ngưỡng trên một tập hiệu chuẩn có nhãn sao cho, với xác suất ít nhất $1 - \delta$, sai số chọn lọc trên dữ liệu mới không vượt một mức $\alpha$ cho trước. Mỗi ngưỡng được kiểm bằng cận trên nhị thức chính xác của tỉ lệ sai, tức cận Clopper--Pearson~\cite{clopper1934use}. Nếu trong $n_\tau$ câu được giữ có $e_\tau$ câu sai, cận trên một phía ở mức tin cậy $1 - \delta$ là
+\begin{equation}
+\bar R(\tau) = \mathrm{Beta}^{-1}\big(1 - \delta;\; e_\tau + 1,\; n_\tau - e_\tau\big),
+\label{eq:cp}
+\end{equation}
+với $\mathrm{Beta}^{-1}$ là hàm phân vị của phân bố Beta. Ngưỡng được chọn là ngưỡng lớn nhất có $\bar R(\tau) \le \alpha$. Bảo đảm này chỉ đúng khi tập hiệu chuẩn và dữ liệu mới có cùng phân bố.
+
+\subsection{Gọi kiểm và cấp tính toán theo từng câu}
+
+Trong một hệ thống nhiều tầng, mô hình rẻ trả lời trước, và câu nào có rủi ro cao thì được gửi lên mô hình mạnh hơn để kiểm tra; khóa luận gọi hành động này là gọi kiểm. Với mô hình suy nghĩ dài còn một quyết định nữa, đó là cho mô hình nghĩ trong bao lâu. Cách đơn giản nhất là đặt một hạn token cố định: nghĩ tối đa $X$ token, chưa xong thì gọi kiểm. Cách này không cần học, nhưng vẫn tốn trọn $X$ token cho những câu chắc chắn không đi đến kết luận. Nếu dự báo được độ khó của câu từ trước thì có thể cấp ngân sách riêng cho từng câu~\cite{snell2024scaling}.
+
+\section{Đo lường và kiểm định thống kê}
+\label{sec:stats}
+
+Khả năng xếp hạng của một điểm rủi ro được đo bằng AUROC, tức xác suất một câu sai lấy ngẫu nhiên có điểm cao hơn một câu đúng lấy ngẫu nhiên. Với $n_1$ câu sai và $n_0$ câu đúng,
+\begin{equation}
+\mathrm{AUROC} = \frac{1}{n_1 n_0}\sum_{i:\, y_i = 1}\;\sum_{j:\, y_j = 0}\Big(\mathbb{1}[r_i > r_j] + \tfrac12\,\mathbb{1}[r_i = r_j]\Big).
+\label{eq:auroc}
+\end{equation}
+AUROC bằng 0,5 khi đoán mò và bằng 1 khi mọi câu sai đều xếp sau mọi câu đúng. Vì không phụ thuộc ngưỡng và tỉ lệ sai, AUROC so sánh được các tín hiệu có thang đo khác nhau trên các bộ đề có độ khó khác nhau. AURC là diện tích dưới đường sai số chọn lọc theo độ phủ, tức sai số chọn lọc trung bình khi trả lời dần từ câu tự tin nhất; AURC càng thấp càng tốt~\cite{geifman2017selective}.
+
+Hiệu chuẩn được đo bằng ECE và NLL. Các câu được chia thành $B$ nhóm theo giá trị $\hat p$; ECE là trung bình có trọng số của độ lệch giữa tỉ lệ sai thực tế và xác suất dự đoán trong từng nhóm~\cite{guo2017calibration}. NLL là log-mất mát trung bình:
+\begin{align}
+\mathrm{ECE} &= \sum_{b=1}^{B} \frac{|G_b|}{n}\,\Big|\frac{1}{|G_b|}\sum_{i \in G_b} y_i - \frac{1}{|G_b|}\sum_{i \in G_b} \hat p_i\Big|, \label{eq:ece}\\
+\mathrm{NLL} &= -\frac{1}{n}\sum_{i=1}^{n}\Big[y_i \log \hat p_i + (1 - y_i)\log(1 - \hat p_i)\Big]. \nonumber
+\end{align}
+
+Khoảng tin cậy 95\% của AUROC và của hiệu hai AUROC được ước lượng bằng bootstrap~\cite{efron1979bootstrap}: lấy mẫu lại có hoàn lại các đơn vị dữ liệu, tính lại chỉ số, rồi lấy phân vị 2,5\% và 97,5\%. Khi các câu cùng một đề giống nhau về trình bày và chủ đề, đơn vị lấy mẫu là đề thay vì câu. Hai tín hiệu đo trên cùng các câu được lấy mẫu lại cùng nhau. Để so độ chính xác của hai cấu hình trên cùng tập câu, kiểm định McNemar~\cite{mcnemar1947note} chỉ dùng những câu đổi kết quả giữa hai cấu hình. Khi kiểm định nhiều giả thuyết cùng lúc, thủ tục Holm~\cite{holm1979simple} hiệu chỉnh các giá trị $p$ để xác suất có ít nhất một kết luận sai không vượt mức cho phép.
+
+\section{Các nghiên cứu liên quan}
+\label{sec:position}
+
+Mục này phân tích các nghiên cứu gần với khóa luận theo bốn hướng.
+
+\subsection{Ước lượng độ tin cậy từ đầu ra của mô hình}
+
+Kadavath và cộng sự~\cite{kadavath2022language} cho thấy các mô hình ngôn ngữ lớn khá hiệu chuẩn trên câu hỏi trắc nghiệm khi câu hỏi được trình bày đúng dạng, và đề xuất cho mô hình tự chấm đáp án của chính mình. Công trình này được làm trên các mô hình chỉ có văn bản, trước khi các mô hình suy nghĩ dài xuất hiện. Với mô hình suy nghĩ dài, câu hỏi tự chấm được đặt sau hàng nghìn token suy nghĩ, nên chưa rõ mô hình còn tự chấm tốt hay không. DeepConf~\cite{fu2025deep} dùng độ tự tin cục bộ của token để loại các lời giải kém khi sinh nhiều lời giải song song. Self-consistency~\cite{wang2022selfconsistency} lấy đáp án đa số của nhiều lời giải. Hai phương pháp sau dùng độ tin cậy để chọn đáp án tốt hơn, không phải để báo câu nào có thể sai, và đều cần nhiều lời giải cho mỗi câu. Khóa luận đo lại cả ba hướng này trên VLM suy nghĩ dài và dùng chúng làm đối chứng.
+
+\subsection{Đọc trạng thái ẩn để dự đoán đúng sai}
+
+Azaria và Mitchell~\cite{azaria2023internal} cho thấy một bộ phân loại học trên trạng thái ẩn nhận ra câu phát biểu sai sự thật tốt hơn xác suất mà mô hình gán cho câu đó, nhưng chỉ xét văn bản và câu phát biểu ngắn. Lugoloobi và cộng sự~\cite{lugoloobi2026llms} học bộ dò tuyến tính trên trạng thái trước khi mô hình sinh token đầu tiên, và dự đoán được mô hình có giải đúng các bài toán và bài lập trình hay không. Nhóm tác giả dùng dự đoán này để chuyển câu giữa nhiều mô hình, giảm tới 70\% chi phí suy luận trên bộ MATH. ReLope~\cite{zeng2026relope} xét bài toán tương tự trên mô hình đa phương thức: dùng bộ dò trên trạng thái ẩn của mô hình nhỏ để quyết định có chuyển câu lên mô hình lớn hay không. Nhóm tác giả nhận thấy đúng sai khó dự đoán hơn khi câu hỏi đi kèm ảnh thay vì mô tả bằng lời của ảnh, nên đề xuất một bộ dò chú ý gộp trạng thái của nhiều token. Các công trình này chỉ đọc trạng thái ở một thời điểm. Với mô hình suy nghĩ dài, thông tin trước khi nghĩ và lúc chốt đáp án có thể khác nhau nhiều, vì đáp án hình thành qua hàng nghìn token. Khóa luận vì vậy đọc trạng thái ở cả hai thời điểm và dùng mỗi thời điểm cho một loại quyết định.
+
+\subsection{Chuyển câu và cấp tính toán theo độ tin cậy}
+
+FrugalGPT~\cite{chen2023frugalgpt} xây dựng một chuỗi mô hình gọi lần lượt từ rẻ đến đắt, với một bộ chấm được học riêng quyết định có chấp nhận câu trả lời hiện tại hay gọi mô hình tiếp theo. Snell và cộng sự~\cite{snell2024scaling} cho thấy khi tính toán lúc suy luận được cấp theo độ khó của câu, hiệu quả sử dụng tính toán cao gấp hơn bốn lần so với cách chọn lời giải tốt nhất trong $N$ lời giải. Chen và cộng sự~\cite{chen2024overthinking} đo hiện tượng nghĩ quá mức và rút ngắn đoạn suy nghĩ bằng cách huấn luyện lại mô hình. Huang và cộng sự~\cite{huang2024cannot} cho thấy mô hình ngôn ngữ khó tự sửa lời giải suy luận khi không có phản hồi từ bên ngoài, và đôi khi còn kém đi sau khi tự sửa. Từ các công trình này có thể rút ra hai điều: cấp tính toán theo từng câu cần một ước lượng độ khó có trước khi sinh lời giải, và khi mô hình thiếu kiến thức, gọi một nguồn bên ngoài hợp lý hơn để mô hình tự sửa. Khóa luận dùng trạng thái trước khi nghĩ làm ước lượng độ khó, không huấn luyện lại mô hình.
+
+\subsection{Ra quyết định có bảo đảm và chất lượng nhãn}
+
+Quy tắc ngưỡng của Chow ở Mục~\ref{sec:selective} được Geifman và El-Yaniv~\cite{geifman2017selective} đưa vào mạng nơ-ron sâu với thuật toán SGR, cho phép đặt trước một mức sai và bảo đảm mức sai đó với xác suất cao. Suy luận nhờ dự đoán~\cite{angelopoulos2023ppi} cho phép dùng dự đoán của một mô hình để giảm số nhãn người cần có mà vẫn giữ khoảng tin cậy hợp lệ. Các công trình này nhận điểm rủi ro như đầu vào có sẵn và giả định nhãn dùng để hiệu chuẩn là đúng. Giả định đó không phải lúc nào cũng thỏa: Northcutt và cộng sự~\cite{northcutt2021pervasive,northcutt2021confident} cho thấy nhãn sai có mặt trong tập kiểm tra của nhiều bộ dữ liệu phổ biến. Các bộ đề đa phương thức như VMMU~\cite{dang2025vmmu}, MMMU-Pro~\cite{yue2024mmmupro} và EXAMS-V~\cite{das2024examsv} được dùng để đo độ chính xác của mô hình, nhưng không đo khả năng mô hình nhận ra câu mình làm sai. Nhóm tác giả của VMMU nhận thấy lỗi chính của mô hình không nằm ở việc đọc chữ tiếng Việt mà ở việc kết nối chữ với hình và suy luận trên đó.
+
+\subsection{Tổng hợp và khoảng trống nghiên cứu}
+
+Bảng~\ref{tab:related} đặt các công trình gần nhất cạnh nhau theo tín hiệu dùng để ước lượng độ tin cậy, loại mô hình được thử, và việc độ tin cậy có được dùng để ra quyết định hay không. Từ bảng có thể thấy ba khoảng trống. Thứ nhất, các tín hiệu thuộc bốn họ ở Mục~\ref{sec:uq} thường được đánh giá riêng lẻ trên các tập câu khác nhau. Vì vậy chưa có phép so sánh trên cùng các câu với VLM có đoạn suy nghĩ dài và đề thi in trong ảnh, nhất là đề tiếng Việt. Thứ hai, các công trình về tín hiệu thường dừng ở việc đo khả năng xếp hạng, còn các công trình về quyết định nhận điểm rủi ro như đầu vào có sẵn. Thứ ba, hầu hết các phép đánh giá coi đáp án chuẩn là đúng, trong khi nhãn sai có thể làm lệch chính kết luận về khả năng tự đánh giá. Khóa luận hướng tới cả ba khoảng trống: so mọi tín hiệu trên cùng các câu, dùng chung một xác suất sai cho các quyết định, và kiểm tra đáp án chuẩn trước khi kết luận.
+
+\begin{table}[!htbp]
+\centering
+\caption{Các công trình liên quan và vị trí của khóa luận}
+\label{tab:related}
+\begin{tabular}{L{2.9cm}L{4.2cm}L{3.4cm}L{3.7cm}}
+\toprule
+Công trình & Tín hiệu & Mô hình được thử & Dùng để quyết định \\
+\midrule
+Kadavath và cộng sự~\cite{kadavath2022language} & hỏi lại mô hình đúng hay sai & mô hình ngôn ngữ & không \\
+Azaria và Mitchell~\cite{azaria2023internal} & trạng thái ẩn & mô hình ngôn ngữ & không \\
+DeepConf~\cite{fu2025deep} & độ tự tin của token & mô hình suy luận & lọc lời giải khi giải nhiều lần \\
+Self-consistency~\cite{wang2022selfconsistency} & bất đồng giữa nhiều lời giải & mô hình ngôn ngữ & chọn đáp án đa số \\
+Lugoloobi và cộng sự~\cite{lugoloobi2026llms} & trạng thái trước khi sinh & mô hình ngôn ngữ & chuyển câu giữa các mô hình \\
+ReLope~\cite{zeng2026relope} & trạng thái ẩn của mô hình nhỏ & mô hình đa phương thức & chuyển câu lên mô hình lớn \\
+FrugalGPT~\cite{chen2023frugalgpt} & bộ chấm câu trả lời được học riêng & mô hình ngôn ngữ & chuỗi mô hình từ rẻ đến đắt \\
+SGR~\cite{geifman2017selective} & điểm rủi ro có sẵn & mạng phân loại & từ chối có bảo đảm \\
+Khóa luận & trạng thái ẩn ở hai thời điểm, gộp với tín hiệu từ lời giải & VLM có suy nghĩ dài, đề thi tiếng Việt và tiếng Anh & cấp ngân sách, gọi kiểm, từ chối \\
+\bottomrule
+\end{tabular}
+\end{table}
