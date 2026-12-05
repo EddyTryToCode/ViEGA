@@ -1,23 +1,28 @@
-% Xác suất đáp án: 0,690 [0,653; 0,729], 124 câu sai lọt qua (results/thesis/tables/viega/p_sau_01_12.md).
-% Bộ chuẩn 1.0, nhãn đã kiểm, gộp VMMU + EXAMS-V 1.612 câu. (a) AUROC [KTC 95%]; (b) số câu sai lọt qua trên 1.000 câu được giữ
-% khi chỉ giữ 70% câu tự tin nhất. KTC: token [.627;.724], Dò-trước [.699;.765], entropy [.715;.785], tự chấm [.738;.820],
-% chữ [.773;.830], Dò-sau [.778;.837], không đọc lại [.777;.836], tác tử 1.0 [.802;.861]. Nguồn: bảng bộ chuẩn 1.0 (results/thesis/viega/final_bench_v1_0*).
+% Bộ chuẩn tổng hợp, nhãn đã kiểm, VMMU + EXAMS-V 1.612 câu, Qwen sai 17,5%.
+% Nguồn: results/thesis/tables/viega/final_bench_v1_0.md, Bảng 1: AUROC [KTC 95%] và "Đúng khi giữ 70%";
+% xác suất đáp án từ results/thesis/tables/viega/p_sau_01_12.md: 0,690 [0,653; 0,729], đúng khi giữ 70% 0,876.
+% Ô phải = tỉ lệ sai trong phần giữ = 100% x (1 - đúng khi giữ 70%): bộ gộp năm 0,933 -> 6,7; bộ gộp ba (tác tử không đọc lại) 0,929 -> 7,1;
+% Dò-sau 0,921 -> 7,9; chữ 0,918 -> 8,2; tự chấm 0,910 -> 9,0; entropy 0,910 -> 9,0; Dò-trước 0,894 -> 10,6;
+% xác suất đáp án 0,876 -> 12,4; số token 0,884 -> 11,6; không tự đánh giá = tỉ lệ sai chung 17,5.
 \begin{tikzpicture}
 \begin{groupplot}[group style={group size=2 by 1, horizontal sep=0.8cm}, height=5.6cm]
-\nextgroupplot[kieuchung, width=5.6cm, title={AUROC}, y dir=reverse, ytick={1,...,10}, ytick style={draw=none},
+\nextgroupplot[kieuchung, width=5.1cm, title={AUROC\\cao là tốt}, title style={align=center}, y dir=reverse, ytick={1,...,10}, ytick style={draw=none},
   y axis line style={draw=none}, enlarge y limits=false, ymin=0.4, ymax=10.6, xmin=0.45, xmax=0.88, xtick={0.5,0.6,0.7,0.8},
   xticklabel style={/pgf/number format/fixed, /pgf/number format/precision=1},
-  yticklabels={Số token, Xác suất đáp án, Dò-trước, Entropy kiểu DeepConf, Tự chấm, Chữ của lời giải, Dò-sau, Bộ gộp ba công cụ, Bộ gộp năm công cụ, Không tự đánh giá}]
-\addplot[only marks, mark=*, mark size=2.3pt, color=vmuted, error bars/.cd, x dir=both, x explicit, error bar style={line width=0.8pt, vmuted}]
-  coordinates {(0.671,1) += (0.053,0) -= (0.044,0) (0.690,2) += (0.039,0) -= (0.037,0) (0.735,3) += (0.030,0) -= (0.036,0) (0.749,4) += (0.036,0) -= (0.034,0) (0.780,5) += (0.040,0) -= (0.042,0) (0.802,6) += (0.028,0) -= (0.029,0) (0.808,7) += (0.029,0) -= (0.030,0) (0.808,8) += (0.028,0) -= (0.031,0)};
+  yticklabels={Bộ gộp năm công cụ, Bộ gộp ba công cụ, Dò-sau, Chữ của lời giải, Tự chấm, Entropy kiểu DeepConf, Dò-trước, Xác suất đáp án, Số token, Không tự đánh giá}]
+\draw[vaxis, line width=0.5pt] (axis cs:0.45,9.5) -- (axis cs:0.88,9.5);
 \addplot[only marks, mark=*, mark size=2.6pt, color=vblue, error bars/.cd, x dir=both, x explicit, error bar style={line width=1.0pt, vblue}]
-  coordinates {(0.832,9) += (0.029,0) -= (0.030,0)};
+  coordinates {(0.832,1) += (0.029,0) -= (0.030,0)};
+\addplot[only marks, mark=*, mark size=2.3pt, color=vmuted, error bars/.cd, x dir=both, x explicit, error bar style={line width=0.8pt, vmuted}]
+  coordinates {(0.808,2) += (0.028,0) -= (0.031,0) (0.808,3) += (0.029,0) -= (0.030,0) (0.802,4) += (0.028,0) -= (0.029,0) (0.780,5) += (0.040,0) -= (0.042,0) (0.749,6) += (0.036,0) -= (0.034,0) (0.735,7) += (0.030,0) -= (0.036,0) (0.690,8) += (0.039,0) -= (0.037,0) (0.671,9) += (0.053,0) -= (0.044,0)};
 \addplot[only marks, mark=square*, mark size=2.3pt, color=vorange] coordinates {(0.5,10)};
-\nextgroupplot[ngang, width=4.0cm, title={Sai lọt qua trên 1.000 câu giữ}, xmax=215, xtick={0,50,100,150},
+\node[font=\footnotesize, text=vsub, anchor=west] at (axis cs:0.515,10) {đoán ngẫu nhiên};
+\nextgroupplot[ngang, width=4.5cm, title={Tỉ lệ sai khi chỉ trả lời\\70\% câu, thấp là tốt}, title style={align=center}, xmax=21.5, xtick={0,5,10,15}, xticklabel={\pgfmathprintnumber{\tick}\%},
   yticklabels={}, ytick={1,...,10}, enlarge y limits=false, ymin=0.4, ymax=10.6,
-  nodes near coords, nodes near coords style={font=\footnotesize, text=vsub}]
-\addplot[fill=vmuted, draw=none, bar shift=0pt] coordinates {(116,1) (124,2) (90,4) (79,7)};
-\addplot[fill=vblue, draw=none, bar shift=0pt] coordinates {(67,9)};
-\addplot[fill=vorange, draw=none, bar shift=0pt] coordinates {(175,10)};
+  nodes near coords={\pgfmathprintnumber[fixed, precision=1, fixed zerofill]{\pgfplotspointmeta}\%}, nodes near coords style={font=\footnotesize, text=vsub}]
+\draw[vaxis, line width=0.5pt] (axis cs:0,9.5) -- (axis cs:21.5,9.5);
+\addplot[fill=vblue, draw=none, bar shift=0pt] coordinates {(6.7,1)};
+\addplot[fill=vmuted, draw=none, bar shift=0pt] coordinates {(7.1,2) (7.9,3) (8.2,4) (9.0,5) (9.0,6) (10.6,7) (12.4,8) (11.6,9)};
+\addplot[fill=vorange, draw=none, bar shift=0pt] coordinates {(17.5,10)};
 \end{groupplot}
 \end{tikzpicture}

@@ -154,7 +154,7 @@ Xây dựng tác tử ước lượng xác suất sai của từng câu trả l�
 \[
 b^* = \arg\max_{b} \frac{1}{200}\sum_{j \in N(x)} \Big(\mathbb 1[T_j \le b]\,(V q_j - T_j) + \mathbb 1[T_j > b]\,(V g_j - R - b)\Big)
 \]
-\ghichu{$T_j$: số token câu gần nhất $j$ đã dùng; $q_j, g_j$: Qwen, Gemini có đúng không; $V, R$: giá trị câu đúng và giá một lượt gọi, chọn bằng luật viết trước.}
+\ghichu{$T_j$: số token câu gần nhất $j$ đã dùng; $q_j, g_j$: Qwen, Gemini có đúng không; $V, R$: giá trị câu đúng và giá một lượt chuyển lên, chọn bằng luật viết trước.}
 \end{frame}
 
 \begin{frame}{Một bộ chuẩn, chia theo đề, niêm phong trước khi chấm}
@@ -182,7 +182,7 @@ b^* = \arg\max_{b} \frac{1}{200}\sum_{j \in N(x)} \Big(\mathbb 1[T_j \le b]\,(V 
 \begin{frame}{Cấp ngân sách theo từng câu bớt 25--46\% token khi chạy thật}
 \hinh[3.8cm]{ke_hoach_that}
 \begin{itemize}
-\item Lần 1: cùng 30,2\% lượt gọi và cùng độ chính xác, 1.452 so với 2.674 token mỗi câu.
+\item Lần 1: cùng 30,2\% câu chuyển lên và cùng độ chính xác, 1.452 so với 2.674 token mỗi câu.
 \item Lần 2: bớt 25\% token; độ chính xác thấp hơn 2,6 điểm, nằm trong biên đã đăng ký và do dữ liệu của lần chạy.
 \end{itemize}
 \end{frame}
@@ -190,14 +190,14 @@ b^* = \arg\max_{b} \frac{1}{200}\sum_{j \in N(x)} \Big(\mathbb 1[T_j \le b]\,(V 
 \begin{frame}{Kiểm định xác nhận đạt, nhưng một phần nhờ đáp án chuẩn sai}
 \hinh[4.7cm]{nhan_sai}
 \begin{itemize}
-\item Kiểm mù: 103 trong 113 câu EXAMS-V nghi ngờ có đáp án chuẩn sai.
+\item Kiểm độc lập: 103 trong 113 câu EXAMS-V nghi ngờ có đáp án chuẩn sai.
 \item Giả thuyết 3 đạt vì bộ dò học được dạng đề có đáp án sai; khi tính câu nghi ngờ là Qwen đúng hay bỏ chúng, hiệu biến mất.
 \end{itemize}
 \end{frame}
 
 \begin{frame}{Trên nhãn đã kiểm: tác tử đạt 0,832, hơn Dò-sau $+0{,}025$}
 \hinh[5.4cm]{bo_chuan}
-\ghichu{1.612 câu VMMU và EXAMS-V, Qwen sai 17,5\%. Khi giữ 70\% câu tự tin nhất, câu sai lọt qua giảm từ 175 xuống 67 trên 1.000 câu.}
+\ghichu{1.612 câu VMMU và EXAMS-V, Qwen sai 17,5\%. Khi giữ 70\% câu tự tin nhất, tỉ lệ sai trong phần được giữ giảm từ 17,5\% xuống 6,7\%.}
 \end{frame}
 
 \begin{frame}{Chỉ cần gửi 26--39\% số câu thay vì 74--75\%}
@@ -230,11 +230,11 @@ b^* = \arg\max_{b} \frac{1}{200}\sum_{j \in N(x)} \Big(\mathbb 1[T_j \le b]\,(V 
 \footnotesize
 Chow (1970): với xác suất đã khớp, quy tắc tối ưu là một ngưỡng; ngưỡng do chi phí quyết định.
 \vskip6pt
-Cùng chi phí: tác tử ngang bộ định tuyến dò trên nhãn.
+Cùng chi phí: tác tử ngang quy tắc ngưỡng dò trên nhãn.
 \vskip6pt
 Chi phí đổi: tác tử tự suy ngưỡng, hơn ngưỡng cũ 0,018--0,044.
 \vskip6pt
-Giải lại tại chỗ trước khi gọi kiểm: không vượt quy tắc ba vùng dò kỹ, phép thử đăng ký trước không đạt.
+Giải lại tại chỗ trước khi chuyển lên: không vượt quy tắc ba vùng dò kỹ, phép thử đăng ký trước không đạt.
 \end{column}
 \end{columns}
 \end{frame}
@@ -326,9 +326,9 @@ Tự chấm & Hỏi lại đúng hay sai, đọc xác suất trả lời đúng 
 \ghichu{Lượt đọc lại: đưa lời giải đã sinh bằng bản nén 4-bit vào bản đầy đủ của Qwen, không sinh token mới.}
 \end{frame}
 
-\begin{frame}[label=dp-layers]{Chọn lớp và lượng dữ liệu học}
+\begin{frame}[label=dp-layers]{Vì sao lớp 24, không phải lớp 22}
 \hinh[4.6cm]{lop}
-\ghichu{Chọn lớp trên một nửa số đề rồi đo trên nửa kia chỉ mất trung bình 0,009. Học bộ dò mất dưới 1 giây; phần tốn là sinh lời giải.}
+\ghichu{Lớp 22 cao nhất nhưng chỉ được đọc cho phần dữ liệu chọn lớp. Lớp 24 là lớp đã lưu duy nhất ngang lớp cao nhất ở cả hai bộ dò, thấp hơn lớp 22 là 0,006 và 0,020 AUROC.}
 \end{frame}
 
 \begin{frame}[label=dp-agent]{Vì sao là tác tử, không phải một quy trình theo quy tắc}
@@ -340,7 +340,7 @@ a^*(x) = \arg\max_a \Big[\hat p(x)\, U(a, 1) + \big(1 - \hat p(x)\big)\, U(a, 0)
 \begin{itemize}\setlength{\itemsep}{4pt}
 \item Ba quyết định ở hai thời điểm dùng chung một xác suất sai, thay vì ba ngưỡng riêng.
 \item Không có ngưỡng chỉnh tay: ngân sách, tỉ lệ gửi kiểm, ngưỡng từ chối suy ra từ mục tiêu và bộ nhớ.
-\item Mỗi quyết định có dự báo kiểm tra được về độ chính xác, token và lượt gọi.
+\item Mỗi quyết định có dự báo kiểm tra được về độ chính xác, token và số câu chuyển lên.
 \end{itemize}
 \ghichu{Đo thật: ở chi phí cố định quy tắc dò kỹ ngang tác tử; tác tử hơn khi chi phí đổi, ở cấp ngân sách trên VMMU và ở độ tin cậy gộp.}
 \end{frame}
@@ -443,7 +443,7 @@ Lặp lại giả thuyết 2 bằng tiếng Anh không đạt.
 {\footnotesize\color{vsub}MnO$_4^-$ thành Mn$^{2+}$ là bị khử; đáp án chuẩn chọn bị oxi hóa.\par}
 \end{column}
 \end{columns}
-\ghichu{Hai lần tải độc lập khớp ở cả 1.197 câu, nên lỗi nằm ở bản phát hành. Môn Hóa của tập dự trữ: Qwen bị tính sai 50,3\% theo đáp án gốc, 19,0\% theo nhãn sau kiểm mù.}
+\ghichu{Hai lần tải độc lập khớp ở cả 1.197 câu, nên lỗi nằm ở bản phát hành. Môn Hóa của tập dự trữ: Qwen bị tính sai 50,3\% theo đáp án gốc, 19,0\% theo nhãn sau kiểm độc lập.}
 \end{frame}
 
 \begin{frame}[label=dp-clean]{Ba giả thuyết xác nhận với nhãn sạch hơn}
@@ -504,13 +504,13 @@ Gọi Gemini, VMMU & 38,0\% & 39,6\% & & \\
 Gọi Gemini, EXAMS-V & 26,8\% & 27,4\% & & \\
 \bottomrule
 \end{tabular}
-\ghichu{Không kém quy tắc tốt hơn quá 0,005: hiệu $-0{,}003$, cận dưới $-0{,}006$, không đạt. Ít lượt gọi hơn bản không giải lại: $-1{,}0$ điểm, độ chính xác $+0{,}4$ điểm, $p = 0{,}041$, không qua Holm.}
+\ghichu{Không kém quy tắc tốt hơn quá 0,005: hiệu $-0{,}003$, cận dưới $-0{,}006$, không đạt. Ít câu chuyển lên hơn bản không giải lại: $-1{,}0$ điểm, độ chính xác $+0{,}4$ điểm, $p = 0{,}041$, không qua Holm.}
 \end{frame}
 
 \begin{frame}[label=dp-limits]{Hạn chế chi tiết}
 \small
 \begin{itemize}\setlength{\itemsep}{5pt}
-\item Chỉ câu Qwen và Gemini cùng chọn một đáp án khác đáp án chuẩn mới được kiểm; việc giải mù do trợ lý AI làm.
+\item Chỉ câu Qwen và Gemini cùng chọn một đáp án khác đáp án chuẩn mới được kiểm; việc giải độc lập do trợ lý AI làm.
 \item Nhãn sạch hơn dựa một phần vào Gemini, nên kết luận có lợi cho Gemini trên nhãn đó bị lệch.
 \item Môn chưa từng học kém hơn: 118 câu Lái xe chỉ đạt 0,661.
 \item So với self-consistency năm lời giải chỉ có 46 câu.

@@ -8,7 +8,7 @@ import fitz
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-OUT = Path("/tmp/claude-1000/-home-host-vmmu-thesis/07501a61-1583-40ef-aa8c-0bd0913230e3/scratchpad/hinh")
+OUT = Path("/tmp/claude-1000/s/291909690186/scratchpad/hinh_png")
 OUT.mkdir(parents=True, exist_ok=True)
 for name in sys.argv[1:]:
     job = f"thu_{name}"

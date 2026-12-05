@@ -35,7 +35,8 @@ But they are wrong on about **one question in four** (VMMU), and they do not say
   (Gemini alone: 95.0%; random checking: 85.3%). Closing three quarters of the gap needs **26–39%** of the calls instead
   of 74–75%. Read *before* thinking, the same idea cuts **46%** of the tokens at equal accuracy in a live run.
 - **It is not specific to one model.** On five models from three families (Qwen3-VL, GLM, Mistral), **13 of 15**
-  pre-registered tests pass, and the agent beats self-consistency at the cost of one extra forward pass (**+0.14** AUROC).
+  pre-registered tests pass, and the agent beats self-consistency at the cost of one extra forward pass (**+0.13** AUROC
+  over two solutions on 917 test questions).
 - **Check the answer key first.** In 103 of 113 EXAMS-V questions where Qwen and Gemini agree against the key,
   a blind audit found the **key** wrong — enough to manufacture a "passed" confirmatory test.
 
@@ -49,16 +50,75 @@ Khóa luận chẩn đoán lỗi của mô hình ngôn ngữ–thị giác có b
 
 - **Chẩn đoán:** sửa ngay lúc suy luận không tốt hơn một lần chạy lại, vì lỗi lớn nhất là thiếu kiến thức; vì vậy mỗi lỗi
   được xếp theo hành động xử lý được nó (sửa nhãn, giải lại, hỏi nguồn mạnh hơn, từ chối).
-- **Tự đánh giá:** bộ dò đọc trạng thái ẩn lúc chốt đáp án (Dò-sau) là tín hiệu đơn tốt nhất (AUROC 0,808); tác tử gộp
-  các tín hiệu đạt 0,832.
+- **Tự đánh giá:** bộ dò đọc trạng thái ẩn lúc chốt đáp án (Dò-sau) là tín hiệu đơn tốt nhất (AUROC 0,808); bộ gộp năm
+  công cụ đạt 0,832.
 - **Hành động:** gửi Gemini kiểm một nửa số câu rủi ro nhất đưa độ chính xác từ 75,8% lên 92,8%; cấp ngân sách suy nghĩ
   trước khi nghĩ bớt 46% token; từ chối trả lời với mức sai được bảo đảm.
 - **Tổng quát:** kết luận giữ trên năm mô hình thuộc ba họ (13/15 kiểm định đăng ký trước đạt).
 - **Bộ đề:** 103/113 câu EXAMS-V nghi ngờ có đáp án chuẩn sai; kiểm đáp án chuẩn phải đi trước mọi kết luận về lỗi.
 
-Toàn văn: [`thesis/main.pdf`](thesis/main.pdf) (60 trang).
+Toàn văn: [`thesis/main.pdf`](thesis/main.pdf) (73 trang). Hướng dẫn chạy demo và chạy lại: [mục dưới](#chạy-demo-không-cần-gpu).
 
 </details>
+
+---
+
+## Chạy demo, không cần GPU
+
+Mọi lệnh dưới đây chạy trên CPU từ một bản clone sạch, mỗi lệnh dưới một phút. Chúng chỉ đọc kết quả đã lưu trong kho,
+không gọi Gemini, không cần khóa API và không chấm lại tập Chấm.
+
+```bash
+git clone https://github.com/EddyTryToCode/ViEGA.git && cd ViEGA
+conda create -n vmmu-thesis python=3.10 -y && conda activate vmmu-thesis
+pip install -r requirements.txt
+
+python -m pytest tests -q                   # 24 kiểm thử; thiếu dữ liệu VMMU thì 19 qua, 5 bỏ qua
+python scripts/kiem_tra_nhanh.py            # tính lại 25 con số của Bảng 4.6, Hình 4.5, Hình 4.8 -> "25/25 con số khớp"
+python scripts/demo_agent_live.py           # nhật ký thật của tác tử Kế hoạch: tự đánh giá, lập kế hoạch, suy nghĩ, chuyển lên
+python scripts/demo_agent_live.py --sid IQTest_0183_test_004_question_3_page_3_key_B_vqa.png   # một câu cụ thể
+```
+
+Các script sau dựng lại bảng kết quả từ điểm đã lưu. Chạy xong, `git status` không báo thay đổi nào, tức bảng dựng lại
+trùng từng ký tự với bảng trong kho:
+
+```bash
+python scripts/auroc_meaning_13_11.py       # Hình 4.5: một mức AUROC nghĩa là gì khi giữ 70% hoặc chuyển 30% câu
+python scripts/agent_vs_rules_21_11.py      # Hình 4.10: tác tử so với quy tắc ngưỡng khi chi phí thay đổi, 50 lần chia đôi
+python scripts/ladder_22_11.py              # Bảng 4.10: giải lại tại chỗ trước khi chuyển lên
+python scripts/p_sau_bang_01_12.py          # Bảng 4.6, dòng xác suất đáp án
+python scripts/analyze_agent_live2.py       # Hình 4.9: lần chạy thật thứ hai của tác tử
+git status --short results/                 # không in gì
+```
+
+### Hình và bảng của khóa luận lấy số từ đâu
+
+Mọi con số trong khóa luận có trong một bảng Markdown ở `results/thesis/tables/viega/`. Bảng dưới đây ghi tệp nguồn và
+script tạo ra nó. Số hiệu hình và bảng theo bản 73 trang.
+
+| Trong khóa luận | Tệp kết quả | Script |
+|---|---|---|
+| Bảng 4.4, kiểm tra đáp án chuẩn | `results/thesis/viega/label_audit_v1_0.json`, `label_audit_mmmu_12_11.json` | kết quả kiểm độc lập, `final_bench_v1_0.py` dùng để sửa nhãn |
+| Bảng 4.5, nhóm lỗi theo hành động | `diag_action_10_11.md` | `diag_action_10_11.py` |
+| Bảng 4.6, AUROC trên các tập chấm | `benchmark_test_02_11.md`, `p_sau_01_12.md` | `score_test_02_11.py`, `p_sau_bang_01_12.py` |
+| Hình 4.5, bộ chuẩn tổng hợp | `final_bench_v1_0.md`, `auroc_meaning_13_11.md` | `final_bench_v1_0.py`, `auroc_meaning_13_11.py` |
+| Hình 4.6, chọn lớp đọc | `layers_02_11.md` | `score_layers_02_11.py` |
+| Bảng 4.7, kiểm chứng tại chỗ | `gemma_test_02_11.md`, `view_val_02_11.md`, `prm_val_07_11.md` | `score_gemma_test_02_11.py`, `score_view_val_02_11.py`, `score_prm_val_07_11.py` |
+| Hình 4.7, chuyển câu lên Gemini | `benchmark_test_02_11.md` | `score_test_02_11.py` |
+| Hình 4.8, số câu phải chuyển lên | `final_bench_v1_0.md`, bảng 2 | `final_bench_v1_0.py`, kiểm nhanh bằng `kiem_tra_nhanh.py` |
+| Bảng 4.8, từ chối có bảo đảm mức sai | `benchmark_test_02_11.md`, `explore_reserve_08_11.md`, `final_bench_v1_0.md`, `final_v1_08_11.md` | các script cùng tên |
+| Hình 4.9, tác tử chạy thật | `agent_live.md`, `agent_live2.md`, nhật ký ở `results/thesis/agent_live*/` | `analyze_agent_live.py`, `analyze_agent_live2.py` |
+| Bảng 4.9, mô phỏng cấp ngân sách | `agent.md` | `analyze_agent.py` |
+| Hình 4.10, khi chi phí thay đổi | `agent_vs_rules_21_11.md` | `agent_vs_rules_21_11.py` |
+| Bảng 4.10, giải lại tại chỗ | `ladder_22_11.md` | `ladder_22_11.py` |
+| Hình 4.11, đáp án chuẩn sai | `final_v1_08_11.md`, `explore_clean_08_11.md` | `final_v1_08_11.py`, `explore_clean_08_11.py` |
+| Bảng 4.12 và Hình 4.12, năm mô hình | `mm_14_11.md`, `extra_mm_14_11.md` | `score_mm_14_11.py`, `extra_mm_14_11.py` |
+| Mục so với self-consistency | `sc_19_11.md` | `score_sc_19_11.py` |
+
+Các script không có trong danh sách demo cần dữ liệu không đưa lên kho: trạng thái ẩn đã trích, ảnh đề thi, hoặc bộ đệm
+EXAMS-V. Hai script `diag_action_10_11.py` và `analyze_agent_live.py` vẫn chạy được trên bản clone sạch nhưng bỏ một dòng
+phụ cần dữ liệu đó. Hai script chấm một lần là `score_test_02_11.py --test` và `score_reserve_07_11.py --run`. Chúng
+từ chối chạy khi bảng kết quả đã có, để tập Chấm và tập Dự trữ không bị chấm lại.
 
 ---
 
@@ -131,14 +191,15 @@ What a few points of AUROC buy, on the same 1,612 questions (17.5% wrong):
 
 ### 3. Cheaper and better than solving several times
 
-Self-consistency samples several solutions and flags the question when they disagree. On all 417 VMMU test questions:
+Self-consistency samples several solutions and flags the question when they disagree. On all 917 test questions
+(VMMU 417 + EXAMS-V 500, audited labels, `results/thesis/tables/viega/sc_19_11.md`):
 
-| Method | Cost per question | AUROC |
-|---|---|---|
-| **Agent**: one solution + one state read | **63 s** (×1.26) | **0.829** |
-| Self-consistency, 2 solutions | 101 s (×2) | 0.691 |
-| Self-consistency, 3 solutions | 151 s (×3) | 0.755 |
-| Both combined | — | 0.865 |
+| Method | Cost per question | AUROC | Agent − SC [95% CI] |
+|---|---|---|---|
+| **Agent**: one solution + one state read | **63 s** (×1.26) | **0.813** | |
+| Self-consistency, 2 solutions | 101 s (×2) | 0.678 | +0.134 [+0.097; +0.172] |
+| Self-consistency, 3 solutions | 151 s (×3) | 0.739 | +0.074 [+0.031; +0.112] |
+| Both combined (mean rank) | — | 0.843 / 0.853 | |
 
 ### 4. The benchmark was wrong too
 

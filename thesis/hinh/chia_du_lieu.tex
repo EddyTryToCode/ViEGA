@@ -20,11 +20,13 @@
 \draw[vaxis, line width=0.4pt] (2.55, -0.55) -- (14.55, -0.55);
 % trình tự chấm
 \node[tieude, anchor=west] at (0.0, -3.95) {Trình tự chấm};
-\tikzset{b/.style={khoi, text width=2.55cm, font=\footnotesize, minimum height=0.95cm}}
-\node[b, khoixanh, font=\footnotesize] (P1) at (1.4, -4.95) {Chọn cấu hình\\trên Học, Chọn};
-\node[b, khoixam, font=\footnotesize] (P2) at (4.35, -4.95) {Niêm phong\\kế hoạch};
-\node[b, khoilam, font=\footnotesize] (P3) at (7.3, -4.95) {Chấm một lần\\phần Chấm};
-\node[b, khoicam, font=\footnotesize] (P4) at (10.25, -4.95) {Xác nhận\\trên Dự trữ};
-\node[b, khoi, font=\footnotesize] (P5) at (13.2, -4.95) {Phân tích thêm\\là khám phá};
-\draw[mui] (P1) -- (P2); \draw[mui] (P2) -- (P3); \draw[mui] (P3) -- (P4); \draw[mui] (P4) -- (P5);
+\tikzset{b/.style={khoi, text width=2.5cm, font=\footnotesize, minimum height=0.95cm}}
+\begin{scope}[node distance=4mm]
+\node[b, khoixanh, anchor=west] (P1) at (0.0, -4.95) {Chọn cấu hình\\ở Học, Chọn};
+\node[b, khoixam, right=of P1] (P2) {Niêm phong\\kế hoạch};
+\node[b, khoilam, right=of P2] (P3) {Chấm một lần\\phần Chấm};
+\node[b, khoicam, right=of P3] (P4) {Xác nhận\\trên Dự trữ};
+\node[b, khoi, right=of P4] (P5) {Phân tích thêm\\là khám phá};
+\end{scope}
+\foreach \u/\v in {P1/P2, P2/P3, P3/P4, P4/P5} \draw[tenngan] (\u) -- (\v);
 \end{tikzpicture}
