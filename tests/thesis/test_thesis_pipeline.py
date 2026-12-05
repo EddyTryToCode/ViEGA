@@ -12,12 +12,18 @@ from src.thesis.client import ChatClient, CostTracker, load_model_specs
 
 @pytest.fixture(scope="module")
 def human_variants():
-    return data.load_human_variants(with_images=False)
+    try:
+        return data.load_human_variants(with_images=False)
+    except FileNotFoundError as e:  # fresh clone without the VMMU parquet shards in data/data/
+        pytest.skip(f"VMMU data not downloaded: {e}")
 
 
 @pytest.fixture(scope="module")
 def h_items(human_variants):
-    return data.load_items(list(human_variants), with_images=False)
+    try:
+        return data.load_items(list(human_variants), with_images=False)
+    except FileNotFoundError as e:
+        pytest.skip(f"VMMU data not downloaded: {e}")
 
 
 def test_human_variants_reproduce_vmmu_prompts(human_variants, h_items):

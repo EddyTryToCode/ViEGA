@@ -1,6 +1,7 @@
 % Kiến trúc tác tử theo khung giám sát và điều khiển: Qwen nằm trong tác tử ở tầng giải bài.
 % Tham số: lớp đọc l chọn bằng luật viết trước; dấu { của đáp án; ngân sách b*; bộ gộp năm công cụ (Dò-trước, entropy, chữ lời giải, Dò-sau, tự chấm).
-\begin{tikzpicture}[node distance=9mm and 5mm, b/.style={khoi, text width=2.2cm, font=\footnotesize, minimum height=1.3cm},
+% Dựng theo định vị tương đối; đường gom vào bộ gộp nằm trong vùng giám sát; mũi tên ngân sách đi qua khe giữa hai cột đầu.
+\begin{tikzpicture}[node distance=9mm and 5mm, b/.style={khoi, text width=2.15cm, font=\footnotesize, minimum height=1.3cm},
   nhantang/.style={font=\footnotesize, text=vsub, rotate=90, anchor=south, align=center}]
 % Tầng giải bài
 \node[b, khoixam] (S1) {Đọc đề};
@@ -11,13 +12,14 @@
 \node[b, khoixanh, above=of S2] (M2) {Entropy token, chữ lời giải};
 \node[b, khoixanh, above=of S3] (M3) {Dò-sau, tự chấm\\\scriptsize lớp $\ell$, dấu \{};
 \node[b, khoixanh, right=of M3] (M4) {Bộ gộp: xác suất sai $\hat p$};
+\coordinate (gom) at ($(M2.north)+(0,4.5mm)$);
 % Tầng điều khiển
-\node[b, khoilam, above=13mm of M1] (C1) {Cấp ngân sách $b^*$};
-\node[b, khoilam, above=13mm of M4] (C2) {Giữ, gọi kiểm hoặc từ chối};
+\node[b, khoilam, above=16mm of M1] (C1) {Cấp ngân sách $b^*$};
+\node[b, khoilam, above=16mm of M4] (C2) {Giữ, chuyển~lên\\hoặc từ chối};
 % Các tầng và đường bao tác tử
 \begin{scope}[on background layer]
 \node[vung, fit=(S1)(S3), inner sep=4pt] (T0) {};
-\node[vung, fit=(M1)(M4), inner sep=4pt] (T1) {};
+\node[vung, fit=(M1)(M4)(gom), inner sep=4pt] (T1) {};
 \node[vung, fit=(C1)(C2)(T1.east |- C1.north), inner sep=4pt] (T2) {};
 \node[rectangle, rounded corners=6pt, draw=vblue, densely dashed, line width=1pt, fit=(T0)(T1)(T2), inner sep=6pt, inner xsep=9mm] (AG) {};
 \end{scope}
@@ -25,19 +27,19 @@
 \node[nhantang] at (T1.west) {giám sát};
 \node[nhantang] at (T2.west) {điều khiển};
 \node[font=\small, text=vblue, fill=white, inner sep=2pt, anchor=west] at ($(AG.north west)+(4mm,0)$) {Tác tử};
-% Luồng giải bài và giám sát
-\draw[ten] (S1) -- (S2); \draw[ten] (S2) -- (S3);
+% Luồng giải bài: mũi tên S1 sang S2 hạ thấp để chừa chỗ cho mũi tên ngân sách
+\draw[tenngan] ($(S1.east)+(0,-3mm)$) -- ($(S2.west)+(0,-3mm)$);
+\draw[tenngan] (S2) -- (S3);
 \foreach \s/\m in {S1/M1, S2/M2, S3/M3} \draw[ten, densely dashed] (\s) -- (\m);
-\draw[ten] (M3) -- (M4);
-\coordinate (kenh) at ($(M3.north)+(0,3mm)$);
-\draw[ten] ($(M2.north)+(4mm,0)$) -- ($(M2.north)+(4mm,0)$ |- kenh) -| ($(M4.north)+(-5mm,0)$);
-\draw[ten] (M1) -- (C1) node[nhan, midway, right] {$r_{\text{cạn}}, r_{\text{sai}}$};
+% Giám sát: các công cụ gom vào bộ gộp
+\draw[tenngan] (M3) -- (M4);
+\draw[ten] (M2.north) -- (gom) -| ($(M4.north)+(-4mm,0)$);
+\draw[ten] (M1) -- (C1) node[nhan, pos=0.6, right] {$r_{\text{cạn}}, r_{\text{sai}}$};
 \draw[ten] (M4) -- (C2) node[nhan, midway, right] {$\hat p$};
-% Điều khiển tác động xuống tầng giải bài
-\coordinate (khe) at ($(M1.east)!0.5!(M2.west)$);
-\coordinate (vao) at ($(S2.north west)+(4mm,3mm)$);
-\draw[ten, draw=vaqua] (C1.east) -- (C1.east -| khe) -- (khe |- vao) -- (vao) -- ($(S2.north west)+(4mm,0)$);
-\node[nhan, text=vaqua, anchor=east] at ($(khe |- M1.north)+(-0.5mm,2mm)$) {$b^*$};
+% Điều khiển tác động xuống tầng giải bài qua khe giữa cột 1 và cột 2
+\coordinate (khe) at ($(S1.east)!0.5!(S2.west)$);
+\draw[ten, draw=vaqua] (C1.east) -| (khe |- S2.north) |- ($(S2.west)+(0,3mm)$);
+\node[nhan, text=vaqua, anchor=west] at ($(C1.east)+(1mm,1.8mm)$) {$b^*$};
 % Bên ngoài tác tử
 \node[khoicam, text width=2.6cm, font=\footnotesize, above=13mm of C2] (EXT) {Gemini hoặc người kiểm tra};
 \draw[ten] ($(C2.north)+(-3mm,0)$) -- ($(EXT.south)+(-3mm,0)$);

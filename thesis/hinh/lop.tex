@@ -1,25 +1,33 @@
 % Chọn lớp đọc (results/thesis/tables/viega/layers_02_11.md, layer_choice_02_11.json): AUROC học chéo trên phần Học,
-% MMMU-Pro 658 câu, VMMU 244 câu. Vùng tô: các lớp không phân biệt được với lớp tốt nhất ở cả hai ngôn ngữ
-% (Dò-trước: 23-27; Dò-sau: 13, 21-24). Tam giác: 8 lớp có trạng thái lưu trên mọi phần dữ liệu (6, 12, ..., 36).
-% Luật viết trước: ưu tiên lớp đã lưu trong vùng chung -> lớp 24 cho cả hai vị trí.
+% MMMU-Pro 658 câu, VMMU 244 câu. Vùng tô: các lớp không phân biệt được với lớp cao nhất ở cả hai ngôn ngữ
+% (Dò-trước: 23-27; Dò-sau: 13, 21-24). Chấm tròn: 8 lớp có trạng thái lưu trên mọi phần dữ liệu (6, 12, 16, ..., 36).
+% Luật viết trước (scripts/score_layers_02_11.py): trong vùng chung, ưu tiên lớp đã lưu -> lớp 24 cho cả hai vị trí.
+% Vòng tròn: lớp cao nhất của Dò-sau, 22 trên MMMU-Pro (0,810), 14 trên VMMU (0,799).
 \begin{tikzpicture}
 \begin{groupplot}[group style={group size=2 by 1, horizontal sep=1.5cm}, doc, width=6.0cm, height=\caobieudo,
   xmin=0.5, xmax=36.5, xtick={1,6,12,18,24,30,36}, xlabel={lớp của Qwen}, clip=false,
-  yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2}]
+  yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
+  luu/.style={mark=*, mark size=1.5pt, mark indices={6,12,16,20,24,28,32,36}, mark options={fill=#1, draw=white, line width=0.3pt}},
+  ]
 \nextgroupplot[title={Dò-trước: token cuối của đề}, ymin=0.54, ymax=0.75, ylabel={AUROC trên phần Học},
-  legend style={at={(0.02,0.98)}, anchor=north west}]
+  legend style={at={(1.125,1.16)}, anchor=south, legend columns=4, /tikz/every even column/.append style={column sep=4mm}, /tikz/every odd column/.append style={column sep=1mm}}]
 \fill[vaquabg] (axis cs:22.5,0.54) rectangle (axis cs:27.5,0.75);
-\addplot[vblue, line width=1.2pt] coordinates {(1,.608)(2,.628)(3,.626)(4,.628)(5,.619)(6,.620)(7,.621)(8,.621)(9,.614)(10,.612)(11,.621)(12,.615)(13,.630)(14,.634)(15,.637)(16,.639)(17,.650)(18,.667)(19,.696)(20,.704)(21,.713)(22,.719)(23,.729)(24,.729)(25,.728)(26,.726)(27,.724)(28,.721)(29,.720)(30,.717)(31,.716)(32,.711)(33,.711)(34,.712)(35,.711)(36,.713)};
-\addplot[vorange, line width=1.2pt] coordinates {(1,.588)(2,.580)(3,.569)(4,.558)(5,.579)(6,.582)(7,.575)(8,.568)(9,.585)(10,.590)(11,.586)(12,.604)(13,.590)(14,.605)(15,.606)(16,.604)(17,.635)(18,.644)(19,.664)(20,.659)(21,.659)(22,.652)(23,.653)(24,.659)(25,.660)(26,.667)(27,.669)(28,.661)(29,.657)(30,.648)(31,.648)(32,.656)(33,.658)(34,.664)(35,.662)(36,.665)};
-\addplot[only marks, mark=triangle*, mark size=2.2pt, color=vmuted, forget plot] coordinates {(6,.54)(12,.54)(16,.54)(20,.54)(24,.54)(28,.54)(32,.54)(36,.54)};
 \draw[vink, densely dashed, line width=0.8pt] (axis cs:24,0.54) -- (axis cs:24,0.75);
-\legend{MMMU-Pro, VMMU}
+\addplot[vblue, line width=1.2pt, luu=vblue] coordinates {(1,.608)(2,.628)(3,.626)(4,.628)(5,.619)(6,.620)(7,.621)(8,.621)(9,.614)(10,.612)(11,.621)(12,.615)(13,.630)(14,.634)(15,.637)(16,.639)(17,.650)(18,.667)(19,.696)(20,.704)(21,.713)(22,.719)(23,.729)(24,.729)(25,.728)(26,.726)(27,.724)(28,.721)(29,.720)(30,.717)(31,.716)(32,.711)(33,.711)(34,.712)(35,.711)(36,.713)};
+\addplot[vorange, line width=1.2pt, luu=vorange] coordinates {(1,.588)(2,.580)(3,.569)(4,.558)(5,.579)(6,.582)(7,.575)(8,.568)(9,.585)(10,.590)(11,.586)(12,.604)(13,.590)(14,.605)(15,.606)(16,.604)(17,.635)(18,.644)(19,.664)(20,.659)(21,.659)(22,.652)(23,.653)(24,.659)(25,.660)(26,.667)(27,.669)(28,.661)(29,.657)(30,.648)(31,.648)(32,.656)(33,.658)(34,.664)(35,.662)(36,.665)};
+\addlegendimage{only marks, mark=*, mark size=1.5pt, color=vsub}
+\addlegendimage{vink, densely dashed, line width=0.8pt}
+\legend{MMMU-Pro, VMMU, lớp đã lưu trạng thái, lớp được chọn}
 \nextgroupplot[title={Dò-sau: dấu \{ của đáp án}, ymin=0.73, ymax=0.82]
 \fill[vaquabg] (axis cs:12.5,0.73) rectangle (axis cs:13.5,0.82);
 \fill[vaquabg] (axis cs:20.5,0.73) rectangle (axis cs:24.5,0.82);
-\addplot[vblue, line width=1.2pt] coordinates {(1,.773)(2,.780)(3,.780)(4,.786)(5,.788)(6,.782)(7,.784)(8,.788)(9,.789)(10,.794)(11,.797)(12,.794)(13,.798)(14,.791)(15,.784)(16,.786)(17,.787)(18,.789)(19,.796)(20,.802)(21,.803)(22,.810)(23,.809)(24,.804)(25,.801)(26,.801)(27,.796)(28,.796)(29,.799)(30,.796)(31,.795)(32,.797)(33,.799)(34,.796)(35,.797)(36,.794)};
-\addplot[vorange, line width=1.2pt] coordinates {(1,.751)(2,.761)(3,.778)(4,.769)(5,.767)(6,.761)(7,.763)(8,.757)(9,.763)(10,.774)(11,.774)(12,.781)(13,.794)(14,.799)(15,.794)(16,.776)(17,.766)(18,.771)(19,.771)(20,.765)(21,.785)(22,.790)(23,.777)(24,.770)(25,.757)(26,.754)(27,.749)(28,.748)(29,.750)(30,.745)(31,.745)(32,.745)(33,.746)(34,.741)(35,.736)(36,.738)};
-\addplot[only marks, mark=triangle*, mark size=2.2pt, color=vmuted] coordinates {(6,.73)(12,.73)(16,.73)(20,.73)(24,.73)(28,.73)(32,.73)(36,.73)};
-\draw[vink, densely dashed, line width=0.8pt] (axis cs:24,0.73) -- (axis cs:24,0.82);
+\draw[vink, densely dashed, line width=0.8pt] (axis cs:24,0.73) -- (axis cs:24,0.811);
+\addplot[vblue, line width=1.2pt, luu=vblue] coordinates {(1,.773)(2,.780)(3,.780)(4,.786)(5,.788)(6,.782)(7,.784)(8,.788)(9,.789)(10,.794)(11,.797)(12,.794)(13,.798)(14,.791)(15,.784)(16,.786)(17,.787)(18,.789)(19,.796)(20,.802)(21,.803)(22,.810)(23,.809)(24,.804)(25,.801)(26,.801)(27,.796)(28,.796)(29,.799)(30,.796)(31,.795)(32,.797)(33,.799)(34,.796)(35,.797)(36,.794)};
+\addplot[vorange, line width=1.2pt, luu=vorange] coordinates {(1,.751)(2,.761)(3,.778)(4,.769)(5,.767)(6,.761)(7,.763)(8,.757)(9,.763)(10,.774)(11,.774)(12,.781)(13,.794)(14,.799)(15,.794)(16,.776)(17,.766)(18,.771)(19,.771)(20,.765)(21,.785)(22,.790)(23,.777)(24,.770)(25,.757)(26,.754)(27,.749)(28,.748)(29,.750)(30,.745)(31,.745)(32,.745)(33,.746)(34,.741)(35,.736)(36,.738)};
+\draw[vblue, line width=0.6pt] (axis cs:22,0.810) circle[radius=2.6pt];
+\node[font=\footnotesize, text=vblue, anchor=south, inner sep=1pt] at (axis cs:22,0.8118) {lớp 22};
+\draw[vorange, line width=0.6pt] (axis cs:14,0.799) circle[radius=2.6pt];
+\draw[vorange, line width=0.4pt] (axis cs:14,0.8016) -- (axis cs:14,0.8118);
+\node[font=\footnotesize, text=vorange, anchor=south, inner sep=1pt] at (axis cs:14,0.8118) {lớp 14};
 \end{groupplot}
 \end{tikzpicture}
