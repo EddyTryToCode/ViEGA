@@ -65,6 +65,9 @@ Toàn văn: [`thesis/main.pdf`](thesis/main.pdf) (73 trang). Hướng dẫn ch�
 
 ## Chạy demo, không cần GPU
 
+Thư mục [`DEMO/`](DEMO/README.md) gom đủ các bước có chú thích chi tiết bằng tiếng Việt, cùng một notebook đã chạy sẵn.
+Lệnh `bash DEMO/chay_tat_ca.sh` chạy tất cả trong khoảng 1-2 phút. Các lệnh dưới đây là bản rút gọn.
+
 Mọi lệnh dưới đây chạy trên CPU từ một bản clone sạch, mỗi lệnh dưới một phút. Chúng chỉ đọc kết quả đã lưu trong kho,
 không gọi Gemini, không cần khóa API và không chấm lại tập Chấm.
 
