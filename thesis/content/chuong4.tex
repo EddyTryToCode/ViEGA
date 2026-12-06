@@ -22,16 +22,16 @@ Mọi phương pháp được so trên cùng một bộ chuẩn gồm bốn ph�
 
 \begin{figure}[tbp]
 \centering
-\tikzsetnextfilename{kl-hinh8-v2}
+\tikzsetnextfilename{kl-hinh8-v3}
 \input{hinh/chia_du_lieu}
 \caption{Bộ chuẩn đánh giá và trình tự chấm}
 \label{fig:split}
 \label{tab:bench}
 \end{figure}
 
-Bộ chuẩn được chia sao cho kết quả chấm không bị lạc quan. Phần \PhanCham{} chỉ gồm những câu chưa từng có lời giải trong lúc phát triển, tức các câu EXAMS-V và các câu VMMU mới. MMMU-Pro đã được dùng nhiều trong lúc phát triển nên chỉ là cột phụ. VMMU được chia theo đề để không đề nào nằm ở hai phần, vì các câu cùng đề giống nhau về trình bày và chủ đề. Mỗi đề nhận một số giả ngẫu nhiên cố định tính từ mã đề và được xếp vào \PhanCham{}, \PhanChon{} hoặc \PhanHoc{} theo tỉ lệ 40\%, 24\% và 36\%. Ngay từ trước khi dựng bộ chuẩn, một nửa số câu VMMU chưa dùng đã được để riêng, và mã nguồn chặn mọi truy cập vào các câu này. Phần \PhanCham{} của VMMU gồm 417 câu thuộc nửa này, nằm trong 114 đề.
+Bộ chuẩn được chia sao cho kết quả chấm không bị lạc quan. Phần \PhanCham{} chỉ gồm những câu chưa từng có lời giải trong lúc phát triển, tức các câu EXAMS-V và các câu VMMU mới. MMMU-Pro đã được dùng nhiều trong lúc phát triển nên chỉ là cột phụ. Mỗi câu VMMU được xếp vào \PhanCham{}, \PhanChon{} hoặc \PhanHoc{} theo tỉ lệ 40\%, 24\% và 36\% bằng một số giả ngẫu nhiên cố định, tính từ mã đề thi trong tên tệp ảnh. Ngay từ trước khi dựng bộ chuẩn, một nửa số câu VMMU chưa dùng đã được để riêng, và mã nguồn chặn mọi truy cập vào các câu này. Phần \PhanCham{} của VMMU gồm 417 câu thuộc nửa này.
 
-Chia theo đề là một biện pháp phòng ngừa, vì trên dữ liệu này chưa thấy độ lệch do chia theo câu. Trên phần \PhanHoc{}, \DoSau{} đạt AUROC 0,770 trên VMMU khi chia theo đề và 0,750 khi chia theo câu. Hạn chế của cách chia này là các phần không cân bằng về môn và độ khó. Môn Lái xe chỉ có ở phần \PhanCham{}, chiếm 28\% số câu VMMU của phần này. Qwen sai 33\% câu VMMU ở phần \PhanHoc{}, 29\% ở phần \PhanChon{} và 24\% ở phần \PhanCham{}.
+Xếp theo mã đề chỉ là biện pháp phòng ngừa và không ảnh hưởng tới kết luận. Trên phần \PhanHoc{}, \DoSau{} đạt AUROC 0,770 trên VMMU khi học chéo theo đề và 0,750 khi học chéo theo câu. Hạn chế của cách chia này là các phần không cân bằng về môn và độ khó. Môn Lái xe chỉ có ở phần \PhanCham{}, chiếm 28\% số câu VMMU của phần này. Qwen sai 33\% câu VMMU ở phần \PhanHoc{}, 29\% ở phần \PhanChon{} và 24\% ở phần \PhanCham{}.
 
 \subsection{Mô hình, công cụ và tham số}
 \label{sec:components}
