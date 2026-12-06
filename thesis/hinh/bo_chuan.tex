@@ -6,7 +6,7 @@
 % xác suất đáp án 0,876 -> 12,4; số token 0,884 -> 11,6; không tự đánh giá = tỉ lệ sai chung 17,5.
 \begin{tikzpicture}
 \begin{groupplot}[group style={group size=2 by 1, horizontal sep=0.8cm}, height=5.6cm]
-\nextgroupplot[kieuchung, width=5.1cm, title={AUROC\\cao là tốt}, title style={align=center}, y dir=reverse, ytick={1,...,10}, ytick style={draw=none},
+\nextgroupplot[kieuchung, width=5.1cm, title={AUROC}, y dir=reverse, ytick={1,...,10}, ytick style={draw=none},
   y axis line style={draw=none}, enlarge y limits=false, ymin=0.4, ymax=10.6, xmin=0.45, xmax=0.88, xtick={0.5,0.6,0.7,0.8},
   xticklabel style={/pgf/number format/fixed, /pgf/number format/precision=1},
   yticklabels={Bộ gộp năm công cụ, Bộ gộp ba công cụ, Dò-sau, Chữ của lời giải, Tự chấm, Entropy kiểu DeepConf, Dò-trước, Xác suất đáp án, Số token, Không tự đánh giá}]
@@ -17,7 +17,7 @@
   coordinates {(0.808,2) += (0.028,0) -= (0.031,0) (0.808,3) += (0.029,0) -= (0.030,0) (0.802,4) += (0.028,0) -= (0.029,0) (0.780,5) += (0.040,0) -= (0.042,0) (0.749,6) += (0.036,0) -= (0.034,0) (0.735,7) += (0.030,0) -= (0.036,0) (0.690,8) += (0.039,0) -= (0.037,0) (0.671,9) += (0.053,0) -= (0.044,0)};
 \addplot[only marks, mark=square*, mark size=2.3pt, color=vorange] coordinates {(0.5,10)};
 \node[font=\footnotesize, text=vsub, anchor=west] at (axis cs:0.515,10) {đoán ngẫu nhiên};
-\nextgroupplot[ngang, width=4.5cm, title={Tỉ lệ sai khi chỉ trả lời\\70\% câu, thấp là tốt}, title style={align=center}, xmax=21.5, xtick={0,5,10,15}, xticklabel={\pgfmathprintnumber{\tick}\%},
+\nextgroupplot[ngang, width=4.5cm, title={Tỉ lệ sai khi chỉ trả lời\\70\% câu}, title style={align=center}, xmax=21.5, xtick={0,5,10,15}, xticklabel={\pgfmathprintnumber{\tick}\%},
   yticklabels={}, ytick={1,...,10}, enlarge y limits=false, ymin=0.4, ymax=10.6,
   nodes near coords={\pgfmathprintnumber[fixed, precision=1, fixed zerofill]{\pgfplotspointmeta}\%}, nodes near coords style={font=\footnotesize, text=vsub}]
 \draw[vaxis, line width=0.5pt] (axis cs:0,9.5) -- (axis cs:21.5,9.5);
