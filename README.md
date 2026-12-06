@@ -271,7 +271,8 @@ Reported in full in the thesis, because they shaped the design:
 | Reserve (Dự trữ) | EXAMS-V 697 | — | one confirmatory test |
 
 - **Split by exam, by code.** No exam appears in two splits; the split is a fixed hash of the exam id, not hand-picked.
-  Splitting by question instead would inflate the probe (0.824 vs 0.799).
+  This is a precaution: on the training split the probe scored 0.770 on VMMU when split by exam and 0.750 when split
+  by question, so no inflation was seen on this data.
 - **Pre-register, score once.** Every hypothesis family has a plan written and hashed before its run; deviations are
   appended as dated notes; anything decided after seeing labels is labelled exploratory. The full ledger, including the
   failures, is in the thesis appendix.
