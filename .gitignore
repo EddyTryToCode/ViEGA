@@ -133,3 +133,7 @@ thesis/*.docx
 
 # Demo outputs (images, temporary run logs)
 DEMO/ket_qua/
+
+# Local paste packages and dated PDF exports of the thesis (kept out of the repo)
+thesis/dan_overleaf_*/
+thesis/Khóa_luận_*.pdf
