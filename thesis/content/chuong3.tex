@@ -2,7 +2,7 @@
 \label{chap:method}
 \label{chap:viega}
 
-Chương này trình bày phương pháp của khóa luận ở dạng tổng quát. Phương pháp áp dụng cho một mô hình mở có bước suy luận bất kỳ, gọi là mô hình giải, cùng một mô hình mạnh hơn được dùng để kiểm tra, gọi là mô hình kiểm tra. Trong thực nghiệm ở Chương~\ref{chap:experiments}, mô hình giải là Qwen3-VL-8B-Thinking và mô hình kiểm tra là Gemini Flash. Các hình minh họa trong chương dùng tên hai mô hình này để dễ theo dõi. Các giá trị cụ thể như lớp đọc trạng thái, ngân sách suy nghĩ hay số câu dùng để học được trình bày ở Mục~\ref{sec:env}.
+Chương này trình bày phương pháp ở dạng tổng quát cho một mô hình mở có bước suy luận, gọi là mô hình giải, và một mô hình mạnh hơn dùng để kiểm tra, gọi là mô hình kiểm tra. Các hình minh họa dùng tên hai mô hình của thực nghiệm là Qwen3-VL-8B-Thinking và Gemini Flash.
 
 \section{Phát biểu bài toán}
 \label{sec:viega-problem}
@@ -68,7 +68,7 @@ Mỗi nhóm lỗi được gán một hành động xử lý riêng. Câu mô h�
 
 \subsection{Ba tầng của tác tử}
 
-Hình~\ref{fig:arch} minh họa kiến trúc tác tử theo khung giám sát và điều khiển của Nelson và Narens~\cite{nelson1990metamemory} ở Mục~\ref{sec:selective}. Theo khung này, tác tử của khóa luận gồm ba tầng. Tầng giải bài là chính mô hình giải: đọc đề, suy nghĩ trong ngân sách được cấp và chốt đáp án. Tầng giám sát đọc trạng thái ẩn và các tín hiệu của tầng giải bài rồi gộp chúng thành xác suất sai $\hat p$, và đây là phần tự đánh giá của tác tử. Tầng điều khiển dùng các dự báo của tầng giám sát để cấp ngân sách suy nghĩ $b^*$ xuống tầng giải bài trước khi mô hình suy nghĩ, và để giữ, chuyển lên hoặc từ chối sau khi mô hình trả lời. Trong hình, các mũi tên nét đứt cho thấy tầng giám sát đọc thông tin từ tầng giải bài, còn mũi tên màu lục là ngân sách được cấp xuống. Mô hình kiểm tra và người kiểm tra nằm ngoài tác tử, và tầng điều khiển chỉ gọi đến khi cần.
+Hình~\ref{fig:arch} minh họa kiến trúc tác tử theo khung giám sát và điều khiển của Nelson và Narens~\cite{nelson1990metamemory} ở Mục~\ref{sec:selective}. Theo khung này, tác tử của khóa luận gồm ba tầng. Tầng giải bài là chính mô hình giải: đọc đề, suy nghĩ trong ngân sách được cấp và chốt đáp án. Tầng giám sát đọc trạng thái ẩn và các tín hiệu của tầng giải bài rồi gộp chúng thành xác suất sai $\hat p$, và đây là phần tự đánh giá của tác tử. Tầng điều khiển dùng các dự báo của tầng giám sát để cấp ngân sách suy nghĩ $b^*$ xuống tầng giải bài trước khi mô hình suy nghĩ, và để giữ, chuyển lên hoặc từ chối sau khi mô hình trả lời. Trong hình, các mũi tên nét đứt cho thấy tầng giám sát đọc thông tin từ tầng giải bài, còn mũi tên màu lục là ngân sách được cấp xuống. Mô hình kiểm tra và người kiểm tra nằm ngoài tác tử, và tầng điều khiển chỉ chuyển câu ra ngoài khi cần.
 
 \begin{figure}[tbp]
 \centering
@@ -148,7 +148,7 @@ Hình~\ref{fig:workflow} minh họa toàn bộ quy trình tác tử xử lý m�
 
 \begin{figure}[tbp]
 \centering
-\tikzsetnextfilename{kl-hinh7-v4}
+\tikzsetnextfilename{kl-hinh7-v5}
 \input{hinh/workflow}
 \caption{Quy trình tác tử xử lý một câu}
 \label{fig:workflow}

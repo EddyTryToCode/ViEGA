@@ -1,7 +1,7 @@
 \chapter{Cơ sở lý thuyết và các nghiên cứu liên quan}
 \label{chap:background}
 
-Chương này trình bày các kiến thức nền và các nghiên cứu liên quan. Mục~\ref{sec:vlm} mô tả cách một VLM có bước suy luận sinh câu trả lời và khái niệm trạng thái ẩn. Mục~\ref{sec:benchmarks} phát biểu nhãn đúng sai và vấn đề đáp án chuẩn sai. Mục~\ref{sec:uq} trình bày các họ tín hiệu ước lượng độ tin cậy. Mục~\ref{sec:selective} trình bày khái niệm tác tử và cách ra quyết định theo độ tin cậy. Mục~\ref{sec:stats} định nghĩa các thước đo và phép kiểm định. Mục~\ref{sec:position} phân tích các nghiên cứu liên quan và khoảng trống nghiên cứu.
+Chương này trình bày kiến thức nền và các nghiên cứu liên quan đến việc ước lượng độ tin cậy cho VLM có bước suy luận.
 
 \section{Mô hình ngôn ngữ--thị giác có bước suy luận}
 \label{sec:vlm}
@@ -49,11 +49,11 @@ P\big(y = 1 \mid \hat p(x) = p\big) = p \quad \text{với mọi } p \in [0, 1].
 \end{equation}
 Guo và cộng sự~\cite{guo2017calibration} cho thấy mạng nơ-ron hiện đại chính xác hơn các mạng trước đây nhưng hiệu chuẩn kém và thường quá tự tin. Vì vậy, xác suất của chúng cần được hiệu chuẩn lại trước khi dùng để ra quyết định.
 
-Các tín hiệu tự đánh giá khác nhau ở thời điểm có được trong một lần giải và ở chi phí tính toán thêm. Hình~\ref{fig:signals} xếp các họ tín hiệu theo thời điểm, từ lúc mô hình vừa đọc xong đề tới sau khi trả lời. Ở mỗi cột, hàng thứ nhất là loại tín hiệu, hàng thứ hai là chi phí tính toán thêm, còn hàng thứ ba là công cụ tương ứng trong khóa luận. Các đoạn dưới đây trình bày lần lượt bốn họ tín hiệu.
+Các tín hiệu tự đánh giá khác nhau ở thời điểm có được trong một lần giải và ở chi phí tính toán thêm. Hình~\ref{fig:signals} xếp các họ tín hiệu theo thời điểm, từ lúc mô hình vừa đọc xong đề tới sau khi trả lời. Ở mỗi cột, hàng thứ nhất là loại tín hiệu, hàng thứ hai là chi phí tính toán thêm, còn hàng thứ ba là công cụ tương ứng trong khóa luận.
 
 \begin{figure}[tbp]
 \centering
-\tikzsetnextfilename{kl-hinh1}
+\tikzsetnextfilename{kl-hinh1-v2}
 \input{hinh/tin_hieu}
 \caption{Các họ tín hiệu tự đánh giá theo thời điểm}
 \label{fig:signals}
