@@ -68,7 +68,7 @@ Mỗi nhóm lỗi được gán một hành động xử lý riêng. Câu mô h�
 
 \subsection{Ba tầng của tác tử}
 
-Hình~\ref{fig:arch} minh họa kiến trúc tác tử theo khung giám sát và điều khiển của Nelson và Narens~\cite{nelson1990metamemory} ở Mục~\ref{sec:selective}. Theo khung này, tác tử của khóa luận gồm ba tầng. Tầng giải bài là chính mô hình giải: đọc đề, suy nghĩ trong ngân sách được cấp và chốt đáp án. Tầng giám sát đọc trạng thái ẩn và các tín hiệu của tầng giải bài rồi gộp chúng thành xác suất sai $\hat p$, và đây là phần tự đánh giá của tác tử. Tầng điều khiển dùng các dự báo của tầng giám sát để cấp ngân sách suy nghĩ $b^*$ xuống tầng giải bài trước khi mô hình suy nghĩ, và để giữ, chuyển lên hoặc từ chối sau khi mô hình trả lời. Trong hình, các mũi tên nét đứt cho thấy tầng giám sát đọc thông tin từ tầng giải bài, còn mũi tên màu lục là ngân sách được cấp xuống. Mô hình kiểm tra và người kiểm tra nằm ngoài tác tử, và tầng điều khiển chỉ gọi đến khi cần.
+Hình~\ref{fig:arch} minh họa kiến trúc tác tử theo khung giám sát và điều khiển của Nelson và Narens~\cite{nelson1990metamemory} ở Mục~\ref{sec:selective}. Theo khung này, tác tử của khóa luận gồm ba tầng. Tầng giải bài là chính mô hình giải: đọc đề, suy nghĩ trong ngân sách được cấp và chốt đáp án. Tầng giám sát đọc trạng thái ẩn và các tín hiệu của tầng giải bài rồi gộp chúng thành xác suất sai $\hat p$, và đây là phần tự đánh giá của tác tử. Tầng điều khiển dùng các dự báo của tầng giám sát để cấp ngân sách suy nghĩ $b^*$ xuống tầng giải bài trước khi mô hình suy nghĩ, và để giữ, chuyển lên hoặc từ chối sau khi mô hình trả lời. Trong hình, các mũi tên nét đứt cho thấy tầng giám sát đọc thông tin từ tầng giải bài, còn mũi tên màu lục là ngân sách được cấp xuống. Mô hình kiểm tra và người kiểm tra nằm ngoài tác tử, và tầng điều khiển chỉ chuyển câu ra ngoài khi cần.
 
 \begin{figure}[tbp]
 \centering
@@ -148,7 +148,7 @@ Hình~\ref{fig:workflow} minh họa toàn bộ quy trình tác tử xử lý m�
 
 \begin{figure}[tbp]
 \centering
-\tikzsetnextfilename{kl-hinh7-v4}
+\tikzsetnextfilename{kl-hinh7-v5}
 \input{hinh/workflow}
 \caption{Quy trình tác tử xử lý một câu}
 \label{fig:workflow}

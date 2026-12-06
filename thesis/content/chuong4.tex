@@ -38,7 +38,7 @@ Chia theo đề là một biện pháp phòng ngừa, vì trên dữ liệu này
 
 Mô hình giải chính là Qwen3-VL-8B-Thinking~\cite{bai2025qwen3vl}, chạy bằng llama.cpp~\cite{gerganov2023llamacpp} với trọng số nén Q4\_K\_M trên hai GPU NVIDIA T4 16 GB hoặc một GPU L4, và ngân sách suy nghĩ tối đa là 12.000 token. Lời giải của phần \PhanCham{} và tập \TapDuTru{} dùng cấu hình lấy mẫu khuyến cáo với nhiệt độ 0,6 và top-$p$ 0,95. Phần \PhanHoc{} và \PhanChon{} gồm cả lời giải tham lam lẫn lời giải lấy mẫu. Mọi bộ đề dùng chung câu lệnh tiếng Việt của VMMU. Trên MMMU-Pro, đổi sang câu lệnh tiếng Anh không làm độ chính xác thay đổi có ý nghĩa: 57,0\% so với 55,0\%, với $p = 0{,}40$.
 
-Trạng thái ẩn và xác suất token được đọc lại bằng bản đầy đủ fp16 của mô hình qua thư viện Transformers~\cite{wolf2020transformers}. Mô hình kiểm tra là Gemini 3.8 Flash, gọi với nhiệt độ 0. Bộ dò và các phép thống kê dùng scikit-learn~\cite{pedregosa2011scikit}, SciPy và NumPy, chạy trên CPU. Bốn mô hình giải khác, dùng để kiểm tra độ vững, được mô tả ở Mục~\ref{sec:res-multimodel}. Mỗi lượt chạy lưu đủ đoạn suy nghĩ, số token và cấu hình để có thể tái lập. Bảng~\ref{tab:components} liệt kê các siêu tham số và cách chọn từng tham số.
+Trạng thái ẩn và xác suất token được đọc lại bằng bản đầy đủ fp16 của mô hình qua thư viện Transformers~\cite{wolf2020transformers}. Mô hình kiểm tra là Gemini 3.8 Flash, chạy với nhiệt độ 0. Bộ dò và các phép thống kê dùng scikit-learn~\cite{pedregosa2011scikit}, SciPy và NumPy, chạy trên CPU. Bốn mô hình giải khác, dùng để kiểm tra độ vững, được mô tả ở Mục~\ref{sec:res-multimodel}. Mỗi lượt chạy lưu đủ đoạn suy nghĩ, số token và cấu hình để có thể tái lập. Bảng~\ref{tab:components} liệt kê các siêu tham số và cách chọn từng tham số.
 
 \begin{table}[!htbp]
 \centering
@@ -53,7 +53,7 @@ Trạng thái ẩn và xác suất token được đọc lại bằng bản đ�
 Chữ của lời giải & 6.000 ký tự cuối của đoạn suy nghĩ, TF-IDF & cố định trước \\ \hline
 Bộ gộp & 5 công cụ; học chéo $F = 5$ phần theo đề & cố định trước \\ \hline
 Không hội tụ & từ 11.900 token trở lên & định nghĩa, sát trần 12.000 token \\ \hline
-\KeHoach{} & $k = 200$ câu gần nhất; lưới ngân sách từ 0 đến 12.000 token, bước $\Delta = 1.000$ & cặp $(V, R)$ chọn trên bộ nhớ: tỉ lệ gọi $\rho = 25\% \pm 2$ điểm, không kém \HanToken{}, ít token nhất \\ \hline
+\KeHoach{} & $k = 200$ câu gần nhất; lưới ngân sách từ 0 đến 12.000 token, bước $\Delta = 1.000$ & cặp $(V, R)$ chọn trên bộ nhớ: tỉ lệ chuyển lên $\rho = 25\% \pm 2$ điểm, không kém \HanToken{}, ít token nhất \\ \hline
 \KetHop{}($X$) & chuyển lên ngay 10\% câu có $r_{\text{cạn}}$ cao nhất & cố định trước \\ \hline
 Quyết định sau khi trả lời & $\hat g$ ước lượng theo 10 nhóm giá trị $\hat p$ & ước lượng trên dữ liệu học \\ \hline
 Từ chối có bảo đảm & mức tin cậy 95\%; ít nhất $n_{\min} = 30$ câu được giữ & cố định trước \\ \hline
