@@ -25,7 +25,14 @@
 \makeatletter
 \newcommand{\ghitongchinh}{\immediate\write\@auxout{\gdef\string\maintotal{\the\c@framenumber}}}
 \makeatother
-\setbeamertemplate{footline}{\hbox to\paperwidth{\hskip0.9cm{\color{vmuted}\scriptsize Hoàng Minh Quyền\quad Bảo vệ khóa luận tốt nghiệp}\hfill
+% Mục lục: số phần màu xanh, tên phần màu chữ; ở trang chuyển phần, các phần khác nhạt đi.
+\setbeamertemplate{section in toc}{\vskip7pt{\color{vblue}\inserttocsectionnumber.}\quad\inserttocsection\par}
+\setbeamercolor{section in toc}{fg=vink}
+\setbeamertemplate{section in toc shaded}[default][35]
+\newcommand{\mucluc}[1][]{\begin{frame}{Nội dung}\vskip6pt\large\tableofcontents[#1]\end{frame}}
+\AtBeginSection{\mucluc[currentsection]}
+% Chân trang: tên tác giả và phần đang trình bày bên trái, số trang bên phải.
+\setbeamertemplate{footline}{\hbox to\paperwidth{\hskip0.9cm{\color{vmuted}\scriptsize Hoàng Minh Quyền\quad\ifdp Bảo vệ khóa luận tốt nghiệp\else\ifnum\value{section}=0 Bảo vệ khóa luận tốt nghiệp\else\thesection. \insertsectionhead\fi\fi}\hfill
   {\color{vmuted}\scriptsize\ifdp\hyperlink{mucluc-dp}{dự phòng \insertframenumber}\else\insertframenumber\,/\,\maintotal\fi}\hskip0.9cm}\vskip7pt}
 \setbeamertemplate{title page}{%
   \vskip1.0cm{\color{vblue}\rule{1.6cm}{2pt}}\par\vskip12pt
@@ -61,7 +68,10 @@
 \titlepage
 \end{frame}
 
+\mucluc
+
 % ---------- 1. Vấn đề ----------
+\section{Đặt vấn đề}
 \begin{frame}{Mô hình mở giải được đề thi, nhưng không báo câu nào sai}
 \begin{columns}[T]
 \begin{column}{0.47\textwidth}
@@ -92,6 +102,7 @@ Xây dựng tác tử ước lượng xác suất sai của từng câu trả l�
 \end{frame}
 
 % ---------- 2. Cơ sở ----------
+\section{Cơ sở lý thuyết}
 \begin{frame}{Trạng thái ẩn của mô hình mang thông tin về câu trả lời}
 \hinh[4.2cm]{vlm}
 \begin{itemize}
@@ -114,6 +125,7 @@ Xây dựng tác tử ước lượng xác suất sai của từng câu trả l�
 \end{frame}
 
 % ---------- 3. Phương pháp ----------
+\section{Phương pháp đề xuất}
 \begin{frame}{Sửa lỗi ngay lúc giải không hơn một lần chạy lại}
 \hinh[4.9cm]{khao_sat_loi}
 \begin{itemize}
@@ -157,12 +169,13 @@ b^* = \arg\max_{b} \frac{1}{200}\sum_{j \in N(x)} \Big(\mathbb 1[T_j \le b]\,(V 
 \ghichu{$T_j$: số token câu gần nhất $j$ đã dùng; $q_j, g_j$: Qwen, Gemini có đúng không; $V, R$: giá trị câu đúng và giá một lượt chuyển lên, chọn bằng luật viết trước.}
 \end{frame}
 
-\begin{frame}{Một bộ chuẩn, chia theo đề, niêm phong trước khi chấm}
+% ---------- 4. Kết quả ----------
+\section{Thực nghiệm và kết quả}
+\begin{frame}{Một bộ chuẩn, niêm phong trước khi chấm}
 \hinh[5.6cm]{chia_du_lieu}
-\ghichu{Câu chấm chưa từng được nhìn thấy; không đề nào nằm ở hai phần; mọi lựa chọn làm trên Học và Chọn.}
+\ghichu{Câu chấm chưa từng được nhìn thấy; mọi lựa chọn làm trên Học và Chọn.}
 \end{frame}
 
-% ---------- 4. Kết quả ----------
 \begin{frame}{Bộ dò lúc chốt đáp án là tín hiệu đơn tốt nhất}
 \hinh[4.7cm]{tin_hieu_cham}
 \begin{itemize}
@@ -240,6 +253,7 @@ Giải lại tại chỗ trước khi chuyển lên: không vượt quy tắc ba
 \end{frame}
 
 % ---------- 5. Kết luận ----------
+\section{Kết luận}
 \begin{frame}{Kết luận}
 \begin{itemize}\setlength{\itemsep}{7pt}
 \item Bộ dò đọc trạng thái lúc chốt đáp án là tín hiệu tự đánh giá đơn tốt nhất, trên hai ngôn ngữ và năm mô hình.
