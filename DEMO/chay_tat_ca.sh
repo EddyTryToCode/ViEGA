@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Chạy lần lượt mọi bước demo trên CPU, dừng ngay khi một bước lỗi. Khoảng 1-2 phút.
+# Chạy lần lượt mọi bước demo trên CPU, dừng ngay khi một bước lỗi. Khoảng 3 phút.
 #
 #   bash DEMO/chay_tat_ca.sh            # đủ các bước
-#   bash DEMO/chay_tat_ca.sh --nhanh    # bỏ bảng chạy lâu nhất ở bước 3, khoảng 30 giây
+#   bash DEMO/chay_tat_ca.sh --nhanh    # bỏ bảng chạy lâu nhất ở bước 3 và bỏ bước 13, khoảng 1 phút
 #
 # Bước 9 và 10 cần ảnh đề VMMU. Nếu chưa tải dữ liệu bằng DEMO/tai_du_lieu_vmmu.sh, hai bước này được bỏ qua và
-# script in lý do. Không bước nào gọi mô hình, gọi Gemini hay ghi đè tệp kết quả trong results/.
+# script in lý do. Bước 13 cần bộ đệm trạng thái ẩn 168 MB không có trên git; nếu thiếu, bước đó tự in lý do và bỏ qua.
+# Không bước nào gọi mô hình, gọi Gemini hay ghi đè tệp kết quả trong results/.
 # Toàn bộ đầu ra cũng được lưu vào DEMO/ket_qua/nhat_ky_chay_tat_ca.txt.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -35,6 +36,11 @@ if ls data/data/full_vqa-*.parquet >/dev/null 2>&1; then
   buoc "10. Tác tử chạy trọn vòng lặp"   bash DEMO/10_tac_tu_chay_vong_lap.sh
 else
   printf '\n\nBỏ qua bước 9 và 10 vì chưa có ảnh đề VMMU. Tải bằng: bash DEMO/tai_du_lieu_vmmu.sh\n'
+fi
+buoc "11. Chẩn đoán lỗi"                 python DEMO/11_chan_doan_loi.py
+buoc "12. Kiến trúc tác tử"              python DEMO/12_kien_truc_tac_tu.py
+if [ "$NHANH" != "--nhanh" ]; then
+  buoc "13. Học lại bộ dò và bộ gộp"     python DEMO/13_hoc_lai_bo_do.py
 fi
 
 # Kiểm tra cuối: demo không được thay đổi tệp nào đã đưa lên git trong results/.
