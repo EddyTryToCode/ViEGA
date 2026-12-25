@@ -108,7 +108,7 @@ Vì một số đáp án chuẩn sai, khóa luận dùng ba phiên bản nhãn v
 \end{itemize}
 
 \label{sec:gt-audit}
-Nhãn đã kiểm có được từ quy trình sàng lọc và giải lại độc lập ở Mục~\ref{sec:gt-method}. Quy trình này được áp dụng cho các câu nghi sai của VMMU trong ba phần của bộ chuẩn, của 1.195 câu EXAMS-V và của 500 câu MMMU-Pro. Người giải độc lập gồm một vài học sinh giỏi ở một số môn của VMMU. Phần lớn các câu còn lại do trợ lý AI Claude giải. Vì vậy, kết luận ``đáp án chuẩn sai'' ở đây trước hết có nghĩa là ba mô hình độc lập cùng không đồng ý với đáp án chuẩn. Với môn Hóa của EXAMS-V, kết luận này được một chuyên gia hóa học kiểm lại, như ở Mục~\ref{sec:res-keys-audit}.
+Nhãn đã kiểm có được từ quy trình sàng lọc và giải lại độc lập ở Mục~\ref{sec:gt-method}. Quy trình này được áp dụng cho các câu nghi sai của VMMU trong ba phần của bộ chuẩn, của 1.195 câu EXAMS-V và của 500 câu MMMU-Pro. Phần lớn các câu, gồm toàn bộ câu EXAMS-V, được giải lại bằng Claude, một mô hình ngôn ngữ lớn thương mại của Anthropic. Một số câu VMMU ở vài môn do học sinh giỏi giải lại. Vì vậy, kết luận ``đáp án chuẩn sai'' ở đây trước hết có nghĩa là ba mô hình độc lập cùng không đồng ý với đáp án chuẩn. Với môn Hóa của EXAMS-V, kết luận này được một chuyên gia hóa học kiểm lại, như ở Mục~\ref{sec:res-keys-audit}.
 
 Mọi lựa chọn, từ lớp đọc, công cụ, ngân sách đến giả thuyết và phép kiểm định, chỉ được làm trên phần \PhanHoc{} và \PhanChon{}. Trước khi mở nhãn của phần \PhanCham{}, các lựa chọn này được niêm phong cùng mã chấm, bảng chia và lời giải, và mã chấm từ chối chạy lần thứ hai. Mã nguồn, câu lệnh, cấu hình, kết quả từng câu và các tệp kế hoạch kèm mã băm nằm trong kho mã của đề tài tại \url{https://github.com/EddyTryToCode/ViEGA}.
 
@@ -146,7 +146,7 @@ Câu dùng hết ngân sách & 544 và 55 & lần chạy đủ VMMU & tự mô t
 
 Mô hình gặp khó ở việc hiểu hình nhiều hơn ở việc đọc chữ. Bỏ hình làm độ chính xác giảm từ 63,3\% xuống 48,6\%, với $p = 0{,}001$. Thay hình bằng mô tả hình bằng lời làm độ chính xác tăng lên 71,0\%, với $p = 0{,}023$. Ngược lại, đưa thêm chữ của đề do người gõ lại chỉ thêm 2,9 điểm, với $p = 0{,}48$.
 
-Hình~\ref{fig:diag} tóm tắt khảo sát này. Ô bên trái là phân bố loại lỗi của 58 câu sai có đáp án đã kiểm. Ô bên phải là tỉ lệ câu sai trở thành đúng khi áp từng cách sửa trên 65 câu sai của tập phát triển, với vạch cam là mức của lần chạy lại. Trong 100 câu sai được gán loại lỗi, 42 câu bị loại khỏi phân tích chính. Trong số này, 12 câu không phải lỗi của mô hình, 20 câu không đủ căn cứ, 8 câu có đáp án chuẩn chưa kiểm chứng và 2 câu mơ hồ. Trên 58 câu còn lại, thiếu kiến thức có 24 câu và đọc sai hình có 19 câu, còn đọc sai chữ chỉ có 1 câu. Nhãn loại lỗi do một mô hình ngôn ngữ đề xuất rồi được tác giả duyệt lại toàn bộ. Vì mẫu nhỏ, phân bố này chỉ cho thấy xu hướng: hai nhóm lớn nhất gần bằng nhau, và cả hai khó tự bù nếu mô hình không có thêm nguồn thông tin bên ngoài.
+Hình~\ref{fig:diag} tóm tắt khảo sát này. Ô bên trái là phân bố loại lỗi của 58 câu sai có đáp án đã kiểm. Ô bên phải là tỉ lệ câu sai trở thành đúng khi áp từng cách sửa trên 65 câu sai của tập phát triển, với vạch cam là mức của lần chạy lại. Trong 100 câu sai được gán loại lỗi, 42 câu bị loại khỏi phân tích chính. Trong số này, 12 câu không phải lỗi của mô hình, 20 câu không đủ căn cứ, 8 câu có đáp án chuẩn chưa kiểm chứng và 2 câu mơ hồ. Trên 58 câu còn lại, thiếu kiến thức có 24 câu và đọc sai hình có 19 câu, còn đọc sai chữ chỉ có 1 câu. Nhãn loại lỗi do một mô hình ngôn ngữ đề xuất, sau đó khóa luận duyệt lại toàn bộ bằng tay. Vì mẫu nhỏ, phân bố này chỉ cho thấy xu hướng: hai nhóm lớn nhất gần bằng nhau, và cả hai khó tự bù nếu mô hình không có thêm nguồn thông tin bên ngoài.
 
 \begin{figure}[tbp]
 \centering
@@ -167,7 +167,7 @@ Lời giải dùng hết ngân sách là một dấu hiệu lỗi mạnh. Trong 
 \subsection{Lỗi của bộ đề}
 \label{sec:res-keys-audit}
 
-Tỉ lệ đáp án chuẩn sai khác hẳn nhau giữa các bộ đề. Bảng~\ref{tab:audit} cho kết quả kiểm tra trên các câu nghi sai đã định nghĩa ở Mục~\ref{sec:prereg}, với người giải độc lập chủ yếu là trợ lý AI. Ở VMMU, 15 trong 30 câu nghi sai có đáp án chuẩn sai. Ở MMMU-Pro, con số này chỉ là 7 trong 24 câu, và 5 câu khác bị lỗi do các phương án mà MMMU-Pro thêm vào. Ở EXAMS-V, 103 trong 113 câu nghi sai được kết luận có đáp án chuẩn sai. Chỉ 2 câu có đáp án chuẩn đúng, tức cả hai mô hình cùng sai thật, và 8 câu chưa chắc vì đề có hai phương án đúng hoặc đáp án gây tranh cãi.
+Tỉ lệ đáp án chuẩn sai khác hẳn nhau giữa các bộ đề. Bảng~\ref{tab:audit} cho kết quả kiểm tra trên các câu nghi sai đã định nghĩa ở Mục~\ref{sec:prereg}, với lần giải lại độc lập chủ yếu bằng Claude. Ở VMMU, 15 trong 30 câu nghi sai có đáp án chuẩn sai. Ở MMMU-Pro, con số này chỉ là 7 trong 24 câu, và 5 câu khác bị lỗi do các phương án mà MMMU-Pro thêm vào. Ở EXAMS-V, 103 trong 113 câu nghi sai được kết luận có đáp án chuẩn sai. Chỉ 2 câu có đáp án chuẩn đúng, tức cả hai mô hình cùng sai thật, và 8 câu chưa chắc vì đề có hai phương án đúng hoặc đáp án gây tranh cãi.
 
 \begin{table}[!htbp]
 \centering
@@ -185,7 +185,7 @@ MMMU-Pro, phần \PhanCham{} & 24 & 7 & 3 & 5 & 9 \\
 \end{tabular}
 \end{table}
 
-Trên toàn bộ VMMU, tỉ lệ câu có đáp án hoặc đề đáng ngờ nhỏ. Trong 169 câu mà cả Qwen lẫn Gemini cùng sai ở lần chạy đủ, 41 câu được người kiểm theo một mẫu phân tầng và 128 câu được trợ lý AI kiểm khi có xem đáp án chuẩn. Tổng cộng có ít nhất 94 câu có đáp án hoặc đề đáng ngờ, bằng 3,7\% bộ đề.
+Trên toàn bộ VMMU, tỉ lệ câu có đáp án hoặc đề đáng ngờ nhỏ. Trong 169 câu mà cả Qwen lẫn Gemini cùng sai ở lần chạy đủ, 41 câu được người kiểm theo một mẫu phân tầng và 128 câu được Claude kiểm khi có xem đáp án chuẩn. Tổng cộng có ít nhất 94 câu có đáp án hoặc đề đáng ngờ, bằng 3,7\% bộ đề.
 
 Các câu có đáp án chuẩn sai ở EXAMS-V tập trung ở môn Hóa, với 84 trong 103 câu. Phần lớn là câu chụp từ trang trình chiếu, trong đó các phương án không ghi chữ cái. Ví dụ, nung CaCO$_3$ tạo ra CaO và CO$_2$ nhưng đáp án chuẩn chọn CaO và CO. Hình~\ref{fig:vd-sai} là một câu khác, hỏi Mn trong ion MnO$_4^-$ bị oxi hóa hay bị khử khi chuyển thành Mn$^{2+}$. Ion MnO$_4^-$ nhận 5 electron nên Mn bị khử từ +7 xuống +2, tức phương án cuối cùng là đúng. Đáp án chuẩn của bộ đề lại là B, ứng với phương án thứ hai là bị oxi hóa, trong khi Qwen, Gemini và lần giải lại độc lập đều chọn phương án cuối cùng. Mũi tên xám ở góc dưới bên phải của ảnh là nút chuyển trang của bản trình chiếu gốc, không thuộc nội dung câu hỏi.
 
@@ -200,9 +200,9 @@ Các câu có đáp án chuẩn sai ở EXAMS-V tập trung ở môn Hóa, với
 
 Khóa luận đã xét hai khả năng khiến kết luận này sai. Khả năng thứ nhất là lệch quy ước thứ tự phương án: khi phương án không ghi chữ cái, bộ đề có thể đánh chữ cái theo thứ tự khác với thứ tự trong ảnh. EXAMS-V không có trường văn bản của phương án để đối chiếu trực tiếp. Vì vậy, khóa luận xét độ lệch vị trí giữa đáp án chuẩn và đáp án giải lại ở 103 câu. Độ lệch phân bố ở cả hai phía, từ $-3$ đến $+3$ vị trí. Mức lệch thường gặp nhất là lên một vị trí nhưng chỉ chiếm 31 câu, và không cặp phương án nào chiếm quá 24 câu. Như vậy không có xu hướng hệ thống như lệch đều một vị trí, và lý do mà người giải ghi lại đều dựa trên nội dung môn học. Dù vậy, khả năng thứ tự phương án bị xáo khi dựng ảnh chưa loại trừ được hoàn toàn. Nếu điều đó xảy ra, đáp án chuẩn vẫn không khớp với ảnh mà mô hình nhận.
 
-Khả năng thứ hai là người giải độc lập sai cùng chiều với hai mô hình. Để kiểm tra khả năng này, một chuyên gia hóa học giải lại độc lập hai mẫu câu Hóa. Phiếu kiểm chỉ có ảnh của câu hỏi, không có đáp án chuẩn hay đáp án của các mô hình. Mẫu thứ nhất gồm 30 câu rút ngẫu nhiên trong 84 câu Hóa bị kết luận có đáp án chuẩn sai. Mẫu thứ hai gồm 30 câu rút ngẫu nhiên trong toàn bộ 327 câu Hóa, không phụ thuộc việc hai mô hình có đồng ý hay không. Hai mẫu có 2 câu chung, nên phiếu có 58 câu.
+Khả năng thứ hai là Claude sai cùng chiều với hai mô hình. Để kiểm tra khả năng này, một chuyên gia hóa học giải lại độc lập hai mẫu câu Hóa. Phiếu kiểm chỉ có ảnh của câu hỏi, không có đáp án chuẩn hay đáp án của các mô hình. Mẫu thứ nhất gồm 30 câu rút ngẫu nhiên trong 84 câu Hóa bị kết luận có đáp án chuẩn sai. Mẫu thứ hai gồm 30 câu rút ngẫu nhiên trong toàn bộ 327 câu Hóa, không phụ thuộc việc hai mô hình có đồng ý hay không. Hai mẫu có 2 câu chung, nên phiếu có 58 câu.
 
-Chuyên gia xác nhận kết luận của lần giải độc lập trước. Ở mẫu thứ nhất, đáp án của chuyên gia khác đáp án chuẩn ở cả 30 câu, với khoảng tin cậy 95\% Clopper--Pearson từ 88,4\% đến 100\%, và trùng đáp án của lần giải độc lập trước ở cả 30 câu. Chuyên gia ghi mức chắc chắn cao ở 27 câu và vừa ở 3 câu.
+Chuyên gia xác nhận kết luận của lần giải độc lập trước. Ở mẫu thứ nhất, đáp án của chuyên gia khác đáp án chuẩn ở cả 30 câu, với khoảng tin cậy 95\% Clopper--Pearson từ 88,4\% đến 100\%, và trùng đáp án của Claude ở cả 30 câu. Chuyên gia ghi mức chắc chắn cao ở 27 câu và vừa ở 3 câu.
 
 Mẫu thứ hai cho thấy đáp án chuẩn sai còn nhiều hơn số bộ lọc bắt được. Đáp án chuẩn khác đáp án của chuyên gia ở 9 trong 30 câu, tức 30\%, với khoảng tin cậy 95\% từ 14,7\% đến 49,4\%. Bộ lọc câu nghi sai đã bắt 6 trong 9 câu này. Ở 2 câu bị sót, Qwen viết nội dung phương án thay cho chữ cái nên câu không được coi là câu nghi sai. Ở câu còn lại, Gemini chọn trùng đáp án chuẩn, còn chuyên gia chỉ ghi mức chắc chắn vừa. Vì vậy, nhãn đã kiểm vẫn còn sót đáp án sai, và số câu được sửa chỉ là cận dưới của số câu cần sửa. Chuyên gia cũng ghi nhận 4 câu có lỗi đề, như hai phương án giống hệt nhau hay đề ghi sai chất khí sinh ra.
 
@@ -213,7 +213,7 @@ Mẫu thứ hai cho thấy đáp án chuẩn sai còn nhiều hơn số bộ l�
 
 Hai kết quả trên cho phép xếp mỗi câu vào một trong bốn nhóm hành động ở Mục~\ref{sec:design}: giữ, sửa nhãn, chuyển lên và từ chối. Sửa nhãn không phải việc lúc chạy, nên tác tử chỉ cần nhận ra hai nhóm cần chuyển lên và cần từ chối.
 
-Xác suất sai của tác tử xếp đúng hai nhóm này lên đầu. Bảng~\ref{tab:diag-action} được tính trên bộ chuẩn tổng hợp với nhãn đã kiểm. Cột thứ hai của mỗi bộ đề là phần trăm số câu của nhóm nằm trong 30\% câu có xác suất sai cao nhất, nên chọn ngẫu nhiên sẽ cho khoảng 30\% ở mọi nhóm. Trong 30\% câu này chỉ có khoảng một phần năm số câu đúng, nhưng có từ 60\% đến 100\% số câu cần chuyển lên hoặc từ chối. Nhóm từ chối của VMMU chỉ có 8 câu nên tỉ lệ 100\% không ổn định.
+Xác suất sai của tác tử xếp đúng hai nhóm này lên đầu. Bảng~\ref{tab:diag-action} được tính trên bộ chuẩn tổng hợp với nhãn đã kiểm. Cột thứ hai của mỗi bộ đề là phần trăm số câu của nhóm nằm trong 30\% câu có xác suất sai cao nhất, nên chọn ngẫu nhiên sẽ cho khoảng 30\% ở mọi nhóm. Nhóm 30\% này chỉ chứa khoảng một phần năm số câu mô hình làm đúng, nhưng chứa từ 60\% đến 100\% số câu cần chuyển lên hoặc từ chối. Nhóm từ chối của VMMU chỉ có 8 câu nên tỉ lệ 100\% không ổn định.
 
 \begin{table}[!htbp]
 \centering
@@ -288,6 +288,32 @@ Hình~\ref{fig:final} đặt các công cụ cạnh nhau trên bộ chuẩn tổ
 \label{tab:final}
 \label{tab:auroc-meaning}
 \end{figure}
+
+\subsection{Xác suất của mô hình và xác suất sai của tác tử}
+\label{sec:res-psau-calib}
+
+Xác suất đáp án xếp hạng câu ngang \DoSau{} nhưng không dùng được như một xác suất sai. Trên 917 câu của phần \PhanCham{} theo đáp án gốc, Qwen gán xác suất đáp án trên 99\% cho 799 câu. Nhóm này chứa 174 trong 246 câu sai, nên tỉ lệ sai thực tế trong nhóm là 21,8\%. Trong khi đó, xác suất sai mà Qwen ngầm báo cho nhóm này trung bình chỉ 0,04\%. Riêng trên 417 câu VMMU, 91 trong 101 câu sai vẫn được gán trên 99\%. Độ lệch này thể hiện ở ECE và NLL. Trên phần \PhanCham{}, xác suất đáp án có ECE 0,243 và NLL 1,745, còn bộ gộp năm công cụ có ECE 0,061 và NLL 0,512. Trên bộ chuẩn tổng hợp với nhãn đã kiểm, hai cặp số tương ứng là 0,150 và 1,129 so với 0,043 và 0,361.
+
+Bộ gộp vẫn tách được các câu mà Qwen gán trên 99\%. Bảng~\ref{tab:psau-nhom} chia 799 câu này theo xác suất sai $\hat p$ của bộ gộp. Ở 260 câu có $\hat p$ dưới 0,1, tỉ lệ sai thực tế là 6,2\%. Ở 105 câu có $\hat p$ từ 0,5 trở lên, tỉ lệ này là 52,4\%. Ở ba nhóm đầu, $\hat p$ trung bình lệch tỉ lệ sai thực tế không quá 3 điểm phần trăm. Ở nhóm cao nhất, bộ gộp báo cao hơn thực tế khoảng 10 điểm. Trên cả nhóm, $\hat p$ trung bình là 0,232, gần tỉ lệ sai thực tế 21,8\%.
+
+\begin{table}[!htbp]
+\centering
+\caption{Câu được Qwen gán trên 99\%, chia theo xác suất sai của bộ gộp}
+\label{tab:psau-nhom}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|L{3.3cm}|L{1.5cm}|L{2.7cm}|L{2.8cm}|L{3.3cm}|}
+\hline
+\textbf{$\hat p$ của bộ gộp} & \textbf{Số câu} & \textbf{$\hat p$ trung bình} & \textbf{Tỉ lệ sai thực tế} & \textbf{Xác suất sai Qwen tự báo} \\
+\hline
+Dưới 0,1 & 260 & 0,060 & 0,062 & 0,0003 \\ \hline
+Từ 0,1 đến dưới 0,3 & 304 & 0,182 & 0,164 & 0,0005 \\ \hline
+Từ 0,3 đến dưới 0,5 & 130 & 0,378 & 0,408 & 0,0004 \\ \hline
+Từ 0,5 trở lên & 105 & 0,626 & 0,524 & 0,0008 \\
+\hline
+\end{tabular}
+\end{table}
+
+Hai kết quả trên cho thấy chỗ hỏng của xác suất đáp án nằm ở giá trị, còn thứ tự vẫn mang thông tin. Ngay trong 799 câu được gán trên 99\%, xác suất đáp án vẫn xếp câu với AUROC 0,732, so với 0,768 của bộ gộp. Vì vậy, tác tử vẫn ra quyết định theo xác suất, nhưng dùng $\hat p$ của bộ gộp thay cho xác suất mà Qwen tự báo. Chế độ chi phí ở Mục~\ref{sec:route} cần đúng tính chất này, vì ngưỡng được so trực tiếp với giá trị của $\hat p$. Khóa luận chưa thử hiệu chuẩn lại riêng xác suất đáp án, vì tín hiệu này được bổ sung sau khi chấm và chưa được tính trên dữ liệu học. Các số trong mục này là mô tả trên điểm đã lưu, không phải kiểm định.
 
 \subsection{Lớp đọc, vị trí đọc và lượng dữ liệu học}
 \label{sec:res-layers}
@@ -411,7 +437,7 @@ Các thí nghiệm cấp ngân sách được làm trước khi có bộ chuẩn
 
 Dự báo ngay khi mô hình đọc xong đề có ích, còn theo dõi trong lúc mô hình suy nghĩ thì không. Ở mốc 1.024 token, bộ dò đoán lời giải không hội tụ đạt AUROC 0,716, so với 0,685 của tín hiệu đối chứng, nhưng hiệu không có ý nghĩa, $p_{\text{Holm}} = 0{,}21$. Ngược lại, dự báo ngay khi đọc đề tốt hơn tín hiệu đối chứng ở cả sáu bối cảnh kiểm định, với AUROC từ 0,836 đến 0,921 và khoảng tin cậy của hiệu luôn trên 0. Sáu bối cảnh gồm mô hình 4B, câu lệnh tiếng Anh, hai cách giải mã lấy mẫu trên câu cũ và câu mới, câu MMMU-Pro mới và câu VMMU mới. Trên 930 câu MMMU-Pro, \KetHop{}(6.000) dùng 57,9\% số token, so với 68,6\% của \HanToken{} ở cùng 25,3\% lượt chuyển lên. Độ chính xác của hai cách gần như bằng nhau, 66,5\% và 66,6\%. Kết quả giữ nguyên khi trạng thái được đọc từ bản nén 4-bit.
 
-\KeHoach{} được chạy thật hai lần theo bản đăng ký trước. Hình~\ref{fig:live} so số token suy nghĩ trung bình mỗi câu và độ chính xác của tác tử với \HanToken{} có cùng số câu chuyển lên Gemini, ứng với 30,2\% số câu ở lần 1 và 27,1\% ở lần 2. Lần 1 dùng 400 câu, gồm 196 câu VMMU và 204 câu rút từ 930 câu MMMU-Pro, còn lần 2 dùng toàn bộ 1.126 câu. Mỗi lần, tác tử được so với \HanToken{} có cùng số lượt chuyển lên, trên lời giải của một lần chạy độc lập. Tác tử được coi là không kém nếu độ chính xác thấp hơn \HanToken{} không quá 5 điểm. Mức này được đặt rộng vì hai bên dùng hai lời giải lấy mẫu độc lập. Ngay cả với cùng một tác tử, hai lần lấy mẫu trên 400 câu đã cho hiệu độ chính xác có sai số chuẩn khoảng 1,9 điểm.
+\KeHoach{} được chạy thật hai lần theo bản đăng ký trước. Hình~\ref{fig:live} so số token suy nghĩ trung bình mỗi câu và độ chính xác của tác tử với \HanToken{} có cùng số câu chuyển lên Gemini, ứng với 30,2\% số câu ở lần 1 và 27,1\% ở lần 2. Lần 1 dùng 400 câu, gồm 196 câu VMMU và 204 câu rút từ 930 câu MMMU-Pro, còn lần 2 dùng toàn bộ 1.126 câu. Mỗi lần, \HanToken{} được tính trên lời giải của một lần chạy độc lập. Tác tử được coi là không kém nếu độ chính xác thấp hơn \HanToken{} không quá 5 điểm. Mức này được đặt rộng vì hai bên dùng hai lời giải lấy mẫu độc lập. Ngay cả với cùng một tác tử, hai lần lấy mẫu trên 400 câu đã cho hiệu độ chính xác có sai số chuẩn khoảng 1,9 điểm.
 
 \begin{figure}[tbp]
 \centering
@@ -581,7 +607,7 @@ Các lời giải thêm còn cho thấy một phần lỗi mang tính ngẫu nhi
 \label{sec:discussion}
 \label{tab:summary}
 
-Bảng~\ref{tab:hypotheses} liệt kê các giả thuyết đăng ký trước theo bốn câu hỏi nghiên cứu, cùng dữ liệu, phiên bản nhãn và kết quả. Sổ ghi đầy đủ mọi giả thuyết theo thứ tự đã viết nằm trong kho mã. Mọi kết quả không có trong bảng đều là khám phá. Các kết quả này gồm bộ chuẩn tổng hợp, xác suất đáp án, lượng dữ liệu học, mô phỏng cấp ngân sách và so sánh với quy tắc ngưỡng khi chi phí thay đổi.
+Bảng~\ref{tab:hypotheses} liệt kê các giả thuyết đăng ký trước theo bốn câu hỏi nghiên cứu, cùng dữ liệu, phiên bản nhãn và kết quả. Sổ ghi đầy đủ mọi giả thuyết theo thứ tự đã viết nằm trong kho mã. Mọi kết quả không có trong sổ ghi đều là khám phá. Các kết quả này gồm bộ chuẩn tổng hợp, xác suất đáp án, lượng dữ liệu học, mô phỏng cấp ngân sách và so sánh với quy tắc ngưỡng khi chi phí thay đổi.
 
 \begin{table}[!ht]
 \centering

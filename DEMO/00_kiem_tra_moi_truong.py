@@ -35,6 +35,11 @@ TEP_CAN = [
     "results/thesis/viega/agent_native/full/agent.json",  # giá V, R của tác tử
     "results/thesis/agent_live/episodes.jsonl",           # nhật ký lần chạy thật thứ nhất (bước 8)
     "results/thesis/agent_live2/episodes.jsonl",          # nhật ký lần chạy thật thứ hai
+    "results/thesis/agent_live2/qwen_records.jsonl",      # lời giải và câu trả lời Gemini của lần chạy đó (bước 12)
+    "results/thesis/agent_live2/gemini_records.jsonl",
+    "results/w3_qwen3vl_baseline_thinking/predictions.jsonl",  # lần chạy đủ 2.548 câu VMMU (bước 11)
+    "results/thesis/labels/annotation_final_v2.csv",      # nhãn loại lỗi của 100 câu sai (bước 11)
+    "thesis/kiem_dap_an_chuyen_gia/ket_qua_giao_vien.csv",  # phiếu chuyên gia Hóa (bước 11)
     "results/thesis/tables/viega/final_bench_v1_0.md",    # bảng kết quả gốc để so
 ]
 
@@ -92,6 +97,9 @@ def main() -> int:
     co_du_lieu = any((GOC / "data/data").glob("full_vqa-*.parquet"))
     print(f"  Ảnh đề VMMU (data/data/*.parquet): {'đã tải' if co_du_lieu else 'chưa tải'}."
           + ("" if co_du_lieu else " Chỉ cần cho bước 10 xem ảnh câu hỏi và 5 kiểm thử dùng dữ liệu; tải bằng DEMO/tai_du_lieu_vmmu.sh"))
+    bo_dem = GOC / "results/thesis/viega/explore_reserve_cache.pkl"
+    print(f"  Bộ đệm trạng thái ẩn cho bước 13 ({bo_dem.relative_to(GOC)}, 168 MB, không có trên git): "
+          + ("có." if bo_dem.exists() else "không có; bước 13 sẽ bỏ qua."))
     try:
         import torch
         gpu = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "không có"

@@ -8,12 +8,12 @@
 *Bachelor thesis · VNU University of Engineering and Technology (UET–VNU) · 2026*
 
 [![Thesis](https://img.shields.io/badge/thesis-PDF%20(VI)-2a78d6)](thesis/main.pdf)
-[![Slides](https://img.shields.io/badge/defence-slides-2a78d6)](thesis/slides/bao_ve.pdf)
+[![Slides](https://img.shields.io/badge/defence-slides-2a78d6)](thesis/slides/slide_bao_ve_KLTN_2026.pdf)
 [![Models](https://img.shields.io/badge/models-5%20·%203%20families-52514e)](#5-the-recipe-holds-on-five-models-from-three-families)
 [![Benchmarks](https://img.shields.io/badge/data-VMMU%20·%20EXAMS--V%20·%20MMMU--Pro-52514e)](#benchmark-and-protocol)
 [![Pre-registered](https://img.shields.io/badge/hypotheses-pre--registered-1baf7a)](docs)
 
-[**Thesis (PDF)**](thesis/main.pdf) · [**Defence slides**](thesis/slides/bao_ve.pdf) · [**Result tables**](results/thesis/tables/viega) · [**Pre-registrations**](docs)
+[**Thesis (PDF)**](thesis/main.pdf) · [**Defence slides**](thesis/slides/slide_bao_ve_KLTN_2026.pdf) · [**Result tables**](results/thesis/tables/viega) · [**Pre-registrations**](docs)
 
 </div>
 
@@ -29,8 +29,11 @@ tokens before answering, and they run on one or two consumer GPUs, so no exam or
 But they are wrong on about **one question in four** (VMMU), and they do not say which.
 
 - **The model knows more than it says.** A linear probe on *one* hidden vector, read at the moment the model writes its
-  answer, is the best single self-assessment signal (AUROC **0.81** on 1,612 unseen questions) — better than token
-  entropy, thinking length or asking the model to grade itself. Pooling five signals reaches **0.83**.
+  answer, is the best *trained* self-assessment signal (AUROC **0.81** on 1,612 questions not used for training, audited
+  labels) — better than token entropy, thinking length or asking the model to grade itself. Pooling five signals reaches
+  **0.83**. On the official keys the model's own answer probability ranks about as well (0.742 vs 0.747), but it is
+  badly overconfident: 799 of 917 test answers get more than 99%, yet 21.8% of them are wrong. The pooled error
+  probability is calibrated (ECE 0.061 vs 0.243), so the agent still decides by a probability, just a learned one.
 - **Acting on it pays.** Sending only the riskiest half of the answers to Gemini lifts accuracy from 75.8% to **92.8%**
   (Gemini alone: 95.0%; random checking: 85.3%). Closing three quarters of the gap needs **26–39%** of the calls instead
   of 74–75%. Read *before* thinking, the same idea cuts **46%** of the tokens at equal accuracy in a live run.
@@ -38,7 +41,8 @@ But they are wrong on about **one question in four** (VMMU), and they do not say
   pre-registered tests pass, and the agent beats self-consistency at the cost of one extra forward pass (**+0.13** AUROC
   over two solutions on 917 test questions).
 - **Check the answer key first.** In 103 of 113 EXAMS-V questions where Qwen and Gemini agree against the key,
-  a blind audit found the **key** wrong — enough to manufacture a "passed" confirmatory test.
+  a blind re-solve by a stronger commercial model (Claude) found the **key** wrong; a chemistry expert re-solved 30
+  random chemistry items and agreed with it on all 30. Wrong keys were enough to manufacture a "passed" confirmatory test.
 
 <details>
 <summary><b>Tóm tắt tiếng Việt</b></summary>
@@ -50,23 +54,45 @@ Khóa luận chẩn đoán lỗi của mô hình ngôn ngữ–thị giác có b
 
 - **Chẩn đoán:** sửa ngay lúc suy luận không tốt hơn một lần chạy lại, vì lỗi lớn nhất là thiếu kiến thức; vì vậy mỗi lỗi
   được xếp theo hành động xử lý được nó (sửa nhãn, giải lại, hỏi nguồn mạnh hơn, từ chối).
-- **Tự đánh giá:** bộ dò đọc trạng thái ẩn lúc chốt đáp án (Dò-sau) là tín hiệu đơn tốt nhất (AUROC 0,808); bộ gộp năm
-  công cụ đạt 0,832.
+- **Tự đánh giá:** bộ dò đọc trạng thái ẩn lúc chốt đáp án (Dò-sau) là tín hiệu tốt nhất trong các công cụ cần học
+  (AUROC 0,808 theo nhãn đã kiểm); bộ gộp năm công cụ đạt 0,832. Theo đáp án gốc, xác suất Qwen gán cho đáp án xếp hạng
+  ngang Dò-sau nhưng quá tự tin: 799/917 câu được gán trên 99% mà 21,8% số câu đó sai. Tác tử dùng xác suất sai của
+  bộ gộp, đã hiệu chuẩn (ECE 0,061 so với 0,243).
 - **Hành động:** gửi Gemini kiểm một nửa số câu rủi ro nhất đưa độ chính xác từ 75,8% lên 92,8%; cấp ngân sách suy nghĩ
   trước khi nghĩ bớt 46% token; từ chối trả lời với mức sai được bảo đảm.
 - **Tổng quát:** kết luận giữ trên năm mô hình thuộc ba họ (13/15 kiểm định đăng ký trước đạt).
-- **Bộ đề:** 103/113 câu EXAMS-V nghi ngờ có đáp án chuẩn sai; kiểm đáp án chuẩn phải đi trước mọi kết luận về lỗi.
+- **Bộ đề:** giải lại bằng một mô hình thương mại mạnh khác là Claude cho thấy 103/113 câu EXAMS-V nghi ngờ có đáp án
+  chuẩn sai; một chuyên gia hóa học giải lại 30 câu Hóa rút ngẫu nhiên và trùng Claude ở cả 30 câu. Kiểm đáp án chuẩn
+  phải đi trước mọi kết luận về lỗi.
 
-Toàn văn: [`thesis/main.pdf`](thesis/main.pdf) (73 trang). Hướng dẫn chạy demo và chạy lại: [mục dưới](#chạy-demo-không-cần-gpu).
+Toàn văn: [`thesis/main.pdf`](thesis/main.pdf) (75 trang, bản nộp cuối ngày 22/12/2026). Hướng dẫn chạy demo và chạy lại: [mục dưới](#chạy-demo-không-cần-gpu).
 
 </details>
 
 ---
 
+## Bản cuối
+
+Kho mã này là bản lưu cuối cùng của khóa luận, sau buổi bảo vệ và các chỉnh sửa theo hội đồng.
+
+| Sản phẩm | Tệp |
+|---|---|
+| Khóa luận, 75 trang, ngày hoàn thành 22/12/2026 | [`thesis/main.pdf`](thesis/main.pdf), nguồn LaTeX ở `thesis/content/` và hình TikZ ở `thesis/hinh/` |
+| Slide bảo vệ, 28 trang, bản xuất từ Canva | [`thesis/slides/slide_bao_ve_KLTN_2026.pdf`](thesis/slides/slide_bao_ve_KLTN_2026.pdf) |
+| Kịch bản nói 10:29 và 115 câu hỏi phản biện | [`thesis/slides/KICH_BAN_VA_PHAN_BIEN_10P29.md`](thesis/slides/KICH_BAN_VA_PHAN_BIEN_10P29.md) |
+| Hướng dẫn buổi test chương trình | [`thesis/slides/HUONG_DAN_TEST_CHUONG_TRINH.md`](thesis/slides/HUONG_DAN_TEST_CHUONG_TRINH.md), notebook [`DEMO/kiem_tra_chuong_trinh.ipynb`](DEMO/kiem_tra_chuong_trinh.ipynb) |
+| Tác tử chạy thật trên GPU Kaggle | [`DEMO/kaggle/viega-chay-mo-hinh.ipynb`](DEMO/kaggle/viega-chay-mo-hinh.ipynb), sinh bởi `scripts/make_kaggle_chay_mo_hinh.py` |
+
+Không nằm trong kho, và không còn bản sao trên máy phát triển: trạng thái ẩn đã trích và đầu ra Kaggle, khoảng 28 GB;
+trọng số mô hình; ảnh đề thi. Ảnh VMMU tải lại bằng `bash DEMO/tai_du_lieu_vmmu.sh`. Trạng thái ẩn chỉ tạo lại được trên
+GPU bằng `scripts/extract_*.py` và các tệp `scripts/make_kaggle_*.py`. Mọi con số trong khóa luận vẫn tính lại được trên
+CPU từ điểm từng câu đã lưu trong `results/`, như mục dưới.
+
 ## Chạy demo, không cần GPU
 
 Thư mục [`DEMO/`](DEMO/README.md) gom đủ các bước có chú thích chi tiết bằng tiếng Việt, cùng một notebook đã chạy sẵn.
-Lệnh `bash DEMO/chay_tat_ca.sh` chạy tất cả trong khoảng 1-2 phút. Các lệnh dưới đây là bản rút gọn.
+Lệnh `bash DEMO/chay_tat_ca.sh` chạy tất cả trong khoảng 3 phút. Kiến trúc tác tử và vị trí từng khối trong mã: [`src/README.md`](src/README.md)
+và `python DEMO/12_kien_truc_tac_tu.py`. Các lệnh dưới đây là bản rút gọn.
 
 Mọi lệnh dưới đây chạy trên CPU từ một bản clone sạch, mỗi lệnh dưới một phút. Chúng chỉ đọc kết quả đã lưu trong kho,
 không gọi Gemini, không cần khóa API và không chấm lại tập Chấm.
@@ -88,7 +114,7 @@ trùng từng ký tự với bảng trong kho:
 ```bash
 python scripts/auroc_meaning_13_11.py       # Hình 4.5: một mức AUROC nghĩa là gì khi giữ 70% hoặc chuyển 30% câu
 python scripts/agent_vs_rules_21_11.py      # Hình 4.10: tác tử so với quy tắc ngưỡng khi chi phí thay đổi, 50 lần chia đôi
-python scripts/ladder_22_11.py              # Bảng 4.10: giải lại tại chỗ trước khi chuyển lên
+python scripts/ladder_22_11.py              # Bảng 4.11: giải lại tại chỗ trước khi chuyển lên
 python scripts/p_sau_bang_01_12.py          # Bảng 4.6, dòng xác suất đáp án
 python scripts/analyze_agent_live2.py       # Hình 4.9: lần chạy thật thứ hai của tác tử
 git status --short results/                 # không in gì
@@ -97,7 +123,7 @@ git status --short results/                 # không in gì
 ### Hình và bảng của khóa luận lấy số từ đâu
 
 Mọi con số trong khóa luận có trong một bảng Markdown ở `results/thesis/tables/viega/`. Bảng dưới đây ghi tệp nguồn và
-script tạo ra nó. Số hiệu hình và bảng theo bản 73 trang.
+script tạo ra nó. Số hiệu hình và bảng theo bản cuối 75 trang.
 
 | Trong khóa luận | Tệp kết quả | Script |
 |---|---|---|
@@ -106,16 +132,17 @@ script tạo ra nó. Số hiệu hình và bảng theo bản 73 trang.
 | Bảng 4.6, AUROC trên các tập chấm | `benchmark_test_02_11.md`, `p_sau_01_12.md` | `score_test_02_11.py`, `p_sau_bang_01_12.py` |
 | Hình 4.5, bộ chuẩn tổng hợp | `final_bench_v1_0.md`, `auroc_meaning_13_11.md` | `final_bench_v1_0.py`, `auroc_meaning_13_11.py` |
 | Hình 4.6, chọn lớp đọc | `layers_02_11.md` | `score_layers_02_11.py` |
-| Bảng 4.7, kiểm chứng tại chỗ | `gemma_test_02_11.md`, `view_val_02_11.md`, `prm_val_07_11.md` | `score_gemma_test_02_11.py`, `score_view_val_02_11.py`, `score_prm_val_07_11.py` |
+| Bảng 4.7, câu được gán trên 99% chia theo xác suất sai của bộ gộp, cùng ECE, NLL ở Mục 4.3.2 | `hieu_chuan_p_sau_18_12.md` | `hieu_chuan_p_sau_18_12.py` |
+| Bảng 4.8, kiểm chứng tại chỗ | `gemma_test_02_11.md`, `view_val_02_11.md`, `prm_val_07_11.md` | `score_gemma_test_02_11.py`, `score_view_val_02_11.py`, `score_prm_val_07_11.py` |
 | Hình 4.7, chuyển câu lên Gemini | `benchmark_test_02_11.md` | `score_test_02_11.py` |
 | Hình 4.8, số câu phải chuyển lên | `final_bench_v1_0.md`, bảng 2 | `final_bench_v1_0.py`, kiểm nhanh bằng `kiem_tra_nhanh.py` |
-| Bảng 4.8, từ chối có bảo đảm mức sai | `benchmark_test_02_11.md`, `explore_reserve_08_11.md`, `final_bench_v1_0.md`, `final_v1_08_11.md` | các script cùng tên |
+| Bảng 4.9, từ chối có bảo đảm mức sai | `benchmark_test_02_11.md`, `explore_reserve_08_11.md`, `final_bench_v1_0.md`, `final_v1_08_11.md` | các script cùng tên |
 | Hình 4.9, tác tử chạy thật | `agent_live.md`, `agent_live2.md`, nhật ký ở `results/thesis/agent_live*/` | `analyze_agent_live.py`, `analyze_agent_live2.py` |
-| Bảng 4.9, mô phỏng cấp ngân sách | `agent.md` | `analyze_agent.py` |
+| Bảng 4.10, mô phỏng cấp ngân sách | `agent.md` | `analyze_agent.py` |
 | Hình 4.10, khi chi phí thay đổi | `agent_vs_rules_21_11.md` | `agent_vs_rules_21_11.py` |
-| Bảng 4.10, giải lại tại chỗ | `ladder_22_11.md` | `ladder_22_11.py` |
+| Bảng 4.11, giải lại tại chỗ | `ladder_22_11.md` | `ladder_22_11.py` |
 | Hình 4.11, đáp án chuẩn sai | `final_v1_08_11.md`, `explore_clean_08_11.md` | `final_v1_08_11.py`, `explore_clean_08_11.py` |
-| Bảng 4.12 và Hình 4.12, năm mô hình | `mm_14_11.md`, `extra_mm_14_11.md` | `score_mm_14_11.py`, `extra_mm_14_11.py` |
+| Bảng 4.13 và Hình 4.12, năm mô hình | `mm_14_11.md`, `extra_mm_14_11.md` | `score_mm_14_11.py`, `extra_mm_14_11.py` |
 | Mục so với self-consistency | `sc_19_11.md` | `score_sc_19_11.py` |
 
 Các script không có trong danh sách demo cần dữ liệu không đưa lên kho: trạng thái ẩn đã trích, ảnh đề thi, hoặc bộ đệm
@@ -278,20 +305,22 @@ Reported in full in the thesis, because they shaped the design:
   by question, so no inflation was seen on this data.
 - **Pre-register, score once.** Every hypothesis family has a plan written and hashed before its run; deviations are
   appended as dated notes; anything decided after seeing labels is labelled exploratory. The full ledger, including the
-  failures, is in the thesis appendix.
+  failures, is the table in `thesis/content/phu_luc.tex` (kept in the repository, not compiled into the final PDF).
 - **Hardware.** Free Kaggle 2×T4 sessions, plus about 20 USD of Modal L4 time and Gemini calls; llama.cpp b11053 with Q4_K_M weights for
   generation, transformers fp16 for reading states.
 
 ## Repository map
 
 ```
-thesis/                  thesis (LaTeX, Vietnamese) -> main.pdf; slides/ = defence deck bao_ve.pdf + speaking script
+thesis/                  thesis (LaTeX, Vietnamese) -> main.pdf; hinh/ = TikZ figures; slides/ = final defence deck,
+                         speaking script with Q&A, test-session guide, and the earlier beamer draft bao_ve.tex
 docs/                    pre-registrations (*_prereg.md, plan_*.md + .sha256), logged deviations (*_lech.md), design notes
 results/thesis/
   tables/viega/          one Markdown table per analysis (the source of every number in the thesis)
   runs/E*/               per-question outputs: answer, reasoning trace, tokens, latency
   viega/                 audits (label_audit_*.json), scores, run orders
-src/thesis/              pipeline: data, prompts, runner, llama.cpp/Gemini client, CLI, agent, benchmark helpers
+src/thesis/              agent.py (planner, memory, self-check, agent loop) · agent_live.py (live tools) · data, prompts, runner,
+                         client, CLI, benchmark split; module map by architecture tier in src/README.md
 src/{benchmark,data,evaluation,models,analysis,utils}/   VMMU adapter, loaders, official scorer, providers
 scripts/                 extract_*.py (hidden states) · score_*.py (one scorer per plan) · make_kaggle_*.py (GPU jobs)
 patches/                 llama.cpp patch that returns hidden states from the serving model
@@ -330,7 +359,9 @@ python scripts/readme_figures.py                     # regenerate the figures in
 
 Integrity notes: sample ids contain the answer key (`_key_<GT>_`) and must never enter a prompt; prediction files are
 never overwritten; the error-type labels of the diagnosis phase were proposed by an LLM and reviewed by one person; the
-blind key audit was solved by an AI assistant and still needs a subject expert (see the thesis limitations).
+blind key audit was solved mostly by Claude, a commercial LLM whose exact version was not recorded, and by strong students
+for a few VMMU subjects. A chemistry expert confirmed it on a random sample of 30 chemistry items; the other EXAMS-V
+subjects have not been checked by an expert (see the thesis limitations).
 
 ## Citation
 
