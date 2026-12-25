@@ -67,7 +67,7 @@ Bước 12 cũng ghi rõ phần nào đã chạy cùng nhau thật và phần n�
 | 3 | `python DEMO/03_dung_lai_bang.py` | Chạy lại 5 script sinh bảng, so từng byte với bảng trong kho | Hình 4.5, 4.9, 4.10, Bảng 4.6, 4.10 | 1 phút |
 | 4 | `python DEMO/04_mot_cau_tu_dau_den_cuoi.py` | Một câu: lời giải của Qwen, điểm năm công cụ, quyết định theo ba chế độ | Thuật toán 3.2 | 1 s |
 | 5 | `python DEMO/05_chuyen_len_gemini.py` | Độ chính xác cuối khi chuyển k% câu rủi ro nhất lên Gemini, so với chọn ngẫu nhiên; lưu hình | Hình 4.7, 4.8 | 1 s |
-| 6 | `python DEMO/06_tu_choi_bao_dam.py` | Đặt ngưỡng từ chối trên một nửa, đo mức sai thực tế trên nửa kia và khi đổi bộ đề | Mục 3.5.2, Bảng 4.8 | 1 s |
+| 6 | `python DEMO/06_tu_choi_bao_dam.py` | Đặt ngưỡng từ chối trên một nửa, đo mức sai thực tế trên nửa kia và khi đổi bộ đề | Mục 3.5.2, Bảng 4.9 | 1 s |
 | 7 | `python DEMO/07_lap_ke_hoach_ngan_sach.py --phat-lai` | Gọi trực tiếp tác tử Kế hoạch; tái tạo 1.126/1.126 ngân sách của lần chạy thật | Thuật toán 3.1, Hình 4.9 | 5 s |
 | 8 | `bash DEMO/08_phat_lai_chay_that.sh` | In từng bước tác tử đã làm khi chạy thật, kèm thời điểm | Hình 4.9 | 1 s |
 | 9 | `python DEMO/09_xem_cau_hoi.py` | Lưu ảnh đề gốc và in câu lệnh gửi cho mô hình. Cần tải dữ liệu | Hình 4.1 | 3 s |
@@ -76,7 +76,9 @@ Bước 12 cũng ghi rõ phần nào đã chạy cùng nhau thật và phần n�
 | 12 | `python DEMO/12_kien_truc_tac_tu.py` | Bản đồ ba tầng sang mã; chạy lớp tác tử trên 1.126 câu, trùng nhật ký chạy thật | Hình 3.2, 3.5, Thuật toán 3.1, Mục 4.4.3 | 2 s |
 | 13 | `python DEMO/13_hoc_lai_bo_do.py` | Học lại năm công cụ và hai bộ gộp từ trạng thái ẩn, ra đúng điểm đã lưu. Cần bộ đệm 168 MB | Bảng 4.6 | 40 s |
 | | `bash DEMO/tai_du_lieu_vmmu.sh` | Tải ảnh đề VMMU từ Hugging Face, khoảng 1,4 GB | | vài phút |
-| | `jupyter notebook DEMO/demo.ipynb` | Bước 2, 4, 5, 6, 7, 11, 12 trong một notebook, đã chạy sẵn nên xem được ngay trên GitHub | | |
+| | `python -m notebook DEMO/kiem_tra_chuong_trinh.ipynb` | Notebook kiểm tra theo mục của biên bản test, Phần 1 chẩn đoán lỗi và Phần 2.1 đến 2.5 tác tử: in mã thật kèm đường dẫn, chạy lại, so từng con số với khóa luận, tự vẽ bảng và hình từ dữ liệu từng câu và ghi số bảng, số hình để đối chiếu. Mục 2.5a cho một câu đi trọn vòng lặp ba tầng, chọn được một trong ba chế độ | Mục 3, 4 | 1,5 phút |
+| | `DEMO/kaggle/viega-chay-mo-hinh.ipynb` | Tác tử chạy thật trên GPU T4 của Kaggle: tám câu đi qua `ViEGAAgent.solve` với Qwen nghĩ thật, rồi ba chế độ giữ, chuyển lên, từ chối; đặt cạnh nhật ký lần chạy thật. Sinh bởi `scripts/make_kaggle_chay_mo_hinh.py`, đẩy lên bằng `kaggle kernels push -p DEMO/kaggle` | Mục 4.4.3 | 15 phút, cần GPU |
+| | `python -m notebook DEMO/demo.ipynb` | Bước 2, 4, 5, 6, 7, 11, 12 trong một notebook, đã chạy sẵn nên xem được ngay trên GitHub | | |
 
 Mỗi script có phần chú thích dài ở đầu tệp. Phần này giải thích ý nghĩa của bước, dữ liệu được đọc, và những chỗ demo khác lần chấm chính thức.
 
@@ -110,6 +112,6 @@ Muốn xem một câu bất kỳ: `python DEMO/04_mot_cau_tu_dau_den_cuoi.py --s
 
 - Ở bước 4, ĝ và ngưỡng τ_α được ước lượng trên các câu khác cùng bộ đề, vì tệp điểm không có điểm của phần dữ liệu học. Quyết định có thể lệch nhẹ so với lần chấm chính thức.
 - Ở bước 5 với `--nhan goc`, số có thể lệch vài phần mười điểm phần trăm so với Hình 4.7. Hình đó dùng bộ gộp học trên phần Học, còn tệp điểm dùng bộ gộp học trên phần Học và Chọn.
-- Bước 6 là minh họa bằng cách chia đôi ngẫu nhiên, không phải số chính thức của Bảng 4.8.
+- Bước 6 là minh họa bằng cách chia đôi ngẫu nhiên, không phải số chính thức của Bảng 4.9.
 - Ở bước 12, ba công cụ của tác tử trả lại kết quả máy chủ và Gemini đã trả khi chạy thật. Công cụ suy nghĩ chỉ trả lời giải nếu ngân sách tác tử vừa chọn trùng ngân sách lời giải đó đã được sinh; nếu khác, bước này báo lỗi chứ không đoán.
 - Tập Chấm và tập Dự trữ chỉ được chấm một lần. Demo không chấm lại mà chỉ đọc kết quả đã lưu.

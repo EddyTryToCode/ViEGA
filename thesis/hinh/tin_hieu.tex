@@ -1,20 +1,31 @@
 % Các họ tín hiệu tự đánh giá theo thời điểm có được (trục), chi phí thêm (hàng xám) và công cụ tương ứng của khóa luận (hàng lục).
+% Mọi ô cùng kích thước: chiều cao tối thiểu lớn hơn ô hai dòng có dấu chồng ở cỡ chữ 11pt, nên các hàng thẳng mép.
+% Nhãn trục đặt theo đường chân chữ (anchor=base) để thẳng hàng dù có chữ thòng xuống hay không.
 \begin{tikzpicture}[x=1cm, y=1cm]
-\def\w{2.62cm}
-\draw[mui, line width=0.9pt] (0.05, 0) -- (15.3, 0);
-\foreach \x/\nhanA in {1.55/vừa đọc xong đề, 4.55/trong lúc suy nghĩ, 7.55/lúc chốt đáp án, 12.05/sau khi trả lời}
-  {\fill[vsub] (\x, 0) circle (1.8pt); \node[nhan, anchor=south] at (\x, 0.08) {\nhanA};}
-\tikzset{s/.style={khoixanh, text width=\w, font=\footnotesize, minimum height=1.05cm, anchor=north},
-         c/.style={khoixam, text width=\w, font=\footnotesize, minimum height=1.05cm, anchor=north},
-         t/.style={khoilam, text width=\w, font=\footnotesize, minimum height=1.05cm, anchor=north}}
-\foreach \x/\nhanA/\nhanB/\nhanC in {
-  1.55/{Trạng thái ẩn\\ở cuối đề}/{không tốn thêm}/{Dò-trước},
-  4.55/{Độ dài lời giải,\\entropy token}/{không tốn thêm}/{Số token,\\entropy, chữ},
-  7.55/{Trạng thái ẩn,\\xác suất đáp án}/{một lượt đọc lại}/{Dò-sau},
-  10.55/{Hỏi lại mô hình\\đúng hay sai}/{một lượt đọc lại}/{Tự chấm},
-  13.7/{Giải nhiều lần,\\hỏi mô hình khác}/{$k$ lần giải\\hoặc mô hình ngoài}/{Self-consistency,\\Gemini}} {
-  \ifdim\x pt>13pt \def\w{2.95cm}\fi \node[s] at (\x, -0.3) {\nhanA};
-  \node[c] at (\x, -1.55) {\nhanB};
-  \node[t] at (\x, -2.8) {\nhanC};
+\def\buoc{3.1}   % khoảng cách tâm hai cột
+\def\hang{1.37}  % khoảng cách tâm hai hàng
+\def\dau{-0.86}  % tâm hàng thứ nhất
+\tikzset{o/.style={text width=2.62cm, font=\footnotesize, minimum height=1.22cm, anchor=center},
+         s/.style={khoixanh, o}, c/.style={khoixam, o}, t/.style={khoilam, o},
+         moc/.style={nhan, anchor=base}}
+% Trục thời gian, một chấm ở tâm mỗi cột
+\draw[mui, line width=0.9pt] (0.05, 0) -- ({5*\buoc + 0.15}, 0);
+\foreach \i in {1,...,5} {\fill[vsub] ({(\i - 0.5)*\buoc}, 0) circle (1.8pt);}
+\foreach \i/\nhanA in {1/vừa đọc xong đề, 2/trong lúc suy nghĩ, 3/lúc chốt đáp án}
+  {\node[moc] at ({(\i - 0.5)*\buoc}, 0.3) {\nhanA};}
+% Hai cột cuối cùng có được sau khi trả lời
+\draw[decorate, decoration={brace, amplitude=3pt}, vaxis, line width=0.6pt]
+  ({3.5*\buoc}, 0.1) -- ({4.5*\buoc}, 0.1);
+\node[moc] at ({4*\buoc}, 0.3) {sau khi trả lời};
+% Ba hàng: loại tín hiệu, chi phí thêm, công cụ của khóa luận
+\foreach \i/\nhanA/\nhanB/\nhanC in {
+  1/{Trạng thái ẩn\\ở cuối đề}/{không tốn thêm}/{Dò-trước},
+  2/{Độ dài lời giải,\\entropy token}/{không tốn thêm}/{Số token,\\entropy, chữ},
+  3/{Trạng thái ẩn,\\xác suất đáp án}/{một lượt đọc lại}/{Dò-sau},
+  4/{Hỏi lại mô hình\\đúng hay sai}/{một lượt đọc lại}/{Tự chấm},
+  5/{Giải nhiều lần,\\so các đáp án}/{$k$ lần giải}/{Self-consistency}} {
+  \node[s] at ({(\i - 0.5)*\buoc}, {\dau}) {\nhanA};
+  \node[c] at ({(\i - 0.5)*\buoc}, {\dau - \hang}) {\nhanB};
+  \node[t] at ({(\i - 0.5)*\buoc}, {\dau - 2*\hang}) {\nhanC};
 }
 \end{tikzpicture}

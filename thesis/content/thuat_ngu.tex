@@ -12,7 +12,6 @@
 \DoSau{} & Bộ dò đọc trạng thái ẩn ở dấu \{ của đáp án, lúc mô hình chốt đáp án \\ \hline
 \PhanHoc{}, \PhanChon{}, \PhanCham{} & Ba phần của bộ chuẩn: để học, để chọn cấu hình, để chấm một lần \\ \hline
 \TapDuTru{} & 697 câu EXAMS-V để dành cho kiểm định xác nhận \\ \hline
-$r_{\text{cạn}}$, $r_{\text{sai}}$ & Hai điểm có được ngay khi mô hình vừa đọc đề: dự báo lời giải sẽ dùng cạn ngân sách mà không hội tụ, và dự báo câu trả lời sẽ sai \\ \hline
 AURC & Sai số trung bình khi trả lời dần từ câu tự tin nhất; thấp là tốt \\ \hline
 AUROC & Xác suất một câu sai có điểm rủi ro cao hơn một câu đúng; 0,5 là đoán mò, 1 là hoàn hảo \\ \hline
 Bộ chuẩn tổng hợp & 1.612 câu VMMU và EXAMS-V của phần \PhanCham{} và tập \TapDuTru{}, chấm với nhãn đã kiểm; dùng cho phân tích mô tả \\ \hline
@@ -29,7 +28,7 @@ ECE, NLL & Hai thước đo hiệu chuẩn của xác suất dự đoán \\ \hli
 \HanToken{} & Quy tắc nghĩ tối đa một số token cố định, chưa xong thì chuyển lên \\ \hline
 Hiệu chuẩn & Mức khớp giữa xác suất dự đoán và tần suất sai thực tế; tiếng Anh: calibration \\ \hline
 \KeHoach{} & Phần của tác tử cấp ngân sách suy nghĩ cho từng câu từ bộ nhớ lời giải đã chấm \\ \hline
-\KetHop{} & Quy tắc chuyển lên ngay một tỉ lệ cố định câu có $r_{\text{cạn}}$ cao nhất, rồi áp \HanToken{} cho phần còn lại \\ \hline
+\KetHop{} & Quy tắc chuyển lên ngay một tỉ lệ cố định câu bị dự báo dễ dùng cạn ngân sách nhất, rồi áp \HanToken{} cho phần còn lại \\ \hline
 Khám phá & Phân tích không có trong kế hoạch đăng ký trước, làm sau khi đã xem kết quả \\ \hline
 Không hội tụ & Lời giải dùng gần hết ngân sách suy nghĩ mà chưa chốt đáp án \\ \hline
 Kiểm độc lập & Giải lại câu nghi sai mà không thấy đáp án chuẩn hay đáp án của các mô hình \\ \hline
@@ -41,8 +40,10 @@ Niêm phong & Khóa tệp kế hoạch, mã chấm và dữ liệu bằng mã b�
 Phiên bản nhãn & Ba cách chấm đúng sai: theo đáp án gốc; theo quy tắc thay thế dựa vào Gemini; theo nhãn đã kiểm \\ \hline
 Quy tắc thay thế & Tính Qwen là đúng ở câu nghi sai; chỉ dùng để đo độ nhạy vì dựa vào Gemini \\ \hline
 Self-consistency & Giải nhiều lần rồi xem các đáp án có khớp nhau không; độ bất đồng dùng làm điểm rủi ro \\ \hline
+SGR & Thuật toán của Geifman và El-Yaniv đặt ngưỡng từ chối sao cho mức sai được bảo đảm; tiếng Anh: selection with guaranteed risk \\ \hline
 Tác tử & Hệ thống ba tầng gồm mô hình giải, tầng giám sát và tầng điều khiển \\ \hline
 Tầng giám sát, tầng điều khiển & Hai tầng trên của tác tử: đọc trạng thái của mô hình giải để tự đánh giá, và dùng kết quả đó để chọn hành động \\ \hline
+TF-IDF & Cách biểu diễn văn bản theo tần suất từ, giảm trọng số của từ xuất hiện ở nhiều văn bản; dùng cho công cụ chữ của lời giải \\ \hline
 VLM & Mô hình ngôn ngữ--thị giác; tiếng Anh: vision--language model \\
 \hline
 \end{longtable}}

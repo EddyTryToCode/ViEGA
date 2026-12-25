@@ -19,6 +19,28 @@ Trạng thái ẩn đã đọc chiếm khoảng 19 GB nên không nằm trong kh
 - Bước 10 chạy mã thật của tác tử trọn vòng lặp với một máy chủ giả. Máy chủ giả phát lại từng token lời giải đã lưu và dừng đúng ở giới hạn token như llama-server.
 - Bước 1 kiểm tra mã nguồn. Có 24 kiểm thử, trong đó một kiểm thử đảm bảo câu lệnh gửi cho mô hình giống từng byte câu lệnh gốc của VMMU.
 
+## Tác tử chạy thật trên vài câu: notebook Kaggle
+
+`DEMO/kaggle/viega-chay-mo-hinh.ipynb`, sinh bởi `scripts/make_kaggle_chay_mo_hinh.py`, cho tám câu của mục 2.5a đi qua `ViEGAAgent.solve` trên GPU T4 của Kaggle. Notebook nhúng nguyên văn mã dự án và bộ nhớ tác tử, in mã băm từng tệp. Qwen3-VL-8B-Thinking nghĩ thật; r_cạn, r_sai và câu trả lời Gemini đọc từ nhật ký.
+
+Lần chạy ngày 11/12/2026 trên GPU T4, máy chủ sẵn sàng sau 42 giây, tám câu chạy hết không lỗi:
+
+| Câu | Ngân sách | Đường đi | Token lần này, nhật ký | Đáp án cuối | Bước 6: chi phí, k = 30%, α = 20% |
+|---|---|---|---|---|---|
+| Finance_13 | 12.000 | nghĩ, tự kiểm 0,84 ≥ 0,41, giữ | 2.987, 2.132 | H của Qwen, đúng | giữ, giữ, giữ |
+| Electronics_141 | 0 | chuyển lên ngay | 0, 0 | D của Gemini, đúng | giữ, giữ, giữ |
+| Architecture_395 | 8.000 | hết ngân sách, chuyển lên | 8.000, 8.000 | H của Gemini, sai | chuyển lên, chuyển lên, từ chối |
+| Clinical_Medicine_283 | 9.000 | nghĩ xong, tự kiểm 0,15 < 0,27, chuyển lên | 3.006, 2.151 | I của Gemini, sai | chuyển lên, chuyển lên, từ chối |
+| Geography_492 | 0 | chuyển lên ngay | 0, 0 | A của Gemini, sai | chuyển lên, giữ, từ chối |
+| Mechanical_Eng_209 | 0 | chuyển lên ngay | 0, 0 | B của Gemini, sai | chuyển lên, chuyển lên, từ chối |
+| Art_111 | 12.000 | nghĩ, tự kiểm 0,69 ≥ 0,32, giữ | 858, 645 | D của Qwen, đúng | chuyển lên, giữ, từ chối |
+| Literature_93 | 7.000 | nghĩ, tự kiểm 0,84 ≥ 0,40, giữ | 218, 215 | A của Qwen, đúng | giữ, giữ, giữ |
+
+Bước 1 và 2 trùng nhật ký ở 8/8 câu, kể cả 13/13 lợi ích kỳ vọng mỗi câu. Cả hai lần dùng cùng hạt giống 3411, nhưng lần chạy thật chạy trên GPU L4, máy chủ đã vá, hai câu song song, còn ở đây là T4, một câu một lúc, nên lời giải và số token khác nhật ký. Chạy lại trên Kaggle hai lần, bản 2 và bản 3, ra trùng từng token; đường đi trùng nhật ký ở 8/8 câu và đáp án cuối trùng ở 8/8 câu. Bước 6 trùng notebook trên laptop ở 24/24 quyết định.
+
+    python scripts/make_kaggle_chay_mo_hinh.py   # viết DEMO/kaggle/
+    kaggle kernels push -p DEMO/kaggle           # Kaggle chạy một lần trên GPU T4
+
 ## Nếu có GPU: các đường chạy lại đã dùng
 
 1. **Sinh lời giải**, qua llama.cpp với bản vá đọc trạng thái ẩn `patches/llama-b11053-viega-hidden.patch`:

@@ -1,0 +1,16 @@
+{
+ "id": "hongminhquyn/viega-chay-mo-hinh",
+ "title": "viega-chay-mo-hinh",
+ "code_file": "viega-chay-mo-hinh.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "machine_shape": "NvidiaTeslaT4",
+ "dataset_sources": [
+  "hongminhquyn/vmmu-fresh-bundle"
+ ],
+ "kernel_sources": [],
+ "competition_sources": []
+}

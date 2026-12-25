@@ -24,7 +24,7 @@ from _chung import GOC, tieu_de
 VIEC = [
     ("scripts/auroc_meaning_13_11.py", "auroc_meaning_13_11.md", "Hình 4.5: một mức AUROC nghĩa là gì khi giữ 70% hoặc chuyển 30% câu"),
     ("scripts/agent_vs_rules_21_11.py", "agent_vs_rules_21_11.md", "Hình 4.10: tác tử so với quy tắc ngưỡng khi chi phí thay đổi, 50 lần chia đôi"),
-    ("scripts/ladder_22_11.py", "ladder_22_11.md", "Bảng 4.10: giải lại tại chỗ trước khi chuyển lên"),
+    ("scripts/ladder_22_11.py", "ladder_22_11.md", "Bảng 4.11: giải lại tại chỗ trước khi chuyển lên"),
     ("scripts/analyze_agent_live2.py", "agent_live2.md", "Hình 4.9: lần chạy thật thứ hai của tác tử Kế hoạch"),
     ("scripts/p_sau_bang_01_12.py", "p_sau_01_12.md", "Bảng 4.6: dòng xác suất đáp án"),
 ]

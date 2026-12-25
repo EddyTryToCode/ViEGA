@@ -11,12 +11,12 @@ Mức 95% là danh nghĩa vì không chia δ cho số ngưỡng đã thử. Hàm
 là một biến thể cũ có chia δ theo kiểu SGR; khóa luận không dùng hàm đó.
 
 Demo lặp 200 lần: mỗi lần chia ngẫu nhiên các câu của một bộ đề làm đôi, đặt τ_α trên nửa đầu và đo trên nửa sau.
-Kết quả cho thấy ba điều, khớp với hướng khóa luận báo cáo ở Bảng 4.8:
+Kết quả cho thấy ba điều, khớp với hướng khóa luận báo cáo ở Bảng 4.9:
   - với VMMU và EXAMS-V, số lần sai thực tế vượt α ở khoảng 9% số lần chia; mức 95% chỉ là danh nghĩa nên con số
     này có thể vượt 5%;
   - với MMMU-Pro, Qwen sai 44% nên ở α = 10% hiếm khi có ngưỡng đạt, và khi có thì mẫu nhỏ, hay vượt α;
   - khi đặt ngưỡng trên một bộ đề rồi áp sang bộ đề khác, bảo đảm có thể vỡ; xem phần "đổi bộ đề" ở cuối.
-Đây là minh họa trên bộ chuẩn tổng hợp với nhãn đã kiểm, không phải số chính thức của Bảng 4.8.
+Đây là minh họa trên bộ chuẩn tổng hợp với nhãn đã kiểm, không phải số chính thức của Bảng 4.9.
 
     python DEMO/06_tu_choi_bao_dam.py
     python DEMO/06_tu_choi_bao_dam.py --alpha 0.2
